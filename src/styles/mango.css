@@ -425,7 +425,20 @@ dialog ul.sombreros {
 }
 .sombreros li > div {
   flex: 1;
+  min-width: 0;
   display: grid;
+}
+.sombreros .chip {
+  flex: none;
+}
+@media (max-width: 359px) {
+  .sombreros li {
+    gap: 8px;
+  }
+  .sombreros img {
+    width: 64px;
+    height: 48px;
+  }
 }
 dialog ul.logros {
   padding: 0;

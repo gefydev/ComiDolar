@@ -62,6 +62,23 @@ const crear = <K extends keyof HTMLElementTagNameMap>(
   return el;
 };
 
+/** Texto corrido con montos en el medio */
+type Texto = string | (string | Node)[];
+const partes = (texto: Texto) => (typeof texto === "string" ? [texto] : texto);
+
+/** Un monto: ícono de moneda y número; el lector de pantalla oye "monedas" */
+const cifra = (valor: number | string) => [
+  `${valor}`,
+  crear("span", " monedas", "oculto"),
+];
+const monto = (valor: number | string) => {
+  const caja = crear("span", "", "monto");
+  const icono = crear("i", "", "moneda");
+  icono.setAttribute("aria-hidden", "true");
+  caja.append(icono, ...cifra(valor));
+  return caja;
+};
+
 const medir = (evento: string, datos?: object) =>
   window.posthog?.capture(`mango_${evento}`, datos);
 
@@ -118,8 +135,8 @@ export function iniciar(datos: Datos) {
 
   /** Globo sobre Mango. Con un diálogo abierto espera a que se cierre. */
   let apagarDicho = 0;
-  let porDecir = "";
-  const decir = (texto: string) => {
+  let porDecir: Texto = "";
+  const decir = (texto: Texto) => {
     const globo = $("dicho");
     clearTimeout(apagarDicho);
     if (document.querySelector("dialog[open]")) {
@@ -128,8 +145,8 @@ export function iniciar(datos: Datos) {
       return;
     }
     porDecir = "";
-    $("dicho-texto").textContent = texto;
-    globo.hidden = !texto;
+    $("dicho-texto").replaceChildren(...partes(texto));
+    globo.hidden = !texto.length;
     globo.classList.remove("entra");
     ubicarGlobo();
     globo.classList.add("entra");
@@ -350,9 +367,9 @@ export function iniciar(datos: Datos) {
       ),
     ].slice(-3);
     $("resumen-lista").replaceChildren(...titulos.map((t) => crear("li", t)));
-    $("resumen-monedas").textContent = monedas
-      ? `Juntaste ${monedas} monedas.`
-      : "";
+    $("resumen-monedas").replaceChildren(
+      ...(monedas ? ["Juntaste ", monto(monedas), "."] : []),
+    );
     $("resumen-sigue").hidden = !almacen.leer().pendiente;
     globoEn("resumen-globo", frase("volver"));
     abrir("resumen");
@@ -415,7 +432,7 @@ export function iniciar(datos: Datos) {
           $("evento-despues").hidden = true;
           $("evento-desenlace").textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
-          $("evento-suerte").textContent = contarMonedas(jugada);
+          $("evento-suerte").replaceChildren(...contarMonedas(jugada));
           // En lo sensible Mango no dice nada: texto neutro
           globoEn(
             "evento-globo",
@@ -458,25 +475,25 @@ export function iniciar(datos: Datos) {
     abrir("evento");
   }
 
-  /** Texto de lo que entró al jugar; vacío en los eventos sin azar */
+  /** Lo que entró al jugar; vacío en los eventos sin azar */
   function contarMonedas({ suerte, monedas }: Jugada) {
-    if (suerte === null) return "";
+    if (suerte === null) return [];
     const { evento, bono, racha } = monedas;
-    const partes = [
-      suerte
+    const texto: (string | Node)[] = [
+      ...(suerte
         ? evento
-          ? `Hubo suerte: +${evento} monedas.`
-          : "Hubo suerte."
-        : "Esta vez no hubo suerte. No perdés nada.",
-      bono ? `Primer evento del día: +${bono}.` : "",
-      racha ? `Racha: +${racha}.` : "",
+          ? ["Hubo suerte: ", monto(`+${evento}`), "."]
+          : ["Hubo suerte."]
+        : ["Esta vez no hubo suerte. No perdés nada."]),
+      ...(bono ? [" Primer evento del día: ", monto(`+${bono}`), "."] : []),
+      ...(racha ? [" Racha: ", monto(`+${racha}`), "."] : []),
     ];
     const estado = almacen.leer();
     if (estado.monedas >= ECONOMIA.saldoMaximo)
-      partes.push("Llegaste al máximo de monedas.");
+      texto.push(" Llegaste al máximo que podés juntar.");
     else if ((estado.hoy?.ganado ?? 0) >= ECONOMIA.topeDiario)
-      partes.push("Ya juntaste el máximo de hoy.");
-    return partes.filter(Boolean).join(" ");
+      texto.push(" Ya juntaste el máximo de hoy.");
+    return texto;
   }
 
   // --- Premios: monedas que vuelan y carteles ---
@@ -491,10 +508,17 @@ export function iniciar(datos: Datos) {
       }),
     ).then((pares) => Object.fromEntries(pares) as unknown as Imagenes));
 
+  /** El ícono ya está al lado; solo se reescribe si cambió */
+  function ponerSaldo(el: HTMLElement, valor: number) {
+    if (el.dataset.valor === String(valor)) return;
+    el.dataset.valor = String(valor);
+    el.replaceChildren(...cifra(valor));
+  }
+
   const saldoEn = (dialogo: string, monedas: number | null) => {
     const caja = $(`${dialogo}-saldo`);
     caja.hidden = monedas === null;
-    caja.lastElementChild!.textContent = `${monedas ?? ""} monedas`;
+    ponerSaldo(caja.lastElementChild as HTMLElement, monedas ?? 0);
   };
 
   /** Cada tanda reemplaza a la anterior */
@@ -538,6 +562,7 @@ export function iniciar(datos: Datos) {
         };
         requestAnimationFrame(paso);
       });
+      lienzoPremio.style.top = "0px";
       base += parte.cantidad;
     }
     if (esta === tanda) saldoEn(dialogo, final);
@@ -549,6 +574,7 @@ export function iniciar(datos: Datos) {
     sobre: string,
     nombre: string,
     pago = "",
+    nota = "",
   ) {
     const caja = crear("div", "", `premio premio--${tipo} entra`);
     const arte = crear("div", "", "premio__arte");
@@ -562,8 +588,9 @@ export function iniciar(datos: Datos) {
     texto.append(crear("small", sobre), crear("strong", nombre));
     if (pago) {
       const linea = crear("span", "", "premio__pago");
-      linea.append(crear("i", "", "moneda"), pago);
+      linea.append(crear("i", "", "moneda"), ...cifra(pago));
       texto.append(linea);
+      if (nota) texto.append(crear("small", nota));
     }
     caja.append(arte, texto);
     return caja;
@@ -577,18 +604,18 @@ export function iniciar(datos: Datos) {
       `/mango/premios/insignias/${l.id}.png`,
       "Logro conseguido",
       l.nombre,
-      l.monedas
-        ? pendiente
-          ? `${l.monedas}, pendiente`
-          : `+${l.monedas}`
-        : "",
+      l.monedas ? (pendiente ? `${l.monedas}` : `+${l.monedas}`) : "",
+      pendiente ? "Pendiente: entra otro día" : "",
     );
+  }
+
+  function ubicarCarteles() {
+    const arriba = document.querySelector<HTMLElement>(".arriba")!;
+    $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
   }
 
   /** Logros conseguidos en el tablero, sin diálogo */
   function avisarLogros(nuevos: Datos["logros"]) {
-    const arriba = document.querySelector<HTMLElement>(".arriba")!;
-    $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
     for (const l of nuevos) {
       const aviso = cartelLogro(l);
       const sacar = () => aviso.remove();
@@ -596,6 +623,7 @@ export function iniciar(datos: Datos) {
       $("carteles").append(aviso);
       setTimeout(sacar, 4000);
     }
+    ubicarCarteles();
   }
 
   // --- Estado visible ---
@@ -603,7 +631,7 @@ export function iniciar(datos: Datos) {
     const estado = almacen.leer();
     vista.sombrero = probando ?? estado.puesto;
     $("saldo").hidden = !estado.tutorial;
-    poner("saldo-n", `${estado.monedas} monedas`);
+    ponerSaldo($("saldo-n"), estado.monedas);
     sucio = true;
     const centro = Math.floor(vista.camara / PX_ANIO);
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
@@ -656,6 +684,7 @@ export function iniciar(datos: Datos) {
     $("proximo").hidden = fuera || sinHistorias || !estado.tutorial;
     if ($("proximo").hidden) $("agotado").hidden = true;
     contar();
+    ubicarCarteles();
   }
 
   /** Solo escribe si cambió: las regiones `aria-live` no repiten */
@@ -688,7 +717,13 @@ export function iniciar(datos: Datos) {
   const dialogos = () => [...document.querySelectorAll("dialog")];
   function abrir(nombre: string) {
     const d = $<HTMLDialogElement>(nombre);
-    if (!d.open) d.showModal();
+    if (d.open) return;
+    for (const lienzoPremio of d.querySelectorAll<HTMLElement>(
+      ".premio-lienzo",
+    ))
+      lienzoPremio.style.top = "0px";
+    d.showModal();
+    d.scrollTop = 0;
   }
   for (const d of dialogos())
     d.addEventListener("close", () => {
@@ -791,7 +826,7 @@ export function iniciar(datos: Datos) {
       cobrarPendiente(e, Date.now());
       return bienvenida(e);
     });
-    if (regalo) decir(`Te regalo ${regalo} monedas para empezar.`);
+    if (regalo) decir(["Te regalo ", monto(regalo), " para empezar."]);
   }
 
   // --- Sombreros ---
@@ -814,8 +849,10 @@ export function iniciar(datos: Datos) {
               : "Es tuyo"
             : a.obtencion === "primer-evento"
               ? "Se gana jugando un evento"
-              : `${a.precio} monedas · el canje llega pronto`,
+              : "",
         );
+        if (!tiene && a.precio)
+          nota.replaceChildren(monto(a.precio), " · el canje llega pronto");
         const nombre = crear("div");
         nombre.append(crear("strong", a.nombre), nota);
         const boton = crear(
@@ -850,6 +887,19 @@ export function iniciar(datos: Datos) {
   }
 
   // --- Logros ---
+  function avance(
+    l: Datos["logros"][number],
+    tiene: boolean,
+    estado: Parameters<typeof progreso>[1],
+  ) {
+    const linea = crear(
+      "small",
+      tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+    );
+    if (l.monedas) linea.append(" · ", monto(l.monedas));
+    return linea;
+  }
+
   function pintarLogros() {
     const estado = almacen.leer();
     $("logros-lista").replaceChildren(
@@ -864,15 +914,7 @@ export function iniciar(datos: Datos) {
         texto.append(
           crear("strong", l.nombre),
           crear("small", l.descripcion),
-          crear(
-            "small",
-            [
-              tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
-              l.monedas ? `${l.monedas} monedas` : "",
-            ]
-              .filter(Boolean)
-              .join(" · "),
-          ),
+          avance(l, tiene, estado),
         );
         fila.append(insignia, texto);
         return fila;

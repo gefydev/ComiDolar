@@ -439,8 +439,11 @@ dialog ul.sombreros {
     gap: 8px;
   }
   .sombreros img {
-    width: 64px;
-    height: 48px;
+    width: 48px;
+    height: 36px;
+  }
+  .sombreros .chip {
+    padding: 0 10px;
   }
 }
 dialog ul.logros {
@@ -826,4 +829,13 @@ dialog .premio-lienzo {
   .premio.entra .premio__arte img {
     animation: none;
   }
+}
+
+/* Montos: ícono de moneda y número, sin cortarse */
+.monto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  vertical-align: bottom;
 }

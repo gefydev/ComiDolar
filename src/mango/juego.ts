@@ -149,8 +149,10 @@ export function iniciar(datos: Datos) {
     const cajas = (selector: string) =>
       [...document.querySelectorAll<HTMLElement>(selector)]
         .map((el) => el.getBoundingClientRect())
-        .filter((c) => c.height > 0);
-    const arriba = cajas(".arriba .tarjeta, .arriba .redondo");
+        // Los avisos escondidos para la vista miden 1 px
+        .filter((c) => c.height > 2);
+    // Los avisos del medio (como "en desarrollo") tampoco se tapan
+    const arriba = cajas(".arriba .tarjeta, .arriba .redondo, .medio > *");
     const piso =
       Math.min(...cajas(".barra, .flotantes > *").map((c) => c.top)) -
       marco.top -
@@ -185,7 +187,11 @@ export function iniciar(datos: Datos) {
       globo.style.left = `${x + 34}px`;
       ({ offsetWidth: w, offsetHeight: h } = globo);
       left = x + 34;
-      top = entre(y + 25 - h / 2, techo(left + 15, w), piso - h);
+      const minimo = techo(left + 15, w);
+      top = entre(y + 25 - h / 2, minimo, piso - h);
+      // Si al costado tampoco entra sin salirse o tapar algo, no se muestra
+      if (left + 15 + w > marco.width - 4 || minimo > piso - h)
+        globo.style.visibility = "hidden";
     }
     globo.style.left = `${Math.round(left)}px`;
     globo.style.top = `${Math.round(top)}px`;

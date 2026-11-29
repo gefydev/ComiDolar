@@ -1,14 +1,20 @@
 /** Reglas del juego. Funciones puras: el reloj y el azar entran por parámetro. */
 import type { Datos } from "./tipos";
 import type { Estado } from "./guardado";
-import { contarDia } from "./logros";
+import {
+  ECONOMIA,
+  cobrar,
+  contarDia,
+  diaDe,
+  hoyDe,
+  pagarAcumulados,
+} from "./economia";
 
 export const CADA_MS = 15 * 60_000;
 export const TOPE_TURNOS = 96; // 24 horas
 export const SIN_REPETIR_MS = 2 * 60 * 60_000;
 export const ANIO_MAXIMO = 2500;
-/** Probabilidad de suerte (propuesta de economia.md, a aprobar) */
-export const SUERTE = 2 / 3;
+export const SUERTE = ECONOMIA.suerte.aciertos / ECONOMIA.suerte.de;
 
 export type EventoPublico = Datos["eventos"][number];
 
@@ -51,6 +57,7 @@ export function sortear(
 export interface Avance {
   /** Eventos que pasaron solos mientras no estabas */
   acumulados: { id: string; anio: number }[];
+  monedas: number;
 }
 
 /**
@@ -117,22 +124,31 @@ export function avanzar(
   }
   // Si no salió ninguno nuevo, no queda esperando uno de antes de la ausencia
   estado.acumulados += acumulados.length;
+  // Los eventos sin azar tampoco pagan como acumulados
+  const monedas = pagarAcumulados(
+    estado,
+    acumulados.filter((a) => !eventos.find((e) => e.id === a.id)?.sinAzar)
+      .length,
+    ahora,
+  );
   estado.vistos = estado.vistos.filter(
     (v) => estado.ultimo - v.t < SIN_REPETIR_MS,
   );
-  return { acumulados };
+  return { acumulados, monedas };
 }
 
 export interface Jugada {
   /** null en los eventos sin azar */
   suerte: boolean | null;
   accesorio: string | null;
+  /** Lo que efectivamente entró */
+  monedas: { evento: number; bono: number; racha: number };
 }
 
 /**
  * Marca el evento pendiente como jugado y sortea la suerte, que no depende de
  * la opción elegida. Con otra pestaña pudo haberse jugado ya: devuelve null y
- * no se vuelve a sortear.
+ * no se vuelve a sortear ni a cobrar.
  */
 export function jugar(
   estado: Estado,
@@ -144,16 +160,35 @@ export function jugar(
   if (estado.pendiente?.id !== evento.id) return null;
   const { anio } = estado.pendiente;
   estado.pendiente = null;
-  if (!evento.sensible) estado.jugados += 1;
-  const suerte = evento.sinAzar ? null : azar() < SUERTE;
+  const monedas = { evento: 0, bono: 0, racha: 0 };
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
-  // Lo sensible no cuenta para la racha ni para los logros
-  if (evento.sensible) return { suerte, accesorio: null };
-  estado.racha = contarDia(estado.racha, ahora);
+  // Sin azar: no cuenta para monedas, bono, racha ni logros
+  if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
+
+  estado.jugados += 1;
+  const suerte = azar() < SUERTE;
+  // Primero lo fijo: bono del primer evento del día y racha
+  const hoy = hoyDe(estado, ahora);
+  if (!estado.racha || diaDe(ahora) > estado.racha.dia) {
+    estado.racha = contarDia(estado.racha, ahora);
+    monedas.bono = cobrar(estado, ECONOMIA.bonoDelDia, ahora);
+    monedas.racha = cobrar(
+      estado,
+      ECONOMIA.racha[estado.racha.paso - 1],
+      ahora,
+    );
+  }
+  const { eventosPlenos, monedasDespues } = ECONOMIA.evento;
+  const paga =
+    hoy.jugados < eventosPlenos ? ECONOMIA.evento.monedas : monedasDespues;
+  hoy.jugados += 1;
+  if (suerte) monedas.evento = cobrar(estado, paga, ahora);
   if (!estado.historias.includes(evento.id)) estado.historias.push(evento.id);
   const siglo = Math.floor(anio / 100);
   if (!estado.siglos.includes(siglo)) estado.siglos.push(siglo);
+
+  if (evento.sensible) return { suerte, accesorio: null, monedas };
   const nuevo =
     evento.accesorio && !estado.accesorios.includes(evento.accesorio)
       ? evento.accesorio
@@ -166,7 +201,7 @@ export function jugar(
     estado.accesorios.push(nuevo);
     estado.puesto ??= nuevo;
   }
-  return { suerte, accesorio: nuevo ?? null };
+  return { suerte, accesorio: nuevo ?? null, monedas };
 }
 
 /**

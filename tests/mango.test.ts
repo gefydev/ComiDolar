@@ -15,7 +15,14 @@ import {
   sortear,
   type EventoPublico,
 } from "../src/mango/logica";
-import { contarDia, revisarLogros } from "../src/mango/logros";
+import {
+  ECONOMIA,
+  bienvenida,
+  cobrar,
+  contarDia,
+  pagarAcumulados,
+} from "../src/mango/economia";
+import { revisarLogros } from "../src/mango/logros";
 import { validar } from "../src/mango/validar";
 
 const datos = datosPublicos();
@@ -207,9 +214,10 @@ describe("turnos", () => {
     const e = jugando();
     avanzar(e, T0 + CADA_MS, opciones);
     const evento = muchos.find((m) => m.id === e.pendiente!.id)!;
-    expect(jugar(e, evento, datos.accesorios, () => 0.9)).toEqual({
+    expect(jugar(e, evento, datos.accesorios, () => 0.9, T0)).toEqual({
       suerte: false,
       accesorio: "chambergo",
+      monedas: { evento: 0, bono: 20, racha: 0 },
     });
     expect(e.puesto).toBe("chambergo");
     expect(jugar(e, evento, datos.accesorios, () => 0)).toBeNull();
@@ -222,7 +230,9 @@ describe("turnos", () => {
     expect(jugar(e, evento, datos.accesorios, () => 0)).toEqual({
       suerte: null,
       accesorio: null,
+      monedas: { evento: 0, bono: 0, racha: 0 },
     });
+    expect(e).toMatchObject({ monedas: 0, jugados: 0, racha: null });
     expect(e.accesorios).toEqual([]);
   });
 });
@@ -285,17 +295,18 @@ describe("logros", () => {
 
   test("se consiguen jugando, una sola vez; lo sensible no cuenta", () => {
     const e = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
-    jugar(e, falso("s", { sensible: true, marca: "nunca-mas" }), []);
-    expect(revisarLogros(e, datos.logros)).toEqual([]);
+    const sensible = { sensible: true, sinAzar: true, marca: "nunca-mas" };
+    jugar(e, falso("s", sensible), []);
+    expect(revisarLogros(e, datos.logros, T0)).toEqual([]);
     expect(e.marcas).toEqual(["nunca-mas"]);
     e.pendiente = { id: "a", anio: 1650 };
     jugar(e, falso("a"), []);
-    expect(revisarLogros(e, datos.logros).map((l) => l.id)).toEqual([
+    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
       "primer-viaje",
     ]);
     e.pendiente = { id: "b", anio: 1720 };
     jugar(e, falso("b"), []);
-    expect(revisarLogros(e, datos.logros).map((l) => l.id)).toEqual([
+    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
       "dos-siglos",
     ]);
   });
@@ -314,5 +325,85 @@ describe("logros", () => {
   test("la partida guardada conserva logros y marcas", () => {
     const e = { ...nuevo(), logros: ["primer-viaje"], marcas: ["nunca-mas"] };
     expect(interpretar(JSON.stringify(e))).toEqual(e);
+  });
+});
+
+describe("monedas", () => {
+  const DIA = 86_400_000;
+  const jugarUno = (e: ReturnType<typeof jugando>, n: number, ahora = T0) => {
+    e.pendiente = { id: `m${n}`, anio: 1650 };
+    return jugar(e, falso(`m${n}`), [], () => 0, ahora)!.monedas;
+  };
+
+  test("8 eventos plenos, después 3, con tope de 160 por día", () => {
+    const e = jugando();
+    expect(jugarUno(e, 0)).toEqual({ evento: 15, bono: 20, racha: 0 });
+    for (let i = 1; i < 8; i++) expect(jugarUno(e, i).evento).toBe(15);
+    expect(jugarUno(e, 8)).toEqual({ evento: 3, bono: 0, racha: 0 });
+    for (let i = 9; i < 30; i++) jugarUno(e, i);
+    expect(e.monedas).toBe(ECONOMIA.topeDiario);
+    // al día siguiente se vuelve a abrir, con racha
+    expect(jugarUno(e, 40, T0 + DIA)).toEqual({
+      evento: 15,
+      bono: 20,
+      racha: 5,
+    });
+    // atrasar el reloj no reabre el día ni repite el bono
+    expect(jugarUno(e, 41, T0)).toMatchObject({ bono: 0, racha: 0 });
+  });
+
+  test("la racha paga por un ciclo de 7 y baja 2 por día salteado", () => {
+    const e = jugando();
+    const pagos = Array.from(
+      { length: 8 },
+      (_, i) => jugarUno(e, i, T0 + i * DIA).racha,
+    );
+    expect(pagos).toEqual([0, 5, 10, 10, 15, 15, 30, 0]);
+    expect(e.racha).toMatchObject({ dias: 8, paso: 1, mejor: 8 });
+    expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(0); // no repite el 30
+  });
+
+  test("acumulados: 1 cada uno, hasta 32 por día", () => {
+    const e = jugando();
+    expect(pagarAcumulados(e, 20, T0)).toBe(20);
+    expect(pagarAcumulados(e, 95, T0)).toBe(12);
+    expect(pagarAcumulados(e, 5, T0 + DIA)).toBe(5);
+    const f = jugando();
+    const r = avanzar(f, T0 + 96 * CADA_MS, opciones)!;
+    expect(r.monedas).toBe(32);
+    const g = jugando();
+    const sinAzar = muchos.map((m) => ({ ...m, sinAzar: true }));
+    expect(
+      avanzar(g, T0 + 9 * CADA_MS, { ...opciones, eventos: sinAzar })!.monedas,
+    ).toBe(0);
+  });
+
+  test("bienvenida una sola vez; el saldo no pasa de 3000", () => {
+    const e = jugando();
+    expect(bienvenida(e)).toBe(100);
+    expect(bienvenida(e)).toBe(0);
+    e.monedas = 2990;
+    expect(cobrar(e, 50, T0)).toBe(10);
+    expect(e.monedas).toBe(3000);
+  });
+
+  test("un premio que no entra queda pendiente y se cobra otro día", () => {
+    const e = jugando();
+    e.hoy = null;
+    cobrar(e, 150, T0);
+    e.racha = contarDia(null, T0);
+    e.racha.mejor = 3;
+    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
+      "tres-seguidos",
+    ]);
+    expect(e).toMatchObject({ monedas: 160, porCobrar: 20 });
+    revisarLogros(e, datos.logros, T0 + DIA);
+    expect(e).toMatchObject({ monedas: 180, porCobrar: 0 });
+  });
+
+  test("los números coinciden con lo aprobado", () => {
+    expect(datos.logros.reduce((s, l) => s + l.monedas, 0)).toBe(220);
+    for (const a of datos.accesorios)
+      if (a.precio) expect(Object.values(ECONOMIA.precios)).toContain(a.precio);
   });
 });

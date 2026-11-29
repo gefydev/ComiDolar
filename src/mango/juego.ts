@@ -19,7 +19,9 @@ import {
   recorrido,
   reloj,
   type Avance,
+  type Jugada,
 } from "./logica";
+import { ECONOMIA, bienvenida, cobrarPendiente } from "./economia";
 import { progreso, revisarLogros } from "./logros";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
 import type { Datos, Momento } from "./tipos";
@@ -185,7 +187,7 @@ export function iniciar(datos: Datos) {
     // Viajar con cada cotización cuenta para un logro
     const logrados = almacen.cambiar((e) => {
       if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
-      return revisarLogros(e, datos.logros);
+      return revisarLogros(e, datos.logros, Date.now());
     });
     if (logrados.length) decir(`Logro nuevo: ${logrados[0].nombre}.`);
     const primera = !listo;
@@ -229,7 +231,7 @@ export function iniciar(datos: Datos) {
     pintarEstado();
   }
 
-  function resumen({ acumulados }: Avance) {
+  function resumen({ acumulados, monedas }: Avance) {
     porContar = null;
     const n = acumulados.length;
     $("resumen-total").textContent =
@@ -246,6 +248,9 @@ export function iniciar(datos: Datos) {
       ),
     ].slice(-3);
     $("resumen-lista").replaceChildren(...titulos.map((t) => crear("li", t)));
+    $("resumen-monedas").textContent = monedas
+      ? `Juntaste ${monedas} monedas.`
+      : "";
     $("resumen-sigue").hidden = !almacen.leer().pendiente;
     abrir("resumen");
   }
@@ -280,24 +285,27 @@ export function iniciar(datos: Datos) {
           let logrados: string[] = [];
           const jugada = almacen.cambiar((e) => {
             const hecha = jugar(e, evento, datos.accesorios);
-            if (hecha && !evento.sensible)
-              logrados = revisarLogros(e, datos.logros).map((l) => l.nombre);
+            if (hecha && !evento.sinAzar)
+              logrados = revisarLogros(e, datos.logros, Date.now()).map((l) =>
+                l.monedas ? `${l.nombre} (premio: ${l.monedas})` : l.nombre,
+              );
             return hecha;
           });
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           const { suerte } = jugada;
-          medir("evento", { id: evento.id, opcion: i + 1, suerte });
+          medir("evento", {
+            id: evento.id,
+            opcion: i + 1,
+            suerte,
+            monedas: Object.values(jugada.monedas).reduce((a, b) => a + b, 0),
+            saldo: almacen.leer().monedas,
+          });
           opciones.hidden = true;
           $("evento-despues").hidden = true;
           $("evento-desenlace").textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
-          $("evento-suerte").textContent =
-            suerte === null
-              ? ""
-              : suerte
-                ? "Hubo suerte. Las monedas todavía no se guardan."
-                : "Esta vez no hubo suerte. No perdés nada.";
+          $("evento-suerte").textContent = contarMonedas(jugada);
           // Las frases de desenlace festejan: solo con suerte
           $("evento-frase").textContent =
             evento.sensible || !suerte ? "" : frase("desenlace");
@@ -321,10 +329,32 @@ export function iniciar(datos: Datos) {
     abrir("evento");
   }
 
+  /** Texto de lo que entró al jugar; vacío en los eventos sin azar */
+  function contarMonedas({ suerte, monedas }: Jugada) {
+    if (suerte === null) return "";
+    const { evento, bono, racha } = monedas;
+    const partes = [
+      suerte
+        ? evento
+          ? `Hubo suerte: +${evento} monedas.`
+          : "Hubo suerte."
+        : "Esta vez no hubo suerte. No perdés nada.",
+      bono ? `Primer evento del día: +${bono}.` : "",
+      racha ? `Racha: +${racha}.` : "",
+    ];
+    const estado = almacen.leer();
+    if (estado.monedas >= ECONOMIA.saldoMaximo)
+      partes.push("Llegaste al máximo de monedas.");
+    else if ((estado.hoy?.ganado ?? 0) >= ECONOMIA.topeDiario)
+      partes.push("Ya juntaste el máximo de hoy.");
+    return partes.filter(Boolean).join(" ");
+  }
+
   // --- Estado visible ---
   function pintarEstado() {
     const estado = almacen.leer();
     vista.sombrero = probando ?? estado.puesto;
+    poner("saldo", estado.tutorial ? `${estado.monedas} monedas` : "");
     sucio = true;
     const centro = Math.floor(vista.camara / PX_ANIO);
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
@@ -494,9 +524,18 @@ export function iniciar(datos: Datos) {
       e.tutorial = true;
       e.ultimo = Date.now() - cada;
     });
+    saludar();
     if (anio !== null) turnos(anio);
     pintarEstado();
   });
+
+  function saludar() {
+    const regalo = almacen.cambiar((e) => {
+      cobrarPendiente(e, Date.now());
+      return bienvenida(e);
+    });
+    if (regalo) decir(`Te regalo ${regalo} monedas para empezar.`);
+  }
 
   // --- Sombreros ---
   function pintarSombreros() {
@@ -518,7 +557,7 @@ export function iniciar(datos: Datos) {
               : "Es tuyo"
             : a.obtencion === "primer-evento"
               ? "Se gana jugando un evento"
-              : "Todavía no se puede conseguir",
+              : `${a.precio} monedas · el canje llega pronto`,
         );
         const nombre = crear("div");
         nombre.append(crear("strong", a.nombre), nota);
@@ -568,7 +607,12 @@ export function iniciar(datos: Datos) {
           crear("small", l.descripcion),
           crear(
             "small",
-            tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+            [
+              tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+              l.monedas ? `${l.monedas} monedas` : "",
+            ]
+              .filter(Boolean)
+              .join(" · "),
           ),
         );
         fila.append(insignia, texto);
@@ -696,7 +740,7 @@ export function iniciar(datos: Datos) {
   });
   actualizar();
 
-  almacen.cambiar(() => {});
+  saludar();
   $("sin-guardado").hidden = almacen.persiste();
   if (!almacen.leer().tutorial) abrirTutorial();
 }

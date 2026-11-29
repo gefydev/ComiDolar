@@ -1,5 +1,6 @@
 /** Partida local: `localStorage` con versión. Nunca lanza. */
 import type { Casa } from "@/lib/cotizaciones";
+import { ECONOMIA } from "./economia";
 
 export const CLAVE = "mango.v1";
 
@@ -46,7 +47,18 @@ export interface Estado {
   /** Siglos en los que jugó: 16 = los 1600 */
   siglos: number[];
   casas: CasaMango[];
-  racha: { dia: number; dias: number; mejor: number } | null;
+  racha: { dia: number; dias: number; paso: number; mejor: number } | null;
+  monedas: number;
+  /** Premios de logros que todavía no entraron por tope o saldo */
+  porCobrar: number;
+  bienvenida: boolean;
+  /** Lo cobrado en el día (de Buenos Aires) */
+  hoy: {
+    dia: number;
+    ganado: number;
+    jugados: number;
+    acumulados: number;
+  } | null;
   logros: string[];
   marcas: string[];
 }
@@ -68,6 +80,10 @@ export const nuevo = (): Estado => ({
   siglos: [],
   casas: [],
   racha: null,
+  monedas: 0,
+  porCobrar: 0,
+  bienvenida: false,
+  hoy: null,
   logros: [],
   marcas: [],
 });
@@ -99,6 +115,7 @@ export function interpretar(crudo: string | null): Estado {
   const p = objeto(d.pendiente);
   const accesorios = textos(d.accesorios);
   const r = objeto(d.racha);
+  const h = objeto(d.hoy);
   return {
     v: 1,
     casa: casa(d.casa),
@@ -138,7 +155,24 @@ export function interpretar(crudo: string | null): Estado {
     ),
     racha:
       typeof r.dia === "number" && typeof r.dias === "number"
-        ? { dia: r.dia, dias: r.dias, mejor: numero(r.mejor, r.dias) }
+        ? {
+            dia: r.dia,
+            dias: r.dias,
+            paso: numero(r.paso, 1),
+            mejor: numero(r.mejor, r.dias),
+          }
+        : null,
+    monedas: Math.min(numero(d.monedas, 0), ECONOMIA.saldoMaximo),
+    porCobrar: numero(d.porCobrar, 0),
+    bienvenida: d.bienvenida === true,
+    hoy:
+      typeof h.dia === "number"
+        ? {
+            dia: h.dia,
+            ganado: numero(h.ganado, 0),
+            jugados: numero(h.jugados, 0),
+            acumulados: numero(h.acumulados, 0),
+          }
         : null,
     logros: textos(d.logros),
     marcas: textos(d.marcas),

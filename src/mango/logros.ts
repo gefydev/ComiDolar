@@ -1,26 +1,7 @@
-/** Logros: solo insignias hasta que se apruebe la economía. */
+/** Logros: una vez cada uno, sin azar. Nunca se pierden. */
+import { cobrarPendiente } from "./economia";
 import type { Estado } from "./guardado";
 import type { Logro } from "./tipos";
-
-/** Día calendario de Buenos Aires (UTC-3, sin horario de verano). */
-export const diaDe = (ms: number) =>
-  Math.floor((ms - 3 * 3_600_000) / 86_400_000);
-
-/**
- * Racha amable: cada día salteado baja 2 escalones; con 3 o más, vuelve a
- * empezar. Una fecha ya contada o anterior (reloj atrasado) no cambia nada.
- */
-export function contarDia(racha: Estado["racha"], ahora: number) {
-  const dia = diaDe(ahora);
-  if (racha && dia <= racha.dia) return racha;
-  const salteados = racha ? dia - racha.dia - 1 : Infinity;
-  const previos = salteados >= 3 ? 0 : Math.max(0, racha!.dias - 2 * salteados);
-  return {
-    dia,
-    dias: previos + 1,
-    mejor: Math.max(racha?.mejor ?? 0, previos + 1),
-  };
-}
 
 export function progreso(logro: Logro, estado: Estado) {
   const cuanto = {
@@ -34,11 +15,13 @@ export function progreso(logro: Logro, estado: Estado) {
   return Math.min(cuanto, logro.meta);
 }
 
-/** Anota los logros recién cumplidos y los devuelve. Nunca se pierden. */
-export function revisarLogros(estado: Estado, logros: Logro[]) {
+/** Anota los recién cumplidos, cobra lo que entre y devuelve los nuevos. */
+export function revisarLogros(estado: Estado, logros: Logro[], ahora: number) {
   const nuevos = logros.filter(
     (l) => !estado.logros.includes(l.id) && progreso(l, estado) >= l.meta,
   );
   estado.logros.push(...nuevos.map((l) => l.id));
+  estado.porCobrar += nuevos.reduce((total, l) => total + l.monedas, 0);
+  cobrarPendiente(estado, ahora);
   return nuevos;
 }

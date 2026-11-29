@@ -130,6 +130,13 @@ canvas:focus-visible {
   line-height: 1;
   min-width: 4ch;
 }
+.tarjeta small.saldo {
+  color: var(--tinta);
+  font-weight: 800;
+}
+.saldo:empty {
+  display: none !important;
+}
 .derecha {
   display: flex;
   flex-direction: column;

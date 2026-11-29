@@ -7,7 +7,7 @@ import accesorios from "./contenido/accesorios.json";
 import tutorial from "./contenido/tutorial.json";
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
-import e1650 from "./contenido/eventos/1650.json";
+import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
 import chanta from "./contenido/frases/chanta.json";
@@ -26,7 +26,7 @@ export const contenido = {
   accesorios,
   tutorial,
   escenas: [pampa, estancia],
-  eventos: [...e1650, ...e1810, ...e1976],
+  eventos: [...mvp, ...e1810, ...e1976],
   frases: {
     chanta,
     tanguero,
@@ -62,6 +62,7 @@ export function datosPublicos(): Datos {
         opciones: e.opciones,
         accesorio: e.accesorio,
         sensible: e.sensible,
+        sinAzar: e.sinAzar,
       })),
   };
 }

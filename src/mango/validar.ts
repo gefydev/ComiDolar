@@ -37,6 +37,13 @@ export function validar(
       `${en}: rango inválido`,
     );
     exigir(typeof e.sensible === "boolean", `${en}: falta "sensible"`);
+    exigir(
+      e.opciones.every((o) =>
+        e.sinAzar ? o.sinSuerte === null : texto(o.sinSuerte),
+      ),
+      `${en}: los desenlaces no coinciden con "sinAzar"`,
+    );
+    exigir(!e.sinAzar || e.sensible, `${en}: sin azar tiene que ser sensible`);
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
       !e.publicable || e.fuentes.some((f) => f.url.startsWith("https://")),

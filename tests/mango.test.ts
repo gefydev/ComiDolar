@@ -31,6 +31,7 @@ const falso = (
   opciones: [],
   accesorio: null,
   sensible: false,
+  sinAzar: false,
   ...extra,
 });
 // Pool grande: alcanza para no repetir en 2 horas
@@ -43,21 +44,32 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos.map((e) => e.id).sort()).toEqual([
-      "1650-A",
-      "1650-C",
-      "1650-F",
-      "1650-J",
-    ]);
+    expect(datos.eventos).toHaveLength(27);
+    const ids = datos.eventos.map((e) => e.id);
+    // retenidos: especialista, pendiente de imagen, descartados
+    for (const id of ["1650-H", "A-6", "A-10", "B-3", "1976-A", "1810-A"])
+      expect(ids).not.toContain(id);
     const json = JSON.stringify(datos);
     for (const e of contenido.eventos.filter((e) => !e.publicable))
-      expect(json).not.toContain(e.intro);
+      expect(json).not.toContain(`"id":"${e.id}"`);
+  });
+
+  test("lo sensible de personas esclavizadas y la dictadura no tiene azar", () => {
+    for (const e of contenido.eventos)
+      if (["A-6", "A-8", "B-7"].includes(e.id) || e.id.startsWith("1976"))
+        expect(e.sinAzar).toBe(true);
+  });
+
+  test("desde 1580 hasta 1799 solo faltan historias antes de 1600", () => {
+    for (let anio = 1600; anio <= 1799; anio++)
+      expect(pool(datos.eventos, anio, zona).length).toBeGreaterThan(0);
   });
 
   test("un accesorio inexistente o una fuente sin enlace rompen el build", () => {
     const roto = structuredClone(contenido);
-    roto.eventos[0].accesorio = "no-existe";
-    roto.eventos[0].fuentes = [];
+    const publicado = roto.eventos.find((e) => e.publicable)!;
+    publicado.accesorio = "no-existe";
+    publicado.fuentes = [];
     expect(validar(roto).join()).toContain("accesorio inexistente");
     expect(validar(roto).join()).toContain("sin fuente");
   });
@@ -71,13 +83,12 @@ describe("año y pool", () => {
 
   test("histórico solo en su década; cotidiano en su rango; fuera de zona, nada", () => {
     const ids = (anio: number) =>
-      pool(datos.eventos, anio, zona)
-        .map((e) => e.id)
-        .sort();
-    expect(ids(1652)).toEqual(["1650-A", "1650-C", "1650-F", "1650-J"]);
-    expect(ids(1695)).toEqual(["1650-A", "1650-C", "1650-J"]);
-    expect(ids(1740)).toEqual(["1650-C"]);
-    expect(ids(1790)).toEqual([]);
+      pool(datos.eventos, anio, zona).map((e) => e.id);
+    expect(ids(1652)).toContain("B-1");
+    expect(ids(1662)).not.toContain("B-1");
+    expect(ids(1720)).toContain("C8");
+    expect(ids(1719)).not.toContain("C8");
+    expect(ids(1800)).toEqual([]);
     expect(ids(2112)).toEqual([]);
   });
 
@@ -147,20 +158,26 @@ describe("turnos", () => {
     expect(f.ultimo).toBe(T0 - 200 * CADA_MS);
   });
 
-  test("jugar cuenta una sola vez y da el primer sombrero", () => {
+  test("jugar cuenta una sola vez y da el primer sombrero, haya o no suerte", () => {
     const e = jugando();
     avanzar(e, T0 + CADA_MS, opciones);
     const evento = muchos.find((m) => m.id === e.pendiente!.id)!;
-    expect(jugar(e, evento, datos.accesorios)).toBe("chambergo");
+    expect(jugar(e, evento, datos.accesorios, () => 0.9)).toEqual({
+      suerte: false,
+      accesorio: "chambergo",
+    });
     expect(e.puesto).toBe("chambergo");
-    expect(jugar(e, evento, datos.accesorios)).toBeNull();
+    expect(jugar(e, evento, datos.accesorios, () => 0)).toBeNull();
     expect(e.jugados).toBe(1);
   });
 
-  test("un evento sensible no premia", () => {
-    const evento = falso("s", { sensible: true });
+  test("sensible: no premia; sin azar: no sortea", () => {
+    const evento = falso("s", { sensible: true, sinAzar: true });
     const e = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
-    expect(jugar(e, evento, datos.accesorios)).toBeNull();
+    expect(jugar(e, evento, datos.accesorios, () => 0)).toEqual({
+      suerte: null,
+      accesorio: null,
+    });
     expect(e.accesorios).toEqual([]);
   });
 });

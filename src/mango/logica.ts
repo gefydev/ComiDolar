@@ -6,6 +6,8 @@ export const CADA_MS = 15 * 60_000;
 export const TOPE_TURNOS = 96; // 24 horas
 export const SIN_REPETIR_MS = 2 * 60 * 60_000;
 export const ANIO_MAXIMO = 2500;
+/** Probabilidad de suerte (propuesta de economia.md, a aprobar) */
+export const SUERTE = 2 / 3;
 
 export type EventoPublico = Datos["eventos"][number];
 
@@ -120,19 +122,28 @@ export function avanzar(
   return { acumulados };
 }
 
+export interface Jugada {
+  /** null en los eventos sin azar */
+  suerte: boolean | null;
+  accesorio: string | null;
+}
+
 /**
- * Marca el evento pendiente como jugado. Devuelve el accesorio ganado, si hay.
- * Con otra pestaña pudo haberse jugado ya: en ese caso no cuenta dos veces.
+ * Marca el evento pendiente como jugado y sortea la suerte, que no depende de
+ * la opción elegida. Con otra pestaña pudo haberse jugado ya: devuelve null y
+ * no se vuelve a sortear.
  */
 export function jugar(
   estado: Estado,
   evento: EventoPublico,
   accesorios: Datos["accesorios"],
-): string | null {
+  azar: () => number = Math.random,
+): Jugada | null {
   if (estado.pendiente?.id !== evento.id) return null;
   estado.pendiente = null;
   estado.jugados += 1;
-  if (evento.sensible) return null;
+  const suerte = evento.sinAzar ? null : azar() < SUERTE;
+  if (evento.sensible) return { suerte, accesorio: null };
   const nuevo =
     evento.accesorio && !estado.accesorios.includes(evento.accesorio)
       ? evento.accesorio
@@ -141,10 +152,11 @@ export function jugar(
             a.obtencion === "primer-evento" &&
             !estado.accesorios.includes(a.id),
         )?.id;
-  if (!nuevo) return null;
-  estado.accesorios.push(nuevo);
-  estado.puesto ??= nuevo;
-  return nuevo;
+  if (nuevo) {
+    estado.accesorios.push(nuevo);
+    estado.puesto ??= nuevo;
+  }
+  return { suerte, accesorio: nuevo ?? null };
 }
 
 export function reloj(ms: number) {

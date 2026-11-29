@@ -1,7 +1,10 @@
 /** Esquema de datos de Mango. El contenido vive en `contenido/*.json`. */
 export interface Opcion {
   texto: string;
+  /** Desenlace con suerte; en los eventos sin azar, el único */
   desenlace: string;
+  /** null: el evento no tiene azar */
+  sinSuerte: string | null;
   /** Idea de juego, no hecho histórico */
   creativa: boolean;
 }
@@ -21,6 +24,10 @@ export interface Evento {
   accesorioPropuesto?: string;
   /** Sin frases de personalidad, sin festejo y sin destacarlo en el resumen */
   sensible: boolean;
+  /** Un solo desenlace por opción: ni suerte ni (cuando existan) monedas */
+  sinAzar: boolean;
+  /** Por qué no se publica, si hay texto y fuente pero está retenido */
+  motivo?: string;
   fuentes: { titulo: string; url: string }[];
   estadoFuente: string;
   /** false mientras la fuente esté pendiente: no llega al navegador */
@@ -101,6 +108,7 @@ export interface Datos {
     | "opciones"
     | "accesorio"
     | "sensible"
+    | "sinAzar"
   >[];
   frases: Record<string, Frases>;
   accesorios: Accesorio[];

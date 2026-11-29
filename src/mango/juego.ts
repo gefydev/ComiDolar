@@ -223,8 +223,8 @@ export function iniciar(datos: Datos) {
     const n = acumulados.length;
     $("resumen-total").textContent =
       n === 1
-        ? "Pasó 1 cosa y Mango la resolvió bien."
-        : `Pasaron ${n} cosas y Mango las resolvió bien.`;
+        ? "Pasó 1 cosa y Mango siguió su camino."
+        : `Pasaron ${n} cosas y Mango siguió su camino.`;
     // Los sensibles no se destacan
     const titulos = [
       ...new Set(
@@ -257,6 +257,7 @@ export function iniciar(datos: Datos) {
     $("evento-cerrar").hidden = true;
     $("evento-despues").hidden = false;
     $("evento-desenlace").textContent = "";
+    $("evento-suerte").textContent = "";
     const opciones = $("evento-opciones");
     opciones.hidden = false;
     opciones.replaceChildren(
@@ -264,21 +265,33 @@ export function iniciar(datos: Datos) {
         const boton = crear("button", opcion.texto, "opcion");
         boton.type = "button";
         boton.onclick = () => {
-          const ganado = almacen.cambiar((e) =>
+          const jugada = almacen.cambiar((e) =>
             jugar(e, evento, datos.accesorios),
           );
-          medir("evento", { id: evento.id, opcion: i + 1 });
+          // Ya se jugó en otra pestaña
+          if (!jugada) return $<HTMLDialogElement>("evento").close();
+          const { suerte } = jugada;
+          medir("evento", { id: evento.id, opcion: i + 1, suerte });
           opciones.hidden = true;
           $("evento-despues").hidden = true;
-          $("evento-desenlace").textContent = opcion.desenlace;
-          $("evento-frase").textContent = evento.sensible
-            ? ""
-            : frase("desenlace");
-          const accesorio = datos.accesorios.find((a) => a.id === ganado);
+          $("evento-desenlace").textContent =
+            suerte === false ? opcion.sinSuerte : opcion.desenlace;
+          $("evento-suerte").textContent =
+            suerte === null
+              ? ""
+              : suerte
+                ? "Hubo suerte. Las monedas todavía no se guardan."
+                : "Esta vez no hubo suerte. No perdés nada.";
+          // Las frases de desenlace festejan: solo con suerte
+          $("evento-frase").textContent =
+            evento.sensible || !suerte ? "" : frase("desenlace");
+          const accesorio = datos.accesorios.find(
+            (a) => a.id === jugada.accesorio,
+          );
           if (accesorio)
             $("evento-premio").textContent =
               `Ganaste: ${accesorio.nombre.toLowerCase()}. ${frase("accesorio")}`;
-          vista.festejo = !evento.sensible && !calmo.matches;
+          vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           $("evento-cerrar").focus();
           pintarEstado();

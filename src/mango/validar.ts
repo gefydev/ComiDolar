@@ -79,11 +79,29 @@ export function validar(
       s.capas[2]?.parallax === 1,
       `escena ${s.id}: la tercera capa tiene que ser el campo`,
     );
-    for (const o of s.objetos)
+    for (const o of s.objetos) {
+      const en = `escena ${s.id}: ${o.id}`;
+      exigir(
+        ["escena", "mango", "vista"].includes(o.relativoA),
+        `${en}: relativoA desconocido`,
+      );
+      exigir(
+        s.capas.some((c) => c.id === o.capa),
+        `${en}: capa desconocida`,
+      );
+      exigir(
+        (o.modo === "disparo") === (o.relativoA === "vista"),
+        `${en}: las apariciones van con relativoA "vista"`,
+      );
+      exigir(
+        o.modo !== "disparo" || (!!o.azar && (o.velocidad ?? 0) > 0),
+        `${en}: aparición sin azar o velocidad`,
+      );
       exigir(
         o.requiere === null || accesorios.has(o.requiere),
-        `escena ${s.id}: ${o.id} requiere un accesorio inexistente`,
+        `${en}: requiere un accesorio inexistente`,
       );
+    }
   }
 
   for (const l of datos.logros)

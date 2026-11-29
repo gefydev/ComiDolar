@@ -169,9 +169,32 @@ export function jugar(
   return { suerte, accesorio: nuevo ?? null };
 }
 
+/**
+ * Momento del primer turno que va a traer algo. Con pocas historias en un
+ * tramo, hay turnos vacíos hasta que pasan las 2 horas. null: nunca.
+ */
+export function proximoTurno(
+  estado: Pick<Estado, "ultimo" | "vistos">,
+  candidatos: EventoPublico[],
+  ahora: number,
+  cada = CADA_MS,
+) {
+  let momento =
+    estado.ultimo +
+    Math.max(1, Math.floor((ahora - estado.ultimo) / cada) + 1) * cada;
+  // Después de la ventana de repetición ya está todo libre otra vez
+  const tope = momento + SIN_REPETIR_MS + cada;
+  for (; momento <= tope; momento += cada)
+    if (sortear(candidatos, estado.vistos, momento, () => 0)) return momento;
+  return null;
+}
+
 export function reloj(ms: number) {
   const s = Math.max(0, Math.ceil(ms / 1000));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const dos = (n: number) => String(n).padStart(2, "0");
+  const horas = Math.floor(s / 3600);
+  const resto = `${dos(Math.floor(s / 60) % 60)}:${dos(s % 60)}`;
+  return horas ? `${horas}:${resto}` : resto;
 }
 
 /**

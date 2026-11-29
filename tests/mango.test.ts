@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { contenido, datosPublicos } from "../src/mango/datos";
 import { crearAlmacen, interpretar, nuevo, CLAVE } from "../src/mango/guardado";
 import {
@@ -8,6 +9,7 @@ import {
   avanzar,
   jugar,
   pool,
+  proximoTurno,
   recorrido,
   reloj,
   sortear,
@@ -65,6 +67,38 @@ describe("contenido", () => {
   test("desde 1580 hasta 1799 solo faltan historias antes de 1600", () => {
     for (let anio = 1600; anio <= 1799; anio++)
       expect(pool(datos.eventos, anio, zona).length).toBeGreaterThan(0);
+  });
+
+  test("cada sprite existe y mide lo que dice la escena", () => {
+    for (const escena of contenido.escenas) {
+      for (const capa of escena.capas)
+        expect(() =>
+          readFileSync(`public/mango/escenas/${capa.png}`),
+        ).not.toThrow();
+      for (const o of escena.objetos) {
+        const png = readFileSync(`public/mango/escenas/${o.png}`);
+        // ancho y alto están en la cabecera del PNG
+        expect([o.id, png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+          o.id,
+          o.cuadro[0] * o.cuadros,
+          o.cuadro[1],
+        ]);
+        expect(o.secuencia?.every((n) => n < o.cuadros) ?? true).toBe(true);
+      }
+    }
+  });
+
+  test("un cotidiano no menciona años fuera de su rango", () => {
+    for (const e of datos.eventos)
+      if (e.rango)
+        for (const anio of e.intro.match(/\b1[5-8]\d\d\b/g) ?? [])
+          expect([
+            e.id,
+            Number(anio) >= e.rango[0] && Number(anio) <= e.rango[1],
+          ]).toEqual([e.id, true]);
+    // Un "años 1650" cae dentro del rango, pero fecha todo el evento
+    for (const e of datos.eventos)
+      if (e.rango) expect(e.intro).not.toMatch(/años 1[5-8]\d\d/);
   });
 
   test("un accesorio inexistente o una fuente sin enlace rompen el build", () => {
@@ -148,6 +182,15 @@ describe("turnos", () => {
     })!;
     // 8 turnos en 2 horas con un solo evento: pasa una vez
     expect(r.acumulados.length + (e.pendiente ? 1 : 0)).toBe(1);
+  });
+
+  test("el contador apunta al primer turno que trae algo", () => {
+    const uno = [falso("uno")];
+    const e = { ultimo: T0, vistos: [{ id: "uno", t: T0 }] };
+    expect(proximoTurno(e, uno, T0 + 1)).toBe(T0 + SIN_REPETIR_MS);
+    expect(proximoTurno(e, muchos, T0 + 1)).toBe(T0 + CADA_MS);
+    expect(proximoTurno(e, [], T0 + 1)).toBeNull();
+    expect(reloj(SIN_REPETIR_MS)).toBe("2:00:00");
   });
 
   test("sin tutorial o con el reloj atrasado no suma", () => {

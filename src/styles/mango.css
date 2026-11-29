@@ -52,7 +52,7 @@ select {
   position: relative;
   height: 100vh;
   height: 100svh;
-  min-height: 520px;
+  min-height: 320px;
   overflow: hidden;
   color: var(--tinta);
   background: #3f86c4;
@@ -419,6 +419,10 @@ dialog ul.logros {
 .pie a {
   color: #8bea9b;
 }
+.pie a:focus-visible,
+.ad :focus-visible {
+  outline-color: #8bea9b;
+}
 
 @media (min-width: 900px) {
   .arriba {
@@ -455,6 +459,35 @@ dialog ul.logros {
     font-size: 13px;
   }
   .cambiar {
+    font-size: 13px;
+  }
+}
+
+/* Apaisado o pantallas bajas: arriba en una fila y avisos más chicos */
+@media (max-height: 500px) {
+  .arriba {
+    top: 8px;
+  }
+  .derecha {
+    flex-direction: row;
+  }
+  .abajo {
+    bottom: 8px;
+  }
+  .anio {
+    font-size: 28px;
+  }
+  .proximo strong {
+    font-size: 20px;
+  }
+  .medio {
+    top: 90px;
+  }
+  .aviso,
+  .nota,
+  .globo {
+    max-width: 420px;
+    padding: 6px 12px;
     font-size: 13px;
   }
 }

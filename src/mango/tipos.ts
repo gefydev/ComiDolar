@@ -86,22 +86,40 @@ export interface Escena {
   /** y de los pies de Mango */
   suelo: number;
   capas: { id: string; png: string; parallax: number }[];
-  objetos: {
-    id: string;
-    png: string;
-    cuadro: number[];
-    cuadros: number;
-    ms: number;
-    capa: string;
-    relativoA: string;
-    /** Esquina superior izquierda respecto de los pies de Mango */
-    dx: number;
-    dy: number;
-    delante: boolean;
-    reemplazaMango: boolean;
-    /** Accesorio que tiene que estar puesto */
-    requiere: string | null;
-  }[];
+  /** Se dibujan en el orden de la lista, sobre su capa */
+  objetos: ObjetoEscena[];
+}
+
+export interface ObjetoEscena {
+  id: string;
+  png: string;
+  /** Tamaño de cada cuadro de la hoja horizontal */
+  cuadro: number[];
+  cuadros: number;
+  ms: number;
+  secuencia?: number[];
+  desfaseMs?: number;
+  capa: string;
+  /** "escena": dx/dy en la tira; "mango": desde sus pies; "vista": cruza */
+  relativoA: string;
+  dx: number;
+  dy: number;
+  /** Mismo sprite repetido: [dx, dy, desfaseMs] */
+  instancias?: number[][];
+  espejo?: boolean;
+  vaiven?: { ax: number; ay: number; periodoMs: number };
+  /** Solo cuenta en la capa del campo */
+  delante: boolean;
+  reemplazaMango: boolean;
+  /** Accesorio que tiene que estar puesto */
+  requiere: string | null;
+  /** Aparición al azar: de a una por vez */
+  modo?: string;
+  velocidad?: number;
+  direccion?: number;
+  azar?: { minS: number; maxS: number };
+  /** Cuadro fijo con movimiento reducido; null: no se dibuja */
+  reducido?: number | null;
 }
 
 export interface Manifiesto {

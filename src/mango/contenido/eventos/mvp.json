@@ -77,7 +77,7 @@
     "tipo": "cotidiano",
     "rango": [1600, 1760],
     "titulo": "Comercio ilícito en el puerto de Buenos Aires",
-    "intro": "Puerto de Buenos Aires, años 1650. El contrabando forma parte de la economía del puerto. Está en tensión con el control de la Corona.",
+    "intro": "Puerto de Buenos Aires. El contrabando forma parte de la economía del puerto. Está en tensión con el control de la Corona.",
     "opciones": [
       {
         "texto": "Observar a los comerciantes sin meterse.",
@@ -659,7 +659,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Extinción oficial del ganado cimarrón por el Cabildo",
-    "intro": "1723. El Cabildo decide acabar oficialmente con el ganado cimarrón.",
+    "intro": "1723. El Cabildo declara oficialmente extinguido el ganado cimarrón.",
     "opciones": [
       {
         "texto": "Ayudar a reunir ganado para la campaña.",
@@ -1598,12 +1598,12 @@
     "anio": null,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Guarnición toma la Colonia del Sacramento",
-    "intro": "Buenos Aires, 1704. La guarnición de Buenos Aires, con guaraníes de las misiones, toma la Colonia del Sacramento. La ocupa hasta 1715.",
+    "titulo": "Asedio a la Colonia del Sacramento",
+    "intro": "Fines de 1704. Buenos Aires ataca la Colonia del Sacramento, con guaraníes de las misiones. A principios de febrero de 1705, los portugueses abandonan la plaza.",
     "opciones": [
       {
         "texto": "Ayudar a los guaraníes a cargar las provisiones.",
-        "desenlace": "Mango ayuda a cargar y no se mete en la toma. Su trabajo termina con la carga.",
+        "desenlace": "Mango ayuda a cargar y no se mete en el ataque. Su trabajo termina con la carga.",
         "sinSuerte": null,
         "creativa": false
       },
@@ -1614,7 +1614,7 @@
         "creativa": false
       },
       {
-        "texto": "Observar la ocupación desde el muelle.",
+        "texto": "Observar el asedio desde el muelle.",
         "desenlace": "Mango mira desde el muelle y se va cuando empieza el movimiento.",
         "sinSuerte": null,
         "creativa": false
@@ -1714,8 +1714,8 @@
     "anio": null,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Fin de la ocupación de la Colonia del Sacramento",
-    "intro": "1715. Termina la ocupación de la Colonia del Sacramento, según el capítulo.",
+    "titulo": "Fin de la ocupación de la plaza por las fuerzas de Buenos Aires",
+    "intro": "1715. Según el capítulo, termina la ocupación de la plaza por las fuerzas de Buenos Aires.",
     "opciones": [
       {
         "texto": "Llevar la noticia a la guarnición.",
@@ -2071,7 +2071,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Zavala intenta fortificar Maldonado",
-    "intro": "1730. Zavala intenta fortificar la plaza de Maldonado. El texto ubica en ese momento la defensa del puerto y la actividad de la compañía de Alzaybar.",
+    "intro": "1730. Zavala intenta fortificar la plaza de Maldonado.",
     "opciones": [
       {
         "texto": "Ayudar a levantar una parte de la muralla.",

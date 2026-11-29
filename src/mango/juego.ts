@@ -15,6 +15,7 @@ import {
   enZona,
   jugar,
   pool,
+  proximoTurno,
   recorrido,
   reloj,
   type Avance,
@@ -77,6 +78,7 @@ export function iniciar(datos: Datos) {
     festejo: false,
     sombrero: null,
     destello: 0,
+    quieta: calmo.matches,
   };
   vista.camara = vista.mango;
 
@@ -151,7 +153,8 @@ export function iniciar(datos: Datos) {
   };
 
   // --- Cotización y año ---
-  function actualizar() {
+  /** `eco`: reacciona a otra pestaña, así que no vuelve a escribir */
+  function actualizar(eco = false) {
     const estado = almacen.leer();
     const dato = cotizaciones?.casas[estado.casa];
     venta = anioPrueba ?? dato?.venta ?? null;
@@ -178,6 +181,7 @@ export function iniciar(datos: Datos) {
       if (!enZona(anio, zona)) medir("zona_en_desarrollo", { anio });
       sucio = true;
     }
+    if (eco) return pintarEstado();
     // Viajar con cada cotización cuenta para un logro
     const logrados = almacen.cambiar((e) => {
       if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
@@ -326,19 +330,22 @@ export function iniciar(datos: Datos) {
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
     const visible = mirando ? centro : anio;
     $("volver").hidden = !mirando || viaje !== null;
-    $("anio-titulo").textContent = mirando
-      ? "Estás mirando el año"
-      : "Mango está en el año";
-    $("anio").textContent = visible === null ? "…" : String(visible);
+    poner(
+      "anio-titulo",
+      mirando ? "Estás mirando el año" : "Mango está en el año",
+    );
+    poner("anio", visible === null ? "…" : String(visible));
 
     const activo = visible !== null && enZona(visible, zona);
     const lugar = tramoDe(datos, visible ?? 0)?.lugar;
-    $("lugar").textContent =
+    poner(
+      "lugar",
       visible === null
         ? "Buscando la cotización"
         : activo && lugar
           ? lugar
-          : "Zona en desarrollo";
+          : "Zona en desarrollo",
+    );
 
     const fuera = anio !== null && !enZona(anio, zona);
     $("desarrollo").hidden = !fuera;
@@ -368,12 +375,34 @@ export function iniciar(datos: Datos) {
       anio !== null && !fuera && !pool(datos.eventos, anio, zona).length;
     $("sin-historias").hidden = !sinHistorias;
     $("proximo").hidden = fuera || sinHistorias || !estado.tutorial;
+    if ($("proximo").hidden) $("agotado").hidden = true;
     contar();
   }
 
+  /** Solo escribe si cambió: las regiones `aria-live` no repiten */
+  function poner(id: string, texto: string) {
+    const el = $(id);
+    if (el.textContent !== texto) el.textContent = texto;
+  }
+
   function contar() {
-    const { ultimo } = almacen.leer();
-    $("cuenta").textContent = reloj(ultimo + cada - Date.now());
+    if (anio === null) return;
+    const estado = almacen.leer();
+    const ahora = Date.now();
+    // Reloj atrasado: no se promete una cuenta que no va a correr
+    if (estado.ultimo - ahora > 60_000) {
+      poner("cuenta-titulo", "Revisá la hora de tu equipo");
+      poner("cuenta", "--:--");
+      $("agotado").hidden = true;
+      return;
+    }
+    const candidatos = pool(datos.eventos, anio, zona);
+    const toca = proximoTurno(estado, candidatos, ahora, cada);
+    // El turno que viene queda vacío: ya viste todo lo de este tramo
+    const vacio = toca !== null && toca - ahora > cada;
+    poner("cuenta-titulo", vacio ? "Próxima historia en" : "Próximo evento");
+    poner("cuenta", toca === null ? "--:--" : reloj(toca - ahora));
+    $("agotado").hidden = !vacio || !$("ver-evento").hidden;
   }
 
   // --- Diálogos ---
@@ -430,9 +459,12 @@ export function iniciar(datos: Datos) {
         return boton;
       }),
     );
+    const teniaFoco = document.activeElement === $("atras");
     $("atras").hidden = paso === 0;
     $("siguiente").textContent =
       paso === datos.tutorial.length - 1 ? "¡A viajar!" : "Siguiente";
+    // "Atrás" desaparece en el paso 1: el foco no puede quedar en la nada
+    if (teniaFoco && paso === 0) $("siguiente").focus();
   }
 
   const abrirTutorial = () => {
@@ -496,6 +528,7 @@ export function iniciar(datos: Datos) {
           "chip",
         );
         boton.type = "button";
+        boton.dataset.id = a.id;
         boton.setAttribute(
           "aria-label",
           `${boton.textContent}: ${a.nombre.toLowerCase()}`,
@@ -510,6 +543,9 @@ export function iniciar(datos: Datos) {
           }
           pintarSombreros();
           pintarEstado();
+          $("sombreros-lista")
+            .querySelector<HTMLElement>(`[data-id="${a.id}"]`)
+            ?.focus();
         };
         fila.append(img, nombre, boton);
         return fila;
@@ -608,25 +644,38 @@ export function iniciar(datos: Datos) {
     mover(sentido * PX_ANIO * (e.shiftKey ? 10 : 1));
   };
 
-  new ResizeObserver(() => {
-    escena.medir();
+  // Lugar que ocupan los controles de abajo, con el botón flotante incluido
+  const barra = document.querySelector<HTMLElement>(".barra")!;
+  const medirTablero = () => {
+    escena.medir(barra.offsetHeight + 12 + 56);
     sucio = true;
-  }).observe(lienzo.parentElement!);
-  escena.medir();
+  };
+  const tamanio = new ResizeObserver(medirTablero);
+  tamanio.observe(lienzo.parentElement!);
+  tamanio.observe(barra);
+  medirTablero();
 
   let ultimoCuadro = 0;
+  // Con el tablero fuera de la pantalla no se anima
+  let aLaVista = true;
+  new IntersectionObserver(([e]) => (aLaVista = e.isIntersecting)).observe(
+    lienzo,
+  );
+  calmo.addEventListener("change", () => (sucio = true));
   const cuadro = (ahora: number) => {
     requestAnimationFrame(cuadro);
+    if (!aLaVista) return;
     moverViaje(ahora);
     if (!arrastre && Math.abs(inercia) > 0.5) {
       mover(inercia);
       inercia *= 0.92;
     }
-    // Se redibuja si algo cambió o toca el cuadro siguiente de un sprite
-    if (!sucio && (calmo.matches || ahora - ultimoCuadro < 90)) return;
+    vista.quieta = calmo.matches;
+    // Unos 20 cuadros por segundo; quieta, solo cuando algo cambia
+    if (!sucio && (calmo.matches || ahora - ultimoCuadro < 48)) return;
     sucio = false;
     ultimoCuadro = ahora;
-    escena.pintar(vista, calmo.matches ? 0 : ahora);
+    escena.pintar(vista, ahora);
   };
   requestAnimationFrame(cuadro);
 
@@ -637,7 +686,7 @@ export function iniciar(datos: Datos) {
   }, 1000);
 
   window.addEventListener("storage", (e) => {
-    if (e.key === CLAVE) actualizar();
+    if (e.key === CLAVE) actualizar(true);
   });
 
   mantenerCotizaciones(null, (c, fallo) => {

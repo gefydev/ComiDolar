@@ -229,7 +229,14 @@ const url = "https://comidolar.com.ar/mango";
       iniciar(
         JSON.parse(document.getElementById("m-datos")!.textContent!) as Datos,
       );
-      activarAnuncios();
+      // El anuncio está debajo del juego: se pide recién cuando se ve
+      const anuncio = document.querySelector(".ad")!;
+      const cerca = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        cerca.disconnect();
+        activarAnuncios();
+      });
+      cerca.observe(anuncio);
     </script>
     <script
       is:inline

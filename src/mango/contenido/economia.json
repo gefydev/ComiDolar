@@ -16,5 +16,10 @@
   },
   "racha": [0, 5, 10, 10, 15, 15, 30],
   "topeDiario": 160,
-  "saldoMaximo": 3000
+  "saldoMaximo": 3000,
+  "precios": {
+    "comun": 150,
+    "epoca": 450,
+    "especial": 1200
+  }
 }

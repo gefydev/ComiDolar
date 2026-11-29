@@ -433,6 +433,8 @@ describe("monedas", () => {
 
   test("los números coinciden con lo aprobado", () => {
     expect(datos.logros.reduce((s, l) => s + l.monedas, 0)).toBe(220);
+    for (const a of datos.accesorios)
+      if (a.precio) expect(Object.values(ECONOMIA.precios)).toContain(a.precio);
   });
 });
 

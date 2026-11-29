@@ -55,6 +55,8 @@ export interface Accesorio {
   /** Nombre base de los PNG: `<sprite>-frente.png` y `<sprite>-perfil.png` */
   sprite: string;
   obtencion: "primer-evento" | "proximamente";
+  /** Monedas del canje (todavía no implementado); null: no se canjea */
+  precio: number | null;
 }
 
 export interface Logro {

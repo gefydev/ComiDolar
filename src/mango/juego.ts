@@ -657,7 +657,7 @@ export function iniciar(datos: Datos) {
               : "Es tuyo"
             : a.obtencion === "primer-evento"
               ? "Se gana jugando un evento"
-              : "Conseguilo viajando en el tiempo (próximamente)",
+              : `${a.precio} monedas · el canje llega pronto`,
         );
         const nombre = crear("div");
         nombre.append(crear("strong", a.nombre), nota);

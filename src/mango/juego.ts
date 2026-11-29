@@ -457,7 +457,7 @@ export function iniciar(datos: Datos) {
               ? "Puesto"
               : "Es tuyo"
             : a.obtencion === "primer-evento"
-              ? "Se gana jugando tu primer evento"
+              ? "Se gana jugando un evento"
               : "Todavía no se puede conseguir",
         );
         const nombre = crear("div");

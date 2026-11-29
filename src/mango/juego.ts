@@ -29,6 +29,16 @@ import {
   corregirFechas,
 } from "./economia";
 import { progreso, revisarLogros } from "./logros";
+import {
+  ajustarLienzo,
+  dibujarMonedas,
+  duracion,
+  puntoDe,
+  valorEn,
+  type Imagenes,
+  type Variante,
+  type Vuelo,
+} from "./premios";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
 import type { Datos, Momento } from "./tipos";
 
@@ -275,7 +285,7 @@ export function iniciar(datos: Datos) {
       if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
       return revisarLogros(e, datos.logros, Date.now());
     });
-    if (logrados.length) decir(`Logro nuevo: ${logrados[0].nombre}.`);
+    avisarLogros(logrados);
     const primera = !listo;
     listo = true;
     const checkpoint = {
@@ -340,6 +350,11 @@ export function iniciar(datos: Datos) {
     $("resumen-sigue").hidden = !almacen.leer().pendiente;
     globoEn("resumen-globo", frase("volver"));
     abrir("resumen");
+    volarMonedas(
+      "resumen",
+      [{ variante: "resumen", cantidad: monedas }],
+      "resumen-monedas",
+    );
   }
 
   function pendiente() {
@@ -363,6 +378,8 @@ export function iniciar(datos: Datos) {
     $("evento-desenlace").textContent = "";
     $("evento-suerte").textContent = "";
     $("evento-logro").textContent = "";
+    tanda++;
+    saldoEn("evento", null);
     const opciones = $("evento-opciones");
     opciones.hidden = false;
     opciones.replaceChildren(
@@ -370,13 +387,11 @@ export function iniciar(datos: Datos) {
         const boton = crear("button", opcion.texto, "opcion");
         boton.type = "button";
         boton.onclick = () => {
-          let logrados: string[] = [];
+          let logrados: Datos["logros"] = [];
           const jugada = almacen.cambiar((e) => {
             const hecha = jugar(e, evento, datos.accesorios);
             if (hecha && !evento.sinAzar)
-              logrados = revisarLogros(e, datos.logros, Date.now()).map((l) =>
-                l.monedas ? `${l.nombre} (premio: ${l.monedas})` : l.nombre,
-              );
+              logrados = revisarLogros(e, datos.logros, Date.now());
             return hecha;
           });
           // Ya se jugó en otra pestaña
@@ -403,13 +418,26 @@ export function iniciar(datos: Datos) {
             (a) => a.id === jugada.accesorio,
           );
           if (accesorio) {
-            $("evento-premio").textContent =
-              `Ganaste: ${accesorio.nombre.toLowerCase()}.`;
+            $("evento-premio").replaceChildren(
+              cartel(
+                "accesorio",
+                `/mango/sprites/${accesorio.sprite}-frente.png`,
+                "Ganaste",
+                accesorio.nombre,
+              ),
+            );
             globoEn("evento-extra", frase("accesorio"));
           }
-          $("evento-logro").textContent = logrados.length
-            ? `${logrados.length > 1 ? "Logros nuevos" : "Logro nuevo"}: ${logrados.join(", ")}.`
-            : "";
+          $("evento-logro").replaceChildren(...logrados.map(cartelLogro));
+          const { monedas } = jugada;
+          volarMonedas(
+            "evento",
+            [
+              { variante: "evento", cantidad: monedas.evento },
+              { variante: "bono", cantidad: monedas.bono + monedas.racha },
+            ],
+            "evento-desenlace",
+          );
           vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           $("evento-cerrar").focus();
@@ -442,11 +470,128 @@ export function iniciar(datos: Datos) {
     return partes.filter(Boolean).join(" ");
   }
 
+  // --- Premios: monedas que vuelan y carteles ---
+  let sprites: Promise<Imagenes> | null = null;
+  const cargarSprites = () =>
+    (sprites ??= Promise.all(
+      (["moneda-giro", "brillo", "numeros"] as const).map(async (nombre) => {
+        const img = new Image();
+        img.src = `/mango/premios/${nombre}.png`;
+        await img.decode();
+        return [nombre, img] as const;
+      }),
+    ).then((pares) => Object.fromEntries(pares) as unknown as Imagenes));
+
+  const saldoEn = (dialogo: string, monedas: number | null) => {
+    const caja = $(`${dialogo}-saldo`);
+    caja.hidden = monedas === null;
+    caja.lastElementChild!.textContent = `${monedas ?? ""} monedas`;
+  };
+
+  /** Cada tanda reemplaza a la anterior */
+  let tanda = 0;
+  async function volarMonedas(
+    dialogo: "evento" | "resumen",
+    partes: { variante: Variante; cantidad: number }[],
+    origen: string,
+  ) {
+    const esta = ++tanda;
+    const total = partes.reduce((suma, p) => suma + p.cantidad, 0);
+    const final = almacen.leer().monedas;
+    saldoEn(dialogo, total ? final - total : null);
+    if (!total) return;
+    const img = await cargarSprites().catch(() => null);
+    const caja = $<HTMLDialogElement>(dialogo);
+    const lienzoPremio = $<HTMLCanvasElement>(`${dialogo}-lienzo`);
+    let base = final - total;
+    for (const parte of partes) {
+      if (!img || esta !== tanda || !caja.open || !parte.cantidad) continue;
+      caja.scrollTop = 0;
+      const g = ajustarLienzo(lienzoPremio);
+      const vuelo: Vuelo = {
+        ...parte,
+        desde: puntoDe(lienzoPremio, $(origen)),
+        hasta: puntoDe(lienzoPremio, $(`${dialogo}-saldo`).firstElementChild!),
+        reducido: calmo.matches,
+      };
+      await new Promise<void>((listo) => {
+        const inicio = performance.now();
+        const paso = (ahora: number) => {
+          const t = ahora - inicio;
+          g.clearRect(0, 0, lienzoPremio.width, lienzoPremio.height);
+          if (esta !== tanda || !caja.open || t >= duracion(vuelo))
+            return listo();
+          dibujarMonedas(g, img, t, vuelo);
+          saldoEn(dialogo, base + valorEn(t, vuelo));
+          requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+      base += parte.cantidad;
+    }
+    if (esta === tanda) saldoEn(dialogo, final);
+  }
+
+  function cartel(
+    tipo: "logro" | "accesorio",
+    imagen: string,
+    sobre: string,
+    nombre: string,
+    pago = "",
+  ) {
+    const caja = crear("div", "", `premio premio--${tipo} entra`);
+    const arte = crear("div", "", "premio__arte");
+    const img = crear("img");
+    img.src = imagen;
+    img.alt = "";
+    img.width = 96;
+    img.height = tipo === "logro" ? 96 : 72;
+    arte.append(img);
+    const texto = crear("div");
+    texto.append(crear("small", sobre), crear("strong", nombre));
+    if (pago) {
+      const linea = crear("span", "", "premio__pago");
+      linea.append(crear("i", "", "moneda"), pago);
+      texto.append(linea);
+    }
+    caja.append(arte, texto);
+    return caja;
+  }
+
+  function cartelLogro(l: Datos["logros"][number]) {
+    // Si no entró por el tope, se avisa que queda guardado
+    const pendiente = almacen.leer().porCobrar > 0;
+    return cartel(
+      "logro",
+      `/mango/premios/insignias/${l.id}.png`,
+      "Logro conseguido",
+      l.nombre,
+      l.monedas
+        ? pendiente
+          ? `${l.monedas}, pendiente`
+          : `+${l.monedas}`
+        : "",
+    );
+  }
+
+  /** Logros conseguidos en el tablero, sin diálogo */
+  function avisarLogros(nuevos: Datos["logros"]) {
+    for (const l of nuevos) {
+      const aviso = cartelLogro(l);
+      const sacar = () => aviso.remove();
+      aviso.setAttribute("role", "status");
+      aviso.onclick = sacar;
+      $("carteles").append(aviso);
+      setTimeout(sacar, 4000);
+    }
+  }
+
   // --- Estado visible ---
   function pintarEstado() {
     const estado = almacen.leer();
     vista.sombrero = probando ?? estado.puesto;
-    poner("saldo", estado.tutorial ? `${estado.monedas} monedas` : "");
+    $("saldo").hidden = !estado.tutorial;
+    poner("saldo-n", `${estado.monedas} monedas`);
     sucio = true;
     const centro = Math.floor(vista.camara / PX_ANIO);
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
@@ -699,8 +844,10 @@ export function iniciar(datos: Datos) {
       ...datos.logros.map((l) => {
         const tiene = estado.logros.includes(l.id);
         const fila = crear("li", "", tiene ? "ganado" : "");
-        const insignia = crear("span", "★", "insignia");
-        insignia.setAttribute("aria-hidden", "true");
+        const insignia = crear("img", "", "insignia");
+        insignia.src = `/mango/premios/insignias/${l.id}${tiene ? "" : "-bloqueada"}.png`;
+        insignia.alt = "";
+        insignia.width = insignia.height = 48;
         const texto = crear("div");
         texto.append(
           crear("strong", l.nombre),

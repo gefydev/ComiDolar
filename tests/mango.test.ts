@@ -26,6 +26,8 @@ import {
 } from "../src/mango/economia";
 import { revisarLogros } from "../src/mango/logros";
 import { validar } from "../src/mango/validar";
+import { duracion, llegadas, valorEn, type Vuelo } from "../src/mango/premios";
+import { existsSync } from "node:fs";
 
 const datos = datosPublicos();
 const zona = datos.manifiesto.zona;
@@ -482,5 +484,31 @@ describe("frases", () => {
     }
     expect(elegirFrase(["sola"], "sola")).toBe("sola");
     expect(elegirFrase([], undefined)).toBe("");
+  });
+});
+
+describe("premios", () => {
+  const vuelo: Vuelo = {
+    variante: "evento",
+    cantidad: 15,
+    desde: [0, 0],
+    hasta: [10, 10],
+    reducido: false,
+  };
+
+  test("el contador sube hasta lo ganado y termina", () => {
+    expect(valorEn(0, vuelo)).toBe(0);
+    expect(valorEn(llegadas(vuelo)[2], vuelo)).toBeGreaterThan(0);
+    expect(valorEn(duracion(vuelo), vuelo)).toBe(15);
+    expect(valorEn(0, { ...vuelo, reducido: true })).toBe(15);
+    expect(duracion(vuelo)).toBeLessThan(2000);
+  });
+
+  test("cada logro tiene sus dos insignias", () => {
+    for (const l of datos.logros)
+      for (const sufijo of ["", "-bloqueada"])
+        expect(
+          existsSync(`public/mango/premios/insignias/${l.id}${sufijo}.png`),
+        ).toBe(true);
   });
 });

@@ -131,11 +131,13 @@ canvas:focus-visible {
   min-width: 4ch;
 }
 .tarjeta small.saldo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
   color: var(--tinta);
-  font-weight: 800;
-}
-.saldo:empty {
-  display: none !important;
+  font-size: 15px;
+  font-weight: 900;
 }
 .derecha {
   display: flex;
@@ -311,6 +313,7 @@ canvas:focus-visible {
   line-height: 1.1;
 }
 .cambiar {
+  white-space: nowrap;
   grid-column: 2;
   grid-row: 1 / 3;
   font-weight: 800;
@@ -455,19 +458,7 @@ dialog ul.logros {
 }
 .insignia {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 2px solid #c9c9c5;
-  border-radius: 50%;
-  color: #c9c9c5;
-  font-size: 22px;
-}
-.ganado .insignia {
-  border-color: var(--tinta);
-  background: var(--marca);
-  color: var(--tinta);
+  image-rendering: pixelated;
 }
 .campo {
   display: grid;
@@ -605,5 +596,217 @@ dialog ul.logros {
     max-width: 420px;
     padding: 6px 12px;
     font-size: 13px;
+  }
+}
+
+/* Premios (Diseño: diseno/premios/premios.css) */
+.moneda {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("/mango/premios/moneda.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.moneda--gira {
+  background: url("/mango/premios/moneda-giro.png") 0 0 / 800% 100%;
+  animation: moneda-gira 0.8s steps(8) infinite;
+}
+@keyframes moneda-gira {
+  to {
+    background-position-x: 114.2857%;
+  }
+}
+.saldo-dialogo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+}
+dialog .premio-lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#m-evento-premio:empty,
+#m-evento-logro:empty {
+  display: none;
+}
+#m-evento-logro {
+  display: grid;
+  gap: 8px;
+}
+.carteles {
+  position: absolute;
+  z-index: 2;
+  top: 150px;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.carteles > * {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.premio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(336px, 100%);
+  border: 9px solid transparent;
+  border-image: url("/mango/premios/panel.png") 8 fill / 24px stretch;
+  image-rendering: pixelated;
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 2px 4px;
+}
+.premio > div:last-child {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.premio small {
+  display: block;
+  font-size: 12px;
+  color: var(--suave);
+}
+.premio strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.premio__arte {
+  flex: none;
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.premio__arte::before,
+.premio__arte::after {
+  content: "";
+  position: absolute;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.premio__arte::before {
+  inset: 0;
+  background: url("/mango/premios/rayos.png") 0 0 / 200% 100%;
+}
+.premio__arte::after {
+  right: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  background: url("/mango/premios/brillo.png") 0 0 / 600% 100%;
+}
+.premio__arte img {
+  position: relative;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.premio--accesorio .premio__arte img {
+  width: 96px;
+  height: 72px;
+}
+.premio__pago {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+}
+.premio.entra {
+  animation: premio-entra 0.45s steps(7, end) both;
+}
+.premio.entra .premio__arte::before {
+  animation: premio-rayos 0.36s steps(1) 6 0.3s;
+}
+.premio.entra .premio__arte::after {
+  animation: premio-brillo 0.6s steps(6) 2 0.55s;
+}
+.premio.entra .premio__arte img {
+  animation: premio-salto 0.5s steps(6) 0.3s both;
+}
+@keyframes premio-entra {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes premio-rayos {
+  0% {
+    opacity: 0.9;
+    background-position-x: 0;
+  }
+  50% {
+    opacity: 0.9;
+    background-position-x: 100%;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes premio-brillo {
+  from {
+    opacity: 1;
+    background-position-x: 0;
+  }
+  to {
+    opacity: 1;
+    background-position-x: 120%;
+  }
+}
+@keyframes premio-salto {
+  0% {
+    transform: scale(0.2);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (max-width: 359px) {
+  .premio {
+    gap: 6px;
+  }
+  .premio__arte,
+  .premio__arte img,
+  .premio--accesorio .premio__arte img {
+    width: 64px;
+    height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moneda--gira,
+  .premio.entra,
+  .premio.entra .premio__arte::before,
+  .premio.entra .premio__arte::after,
+  .premio.entra .premio__arte img {
+    animation: none;
   }
 }

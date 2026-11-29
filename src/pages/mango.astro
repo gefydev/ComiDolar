@@ -54,6 +54,8 @@ const url = "https://comidolar.com.ar/mango";
         <p id="m-dicho-texto"></p>
       </div>
 
+      <div id="m-carteles" class="carteles"></div>
+
       <div class="arriba">
         <div class="tarjeta" aria-live="polite">
           <small id="m-anio-titulo">Mango está en el año</small>
@@ -61,7 +63,10 @@ const url = "https://comidolar.com.ar/mango";
             …
           </strong>
           <small id="m-lugar">Buscando la cotización</small>
-          <small id="m-saldo" class="saldo"></small>
+          <small id="m-saldo" class="saldo" hidden>
+            <i class="moneda moneda--gira" aria-hidden="true"></i>
+            <span id="m-saldo-n"></span>
+          </small>
         </div>
         <div class="derecha">
           <div class="herramientas">
@@ -176,6 +181,10 @@ const url = "https://comidolar.com.ar/mango";
     </dialog>
 
     <dialog id="m-evento" aria-labelledby="m-evento-titulo">
+      <p id="m-evento-saldo" class="saldo-dialogo" hidden>
+        <i class="moneda moneda--gira" aria-hidden="true"></i>
+        <span></span>
+      </p>
       <h2 id="m-evento-titulo"></h2>
       <p id="m-evento-intro"></p>
       <p id="m-evento-desenlace" class="desenlace" aria-live="polite"></p>
@@ -186,8 +195,8 @@ const url = "https://comidolar.com.ar/mango";
           <p id="m-evento-globo-texto"></p>
         </div>
       </div>
-      <p id="m-evento-premio" aria-live="polite"></p>
-      <p id="m-evento-logro" aria-live="polite"></p>
+      <div id="m-evento-premio" aria-live="polite"></div>
+      <div id="m-evento-logro" aria-live="polite"></div>
       <div id="m-evento-extra" class="habla" aria-live="polite" hidden>
         <span class="cara" aria-hidden="true"></span>
         <div class="globo globo--lado">
@@ -203,9 +212,18 @@ const url = "https://comidolar.com.ar/mango";
           Seguir
         </button>
       </form>
+      <canvas
+        id="m-evento-lienzo"
+        class="premio-lienzo"
+        aria-hidden="true"
+      ></canvas>
     </dialog>
 
     <dialog id="m-resumen" aria-labelledby="m-resumen-titulo">
+      <p id="m-resumen-saldo" class="saldo-dialogo" hidden>
+        <i class="moneda moneda--gira" aria-hidden="true"></i>
+        <span></span>
+      </p>
       <h2 id="m-resumen-titulo">Mientras no estabas</h2>
       <div id="m-resumen-globo" class="habla" aria-live="polite" hidden>
         <span class="cara" aria-hidden="true"></span>
@@ -222,6 +240,11 @@ const url = "https://comidolar.com.ar/mango";
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Seguir</button>
       </form>
+      <canvas
+        id="m-resumen-lienzo"
+        class="premio-lienzo"
+        aria-hidden="true"
+      ></canvas>
     </dialog>
 
     <dialog id="m-sombreros" aria-labelledby="m-sombreros-titulo">

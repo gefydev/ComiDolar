@@ -56,10 +56,10 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos).toHaveLength(64);
+    expect(datos.eventos).toHaveLength(65);
     const ids = datos.eventos.map((e) => e.id);
     // retenidos, descartados, pendientes de imagen y fuera de la zona
-    for (const id of ["1650-A", "1650-D", "A-11", "T-5", "1976-A"])
+    for (const id of ["1650-A", "1650-B", "A-11", "T-5", "1976-A"])
       expect(ids).not.toContain(id);
     const json = JSON.stringify(datos);
     for (const e of contenido.eventos.filter((e) => !e.publicable))
@@ -67,9 +67,8 @@ describe("contenido", () => {
   });
 
   test("lo que perjudica a personas nunca tiene azar", () => {
-    const dano = "1650-F 1650-H A-3 A-4 A-6 A-8 B-3 B-7 T-2 P7-3 R-4".split(
-      " ",
-    );
+    const dano =
+      "1650-D 1650-F 1650-H A-3 A-4 A-6 A-8 B-3 B-7 T-2 P7-3 R-4".split(" ");
     for (const e of contenido.eventos)
       if (dano.includes(e.id) || e.id.startsWith("1976"))
         expect([e.id, e.sensible, e.publicable && !e.sinAzar]).toEqual([

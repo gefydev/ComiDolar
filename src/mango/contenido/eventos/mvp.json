@@ -113,11 +113,11 @@
   {
     "id": "1650-D",
     "decada": 1650,
-    "anio": null,
+    "anio": 1650,
     "tipo": "historico",
     "rango": null,
     "titulo": "Presión de la Corona sobre las misiones guaraníes",
-    "intro": "Entre 1650 y 1680, la Corona emprende una campaña contra las misiones jesuíticas guaraníes del Paraguay y del Río de la Plata. Mango llega a una de esas misiones.",
+    "intro": "Entre 1650 y 1680, la Corona emprende una ofensiva contra las misiones jesuíticas guaraníes del Paraguay. En 1661 se crea la Audiencia de Buenos Aires, que quita armas de fuego a las milicias guaraníes. Mango llega a una de esas misiones.",
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos misiones.",
@@ -141,8 +141,13 @@
     "accesorio": null,
     "sensible": true,
     "sinAzar": true,
-    "fuentes": [],
-    "publicable": false,
+    "fuentes": [
+      {
+        "titulo": "Dainotto, La ofensiva de la Corona contra las misiones jesuíticas del Paraguay, Revista TEFROS 21 (2023), pp. 70-100",
+        "url": "https://www2.hum.unrc.edu.ar/ojs/index.php/tefros/article/download/1553/1748/6548"
+      }
+    ],
+    "publicable": true,
     "marca": null
   },
   {

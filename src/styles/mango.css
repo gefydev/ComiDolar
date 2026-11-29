@@ -171,51 +171,92 @@ canvas:focus-visible {
   font-size: 14px;
   font-weight: 600;
 }
-/* Globo de diálogo (simple: Diseño todavía no lo dibujó) */
-.globo,
-.habla p {
+/* Globo de diálogo en pixel art (Diseño: diseno/globo/globo.css).
+   1 px nativo = 3 px CSS. El motor decide dónde va. */
+:where(.globo) {
   position: relative;
-  background: var(--papel);
-  color: var(--tinta);
-  border: 2px solid var(--tinta);
-  border-radius: 16px;
-  padding: 10px 14px;
-  font-weight: 600;
-}
-.globo::after,
-.habla p::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--papel);
-  border: solid var(--tinta);
-  transform: rotate(45deg);
 }
 .globo {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  translate: -50% -10px;
   width: max-content;
   max-width: min(300px, 100% - 24px);
-  text-align: center;
-  pointer-events: none;
+  min-width: 72px;
+  border: 9px solid transparent;
+  border-image-source: url("/mango/globo/globo.png");
+  border-image-slice: 8 fill;
+  border-image-width: 24px;
+  border-image-repeat: stretch;
+  padding: 3px 7px 4px;
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.35;
+  image-rendering: pixelated;
+  transform-origin: var(--cola, 40px) calc(100% + 15px);
+}
+.globo p {
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 .globo::after {
-  bottom: -8px;
-  left: calc(50% - 6px);
-  border-width: 0 2px 2px 0;
+  content: "";
+  position: absolute;
+  left: calc(var(--cola, 40px) - 25.5px);
+  top: calc(100% + 3px);
+  width: 33px;
+  height: 21px;
+  background: url("/mango/globo/cola.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.globo--lado {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 15px;
+  transform-origin: -15px 50%;
+}
+.globo--lado::after {
+  left: -24px;
+  top: calc(50% - 16.5px);
+  width: 21px;
+  height: 33px;
+  background-image: url("/mango/globo/cola-lado.png");
+}
+#m-dicho {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.globo.entra {
+  animation: globo-entra 0.24s steps(4, end) both;
+}
+@keyframes globo-entra {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globo.entra {
+    animation: none;
+  }
+}
+@media (min-width: 900px) {
+  .globo {
+    max-width: 380px;
+    font-size: 18px;
+  }
 }
 .habla {
   display: flex;
   align-items: center;
-  gap: 14px;
-}
-.habla p::after {
-  left: -8px;
-  top: calc(50% - 6px);
-  border-width: 0 0 2px 2px;
+  gap: 4px;
 }
 .cara {
   flex: none;
@@ -535,9 +576,16 @@ dialog ul.logros {
   .medio {
     top: 90px;
   }
-  .globo {
+  #m-dicho {
     font-size: 13px;
-    padding: 6px 12px;
+  }
+  /* El contador ya lo dice: el aviso largo taparía a Mango */
+  #m-agotado {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .aviso,
   .nota {

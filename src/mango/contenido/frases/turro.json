@@ -1,30 +1,30 @@
 {
   "nombre": "Turro",
   "volver": [
-    "¡Eh, chabón, volví! ¿Me extrañaste?",
-    "Volví, turro como siempre, y sin un rasguño."
+    "¿Todo piola, guacho? Volví.",
+    "Volví, perri. No tengo un mango, pero sí ganas de contarte todo."
   ],
   "evento": [
-    "Me parece que flasheé, pero bueno, arranco igual.",
-    "No me bardees, que estoy en el juego.",
-    "Uh, se armó un bardo acá. ¡Vamos!"
+    "Cortala, wacho, ya fue, que arranco.",
+    "Uh, se armó un bardo. Ojo, que cayó la gorra, pibe.",
+    "Hacela corta, que esto no es para mañana."
   ],
   "desenlace": [
-    "Pensé que me tocaba mandar fruta, pero salió bien.",
-    "Ni gil fui: salí del bardo sano y salvo.",
-    "Ahí va, chabón: salió bien la cosa."
+    "Pensé que me tocaba mandar fruta, y salió bien, chabón.",
+    "Ni gil, pibe: salió de una, como siempre.",
+    "Re zarpado, gato: me salió todo."
   ],
   "accesorio": [
-    "No flashees: este accesorio lo gané yo.",
-    "Me lo gané en el bardo y lo guardo."
+    "No flashees: este accesorio lo garpé yo.",
+    "Tirando facha con este accesorio nuevo, copado."
   ],
   "epoca": [
-    "Cambio de época, chabón: a ver qué encuentro.",
-    "Otra época, otro bardo. Me las arreglo."
+    "Cambio de época, chabón, y la fiaca sigue conmigo.",
+    "Otra época, pibe, y el turro sigue siendo turro."
   ],
   "sinSuerte": [
-    "Flasheé que tenía suerte, y no fue así.",
-    "Ni gil soy, pero hoy la moneda no cayó.",
-    "Qué bardo: no hubo premio, pero el chabón sigue."
+    "Pensé que tenía suerte, pero no, gato. Qué bardo.",
+    "Ni gil, pibe: hoy ando seco, pero pasa.",
+    "Cortala, wacho, que hoy la suerte no está."
   ]
 }

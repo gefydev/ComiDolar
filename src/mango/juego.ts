@@ -22,7 +22,12 @@ import {
   type Avance,
   type Jugada,
 } from "./logica";
-import { ECONOMIA, bienvenida, cobrarPendiente } from "./economia";
+import {
+  ECONOMIA,
+  bienvenida,
+  cobrarPendiente,
+  corregirFechas,
+} from "./economia";
 import { progreso, revisarLogros } from "./logros";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
 import type { Datos, Momento } from "./tipos";
@@ -113,11 +118,68 @@ export function iniciar(datos: Datos) {
       return;
     }
     porDecir = "";
-    globo.textContent = texto;
-    globo.style.bottom = `calc(100% - ${Math.round(escena.cabeza())}px)`;
+    $("dicho-texto").textContent = texto;
     globo.hidden = !texto;
+    globo.classList.remove("entra");
+    ubicarGlobo();
+    globo.classList.add("entra");
     apagarDicho = window.setTimeout(() => (globo.hidden = true), 8000);
   };
+
+  /**
+   * La punta de la cola va sobre la cabeza de Mango. Si arriba no entra sin
+   * tapar los controles, va al costado. Si Mango no está a la vista, se oculta.
+   */
+  function ubicarGlobo() {
+    const globo = $("dicho");
+    if (globo.hidden) return;
+    const marco = lienzo.parentElement!.getBoundingClientRect();
+    const { x, y } = escena.cabeza(vista);
+    globo.style.visibility = x < 0 || x > marco.width ? "hidden" : "";
+    const cajas = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)]
+        .map((el) => el.getBoundingClientRect())
+        .filter((c) => c.height > 0);
+    const arriba = cajas(".arriba .tarjeta, .arriba .redondo");
+    const piso =
+      Math.min(...cajas(".barra, .flotantes > *").map((c) => c.top)) -
+      marco.top -
+      4;
+    /** Primer alto libre de controles para esa franja horizontal */
+    const techo = (izq: number, ancho: number) =>
+      Math.max(
+        4,
+        ...arriba
+          .filter(
+            (c) =>
+              c.left - marco.left < izq + ancho && c.right - marco.left > izq,
+          )
+          .map((c) => c.bottom - marco.top + 4),
+      );
+    const entre = (v: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, v));
+
+    globo.classList.remove("globo--lado");
+    globo.style.maxWidth = "";
+    globo.style.left = "0px";
+    let { offsetWidth: w, offsetHeight: h } = globo;
+    let left = entre(x - w / 2, 12, marco.width - w - 12);
+    let top = y - 21 - h;
+    if (top >= techo(left, w)) {
+      globo.style.setProperty("--cola", `${entre(x - left, 24, w - 24)}px`);
+    } else {
+      globo.classList.add("globo--lado");
+      // 15 px de margen para la cola, que apunta a la cara
+      const aLaDerecha = Math.max(120, marco.width - x - 34 - 15 - 12);
+      globo.style.maxWidth = `${Math.min(300, aLaDerecha)}px`;
+      globo.style.left = `${x + 34}px`;
+      ({ offsetWidth: w, offsetHeight: h } = globo);
+      left = x + 34;
+      top = entre(y + 25 - h / 2, techo(left + 15, w), piso - h);
+    }
+    globo.style.left = `${Math.round(left)}px`;
+    globo.style.top = `${Math.round(top)}px`;
+  }
 
   /** Globo dentro de un diálogo, con la cara de Mango */
   const globoEn = (id: string, texto: string) => {
@@ -736,6 +798,7 @@ export function iniciar(datos: Datos) {
   const medirTablero = () => {
     escena.medir(barra.offsetHeight + 12 + 56);
     sucio = true;
+    ubicarGlobo();
   };
   const tamanio = new ResizeObserver(medirTablero);
   tamanio.observe(lienzo.parentElement!);
@@ -763,6 +826,7 @@ export function iniciar(datos: Datos) {
     sucio = false;
     ultimoCuadro = ahora;
     escena.pintar(vista, ahora);
+    ubicarGlobo();
   };
   requestAnimationFrame(cuadro);
 
@@ -771,6 +835,15 @@ export function iniciar(datos: Datos) {
     turnos(anio);
     contar();
   }, 1000);
+
+  // Hora del servidor: solo sirve si coincide con la del equipo (ya corregida)
+  fetch(location.pathname, { method: "HEAD", cache: "no-store" })
+    .then((r) => {
+      const real = Date.parse(r.headers.get("date") ?? "");
+      if (Math.abs(Date.now() - real) < 12 * 3_600_000)
+        almacen.cambiar((e) => corregirFechas(e, real));
+    })
+    .catch(() => {});
 
   window.addEventListener("storage", (e) => {
     if (e.key === CLAVE) actualizar(true);

@@ -21,6 +21,7 @@ import {
   bienvenida,
   cobrar,
   contarDia,
+  corregirFechas,
   pagarAcumulados,
 } from "../src/mango/economia";
 import { revisarLogros } from "../src/mango/logros";
@@ -108,8 +109,9 @@ describe("contenido", () => {
   });
 
   test("un cotidiano no menciona años fuera de su rango", () => {
+    // 1650-D narra un período (1650-1680) y sale desde 1661
     for (const e of datos.eventos)
-      if (e.rango)
+      if (e.rango && e.id !== "1650-D")
         for (const anio of e.intro.match(/\b1[5-8]\d\d\b/g) ?? [])
           expect([
             e.id,
@@ -375,6 +377,22 @@ describe("monedas", () => {
     expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(0); // no repite el 30
   });
 
+  test("atrasar el reloj y volver no reabre el tope", () => {
+    const e = jugando();
+    for (let i = 0; i < 30; i++) jugarUno(e, i, T0);
+    jugarUno(e, 30, T0 - 5 * DIA);
+    expect(jugarUno(e, 31, T0)).toEqual({ evento: 0, bono: 0, racha: 0 });
+  });
+
+  test("reloj adelantado y corregido: con la hora del servidor, mañana se cobra", () => {
+    const e = jugando();
+    for (let i = 0; i < 30; i++) jugarUno(e, i, T0 + 365 * DIA);
+    corregirFechas(e, T0);
+    // hoy: sigue sin bono y sin reabrir el tope
+    expect(jugarUno(e, 40)).toEqual({ evento: 0, bono: 0, racha: 0 });
+    expect(jugarUno(e, 41, T0 + DIA)).toMatchObject({ evento: 15, bono: 20 });
+  });
+
   test("acumulados: 1 cada uno, hasta 32 por día", () => {
     const e = jugando();
     expect(pagarAcumulados(e, 20, T0)).toBe(20);
@@ -440,6 +458,19 @@ describe("frases", () => {
     for (const { nombre, ...momentos } of Object.values(datos.frases))
       for (const f of Object.values(momentos).flat())
         expect([nombre, f, /[[\]*"]/.test(f)]).toEqual([nombre, f, false]);
+  });
+
+  test("al ganar el sombrero nadie habla de otra prenda de abajo", () => {
+    for (const f of Object.values(datos.frases))
+      expect(f.accesorio.join(" ")).not.toContain("chiripá");
+  });
+
+  test("1650-D no sale antes de que pase lo que cuenta", () => {
+    const ids = (anio: number) =>
+      pool(datos.eventos, anio, zona).map((e) => e.id);
+    expect(ids(1652)).not.toContain("1650-D");
+    expect(ids(1661)).toContain("1650-D");
+    expect(ids(1680)).toContain("1650-D");
   });
 
   test("nunca la misma dos veces seguidas", () => {

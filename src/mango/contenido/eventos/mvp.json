@@ -113,9 +113,9 @@
   {
     "id": "1650-D",
     "decada": 1650,
-    "anio": 1650,
+    "anio": null,
     "tipo": "historico",
-    "rango": null,
+    "rango": [1661, 1680],
     "titulo": "Presión de la Corona sobre las misiones guaraníes",
     "intro": "Entre 1650 y 1680, la Corona emprende una ofensiva contra las misiones jesuíticas guaraníes del Paraguay. En 1661 se crea la Audiencia de Buenos Aires, que quita armas de fuego a las milicias guaraníes. Mango llega a una de esas misiones.",
     "opciones": [
@@ -2847,7 +2847,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Se funda la Escuela de Dibujo",
-    "intro": "1799. Se funda la Escuela de Dibujo, a propuesta del tallista Juan Antonio Gaspar Hernández. El día no está confirmado.",
+    "intro": "1799. Se funda la Escuela de Dibujo, a propuesta del tallista Juan Antonio Gaspar Hernández.",
     "opciones": [
       {
         "texto": "Llevar un dibujo al tallista.",

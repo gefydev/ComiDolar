@@ -80,26 +80,26 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos tropas.",
-        "desenlace": "Mango lleva el mensaje.",
-        "sinSuerte": null,
+        "desenlace": "La victoria se consolida y Mango gana monedas.",
+        "sinSuerte": "El mensaje llega, la victoria igual se consolida, y Mango no gana nada.",
         "creativa": false
       },
       {
         "texto": "Cuidar los caballos en la retaguardia.",
-        "desenlace": "Mango cuida los caballos, que regresan con el ejército.",
-        "sinSuerte": null,
+        "desenlace": "Regresan con el ejército y Mango gana monedas.",
+        "sinSuerte": "Regresan con el ejército, pero Mango se queda un rato más con los caballos.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía desde lo alto.",
-        "desenlace": "Mango avisa desde lo alto y no interviene en el combate.",
-        "sinSuerte": null,
+        "desenlace": "Avisa a tiempo, no hay bajas de su lado y gana monedas.",
+        "sinSuerte": "Avisa, pero nadie lo escucha desde lo alto. Vuelve sin premio.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -115,26 +115,26 @@
     "opciones": [
       {
         "texto": "Llevar agua a los soldados.",
-        "desenlace": "Mango lleva agua a los soldados.",
-        "sinSuerte": null,
+        "desenlace": "Belgrano lo saluda y Mango gana monedas.",
+        "sinSuerte": "Belgrano está ocupado. El saludo llega después, sin monedas.",
         "creativa": false
       },
       {
         "texto": "Vigilar desde un árbol.",
-        "desenlace": "Mango vigila desde el árbol y avisa del movimiento enemigo.",
-        "sinSuerte": null,
+        "desenlace": "Avisa de un movimiento enemigo y gana monedas.",
+        "sinSuerte": "Avisa de un movimiento que resulta ser otro. Mango se resigna.",
         "creativa": false
       },
       {
         "texto": "Cuidar las provisiones.",
-        "desenlace": "Mango cuida las provisiones y las deja en el carro.",
-        "sinSuerte": null,
+        "desenlace": "Llegan intactas y Mango gana monedas.",
+        "sinSuerte": "Llegan intactas, pero Mango no recibe nada.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -150,26 +150,26 @@
     "opciones": [
       {
         "texto": "Ayudar a un herido a llegar al hospital de campaña.",
-        "desenlace": "Mango acompaña al herido hasta el hospital de campaña.",
-        "sinSuerte": null,
+        "desenlace": "El herido se recupera y Mango gana monedas.",
+        "sinSuerte": "El herido llega al hospital, pero Mango se queda sin monedas.",
         "creativa": false
       },
       {
         "texto": "Observar el combate desde lejos.",
-        "desenlace": "Mango observa desde lejos y se aleja al terminar.",
-        "sinSuerte": null,
+        "desenlace": "Se aleja antes de que empiece y gana monedas por la prudencia.",
+        "sinSuerte": "Se aleja, pero el combate lo encuentra igual en el camino.",
         "creativa": false
       },
       {
         "texto": "Llevar mensajes a la retaguardia.",
-        "desenlace": "Mango lleva mensajes a la retaguardia.",
-        "sinSuerte": null,
+        "desenlace": "El jefe lo premia con monedas.",
+        "sinSuerte": "El jefe lo saluda y nada más.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -185,26 +185,26 @@
     "opciones": [
       {
         "texto": "Llevar el parte de San Martín al Gobierno.",
-        "desenlace": "Mango lleva el parte y el Gobierno lo recibe.",
-        "sinSuerte": null,
+        "desenlace": "El parte llega y el Gobierno agradece con monedas.",
+        "sinSuerte": "El parte llega y el Gobierno agradece. Mango se queda con la mano vacía.",
         "creativa": false
       },
       {
         "texto": "Cuidar los caballos de los Granaderos.",
-        "desenlace": "Mango cuida los caballos, que regresan al regimiento.",
-        "sinSuerte": null,
+        "desenlace": "Los caballos regresan enteros y Mango gana monedas.",
+        "sinSuerte": "Los caballos regresan, pero uno se hace el remolón. Mango no gana nada.",
         "creativa": false
       },
       {
         "texto": "Vigilar el río.",
-        "desenlace": "Mango vigila el río y avisa del desembarco.",
-        "sinSuerte": null,
+        "desenlace": "Avisa del desembarco a tiempo y gana monedas.",
+        "sinSuerte": "Avisa, pero el desembarco ya había empezado. No gana nada.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -255,26 +255,26 @@
     "opciones": [
       {
         "texto": "Ayudar a un soldado a cruzar la cordillera a pie.",
-        "desenlace": "Mango acompaña al soldado en la cordillera.",
-        "sinSuerte": null,
+        "desenlace": "Llega a salvo y Mango gana monedas.",
+        "sinSuerte": "Llega a salvo, pero con frío. La cordillera no perdona.",
         "creativa": false
       },
       {
         "texto": "Llevar un mensaje de O'Higgins a San Martín.",
-        "desenlace": "Mango lleva el mensaje a San Martín.",
-        "sinSuerte": null,
+        "desenlace": "El mensaje llega a tiempo y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero sin premio: San Martín está apurado.",
         "creativa": false
       },
       {
         "texto": "Volar sobre la cumbre.",
-        "desenlace": "Mango sigue su viaje sobre la cumbre.",
-        "sinSuerte": null,
+        "desenlace": "Sigue su viaje sin percances y gana monedas.",
+        "sinSuerte": "Sigue su viaje, con un percance chico y sin premio.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -290,26 +290,26 @@
     "opciones": [
       {
         "texto": "Ayudar a un soldado herido a volver a Jujuy.",
-        "desenlace": "Mango acompaña al soldado herido hasta Jujuy.",
-        "sinSuerte": null,
+        "desenlace": "El soldado llega a salvo y Mango gana monedas.",
+        "sinSuerte": "El soldado llega a salvo, pero Mango no recibe nada. El camino es largo.",
         "creativa": false
       },
       {
         "texto": "Llevar un mensaje a Belgrano.",
-        "desenlace": "Mango lleva el mensaje a Belgrano.",
-        "sinSuerte": null,
+        "desenlace": "El mensaje llega y Belgrano le agradece con monedas.",
+        "sinSuerte": "El mensaje llega, Belgrano agradece, y Mango no gana nada.",
         "creativa": false
       },
       {
         "texto": "Quedarse con el carro de armas.",
-        "desenlace": "Mango cuida el carro de armas.",
-        "sinSuerte": null,
+        "desenlace": "Las armas llegan a salvo al ejército y Mango gana monedas.",
+        "sinSuerte": "Las armas llegan, pero el carro se hunde un rato. Mango sigue igual.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -325,26 +325,26 @@
     "opciones": [
       {
         "texto": "Ayudar a un soldado a cargar la bandera.",
-        "desenlace": "Mango ayuda a cargar la bandera hasta Jujuy.",
-        "sinSuerte": null,
+        "desenlace": "La bandera vuelve a salvo a Jujuy y Mango gana monedas.",
+        "sinSuerte": "La bandera vuelve, sin monedas para Mango.",
         "creativa": false
       },
       {
         "texto": "Llevar un mensaje a Belgrano.",
-        "desenlace": "Mango lleva el mensaje a tiempo para la retirada.",
-        "sinSuerte": null,
+        "desenlace": "El mensaje llega a tiempo y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero la retirada ya había empezado. Sin premio.",
         "creativa": false
       },
       {
         "texto": "Cuidar un caballo cansado.",
-        "desenlace": "Mango cuida al caballo hasta la retaguardia.",
-        "sinSuerte": null,
+        "desenlace": "El caballo llega a la retaguardia y Mango gana monedas.",
+        "sinSuerte": "El caballo llega, pero cansado. Mango no gana nada.",
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": true,
-    "sinAzar": true,
+    "sensible": false,
+    "sinAzar": false,
     "fuentes": [],
     "publicable": false,
     "marca": null

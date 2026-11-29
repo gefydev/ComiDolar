@@ -1,30 +1,30 @@
 {
   "nombre": "Cheto",
   "volver": [
-    "¡Volví, bacán! Mirá lo que traje del viaje.",
-    "Volví pituco como siempre, ¿eh?"
+    "¿Qué hacés, rey? ¿Todo tranqui, boludo?",
+    "¡Un crack, hermano! ¿Cómo anda la banda?"
   ],
   "evento": [
-    "Esto no es muy paquete, pero bueno, vamos.",
-    "Mirá, un careta anda por acá. Ojo con él.",
-    "Esto es copado, ¡vamos!"
+    "Flashaste cualquiera si pensás que no sale, bro. Vamos.",
+    "Tengo un call en cinco, pero antes arranco con esto.",
+    "Cero drama, bro. Hoy se pudre todo, papá."
   ],
   "desenlace": [
-    "Salió copado, y encima sin una arruga.",
-    "Yo, bacán como siempre: me quedo con la mejor parte.",
-    "Salí pituco, sin una mancha."
+    "Clave, hermano. Salió todo.",
+    "Me llevé tres lucas, bro. Cero drama.",
+    "Re manija, rey: me quedo con la mejor parte."
   ],
   "accesorio": [
-    "Este accesorio es paquete, lo luzco en el próximo viaje.",
-    "Un concheto de corazón no se queda sin accesorio."
+    "Mirá qué pinta tiene esta zapa de afuera, bro.",
+    "Alta nave este accesorio, hermano. Este verano lo luzco en Punta."
   ],
   "epoca": [
-    "Otra época, misma careta: ahí va.",
-    "Cambio de época: a ponerme paquete otra vez."
+    "Cambio de época, rey, y el asadito con los pibes sigue.",
+    "Otra época, papá: después metemos un tercer tiempo."
   ],
   "sinSuerte": [
-    "Esta vez no fue muy paquete el premio.",
-    "Me quedo sin premio, pero siempre pituco.",
-    "Sin monedas, con la careta de siempre. Ahí va."
+    "Estoy detonado, bro, y no cayó nada. Cero drama.",
+    "Ando medio corto hasta fin de mes, hermano. Pero seguimos.",
+    "Me cortaron el rostro, bro, pero cero drama."
   ]
 }

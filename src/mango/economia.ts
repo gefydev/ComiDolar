@@ -53,6 +53,18 @@ export function bienvenida(estado: Estado) {
   return entra;
 }
 
+/**
+ * Si el equipo tuvo la fecha adelantada, los contadores quedan en el futuro.
+ * Con la hora confirmada por el servidor (`real`) se vuelven a hoy, sin reabrir
+ * el tope: mañana se cobra normal. Solo con la hora del equipo no se hace,
+ * porque atrasar y volver serviría para cobrar de nuevo.
+ */
+export function corregirFechas(estado: Estado, real: number) {
+  const dia = diaDe(real);
+  if (estado.hoy && estado.hoy.dia - dia > 1) estado.hoy.dia = dia;
+  if (estado.racha && estado.racha.dia - dia > 1) estado.racha.dia = dia;
+}
+
 /** Eventos que pasaron con la página cerrada: pago fijo, sin azar. */
 export function pagarAcumulados(
   estado: Estado,

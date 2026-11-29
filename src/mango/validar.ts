@@ -33,7 +33,8 @@ export function validar(
       `${en}: accesorio inexistente (${e.accesorio})`,
     );
     exigir(
-      e.rango === null || (e.tipo === "cotidiano" && e.rango[0] <= e.rango[1]),
+      // Cotidianos compartidos, o un hecho que abarca varios años
+      e.rango === null || e.rango[0] <= e.rango[1],
       `${en}: rango inválido`,
     );
     exigir(

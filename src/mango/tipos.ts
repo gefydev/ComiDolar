@@ -15,7 +15,7 @@ export interface Evento {
   decada: number;
   anio: number | null;
   tipo: "historico" | "cotidiano" | "inventado";
-  /** Años (inclusive) en los que puede salir un cotidiano compartido */
+  /** Años (inclusive) en los que puede salir, si no es solo su década */
   rango: [number, number] | null;
   titulo: string;
   intro: string;

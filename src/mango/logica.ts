@@ -5,7 +5,6 @@ import {
   ECONOMIA,
   cobrar,
   contarDia,
-  diaDe,
   hoyDe,
   pagarAcumulados,
 } from "./economia";
@@ -170,8 +169,10 @@ export function jugar(
   const suerte = azar() < SUERTE;
   // Primero lo fijo: bono del primer evento del día y racha
   const hoy = hoyDe(estado, ahora);
-  if (!estado.racha || diaDe(ahora) > estado.racha.dia) {
-    estado.racha = contarDia(estado.racha, ahora);
+  const previa = estado.racha;
+  estado.racha = contarDia(previa, ahora);
+  // Bono y racha solo por un día posterior al último cobrado
+  if (!previa || estado.racha.dia > previa.dia) {
     monedas.bono = cobrar(estado, ECONOMIA.bonoDelDia, ahora);
     monedas.racha = cobrar(
       estado,

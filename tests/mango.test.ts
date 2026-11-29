@@ -55,7 +55,7 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos).toHaveLength(63);
+    expect(datos.eventos).toHaveLength(58);
     const ids = datos.eventos.map((e) => e.id);
     // retenidos, descartados, pendientes de imagen y fuera de la zona
     for (const id of ["1650-A", "1650-D", "A-11", "B-3", "T-5", "1976-A"])
@@ -65,13 +65,17 @@ describe("contenido", () => {
       expect(json).not.toContain(`"id":"${e.id}"`);
   });
 
-  test("lo sensible de personas esclavizadas y la dictadura no tiene azar", () => {
+  test("lo que perjudica a personas nunca tiene azar", () => {
+    const dano = "1650-F 1650-H A-3 A-4 A-6 A-8 B-3 B-7 T-2 P7-3 R-4".split(
+      " ",
+    );
     for (const e of contenido.eventos)
-      if (
-        ["A-6", "A-8", "B-7", "T-2", "R-4"].includes(e.id) ||
-        e.id.startsWith("1976")
-      )
-        expect(e.sinAzar).toBe(true);
+      if (dano.includes(e.id) || e.id.startsWith("1976"))
+        expect([e.id, e.sensible, e.publicable && !e.sinAzar]).toEqual([
+          e.id,
+          true,
+          false,
+        ]);
   });
 
   test("cada década jugable tiene alguna historia", () => {

@@ -182,8 +182,9 @@
         "url": "https://periodicos.unb.br/index.php/hh/article/download/10796/9481/19369"
       }
     ],
-    "publicable": true,
-    "marca": null
+    "publicable": false,
+    "marca": null,
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "1650-G",
@@ -254,7 +255,7 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": false,
     "fuentes": [
       {
@@ -262,8 +263,9 @@
         "url": "https://cambridge.org/core/journals/americas/article/fake-inca-of-tucuman-don-pedro-de-bohorques/C1A5FFB73C9C2E41CBD9C071B5D84B57"
       }
     ],
-    "publicable": true,
-    "marca": null
+    "publicable": false,
+    "marca": null,
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "1650-I",
@@ -889,7 +891,7 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": false,
     "fuentes": [
       {
@@ -897,8 +899,9 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true,
-    "marca": null
+    "publicable": false,
+    "marca": null,
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "A-4",
@@ -929,7 +932,7 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": false,
     "fuentes": [
       {
@@ -937,8 +940,9 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true,
-    "marca": null
+    "publicable": false,
+    "marca": null,
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "A-5",
@@ -1327,8 +1331,8 @@
   },
   {
     "id": "B-3",
-    "decada": 1620,
-    "anio": null,
+    "decada": 1650,
+    "anio": 1658,
     "tipo": "historico",
     "rango": null,
     "titulo": "Fragata francesa tomada y reclutamiento",
@@ -1354,12 +1358,17 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": false,
-    "fuentes": [],
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, p. 29. Nota: la violencia del reclutamiento no se muestra en escena.",
+        "url": null
+      }
+    ],
     "publicable": false,
     "marca": null,
-    "motivo": "Reclutamiento va sin azar (economía aprobada) y el texto tiene suerte"
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "B-4",
@@ -2340,7 +2349,7 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": false,
     "fuentes": [
       {
@@ -2348,8 +2357,9 @@
         "url": null
       }
     ],
-    "publicable": true,
-    "marca": null
+    "publicable": false,
+    "marca": null,
+    "motivo": "Sensible: falta el texto de un solo desenlace"
   },
   {
     "id": "P7-4",

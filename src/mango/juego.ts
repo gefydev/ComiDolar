@@ -393,6 +393,7 @@ export function iniciar(datos: Datos) {
         const boton = crear("button", opcion.texto, "opcion");
         boton.type = "button";
         boton.onclick = () => {
+          const antes = almacen.leer().monedas;
           let logrados: Datos["logros"] = [];
           const jugada = almacen.cambiar((e) => {
             const hecha = jugar(e, evento, datos.accesorios);
@@ -436,11 +437,13 @@ export function iniciar(datos: Datos) {
           }
           $("evento-logro").replaceChildren(...logrados.map(cartelLogro));
           const { monedas } = jugada;
+          // Bono, racha y premios de logros: todo lo que no es del evento
+          const extra = almacen.leer().monedas - antes - monedas.evento;
           volarMonedas(
             "evento",
             [
               { variante: "evento", cantidad: monedas.evento },
-              { variante: "bono", cantidad: monedas.bono + monedas.racha },
+              { variante: "bono", cantidad: extra },
             ],
             "evento-desenlace",
           );
@@ -512,11 +515,13 @@ export function iniciar(datos: Datos) {
     let base = final - total;
     for (const parte of partes) {
       if (!img || esta !== tanda || !caja.open || !parte.cantidad) continue;
-      caja.scrollTop = 0;
+      // Sin mover lo que se está mirando: el lienzo va sobre la parte visible
+      lienzoPremio.style.top = `${caja.scrollTop}px`;
       const g = ajustarLienzo(lienzoPremio);
+      const [ox, oy] = puntoDe(lienzoPremio, $(origen));
       const vuelo: Vuelo = {
         ...parte,
-        desde: puntoDe(lienzoPremio, $(origen)),
+        desde: [ox, Math.max(30, Math.min(lienzoPremio.height - 10, oy))],
         hasta: puntoDe(lienzoPremio, $(`${dialogo}-saldo`).firstElementChild!),
         reducido: calmo.matches,
       };
@@ -582,10 +587,11 @@ export function iniciar(datos: Datos) {
 
   /** Logros conseguidos en el tablero, sin diálogo */
   function avisarLogros(nuevos: Datos["logros"]) {
+    const arriba = document.querySelector<HTMLElement>(".arriba")!;
+    $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
     for (const l of nuevos) {
       const aviso = cartelLogro(l);
       const sacar = () => aviso.remove();
-      aviso.setAttribute("role", "status");
       aviso.onclick = sacar;
       $("carteles").append(aviso);
       setTimeout(sacar, 4000);

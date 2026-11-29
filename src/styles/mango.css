@@ -624,9 +624,16 @@ dialog ul.logros {
   gap: 6px;
   font-weight: 900;
 }
+.saldo-dialogo {
+  position: sticky;
+  top: -20px;
+  z-index: 1;
+  background: var(--papel);
+}
 dialog .premio-lienzo {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -788,6 +795,16 @@ dialog .premio-lienzo {
   }
   100% {
     transform: scale(1);
+  }
+}
+@media (max-height: 500px) {
+  .carteles .premio__arte,
+  .carteles .premio__arte img {
+    width: 56px;
+    height: 56px;
+  }
+  .carteles .premio strong {
+    font-size: 16px;
   }
 }
 @media (max-width: 359px) {

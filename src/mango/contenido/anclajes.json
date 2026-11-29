@@ -1,0 +1,150 @@
+{
+  "celda": [60, 60],
+  "suelo": [30, 57],
+  "sombrero": {
+    "tamano": [48, 36],
+    "pivote": [24, 23],
+    "regla": "esquina del sombrero = cabeza - pivote + (0,4); con sombrero usar la hoja -sin-copete"
+  },
+  "idle_ms": [420, 180, 260, 180, 180, 120],
+  "caminata_ms": 90,
+  "expresiones": ["alegria", "sorpresa", "miedo", "picardia", "cansancio"],
+  "cuadros": {
+    "base-frente": [
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      }
+    ],
+    "base-perfil": [
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 41],
+        "ala": [21, 41]
+      }
+    ],
+    "idle": [
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 41],
+        "cuerpo": [30, 44],
+        "ala": [47, 46]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 41],
+        "cuerpo": [30, 44],
+        "ala": [48, 46]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 41],
+        "cuerpo": [30, 44],
+        "ala": [48, 46]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      }
+    ],
+    "caminata": [
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 41],
+        "ala": [21, 41]
+      },
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 41],
+        "ala": [20, 42]
+      },
+      {
+        "cabeza": [35, 15],
+        "cuello": [36, 36],
+        "cuerpo": [30, 41],
+        "ala": [19, 41]
+      },
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 40],
+        "ala": [20, 41]
+      },
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 41],
+        "ala": [21, 41]
+      },
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 41],
+        "ala": [23, 42]
+      },
+      {
+        "cabeza": [35, 15],
+        "cuello": [36, 36],
+        "cuerpo": [30, 41],
+        "ala": [23, 41]
+      },
+      {
+        "cabeza": [35, 14],
+        "cuello": [36, 35],
+        "cuerpo": [30, 40],
+        "ala": [23, 41]
+      }
+    ],
+    "expresiones": [
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [54, 23]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [56, 38]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [35, 39]
+      },
+      {
+        "cabeza": [29, 17],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      },
+      {
+        "cabeza": [29, 18],
+        "cuello": [30, 40],
+        "cuerpo": [30, 44],
+        "ala": [47, 45]
+      }
+    ]
+  }
+}

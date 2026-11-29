@@ -1,0 +1,65 @@
+{
+  "id": "pampa-1650",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#3f86c4",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "pampa-1650/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "pampa-1650/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "pampa-1650/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "pampa-1650/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [
+    {
+      "id": "vaca-en-fuga",
+      "png": "pampa-1650/vaca-en-fuga.png",
+      "cuadro": [97, 66],
+      "cuadros": 1,
+      "ms": 90,
+      "capa": "campo",
+      "relativoA": "mango",
+      "dx": 19,
+      "dy": -65,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null
+    },
+    {
+      "id": "mango-vaqueria",
+      "png": "pampa-1650/mango-vaqueria.png",
+      "cuadro": [120, 96],
+      "cuadros": 8,
+      "ms": 90,
+      "capa": "campo",
+      "relativoA": "mango",
+      "dx": -48,
+      "dy": -81,
+      "delante": false,
+      "reemplazaMango": true,
+      "requiere": "chambergo"
+    }
+  ],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

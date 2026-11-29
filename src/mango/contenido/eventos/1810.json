@@ -1,0 +1,400 @@
+[
+  {
+    "id": "1810-A",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "titulo": "Cabildo abierto del 22 de mayo de 1810",
+    "intro": "Buenos Aires, 22 de mayo de 1810. El Cabildo convoca a un cabildo abierto para decidir qué hacer tras la caída de la Junta de Cádiz. Los vecinos se van juntando en la plaza.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje de la campana del Cabildo al barrio.",
+        "desenlace": "La gente se junta a tiempo.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la votación desde una ventana.",
+        "desenlace": "Se lleva una copia de la esquela de convocatoria.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar el sombrero de un vecino en la plaza.",
+        "desenlace": "El sombrero vuelve limpio.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "revista Colegio de Escribanos",
+        "url": "https://www.colegio-escribanos.org.ar/biblioteca/cgi-bin/ESCRI/ARTICULOS/55720.pdf"
+      },
+      {
+        "titulo": "Gobierno de la Ciudad, sucesos de la semana de mayo",
+        "url": "https://buenosaires.gob.ar/cultura/museos/noticias/conoce-los-sucesos-de-la-semana-de-mayo"
+      }
+    ],
+    "estadoFuente": "actas capitulares, edición de 1836 [verificado en existencia]; Gobierno de la Ciudad [secundaria]. La cifra de invitados no se usa.",
+    "publicable": false,
+    "accesorioPropuesto": "cinta celeste y blanca",
+    "rango": null
+  },
+  {
+    "id": "1810-B",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "titulo": "Primera Junta",
+    "intro": "Buenos Aires, 25 de mayo de 1810. Se forma la Primera Junta tras la semana de mayo, con el virrey Cisneros removido. Cornelio Saavedra la preside.",
+    "opciones": [
+      {
+        "texto": "Seguir la noticia en la plaza.",
+        "desenlace": "Se entera del cambio de gobierno y lo cuenta en el barrio.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una proclama a un vecino que no sabe leer.",
+        "desenlace": "El vecino lo entiende y se suma.",
+        "creativa": false
+      },
+      {
+        "texto": "Subirse a la campana.",
+        "desenlace": "La campana suena sin accidente.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "First Junta (Wikipedia en inglés)",
+        "url": "https://en.wikipedia.com/wiki/First_Junta"
+      },
+      {
+        "titulo": "Educ.ar, conformación del primer gobierno patrio",
+        "url": "https://www.educ.ar/recursos/125944/25-de-mayo-de-1810-conformacion-del-primer-gobierno-patrio"
+      }
+    ],
+    "estadoFuente": "Educ.ar, conformación del primer gobierno patrio [secundaria, Ministerio de Educación]; Wikipedia en inglés [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "escarapela",
+    "rango": null
+  },
+  {
+    "id": "1810-C",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "titulo": "Batalla de Suipacha",
+    "intro": "Suipacha, actual Bolivia, 7 de noviembre de 1810. Es el primer triunfo patrio de la guerra de independencia, en la primera expedición auxiliadora al Alto Perú.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos tropas.",
+        "desenlace": "La victoria se consolida.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos en la retaguardia.",
+        "desenlace": "Regresan con el ejército.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía desde lo alto.",
+        "desenlace": "Avisa a tiempo y no hay bajas de su lado.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Presidencia de la Nación, argentina.gob.ar/node/285004",
+        "url": "https://www.argentina.gob.ar/node/285004"
+      },
+      {
+        "titulo": "Timeline of the Argentine War of Independence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Argentine_War_of_Independence"
+      }
+    ],
+    "estadoFuente": "argentina.gob.ar [secundaria, portal oficial]; Wikipedia en inglés, Timeline [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "quepí de tela",
+    "rango": null
+  },
+  {
+    "id": "1810-D",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "titulo": "Batalla de Tucumán",
+    "intro": "Cerca de San Miguel de Tucumán, 24 y 25 de septiembre de 1812. Belgrano, al mando del Ejército del Norte, enfrenta a las tropas de Pío de Tristán, que tienen ventaja numérica.",
+    "opciones": [
+      {
+        "texto": "Llevar agua a los soldados.",
+        "desenlace": "Belgrano lo saluda.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar desde un árbol.",
+        "desenlace": "Avisa de un movimiento enemigo.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las provisiones.",
+        "desenlace": "Llegan intactas.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Battle of Tucumán (Wikipedia)",
+        "url": "https://wikipedia.com/wiki/Battle_of_Tucum%C3%A1n"
+      }
+    ],
+    "estadoFuente": "Wikipedia en inglés, Battle of Tucumán [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "poncho rojo",
+    "rango": null
+  },
+  {
+    "id": "1810-E",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "titulo": "Batalla de Salta",
+    "intro": "Salta, febrero de 1813. El Ejército del Norte obtiene un triunfo que, junto con Tucumán, afirma el control de la frontera.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un herido a llegar al hospital de campaña.",
+        "desenlace": "El herido se recupera.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar el combate desde lejos.",
+        "desenlace": "Se aleja antes de que empiece.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar mensajes a la retaguardia.",
+        "desenlace": "El jefe lo premia.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Battle of Tucumán (Wikipedia)",
+        "url": "https://wikipedia.com/wiki/Battle_of_Tucum%C3%A1n"
+      }
+    ],
+    "estadoFuente": "Wikipedia en inglés [secundaria: la fecha aparece como resultado; detalles de Salta pendientes]. Confirmar la fecha exacta antes de publicar.",
+    "publicable": false,
+    "accesorioPropuesto": "cintillo de paño",
+    "rango": null
+  },
+  {
+    "id": "1810-F",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "titulo": "Combate de San Lorenzo",
+    "intro": "San Lorenzo, Santa Fe, 3 de febrero de 1813. Los Granaderos a caballo de San Martín enfrentan el desembarco realista. Es el bautismo de fuego del regimiento.",
+    "opciones": [
+      {
+        "texto": "Llevar el parte de San Martín al Gobierno.",
+        "desenlace": "El parte llega y el Gobierno agradece.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos de los Granaderos.",
+        "desenlace": "Los caballos regresan enteros.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar el río.",
+        "desenlace": "Avisa del desembarco a tiempo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Battle of San Lorenzo (Wikipedia en inglés)",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_San_Lorenzo"
+      },
+      {
+        "titulo": "Parte de San Martín, Wikisource",
+        "url": "https://es.wikisource.org/wiki/Parte_de_San_Mart%C3%ADn:_Combate_de_San_Lorenzo"
+      }
+    ],
+    "estadoFuente": "parte de San Martín, Wikisource [primaria: transcripción]; Wikipedia en inglés [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "casco de granadero",
+    "rango": null
+  },
+  {
+    "id": "1810-G",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "titulo": "Congreso de Tucumán y Declaración de la Independencia",
+    "intro": "Tucumán, 9 de julio de 1816. El Congreso declara la independencia. Los vecinos se acercan a la Casa de Tucumán.",
+    "opciones": [
+      {
+        "texto": "Llevar el acta a la plaza para que la lean.",
+        "desenlace": "Los vecinos celebran.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar afuera de la Casa de Tucumán.",
+        "desenlace": "Recibe una cinta de la bandera.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar con la gente.",
+        "desenlace": "La fiesta termina con música.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Presidencia de la Nación, argentina.gob.ar/noticias/9-de-julio-dia-de-la-independencia-2",
+        "url": "https://www.argentina.gob.ar/noticias/9-de-julio-dia-de-la-independencia-2"
+      },
+      {
+        "titulo": "Britannica, Congress of Tucumán",
+        "url": "https://www.britannica.com/topic/Congress-of-Tucuman"
+      }
+    ],
+    "estadoFuente": "argentina.gob.ar [secundaria, portal oficial]; Britannica, Congress of Tucumán [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "cinta celeste y blanca",
+    "rango": null
+  },
+  {
+    "id": "1810-H",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "titulo": "Batalla de Chacabuco",
+    "intro": "Chacabuco, Chile, 12 de febrero de 1817. Después del Cruce de los Andes, San Martín derrota a los realistas.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado a cruzar la cordillera a pie.",
+        "desenlace": "Llega a salvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de O'Higgins a San Martín.",
+        "desenlace": "El mensaje llega a tiempo.",
+        "creativa": false
+      },
+      {
+        "texto": "Volar sobre la cumbre.",
+        "desenlace": "Sigue su viaje sin percances.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Britannica, \"when the hannibal of the andes liberated chile\"",
+        "url": "https://www.britannica.com/story/when-the-hannibal-of-the-andes-liberated-chile"
+      },
+      {
+        "titulo": "Billiken, Chacabuco",
+        "url": "https://billiken.lat/para-tus-tareas/chacabuco-la-primera-batalla-de-san-martin-en-chile-despues-del-cruce-de-los-andes/"
+      }
+    ],
+    "estadoFuente": "Britannica [secundaria]; Billiken [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "poncho de los Andes",
+    "rango": null
+  },
+  {
+    "id": "1810-I",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "titulo": "Batalla de Huaqui",
+    "intro": "Huaqui, cerca del río Desaguadero, Alto Perú, 20 de junio de 1811. El Ejército Auxiliar de Castelli sufre una derrota frente a los realistas. Después, el mando del Ejército del Norte pasa a Belgrano.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado herido a volver a Jujuy.",
+        "desenlace": "El soldado llega a salvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a Belgrano.",
+        "desenlace": "El mensaje llega y Belgrano le agradece.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse con el carro de armas.",
+        "desenlace": "Las armas llegan a salvo al ejército.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Battle of Huaqui (Wikipedia en inglés)",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Huaqui"
+      }
+    ],
+    "estadoFuente": "Wikipedia en inglés, Battle of Huaqui [secundaria]. Las cifras de tropas no se usan: vienen de una fuente infantil.",
+    "publicable": false,
+    "accesorioPropuesto": "cantimplora",
+    "rango": null
+  },
+  {
+    "id": "1810-J",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "titulo": "Batalla de Ayohuma",
+    "intro": "Ayohuma, actual Bolivia, 14 de noviembre de 1813. Belgrano es derrotado por las tropas realistas de Pezuela, tras el revés de Vilcapugio. El ejército retrocede hacia Jujuy y Salta.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado a cargar la bandera.",
+        "desenlace": "La bandera vuelve a salvo a Jujuy.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a Belgrano.",
+        "desenlace": "El mensaje llega a tiempo para la retirada.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar un caballo cansado.",
+        "desenlace": "El caballo llega a la retaguardia.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "fuentes": [
+      {
+        "titulo": "Battle of Ayohuma (Wikipedia en inglés)",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Ayohuma"
+      },
+      {
+        "titulo": "Infobae, \"Ayohuma, el error de cálculo de Belgrano\"",
+        "url": "https://www.infobae.com/historia/2023/11/15/la-cronica-de-la-derrota-de-ayohuma-el-error-de-calculo-de-belgrano-y-una-batalla-que-duro-7-horas/"
+      }
+    ],
+    "estadoFuente": "Wikipedia en inglés, Battle of Ayohuma [secundaria]; Infobae [secundaria].",
+    "publicable": false,
+    "accesorioPropuesto": "pañuelo de bandera",
+    "rango": null
+  }
+]

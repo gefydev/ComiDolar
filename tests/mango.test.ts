@@ -1,0 +1,209 @@
+import { describe, expect, test } from "bun:test";
+import { contenido, datosPublicos } from "../src/mango/datos";
+import { crearAlmacen, interpretar, nuevo, CLAVE } from "../src/mango/guardado";
+import {
+  CADA_MS,
+  SIN_REPETIR_MS,
+  anioDe,
+  avanzar,
+  jugar,
+  pool,
+  recorrido,
+  reloj,
+  sortear,
+  type EventoPublico,
+} from "../src/mango/logica";
+import { validar } from "../src/mango/validar";
+
+const datos = datosPublicos();
+const zona = datos.manifiesto.zona;
+const T0 = 1_800_000_000_000;
+
+const falso = (
+  id: string,
+  extra: Partial<EventoPublico> = {},
+): EventoPublico => ({
+  id,
+  decada: 1650,
+  rango: null,
+  titulo: id,
+  intro: id,
+  opciones: [],
+  accesorio: null,
+  sensible: false,
+  ...extra,
+});
+// Pool grande: alcanza para no repetir en 2 horas
+const muchos = Array.from({ length: 12 }, (_, i) => falso(`e${i}`));
+
+const jugando = () => ({ ...nuevo(), tutorial: true, ultimo: T0 });
+const opciones = { eventos: muchos, zona, desde: 1650, hasta: 1650 };
+
+describe("contenido", () => {
+  test("es válido", () => expect(validar(contenido)).toEqual([]));
+
+  test("al navegador solo viaja lo publicable y de la zona", () => {
+    expect(datos.eventos.map((e) => e.id).sort()).toEqual([
+      "1650-A",
+      "1650-C",
+      "1650-F",
+      "1650-J",
+    ]);
+    const json = JSON.stringify(datos);
+    for (const e of contenido.eventos.filter((e) => !e.publicable))
+      expect(json).not.toContain(e.intro);
+  });
+
+  test("un accesorio inexistente o una fuente sin enlace rompen el build", () => {
+    const roto = structuredClone(contenido);
+    roto.eventos[0].accesorio = "no-existe";
+    roto.eventos[0].fuentes = [];
+    expect(validar(roto).join()).toContain("accesorio inexistente");
+    expect(validar(roto).join()).toContain("sin fuente");
+  });
+});
+
+describe("año y pool", () => {
+  test("1 peso = 1 año, con tope", () => {
+    expect(anioDe(1652.9)).toBe(1652);
+    expect(anioDe(4000)).toBe(2500);
+  });
+
+  test("histórico solo en su década; cotidiano en su rango; fuera de zona, nada", () => {
+    const ids = (anio: number) =>
+      pool(datos.eventos, anio, zona)
+        .map((e) => e.id)
+        .sort();
+    expect(ids(1652)).toEqual(["1650-A", "1650-C", "1650-F", "1650-J"]);
+    expect(ids(1695)).toEqual(["1650-A", "1650-C", "1650-J"]);
+    expect(ids(1740)).toEqual(["1650-C"]);
+    expect(ids(1790)).toEqual([]);
+    expect(ids(2112)).toEqual([]);
+  });
+
+  test("no repite en 2 horas", () => {
+    const vistos = [{ id: "a", t: T0 }];
+    const a = [falso("a")];
+    expect(sortear(a, vistos, T0 + SIN_REPETIR_MS - 1, () => 0)).toBeNull();
+    expect(sortear(a, vistos, T0 + SIN_REPETIR_MS, () => 0)?.id).toBe("a");
+  });
+});
+
+describe("turnos", () => {
+  test("antes de 15 minutos no pasa nada", () => {
+    const e = jugando();
+    expect(avanzar(e, T0 + CADA_MS - 1, opciones)).toBeNull();
+    expect(e.pendiente).toBeNull();
+  });
+
+  test("un turno deja un evento pendiente sin acumulados", () => {
+    const e = jugando();
+    expect(avanzar(e, T0 + CADA_MS, opciones)?.acumulados).toEqual([]);
+    expect(e.pendiente).not.toBeNull();
+    expect(e.ultimo).toBe(T0 + CADA_MS);
+  });
+
+  test("con la página abierta no arma resumen ni pierde el pendiente", () => {
+    const e = jugando();
+    avanzar(e, T0 + CADA_MS, opciones);
+    expect(avanzar(e, T0 + 2 * CADA_MS, opciones)?.acumulados).toEqual([]);
+    expect(e.acumulados).toBe(1);
+    const queda = e.pendiente;
+    // sin eventos para sortear, el que estaba sigue esperando
+    avanzar(e, T0 + 3 * CADA_MS, { ...opciones, eventos: [] });
+    expect(e.pendiente).toEqual(queda);
+  });
+
+  test("tope de 24 horas y año interpolado", () => {
+    const e = jugando();
+    const r = avanzar(e, T0 + 500 * CADA_MS + 60_000, {
+      ...opciones,
+      desde: 1650,
+      hasta: 1658,
+    })!;
+    expect(r.acumulados).toHaveLength(95);
+    expect(e.pendiente?.anio).toBe(1658);
+    expect(r.acumulados[0].anio).toBe(1650);
+    expect(e.ultimo).toBe(T0 + 500 * CADA_MS);
+  });
+
+  test("lo acumulado también respeta la regla de 2 horas", () => {
+    const e = jugando();
+    const r = avanzar(e, T0 + 8 * CADA_MS, {
+      ...opciones,
+      eventos: [falso("uno")],
+    })!;
+    // 8 turnos en 2 horas con un solo evento: pasa una vez
+    expect(r.acumulados.length + (e.pendiente ? 1 : 0)).toBe(1);
+  });
+
+  test("sin tutorial o con el reloj atrasado no suma", () => {
+    const e = { ...jugando(), tutorial: false };
+    expect(avanzar(e, T0 + 10 * CADA_MS, opciones)).toBeNull();
+    const f = jugando();
+    expect(avanzar(f, T0 - CADA_MS, opciones)).toBeNull();
+    expect(f.ultimo).toBe(T0);
+    avanzar(f, T0 - 200 * CADA_MS, opciones);
+    expect(f.ultimo).toBe(T0 - 200 * CADA_MS);
+  });
+
+  test("jugar cuenta una sola vez y da el primer sombrero", () => {
+    const e = jugando();
+    avanzar(e, T0 + CADA_MS, opciones);
+    const evento = muchos.find((m) => m.id === e.pendiente!.id)!;
+    expect(jugar(e, evento, datos.accesorios)).toBe("chambergo");
+    expect(e.puesto).toBe("chambergo");
+    expect(jugar(e, evento, datos.accesorios)).toBeNull();
+    expect(e.jugados).toBe(1);
+  });
+
+  test("un evento sensible no premia", () => {
+    const evento = falso("s", { sensible: true });
+    const e = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
+    expect(jugar(e, evento, datos.accesorios)).toBeNull();
+    expect(e.accesorios).toEqual([]);
+  });
+});
+
+describe("recorrido y reloj", () => {
+  test("cerca camina todo; lejos salta; nunca más de 6 s", () => {
+    expect(recorrido(1650, 1650)).toEqual([]);
+    expect(recorrido(1650, 1670)).toHaveLength(1);
+    for (const [a, b] of [
+      [1625, 1655],
+      [1750, 1600],
+    ]) {
+      const tramos = recorrido(a, b);
+      expect(tramos[0].desde).toBe(a);
+      expect(tramos.at(-1)!.hasta).toBe(b);
+      expect(tramos.reduce((s, t) => s + t.ms, 0)).toBeLessThanOrEqual(6000);
+    }
+  });
+  test("mm:ss", () => expect(reloj(CADA_MS - 500)).toBe("15:00"));
+});
+
+describe("guardado", () => {
+  test("copia rota o de otra versión: partida nueva", () => {
+    expect(interpretar("{")).toEqual(nuevo());
+    expect(interpretar('{"v":2,"tutorial":true}')).toEqual(nuevo());
+    expect(interpretar('{"v":1,"casa":"x","puesto":"galera"}')).toEqual(
+      nuevo(),
+    );
+  });
+
+  test("guarda y relee; sin localStorage sigue en memoria", () => {
+    const mapa = new Map<string, string>();
+    const a = crearAlmacen(() => ({
+      getItem: (k) => mapa.get(k) ?? null,
+      setItem: (k, v) => void mapa.set(k, v),
+    }));
+    a.cambiar((e) => (e.casa = "blue"));
+    expect(JSON.parse(mapa.get(CLAVE)!).casa).toBe("blue");
+    const b = crearAlmacen(() => {
+      throw new Error("bloqueado");
+    });
+    b.cambiar((e) => (e.casa = "cripto"));
+    expect(b.leer().casa).toBe("cripto");
+    expect(b.persiste()).toBe(false);
+  });
+});

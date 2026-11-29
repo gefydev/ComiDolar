@@ -1,0 +1,169 @@
+/** Reglas del juego. Funciones puras: el reloj y el azar entran por parámetro. */
+import type { Datos } from "./tipos";
+import type { Estado } from "./guardado";
+
+export const CADA_MS = 15 * 60_000;
+export const TOPE_TURNOS = 96; // 24 horas
+export const SIN_REPETIR_MS = 2 * 60 * 60_000;
+export const ANIO_MAXIMO = 2500;
+
+export type EventoPublico = Datos["eventos"][number];
+
+/** 1 peso = 1 año. */
+export const anioDe = (venta: number) =>
+  Math.min(ANIO_MAXIMO, Math.max(1, Math.floor(venta)));
+
+export const enZona = (anio: number, [desde, hasta]: [number, number]) =>
+  anio >= desde && anio <= hasta;
+
+/** Eventos que pueden salir en un año: los de su década y los compartidos. */
+export function pool(
+  eventos: EventoPublico[],
+  anio: number,
+  zona: [number, number],
+) {
+  if (!enZona(anio, zona)) return [];
+  const decada = Math.floor(anio / 10) * 10;
+  return eventos.filter((e) =>
+    e.rango ? anio >= e.rango[0] && anio <= e.rango[1] : e.decada === decada,
+  );
+}
+
+/** Al azar entre los no vistos en las últimas 2 horas. */
+export function sortear(
+  candidatos: EventoPublico[],
+  vistos: Estado["vistos"],
+  momento: number,
+  azar: () => number,
+): EventoPublico | null {
+  const libres = candidatos.filter(
+    (e) =>
+      !vistos.some(
+        (v) => v.id === e.id && Math.abs(momento - v.t) < SIN_REPETIR_MS,
+      ),
+  );
+  return libres[Math.floor(azar() * libres.length)] ?? null;
+}
+
+export interface Avance {
+  /** Eventos que pasaron solos mientras no estabas */
+  acumulados: { id: string; anio: number }[];
+}
+
+/**
+ * Corre los turnos que correspondan hasta `ahora` (muta `estado`).
+ * El último turno queda pendiente para jugar; los anteriores se resuelven
+ * solos, con el año interpolado entre `desde` y `hasta`.
+ */
+export function avanzar(
+  estado: Estado,
+  ahora: number,
+  opciones: {
+    eventos: EventoPublico[];
+    zona: [number, number];
+    desde: number;
+    hasta: number;
+    azar?: () => number;
+    cada?: number;
+  },
+): Avance | null {
+  const { eventos, zona, desde, hasta } = opciones;
+  const azar = opciones.azar ?? Math.random;
+  const cada = opciones.cada ?? CADA_MS;
+  if (!estado.tutorial) return null;
+  // Reloj atrasado: no suma turnos. Si la marca quedó a más de un día en el
+  // futuro (reloj mal puesto), se vuelve a empezar la cuenta desde ahora.
+  if (ahora < estado.ultimo) {
+    if (estado.ultimo - ahora > cada * TOPE_TURNOS) estado.ultimo = ahora;
+    return null;
+  }
+  const pasados = Math.floor((ahora - estado.ultimo) / cada);
+  if (pasados < 1) return null;
+
+  const cuantos = Math.min(pasados, TOPE_TURNOS);
+  const inicio = estado.ultimo + (pasados - cuantos) * cada;
+  estado.ultimo += pasados * cada;
+
+  // Con un solo turno estabas ahí: no hay resumen que mostrar
+  const ausente = cuantos > 1;
+  const sinJugar = estado.pendiente;
+  const acumulados: Avance["acumulados"] = [];
+  // Si te fuiste, el que estaba sin jugar se da por resuelto
+  if (ausente && sinJugar) {
+    acumulados.push(sinJugar);
+    estado.pendiente = null;
+  }
+
+  for (let i = 1; i <= cuantos; i++) {
+    const momento = inicio + i * cada;
+    const anio = Math.round(desde + ((hasta - desde) * i) / cuantos);
+    const evento = sortear(
+      pool(eventos, anio, zona),
+      estado.vistos,
+      momento,
+      azar,
+    );
+    if (!evento) continue;
+    estado.vistos.push({ id: evento.id, t: momento });
+    if (i < cuantos) acumulados.push({ id: evento.id, anio });
+    else {
+      // El nuevo reemplaza al que nunca se abrió
+      if (!ausente && sinJugar) estado.acumulados += 1;
+      estado.pendiente = { id: evento.id, anio };
+    }
+  }
+  // Si no salió ninguno nuevo, no queda esperando uno de antes de la ausencia
+  estado.acumulados += acumulados.length;
+  estado.vistos = estado.vistos.filter(
+    (v) => estado.ultimo - v.t < SIN_REPETIR_MS,
+  );
+  return { acumulados };
+}
+
+/**
+ * Marca el evento pendiente como jugado. Devuelve el accesorio ganado, si hay.
+ * Con otra pestaña pudo haberse jugado ya: en ese caso no cuenta dos veces.
+ */
+export function jugar(
+  estado: Estado,
+  evento: EventoPublico,
+  accesorios: Datos["accesorios"],
+): string | null {
+  if (estado.pendiente?.id !== evento.id) return null;
+  estado.pendiente = null;
+  estado.jugados += 1;
+  if (evento.sensible) return null;
+  const nuevo =
+    evento.accesorio && !estado.accesorios.includes(evento.accesorio)
+      ? evento.accesorio
+      : accesorios.find(
+          (a) =>
+            a.obtencion === "primer-evento" &&
+            !estado.accesorios.includes(a.id),
+        )?.id;
+  if (!nuevo) return null;
+  estado.accesorios.push(nuevo);
+  estado.puesto ??= nuevo;
+  return nuevo;
+}
+
+export function reloj(ms: number) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/**
+ * Recorrido desde el checkpoint hasta el año actual. Hasta 30 años camina todo;
+ * más lejos sale caminando, salta en el tiempo y llega caminando.
+ */
+export function recorrido(desde: number, hasta: number) {
+  const distancia = Math.abs(hasta - desde);
+  const sentido = hasta >= desde ? 1 : -1;
+  if (distancia === 0) return [];
+  if (distancia <= 30)
+    return [{ desde, hasta, ms: Math.min(6000, 600 + distancia * 180) }];
+  return [
+    { desde, hasta: desde + sentido * 5, ms: 2000 },
+    { desde: hasta - sentido * 5, hasta, ms: 2400 },
+  ];
+}

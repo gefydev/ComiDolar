@@ -1,0 +1,143 @@
+{
+  "id": "estancia-1740",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#3f86c4",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "estancia-1740/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "estancia-1740/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "estancia-1740/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "estancia-1740/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  },
+  "elementos": [
+    {
+      "id": "rancho-vivienda",
+      "descripcion": "Rancho de palos verticales con barro en las uniones y techo de paja",
+      "rigor": "con-fuente-secundaria"
+    },
+    {
+      "id": "rancho-pulperia",
+      "descripcion": "Rancho de la pulpería, misma técnica (pulperías rurales documentadas a fines del XVIII)",
+      "rigor": "con-fuente-parcial"
+    },
+    {
+      "id": "puerta-de-cuero",
+      "descripcion": "Puerta de cuero",
+      "rigor": "inferido"
+    },
+    {
+      "id": "ventanas",
+      "descripcion": "Ventana simple y ventana enrejada",
+      "rigor": "inferido"
+    },
+    {
+      "id": "banderin",
+      "descripcion": "Banderín de la pulpería",
+      "rigor": "inferido"
+    },
+    {
+      "id": "vasijas",
+      "descripcion": "Vasijas junto a la pulpería",
+      "rigor": "inferido"
+    },
+    {
+      "id": "corral",
+      "descripcion": "Corral de palo a pique con tranquera",
+      "rigor": "inferido"
+    },
+    {
+      "id": "horno-de-barro",
+      "descripcion": "Horno de barro",
+      "rigor": "inferido"
+    },
+    {
+      "id": "chacra-de-trigo",
+      "descripcion": "Cultivo de trigo",
+      "rigor": "con-fuente-no-leida"
+    },
+    {
+      "id": "cerco",
+      "descripcion": "Cerco de la chacra",
+      "rigor": "inferido"
+    },
+    {
+      "id": "capilla",
+      "descripcion": "Capilla rural lejana",
+      "rigor": "inferido"
+    },
+    {
+      "id": "carreta",
+      "descripcion": "Carreta",
+      "rigor": "con-fuente-sin-link"
+    },
+    {
+      "id": "cueros-apilados",
+      "descripcion": "Cueros apilados en la carreta",
+      "rigor": "con-fuente-sin-link"
+    },
+    {
+      "id": "jinete",
+      "descripcion": "Ropa simple: camisa, calzón, calzado y sombrero",
+      "rigor": "inferido"
+    },
+    {
+      "id": "recado",
+      "descripcion": "Recado",
+      "rigor": "inferido"
+    },
+    {
+      "id": "caballo",
+      "descripcion": "Caballo del jinete y su pelaje",
+      "rigor": "inferido"
+    },
+    {
+      "id": "vacunos",
+      "descripcion": "Vacunos en el corral, sueltos y a lo lejos: pelajes y cornamentas",
+      "rigor": "inferido"
+    },
+    {
+      "id": "gallinas",
+      "descripcion": "Gallinas",
+      "rigor": "inferido"
+    },
+    {
+      "id": "perro",
+      "descripcion": "Perro",
+      "rigor": "inferido"
+    },
+    {
+      "id": "teros",
+      "descripcion": "Teros",
+      "rigor": "inferido"
+    },
+    {
+      "id": "paisaje",
+      "descripcion": "Pastos, cortaderas, flores, huella de carreta, aves, nubes y sol",
+      "rigor": "inferido"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "nombre": "Turro",
+  "volver": [
+    "¡Eh, chabón, volví! ¿Me extrañaste?",
+    "Volví, turro como siempre, y sin un rasguño."
+  ],
+  "evento": [
+    "Me parece que flasheé, pero bueno, arranco igual.",
+    "No me bardees, que estoy en el juego.",
+    "Uh, se armó un bardo acá. ¡Vamos!"
+  ],
+  "desenlace": [
+    "Pensé que me tocaba mandar fruta, pero salió bien.",
+    "Ni gil fui: salí del bardo sano y salvo.",
+    "Ahí va, chabón: salió bien la cosa."
+  ],
+  "accesorio": [
+    "No flashees: este accesorio lo gané yo.",
+    "Me lo gané en el bardo y lo guardo."
+  ],
+  "epoca": [
+    "Cambio de época, chabón: a ver qué encuentro.",
+    "Otra época, otro bardo. Me las arreglo."
+  ]
+}

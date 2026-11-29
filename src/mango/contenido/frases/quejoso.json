@@ -1,0 +1,25 @@
+{
+  "nombre": "Quejoso",
+  "volver": [
+    "No quiero quejarme, pero volví con un bajón encima.",
+    "Volví, y me encontré con el embole de siempre."
+  ],
+  "evento": [
+    "Ya me veo venir otro garrón, qué le voy a hacer.",
+    "Echo al viento mis quejas... y arranco.",
+    "Esto me da mufa, pero ahí vamos."
+  ],
+  "desenlace": [
+    "¿Yeta? Ninguna: salió todo bien.",
+    "Se terminó el embole, y todo salió bien.",
+    "Ni gruñidos tuve: salió todo redondo."
+  ],
+  "accesorio": [
+    "Me costó un garrón ganarlo, ¡pero lo tengo!",
+    "Ya no lamento lo perdido: me llevo este accesorio."
+  ],
+  "epoca": [
+    "Otra época, otro bajón... pero acá estoy.",
+    "Cambio de época y sigo con mis quejas de siempre."
+  ]
+}

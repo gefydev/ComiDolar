@@ -1,0 +1,25 @@
+{
+  "nombre": "Chanta",
+  "volver": [
+    "¡Volví! Te traigo un cuento de viaje, pero no te creas todo: es puro chamuyo.",
+    "Ya estoy de vuelta. Mirá qué bolazo me mandé en el viaje, ¿eh?"
+  ],
+  "evento": [
+    "Dejame a mí, que con un poco de chamuyar salimos de esta.",
+    "Huele a trucho todo esto... pero bueno, a ver qué hacemos.",
+    "Esto es un curro, pero algo voy a sacar."
+  ],
+  "desenlace": [
+    "Me salí de la macana y encima me llevo algo. ¡Qué cachafaz!",
+    "Salí del lío como un cachafaz, y ni se dieron cuenta.",
+    "Soy un chamuyero de los buenos: salió todo bien."
+  ],
+  "accesorio": [
+    "Me lo llevé con un poco de chamuyo fino, y no lo devuelvo.",
+    "Me lo traje con un poco de versero, ¿qué querés que te diga?"
+  ],
+  "epoca": [
+    "Cambio de época y ya me pongo a chamuyar con los de ahí.",
+    "Otro año, otra época, y la macana me sigue. Igual, arranco."
+  ]
+}

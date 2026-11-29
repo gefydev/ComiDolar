@@ -1,0 +1,77 @@
+/** Validación del contenido: si algo no cierra, el build falla. */
+import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
+
+const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+
+export function validar(
+  datos: Omit<Datos, "eventos"> & { eventos: Evento[] },
+): string[] {
+  const errores: string[] = [];
+  const exigir = (ok: boolean, mensaje: string) => {
+    if (!ok) errores.push(mensaje);
+  };
+  const accesorios = new Set(datos.accesorios.map((a) => a.id));
+  const ids = new Set<string>();
+
+  for (const e of datos.eventos) {
+    const en = `evento ${e.id}`;
+    exigir(!ids.has(e.id), `${en}: id repetido`);
+    ids.add(e.id);
+    exigir(texto(e.titulo) && texto(e.intro), `${en}: falta título o intro`);
+    exigir(
+      ["historico", "cotidiano", "inventado"].includes(e.tipo),
+      `${en}: tipo desconocido`,
+    );
+    exigir(Number.isInteger(e.decada) && e.decada % 10 === 0, `${en}: década`);
+    exigir(e.opciones.length >= 2, `${en}: menos de dos opciones`);
+    exigir(
+      e.opciones.every((o) => texto(o.texto) && texto(o.desenlace)),
+      `${en}: opción incompleta`,
+    );
+    exigir(
+      e.accesorio === null || accesorios.has(e.accesorio),
+      `${en}: accesorio inexistente (${e.accesorio})`,
+    );
+    exigir(
+      e.rango === null || (e.tipo === "cotidiano" && e.rango[0] <= e.rango[1]),
+      `${en}: rango inválido`,
+    );
+    exigir(typeof e.sensible === "boolean", `${en}: falta "sensible"`);
+    exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
+    exigir(
+      !e.publicable || e.fuentes.some((f) => f.url.startsWith("https://")),
+      `${en}: publicable sin fuente con enlace`,
+    );
+  }
+
+  for (const [clave, f] of Object.entries(datos.frases) as [string, Frases][])
+    for (const m of MOMENTOS)
+      exigir(f[m]?.length > 0 && f[m].every(texto), `frases ${clave}: ${m}`);
+
+  const [desde, hasta] = datos.manifiesto.zona;
+  for (let d = desde; d <= hasta; d += 10)
+    exigir(
+      datos.manifiesto.escenas.filter((s) => d >= s.desde && d <= s.hasta)
+        .length === 1,
+      `década ${d}: tiene que tener exactamente una escena`,
+    );
+  for (const tramo of datos.manifiesto.escenas)
+    exigir(
+      datos.escenas.some((s) => s.id === tramo.id),
+      `manifiesto: no existe la escena ${tramo.id}`,
+    );
+  for (const s of datos.escenas) {
+    exigir(
+      s.capas[2]?.parallax === 1,
+      `escena ${s.id}: la tercera capa tiene que ser el campo`,
+    );
+    for (const o of s.objetos)
+      exigir(
+        o.requiere === null || accesorios.has(o.requiere),
+        `escena ${s.id}: ${o.id} requiere un accesorio inexistente`,
+      );
+  }
+
+  exigir(datos.tutorial.length === 6, "tutorial: tienen que ser 6 pasos");
+  return errores;
+}

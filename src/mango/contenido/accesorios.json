@@ -1,0 +1,23 @@
+[
+  {
+    "id": "chambergo",
+    "nombre": "Chambergo",
+    "epoca": 1650,
+    "sprite": "chambergo-1650",
+    "obtencion": "primer-evento"
+  },
+  {
+    "id": "galera",
+    "nombre": "Galera",
+    "epoca": 1810,
+    "sprite": "galera-1810",
+    "obtencion": "proximamente"
+  },
+  {
+    "id": "casco",
+    "nombre": "Casco del futuro",
+    "epoca": 2300,
+    "sprite": "casco-2300",
+    "obtencion": "proximamente"
+  }
+]

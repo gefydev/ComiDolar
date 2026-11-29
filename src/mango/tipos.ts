@@ -1,0 +1,108 @@
+/** Esquema de datos de Mango. El contenido vive en `contenido/*.json`. */
+export interface Opcion {
+  texto: string;
+  desenlace: string;
+  /** Idea de juego, no hecho histórico */
+  creativa: boolean;
+}
+
+export interface Evento {
+  id: string;
+  /** Década de origen; un evento histórico solo aparece en ella */
+  decada: number;
+  anio: number | null;
+  tipo: "historico" | "cotidiano" | "inventado";
+  /** Años (inclusive) en los que puede salir un cotidiano compartido */
+  rango: [number, number] | null;
+  titulo: string;
+  intro: string;
+  opciones: Opcion[];
+  accesorio: string | null;
+  accesorioPropuesto?: string;
+  /** Sin frases de personalidad, sin festejo y sin destacarlo en el resumen */
+  sensible: boolean;
+  fuentes: { titulo: string; url: string }[];
+  estadoFuente: string;
+  /** false mientras la fuente esté pendiente: no llega al navegador */
+  publicable: boolean;
+}
+
+export const MOMENTOS = [
+  "volver",
+  "evento",
+  "desenlace",
+  "accesorio",
+  "epoca",
+] as const;
+export type Momento = (typeof MOMENTOS)[number];
+export type Frases = { nombre: string } & Record<Momento, string[]>;
+
+export interface Accesorio {
+  id: string;
+  nombre: string;
+  epoca: number;
+  /** Nombre base de los PNG: `<sprite>-frente.png` y `<sprite>-perfil.png` */
+  sprite: string;
+  obtencion: "primer-evento" | "proximamente";
+}
+
+export interface PasoTutorial {
+  titulo: string;
+  texto: string;
+  ejemplo: string | null;
+  elegir: "cotizacion" | "personalidad" | null;
+}
+
+/** Formato de escenas entregado por Diseño (contrato de bordes `pampa-v1`). */
+export interface Escena {
+  id: string;
+  ancho: number;
+  alto: number;
+  cielo: string;
+  /** y de los pies de Mango */
+  suelo: number;
+  capas: { id: string; png: string; parallax: number }[];
+  objetos: {
+    id: string;
+    png: string;
+    cuadro: number[];
+    cuadros: number;
+    ms: number;
+    capa: string;
+    relativoA: string;
+    /** Esquina superior izquierda respecto de los pies de Mango */
+    dx: number;
+    dy: number;
+    delante: boolean;
+    reemplazaMango: boolean;
+    /** Accesorio que tiene que estar puesto */
+    requiere: string | null;
+  }[];
+}
+
+export interface Manifiesto {
+  /** Primer y último año jugables */
+  zona: [number, number];
+  /** Qué escena se ve en cada tramo de años (inclusive) */
+  escenas: { id: string; lugar: string; desde: number; hasta: number }[];
+}
+
+/** Lo que la página manda al navegador. */
+export interface Datos {
+  manifiesto: Manifiesto;
+  escenas: Escena[];
+  eventos: Pick<
+    Evento,
+    | "id"
+    | "decada"
+    | "rango"
+    | "titulo"
+    | "intro"
+    | "opciones"
+    | "accesorio"
+    | "sensible"
+  >[];
+  frases: Record<string, Frases>;
+  accesorios: Accesorio[];
+  tutorial: PasoTutorial[];
+}

@@ -1,0 +1,25 @@
+{
+  "nombre": "Cheto",
+  "volver": [
+    "¡Volví, bacán! Mirá lo que traje del viaje.",
+    "Volví pituco como siempre, ¿eh?"
+  ],
+  "evento": [
+    "Esto no es muy paquete, pero bueno, vamos.",
+    "Mirá, un careta anda por acá. Ojo con él.",
+    "Esto es copado, ¡vamos!"
+  ],
+  "desenlace": [
+    "Salió copado, y encima sin una arruga.",
+    "Yo, bacán como siempre: me quedo con la mejor parte.",
+    "Salí pituco, sin una mancha."
+  ],
+  "accesorio": [
+    "Este accesorio es paquete, lo luzco en el próximo viaje.",
+    "Un concheto de corazón no se queda sin accesorio."
+  ],
+  "epoca": [
+    "Otra época, misma careta: ahí va.",
+    "Cambio de época: a ponerme paquete otra vez."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "nombre": "Tanguero",
+  "volver": [
+    "¡Volví, pibe! Te traigo una historia que parece sacada de un gotán.",
+    "Volví del viaje y me acordé de vos. ¿Me bancás un rato?"
+  ],
+  "evento": [
+    "Bueno, ahora a laburar.",
+    "Ojo, que anda la yuta por la zona.",
+    "A ver si me sale sin mufa."
+  ],
+  "desenlace": [
+    "¡Salió bien! Hoy el morfi lo pago yo.",
+    "Me la banqué hasta el final, y salió bien.",
+    "Sería mersa no ayudar. Por suerte, todos salimos bien."
+  ],
+  "accesorio": [
+    "Este accesorio me lo gané con laburo, así que no lo suelto.",
+    "Un accesorio más. Ni el gotán más triste me lo quita."
+  ],
+  "epoca": [
+    "Otra época, otro barrio. Me adapto, como buen pibe.",
+    "Del bondi del tiempo me bajo en otra época."
+  ]
+}

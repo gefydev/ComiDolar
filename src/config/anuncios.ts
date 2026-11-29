@@ -12,6 +12,7 @@ export const UBICACIONES = {
   home: PRINCIPAL,
   interna: PRINCIPAL,
   blog: PRINCIPAL,
+  mango: PRINCIPAL,
   "calculadora-1": PRINCIPAL,
   "calculadora-2": SEGUNDA,
 } as const;

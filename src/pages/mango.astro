@@ -61,6 +61,14 @@ const url = "https://comidolar.com.ar/mango";
         <div class="derecha">
           <div class="herramientas">
             <button
+              id="m-ver-logros"
+              class="redondo"
+              type="button"
+              aria-label="Logros"
+            >
+              ★
+            </button>
+            <button
               id="m-ayuda"
               class="redondo"
               type="button"
@@ -161,6 +169,7 @@ const url = "https://comidolar.com.ar/mango";
       <p id="m-evento-suerte" aria-live="polite"></p>
       <p id="m-evento-frase" class="suave" aria-live="polite"></p>
       <p id="m-evento-premio" aria-live="polite"></p>
+      <p id="m-evento-logro" aria-live="polite"></p>
       <div id="m-evento-opciones" class="opciones"></div>
       <form method="dialog" class="pie-dialogo">
         <button id="m-evento-despues" class="enlace">
@@ -187,6 +196,15 @@ const url = "https://comidolar.com.ar/mango";
     <dialog id="m-sombreros" aria-labelledby="m-sombreros-titulo">
       <h2 id="m-sombreros-titulo">Sombreros</h2>
       <ul id="m-sombreros-lista" class="sombreros"></ul>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
+    <dialog id="m-logros" aria-labelledby="m-logros-titulo">
+      <h2 id="m-logros-titulo">Logros</h2>
+      <ul id="m-logros-lista" class="logros"></ul>
+      <div id="m-marcas"></div>
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
       </form>

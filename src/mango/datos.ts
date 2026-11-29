@@ -5,6 +5,8 @@
 import manifiesto from "./contenido/manifest.json";
 import accesorios from "./contenido/accesorios.json";
 import tutorial from "./contenido/tutorial.json";
+import logros from "./contenido/logros.json";
+import marcas from "./contenido/marcas.json";
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
 import mvp from "./contenido/eventos/mvp.json";
@@ -25,6 +27,8 @@ export const contenido = {
   manifiesto,
   accesorios,
   tutorial,
+  logros,
+  marcas,
   escenas: [pampa, estancia],
   eventos: [...mvp, ...e1810, ...e1976],
   frases: {
@@ -61,6 +65,7 @@ export function datosPublicos(): Datos {
         intro: e.intro,
         opciones: e.opciones,
         accesorio: e.accesorio,
+        marca: e.marca,
         sensible: e.sensible,
         sinAzar: e.sinAzar,
       })),

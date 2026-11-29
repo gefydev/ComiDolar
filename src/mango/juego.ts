@@ -19,6 +19,7 @@ import {
   reloj,
   type Avance,
 } from "./logica";
+import { progreso, revisarLogros } from "./logros";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
 import type { Datos, Momento } from "./tipos";
 
@@ -177,6 +178,12 @@ export function iniciar(datos: Datos) {
       if (!enZona(anio, zona)) medir("zona_en_desarrollo", { anio });
       sucio = true;
     }
+    // Viajar con cada cotización cuenta para un logro
+    const logrados = almacen.cambiar((e) => {
+      if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
+      return revisarLogros(e, datos.logros);
+    });
+    if (logrados.length) decir(`Logro nuevo: ${logrados[0].nombre}.`);
     const primera = !listo;
     listo = true;
     const checkpoint = {
@@ -258,6 +265,7 @@ export function iniciar(datos: Datos) {
     $("evento-despues").hidden = false;
     $("evento-desenlace").textContent = "";
     $("evento-suerte").textContent = "";
+    $("evento-logro").textContent = "";
     const opciones = $("evento-opciones");
     opciones.hidden = false;
     opciones.replaceChildren(
@@ -265,9 +273,13 @@ export function iniciar(datos: Datos) {
         const boton = crear("button", opcion.texto, "opcion");
         boton.type = "button";
         boton.onclick = () => {
-          const jugada = almacen.cambiar((e) =>
-            jugar(e, evento, datos.accesorios),
-          );
+          let logrados: string[] = [];
+          const jugada = almacen.cambiar((e) => {
+            const hecha = jugar(e, evento, datos.accesorios);
+            if (hecha && !evento.sensible)
+              logrados = revisarLogros(e, datos.logros).map((l) => l.nombre);
+            return hecha;
+          });
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           const { suerte } = jugada;
@@ -291,6 +303,9 @@ export function iniciar(datos: Datos) {
           if (accesorio)
             $("evento-premio").textContent =
               `Ganaste: ${accesorio.nombre.toLowerCase()}. ${frase("accesorio")}`;
+          $("evento-logro").textContent = logrados.length
+            ? `${logrados.length > 1 ? "Logros nuevos" : "Logro nuevo"}: ${logrados.join(", ")}.`
+            : "";
           vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           $("evento-cerrar").focus();
@@ -502,6 +517,35 @@ export function iniciar(datos: Datos) {
     );
   }
 
+  // --- Logros ---
+  function pintarLogros() {
+    const estado = almacen.leer();
+    $("logros-lista").replaceChildren(
+      ...datos.logros.map((l) => {
+        const tiene = estado.logros.includes(l.id);
+        const fila = crear("li", "", tiene ? "ganado" : "");
+        const insignia = crear("span", "★", "insignia");
+        insignia.setAttribute("aria-hidden", "true");
+        const texto = crear("div");
+        texto.append(
+          crear("strong", l.nombre),
+          crear("small", l.descripcion),
+          crear(
+            "small",
+            tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+          ),
+        );
+        fila.append(insignia, texto);
+        return fila;
+      }),
+    );
+    $("marcas").replaceChildren(
+      ...datos.marcas
+        .filter((m) => estado.marcas.includes(m.id))
+        .map((m) => crear("p", m.texto)),
+    );
+  }
+
   // --- Controles ---
   const casa = $<HTMLSelectElement>("casa");
   casa.onchange = () => elegirCasa(casa.value as CasaMango);
@@ -513,6 +557,10 @@ export function iniciar(datos: Datos) {
   };
   $("ayuda").onclick = abrirTutorial;
   $("ajustes").onclick = () => abrir("opciones");
+  $("ver-logros").onclick = () => {
+    pintarLogros();
+    abrir("logros");
+  };
   $("ropero").onclick = () => {
     pintarSombreros();
     abrir("sombreros");

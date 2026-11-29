@@ -21,6 +21,8 @@ export interface Evento {
   intro: string;
   opciones: Opcion[];
   accesorio: string | null;
+  /** Marca permanente que deja el evento: no se compra, no se canjea ni cuenta */
+  marca: string | null;
   accesorioPropuesto?: string;
   /** Sin frases de personalidad, sin festejo y sin destacarlo en el resumen */
   sensible: boolean;
@@ -28,7 +30,8 @@ export interface Evento {
   sinAzar: boolean;
   /** Por qué no se publica, si hay texto y fuente pero está retenido */
   motivo?: string;
-  fuentes: { titulo: string; url: string }[];
+  /** `url` null: libro impreso, con la página en el título */
+  fuentes: { titulo: string; url: string | null }[];
   estadoFuente: string;
   /** false mientras la fuente esté pendiente: no llega al navegador */
   publicable: boolean;
@@ -51,6 +54,20 @@ export interface Accesorio {
   /** Nombre base de los PNG: `<sprite>-frente.png` y `<sprite>-perfil.png` */
   sprite: string;
   obtencion: "primer-evento" | "proximamente";
+}
+
+export interface Logro {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  tipo: "jugados" | "racha" | "siglos" | "historias" | "acarette" | "casas";
+  meta: number;
+}
+
+export interface Marca {
+  id: string;
+  nombre: string;
+  texto: string;
 }
 
 export interface PasoTutorial {
@@ -107,10 +124,13 @@ export interface Datos {
     | "intro"
     | "opciones"
     | "accesorio"
+    | "marca"
     | "sensible"
     | "sinAzar"
   >[];
   frases: Record<string, Frases>;
   accesorios: Accesorio[];
   tutorial: PasoTutorial[];
+  logros: Logro[];
+  marcas: Marca[];
 }

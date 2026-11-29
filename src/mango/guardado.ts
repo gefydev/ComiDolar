@@ -41,6 +41,14 @@ export interface Estado {
   acumulados: number;
   accesorios: string[];
   puesto: string | null;
+  /** Ids de eventos distintos jugados (sin los sensibles) */
+  historias: string[];
+  /** Siglos en los que jugó: 16 = los 1600 */
+  siglos: number[];
+  casas: CasaMango[];
+  racha: { dia: number; dias: number; mejor: number } | null;
+  logros: string[];
+  marcas: string[];
 }
 
 export const nuevo = (): Estado => ({
@@ -56,6 +64,12 @@ export const nuevo = (): Estado => ({
   acumulados: 0,
   accesorios: [],
   puesto: null,
+  historias: [],
+  siglos: [],
+  casas: [],
+  racha: null,
+  logros: [],
+  marcas: [],
 });
 
 const objeto = (v: unknown): Record<string, unknown> =>
@@ -65,6 +79,11 @@ const numero = (v: unknown, si: number) =>
 const cadena = (v: unknown, si: string) => (typeof v === "string" ? v : si);
 const casa = (v: unknown): CasaMango =>
   CASAS_MANGO.find((c) => c === v) ?? "oficial";
+
+const textos = (v: unknown) =>
+  Array.isArray(v)
+    ? [...new Set(v.filter((a): a is string => typeof a === "string"))]
+    : [];
 
 /** Lee campo por campo: una copia rota o vieja no rompe el juego. */
 export function interpretar(crudo: string | null): Estado {
@@ -78,9 +97,8 @@ export function interpretar(crudo: string | null): Estado {
   const base = nuevo();
   const cp = objeto(d.checkpoint);
   const p = objeto(d.pendiente);
-  const accesorios = Array.isArray(d.accesorios)
-    ? d.accesorios.filter((a): a is string => typeof a === "string")
-    : [];
+  const accesorios = textos(d.accesorios);
+  const r = objeto(d.racha);
   return {
     v: 1,
     casa: casa(d.casa),
@@ -111,6 +129,19 @@ export function interpretar(crudo: string | null): Estado {
     puesto: accesorios.includes(d.puesto as string)
       ? (d.puesto as string)
       : null,
+    historias: textos(d.historias),
+    siglos: Array.isArray(d.siglos)
+      ? d.siglos.filter((s): s is number => typeof s === "number")
+      : [],
+    casas: textos(d.casas).filter((c): c is CasaMango =>
+      (CASAS_MANGO as readonly string[]).includes(c),
+    ),
+    racha:
+      typeof r.dia === "number" && typeof r.dias === "number"
+        ? { dia: r.dia, dias: r.dias, mejor: numero(r.mejor, r.dias) }
+        : null,
+    logros: textos(d.logros),
+    marcas: textos(d.marcas),
   };
 }
 

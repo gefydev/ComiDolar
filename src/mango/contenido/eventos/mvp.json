@@ -32,6 +32,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Repite la vaquería de C1"
   },
   {
@@ -66,7 +67,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1650-C",
@@ -105,7 +107,8 @@
         "url": "https://www.redalyc.org/pdf/833/83301009.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1650-D",
@@ -139,7 +142,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1650-F",
@@ -178,7 +182,8 @@
         "url": "https://periodicos.unb.br/index.php/hh/article/download/10796/9481/19369"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1650-G",
@@ -213,6 +218,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Se superpone con B-1 y falta quitar pasajes creativos"
   },
   {
@@ -248,6 +254,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Pide revisión de un especialista antes de publicar"
   },
   {
@@ -282,7 +289,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1650-J",
@@ -321,7 +329,8 @@
         "url": "https://ojs2.fch.unicen.edu.ar/ojs-3.1.0/index.php/anuario-ies/article/download/2630/2481"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "C1",
@@ -360,7 +369,8 @@
         "url": "https://libros.unlp.edu.ar/index.php/unlp/catalog/download/1393/1376/4493-1"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "C2",
@@ -399,7 +409,8 @@
         "url": "https://ojs2.fch.unicen.edu.ar/ojs-3.1.0/index.php/anuario-ies/article/download/2328/2193/6542"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "C3",
@@ -438,7 +449,8 @@
         "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/185757/Documento_completo.pdf?sequence=1"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "C6",
@@ -477,7 +489,8 @@
         "url": "https://www.audhe.org.uy/images/stories/upload/pdf/possamai.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "C8",
@@ -516,7 +529,8 @@
         "url": "https://revistaschilenas.uchile.cl/handle/2250/31074"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1580",
@@ -555,7 +569,8 @@
         "url": "https://revistas.unne.edu.ar/index.php/nor/article/view/4860/4583"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1617",
@@ -594,7 +609,8 @@
         "url": "https://www.anuarioiha.fahce.unlp.edu.ar/article/download/IHAe047/9097"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1680",
@@ -633,7 +649,8 @@
         "url": "https://www.audhe.org.uy/images/stories/upload/pdf/possamai.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1723",
@@ -672,7 +689,8 @@
         "url": "https://dialnet.unirioja.es/descarga/articulo/6067720.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1766-a",
@@ -711,7 +729,8 @@
         "url": "https://revistas.ucm.es/index.php/RCHA/article/download/49904/46377/87907"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1766-b",
@@ -750,7 +769,8 @@
         "url": "https://revistas.ucm.es/index.php/RCHA/article/download/49904/46377/87907"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-1",
@@ -789,7 +809,8 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-2",
@@ -828,7 +849,8 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-3",
@@ -867,7 +889,8 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-4",
@@ -906,7 +929,8 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-5",
@@ -945,7 +969,8 @@
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-6",
@@ -980,42 +1005,8 @@
     "sinAzar": true,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Pide revisión de un especialista antes de publicar"
-  },
-  {
-    "id": "A-7",
-    "decada": 1620,
-    "anio": null,
-    "tipo": "historico",
-    "rango": null,
-    "titulo": "Reglamento de la venta de drogas, clavos y especias",
-    "intro": "Buenos Aires, 19 de abril de 1632. El Cabildo reglamenta la venta de drogas, clavos y especias en tiendas y pulperías.",
-    "opciones": [
-      {
-        "texto": "Ayudar a contar los clavos de una tienda.",
-        "desenlace": "Cuenta bien y Mango gana monedas.",
-        "sinSuerte": "Se le caen los clavos al piso. Mango los junta a medias.",
-        "creativa": false
-      },
-      {
-        "texto": "Llevar la lista de precios al pulpero.",
-        "desenlace": "El pulpero lo invita a probar una especia nueva y le da monedas.",
-        "sinSuerte": "El pulpero dice que ya la tiene anotada. Mango la lleva igual.",
-        "creativa": false
-      },
-      {
-        "texto": "Mirar las especias desde la vidriera.",
-        "desenlace": "Una señora le da monedas por el dato.",
-        "sinSuerte": "Solo ve frascos. Mango se va, como siempre.",
-        "creativa": true
-      }
-    ],
-    "accesorio": null,
-    "sensible": false,
-    "sinAzar": false,
-    "fuentes": [],
-    "publicable": false,
-    "motivo": "Descartado en la verificación en imagen"
   },
   {
     "id": "A-8",
@@ -1054,47 +1045,13 @@
         "url": "https://archive.org/stream/acuerdosdelextin14cabi/acuerdosdelextin14cabi_djvu.txt"
       }
     ],
-    "publicable": true
-  },
-  {
-    "id": "A-9",
-    "decada": 1620,
-    "anio": null,
-    "tipo": "historico",
-    "rango": null,
-    "titulo": "Pulperías: precio de la yerba y el tabaco",
-    "intro": "Buenos Aires, 7 de septiembre de 1676. El Cabildo fija el precio de la yerba y el tabaco en las pulperías. Son considerados mantenimientos.",
-    "opciones": [
-      {
-        "texto": "Ayudar a anotar los precios en la pulpería.",
-        "desenlace": "Anota bien y el pulpero le da monedas.",
-        "sinSuerte": "La tinta se corre y Mango anota de nuevo.",
-        "creativa": false
-      },
-      {
-        "texto": "Pedir yerba con la lista en la mano.",
-        "desenlace": "Le sale barata y le sobra una moneda.",
-        "sinSuerte": "El precio cambió hoy. Mango pide menos, pero pide.",
-        "creativa": false
-      },
-      {
-        "texto": "Llevar el precio nuevo al vecino.",
-        "desenlace": "El vecino le da monedas.",
-        "sinSuerte": "El vecino ya sabía. Mango se queda con el dato.",
-        "creativa": true
-      }
-    ],
-    "accesorio": null,
-    "sensible": false,
-    "sinAzar": false,
-    "fuentes": [],
-    "publicable": false,
-    "motivo": "Cláusula no encontrada en imagen"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-10",
-    "decada": 1620,
-    "anio": null,
+    "decada": 1720,
+    "anio": 1724,
     "tipo": "historico",
     "rango": null,
     "titulo": "Fiesta de San Martín, patrón de la ciudad",
@@ -1122,9 +1079,14 @@
     "accesorio": null,
     "sensible": false,
     "sinAzar": false,
-    "fuentes": [],
-    "publicable": false,
-    "motivo": "Pendiente de imagen"
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo V",
+        "url": "https://archive.org/stream/acuerdosdelextin05buen/acuerdosdelextin05buen_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-11",
@@ -1159,12 +1121,13 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Pendiente de imagen"
   },
   {
     "id": "A-12",
-    "decada": 1620,
-    "anio": null,
+    "decada": 1720,
+    "anio": 1723,
     "tipo": "historico",
     "rango": null,
     "titulo": "Carne para la Semana Santa",
@@ -1192,9 +1155,14 @@
     "accesorio": null,
     "sensible": false,
     "sinAzar": false,
-    "fuentes": [],
-    "publicable": false,
-    "motivo": "Pendiente de imagen"
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo V",
+        "url": "https://archive.org/stream/acuerdosdelextin05buen/acuerdosdelextin05buen_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-13",
@@ -1203,7 +1171,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Aranzel de precios para pulperías y tendejones",
-    "intro": "Buenos Aires, 1732 y 1733. El Cabildo fija un aranzel de precios para los géneros de abasto en pulperías y tendejones.",
+    "intro": "Buenos Aires, 1729 y 1730. El Cabildo fija un aranzel de precios para los géneros de abasto en pulperías y tendejones.",
     "opciones": [
       {
         "texto": "Ayudar a copiar el aranzel en las pulperías.",
@@ -1229,6 +1197,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Pendiente de imagen"
   },
   {
@@ -1238,7 +1207,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Petición de fiestas de Corpus Christi",
-    "intro": "Buenos Aires, 1737. Se pide que se celebren las fiestas de Corpus Christi.",
+    "intro": "Buenos Aires, 1734. Se pide que se celebren las fiestas de Corpus Christi.",
     "opciones": [
       {
         "texto": "Ayudar a armar el altar del Corpus.",
@@ -1264,6 +1233,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Pendiente de imagen"
   },
   {
@@ -1303,7 +1273,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-2",
@@ -1342,7 +1313,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-3",
@@ -1377,6 +1349,7 @@
     "sinAzar": false,
     "fuentes": [],
     "publicable": false,
+    "marca": null,
     "motivo": "Reclutamiento: va sin azar y falta el texto de un solo desenlace"
   },
   {
@@ -1416,7 +1389,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-5",
@@ -1455,7 +1429,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-6",
@@ -1494,7 +1469,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-7",
@@ -1533,7 +1509,8 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-8",
@@ -1572,6 +1549,674 @@
         "url": "https://biblioteca.org.ar/libros/92819.pdf"
       }
     ],
-    "publicable": true
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-1",
+    "decada": 1700,
+    "anio": 1701,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Permiso a navíos franceses para reabastecerse",
+    "intro": "Buenos Aires, 1701. Llegan permisos para que navíos franceses vengan a Buenos Aires a reabastecerse.",
+    "opciones": [
+      {
+        "texto": "Ayudar a descargar los víveres del navío.",
+        "desenlace": "Descarga rápido y Mango gana monedas.",
+        "sinSuerte": "La descarga se atrasa. Mango ayuda hasta la noche, sin premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el permiso al despacho del puerto.",
+        "desenlace": "El funcionario lo agradece con monedas.",
+        "sinSuerte": "El despacho ya cerró. Mango guarda el papel para mañana.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar las velas desde la costa.",
+        "desenlace": "Cuenta diez velas y gana monedas.",
+        "sinSuerte": "Se confunde con las velas de otros barcos y no cuenta nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 34",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-2",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Guarnición toma la Colonia del Sacramento",
+    "intro": "Buenos Aires, 1704. La guarnición de Buenos Aires, con guaraníes de las misiones, toma la Colonia del Sacramento. La ocupa hasta 1715.",
+    "opciones": [
+      {
+        "texto": "Ayudar a los guaraníes a cargar las provisiones.",
+        "desenlace": "Mango ayuda a cargar y no se mete en la toma. Su trabajo termina con la carga.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje dentro de la guarnición.",
+        "desenlace": "El mensaje llega. Mango se queda cerca del cuartel, sin decidir nada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar la ocupación desde el muelle.",
+        "desenlace": "Mango mira desde el muelle y se va cuando empieza el movimiento.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null,
+    "motivo": "Pide revisión de un especialista antes de publicar"
+  },
+  {
+    "id": "T-3",
+    "decada": 1710,
+    "anio": 1710,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Tres embarcaciones de Alzaybar apresadas",
+    "intro": "1710. Tres embarcaciones de Alzaybar que iban a Buenos Aires son apresadas por los holandeses.",
+    "opciones": [
+      {
+        "texto": "Avisar a un capitán amigo del peligro.",
+        "desenlace": "El capitán lo recompensa con monedas.",
+        "sinSuerte": "El aviso llega tarde. Los barcos ya fueron tomados.",
+        "creativa": false
+      },
+      {
+        "texto": "Seguir a las embarcaciones desde la costa.",
+        "desenlace": "Ve el rumbo y gana monedas por el dato.",
+        "sinSuerte": "Las pierde de vista en la niebla.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con el manifiesto a Buenos Aires.",
+        "desenlace": "Llega a la aduana y gana monedas.",
+        "sinSuerte": "La aduana ya tiene el papel. Mango vuelve con él.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 37",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-4",
+    "decada": 1710,
+    "anio": 1710,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Alzaybar traslada misioneros jesuitas al Río de la Plata",
+    "intro": "1710. La empresa de Alzaybar traslada misioneros jesuitas al Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cargar el equipaje de los misioneros.",
+        "desenlace": "Llega con los equipajes y Mango gana monedas.",
+        "sinSuerte": "Un baúl se queda en el puerto. Mango lo lleva al día siguiente.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a los misioneros hasta la iglesia.",
+        "desenlace": "Le dan monedas por cuidar la ruta.",
+        "sinSuerte": "Se pierde en el camino y llega después.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la misión de destino.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "La misión está lejos. La carta queda con el correo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 38",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-5",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fin de la ocupación de la Colonia del Sacramento",
+    "intro": "1715. Termina la ocupación de la Colonia del Sacramento, según el capítulo.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a la guarnición.",
+        "desenlace": "La guarnición lo recompensa con monedas.",
+        "sinSuerte": "La guarnición ya lo sabía.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la entrega desde la muralla.",
+        "desenlace": "Ve el momento y gana monedas por la vista.",
+        "sinSuerte": "La niebla tapa la escena.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a una familia a volver a su casa.",
+        "desenlace": "La familia le da monedas.",
+        "sinSuerte": "La casa está vacía. Mango se queda un rato.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null,
+    "motivo": "Falta confirmar quién ocupaba la plaza"
+  },
+  {
+    "id": "T-6",
+    "decada": 1720,
+    "anio": 1720,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Proyecto para Galeones, Flotas y Navíos de Registro",
+    "intro": "5 de abril de 1720. Se presenta un proyecto para los Galeones y Flotas del Perú y Nueva España, y para los Navíos de Registro.",
+    "opciones": [
+      {
+        "texto": "Llevar una copia del proyecto al puerto.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "El puerto ya tiene una copia. Mango se queda con la suya.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a contar los navíos de registro.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Se pierde en la cuenta de los barcos.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el proyecto en voz alta en la plaza.",
+        "desenlace": "La gente lo escucha y le da monedas.",
+        "sinSuerte": "Nadie llega a escuchar. Mango lo lee para sí.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 33",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-7",
+    "decada": 1720,
+    "anio": 1720,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto del sistema de correos",
+    "intro": "31 de mayo de 1720. Un decreto de la Secretaría de Guerra, a cargo de Fernández Durán, organiza el sistema de correos.",
+    "opciones": [
+      {
+        "texto": "Llevar una carta al correo.",
+        "desenlace": "La carta llega rápido y Mango gana monedas.",
+        "sinSuerte": "La carta llega una semana después.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a armar la valija del correo.",
+        "desenlace": "La valija sale completa y Mango gana monedas.",
+        "sinSuerte": "La valija pesa más de lo previsto. Mango la lleva igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Anunciar el decreto en la plaza.",
+        "desenlace": "Le dan monedas por el aviso.",
+        "sinSuerte": "La plaza ya lo sabía.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 33",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-8",
+    "decada": 1720,
+    "anio": 1724,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Felipe V aprueba el asiento de Alzaybar y Urquijo",
+    "intro": "12 de diciembre de 1724. Felipe V aprueba el asiento de Francisco de Alzaybar y Cristóbal de Urquijo.",
+    "opciones": [
+      {
+        "texto": "Llevar el papel del asiento a la oficina.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "La oficina está cerrada. Mango deja el papel.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el sello del rey desde la ventana.",
+        "desenlace": "Ve el sello y gana monedas.",
+        "sinSuerte": "Solo ve la ventana.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un escribano.",
+        "desenlace": "El escribano le da monedas por la compañía.",
+        "sinSuerte": "El escribano va a otra calle.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-9",
+    "decada": 1720,
+    "anio": 1726,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegan familias canarias a Montevideo",
+    "intro": "Noviembre de 1726. Llega a Montevideo el primer grupo de familias canarias, en el navío \"Nuestra Señora de la Encina\".",
+    "opciones": [
+      {
+        "texto": "Ayudar a bajar el equipaje de las familias.",
+        "desenlace": "Gana monedas por la ayuda.",
+        "sinSuerte": "El equipaje es mucho. Mango ayuda con lo que puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar a un niño a conocer la costa.",
+        "desenlace": "El niño le da monedas por el paseo.",
+        "sinSuerte": "El niño se cansa temprano.",
+        "creativa": true
+      },
+      {
+        "texto": "Dar la bienvenida en el muelle.",
+        "desenlace": "Una familia le da monedas.",
+        "sinSuerte": "Nadie se acerca. Mango saluda desde lejos.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 43",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-10",
+    "decada": 1720,
+    "anio": 1726,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Alzaybar transporta 60 misioneros jesuitas",
+    "intro": "1726. La empresa de Alzaybar transporta 60 misioneros jesuitas desde Cádiz.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acomodar los baúles del barco.",
+        "desenlace": "Los acomoda todos y Mango gana monedas.",
+        "sinSuerte": "Los baúles son muchos. Mango no llega a todos.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar el barco en el muelle.",
+        "desenlace": "Ve llegar el barco y gana monedas.",
+        "sinSuerte": "El barco llega sin que Mango lo vea.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la lista de los misioneros al capitán.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán ya la tiene.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-11",
+    "decada": 1720,
+    "anio": 1727,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real Cédula para comprar cueros en Buenos Aires",
+    "intro": "1 de octubre de 1727. Una Real Cédula autoriza a Alzaybar a comprar cueros en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la cédula al Cabildo.",
+        "desenlace": "El Cabildo lo recompensa con monedas.",
+        "sinSuerte": "El Cabildo la estudia con calma.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los cueros en el depósito.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Pierde la cuenta en el cuero veinte.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un comerciante al muelle.",
+        "desenlace": "El comerciante le da monedas.",
+        "sinSuerte": "El comerciante cambia de planes.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-12",
+    "decada": 1720,
+    "anio": 1729,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Cabildo se niega a comprar cueros fuera de los ajustes",
+    "intro": "1729. El Cabildo porteño se niega a que Alzaybar compre cueros fuera de los ajustes.",
+    "opciones": [
+      {
+        "texto": "Llevar la respuesta del Cabildo a la empresa.",
+        "desenlace": "La empresa le da monedas por el mensaje.",
+        "sinSuerte": "La empresa no quiere escucharlo.",
+        "creativa": false
+      },
+      {
+        "texto": "Escuchar la discusión desde la sala.",
+        "desenlace": "Escucha el acuerdo y gana monedas.",
+        "sinSuerte": "No lo dejan entrar.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a un comerciante de cueros a esperar la decisión.",
+        "desenlace": "El comerciante le da monedas.",
+        "sinSuerte": "La decisión tarda y el comerciante se va.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-13",
+    "decada": 1720,
+    "anio": 1729,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Segundo contingente de canarios a Montevideo",
+    "intro": "Marzo de 1729. Llega a Montevideo el segundo contingente de canarios.",
+    "opciones": [
+      {
+        "texto": "Ayudar a instalar a las familias.",
+        "desenlace": "Ayuda bien y Mango gana monedas.",
+        "sinSuerte": "Las carpas tardan. Mango ayuda igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los recién llegados.",
+        "desenlace": "Le agradecen con monedas.",
+        "sinSuerte": "El agua se calienta en el barco.",
+        "creativa": true
+      },
+      {
+        "texto": "Saludar a la gente en el muelle.",
+        "desenlace": "Una familia le da monedas.",
+        "sinSuerte": "Nadie responde. Mango sigue su camino.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 43",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-14",
+    "decada": 1730,
+    "anio": 1730,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Zavala intenta fortificar Maldonado",
+    "intro": "1730. Zavala intenta fortificar la plaza de Maldonado. El texto ubica en ese momento la defensa del puerto y la actividad de la compañía de Alzaybar.",
+    "opciones": [
+      {
+        "texto": "Ayudar a levantar una parte de la muralla.",
+        "desenlace": "La muralla queda firme y Mango gana monedas.",
+        "sinSuerte": "La muralla queda torcida. Mango la acomoda como puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje entre el puerto y la plaza.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero sin premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar el puerto desde un mirador.",
+        "desenlace": "Ve un barco que se acerca y gana monedas.",
+        "sinSuerte": "No llega ningún barco.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-15",
+    "decada": 1730,
+    "anio": 1732,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El cabildo pierde la facultad de ajustar cueros",
+    "intro": "1732. El cabildo porteño pierde la facultad de ajustar cueros con los navíos de registro.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a los comerciantes.",
+        "desenlace": "Los comerciantes le dan monedas por el aviso.",
+        "sinSuerte": "Los comerciantes ya lo saben.",
+        "creativa": false
+      },
+      {
+        "texto": "Anotar los precios de cueros en el muelle.",
+        "desenlace": "Anota bien y Mango gana monedas.",
+        "sinSuerte": "Los precios cambian antes de anotarlos.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar al capitán del navío.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán sale temprano.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-16",
+    "decada": 1730,
+    "anio": 1738,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se suprimen los galeones a Tierra Firme",
+    "intro": "1738. Desde este año se suprimen los galeones a Tierra Firme.",
+    "opciones": [
+      {
+        "texto": "Mirar la salida de los galeones desde el muelle.",
+        "desenlace": "Ve la salida y gana monedas.",
+        "sinSuerte": "Llega tarde a la salida.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al capitán de la flota.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán ya se fue.",
+        "creativa": true
+      },
+      {
+        "texto": "Ayudar a guardar la carga de los barcos.",
+        "desenlace": "Guarda la carga y gana monedas.",
+        "sinSuerte": "La carga ya estaba guardada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 34",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-17",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Traslado de la Casa de Contratación",
+    "intro": "1717. Según el texto, se traslada la Casa de Contratación.",
+    "opciones": [
+      {
+        "texto": "Llevar un papel al despacho.",
+        "desenlace": "Con suerte: llega y Mango gana monedas. Sin suerte: el despacho está en otra calle.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el traslado desde el muelle.",
+        "desenlace": "Con suerte: ve los baúles pasar y gana monedas. Sin suerte: no ve nada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un funcionario.",
+        "desenlace": "Con suerte: el funcionario le da monedas. Sin suerte: el funcionario va en otro barco.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
   }
 ]

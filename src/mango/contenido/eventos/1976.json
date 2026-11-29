@@ -31,7 +31,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-B",
@@ -65,7 +66,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-C",
@@ -99,7 +101,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-D",
@@ -133,7 +136,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-E",
@@ -167,7 +171,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-F",
@@ -201,7 +206,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-G",
@@ -235,7 +241,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-I",
@@ -269,7 +276,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-J",
@@ -303,7 +311,8 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   },
   {
     "id": "1976-K",
@@ -337,6 +346,7 @@
     "sensible": true,
     "sinAzar": true,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": "nunca-mas"
   }
 ]

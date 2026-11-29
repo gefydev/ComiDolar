@@ -36,6 +36,10 @@ export function validar(
       e.rango === null || (e.tipo === "cotidiano" && e.rango[0] <= e.rango[1]),
       `${en}: rango inválido`,
     );
+    exigir(
+      e.marca === null || datos.marcas.some((m) => m.id === e.marca),
+      `${en}: marca inexistente (${e.marca})`,
+    );
     exigir(typeof e.sensible === "boolean", `${en}: falta "sensible"`);
     exigir(
       e.opciones.every((o) =>
@@ -46,8 +50,11 @@ export function validar(
     exigir(!e.sinAzar || e.sensible, `${en}: sin azar tiene que ser sensible`);
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
-      !e.publicable || e.fuentes.some((f) => f.url.startsWith("https://")),
-      `${en}: publicable sin fuente con enlace`,
+      !e.publicable ||
+        e.fuentes.some((f) =>
+          f.url ? f.url.startsWith("https://") : /\bpp?\. \d/.test(f.titulo),
+        ),
+      `${en}: publicable sin fuente con enlace o página`,
     );
   }
 
@@ -78,6 +85,9 @@ export function validar(
         `escena ${s.id}: ${o.id} requiere un accesorio inexistente`,
       );
   }
+
+  for (const l of datos.logros)
+    exigir(l.meta > 0 && texto(l.nombre), `logro ${l.id}: incompleto`);
 
   exigir(datos.tutorial.length === 6, "tutorial: tienen que ser 6 pasos");
   return errores;

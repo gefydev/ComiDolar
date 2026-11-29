@@ -31,7 +31,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-B",
@@ -65,7 +66,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-C",
@@ -99,7 +101,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-D",
@@ -133,7 +136,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-E",
@@ -167,7 +171,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-F",
@@ -201,7 +206,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-G",
@@ -235,7 +241,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-H",
@@ -269,7 +276,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-I",
@@ -303,7 +311,8 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   },
   {
     "id": "1810-J",
@@ -337,6 +346,7 @@
     "sensible": false,
     "sinAzar": false,
     "fuentes": [],
-    "publicable": false
+    "publicable": false,
+    "marca": null
   }
 ]

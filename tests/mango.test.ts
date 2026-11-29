@@ -13,6 +13,7 @@ import {
   sortear,
   type EventoPublico,
 } from "../src/mango/logica";
+import { contarDia, revisarLogros } from "../src/mango/logros";
 import { validar } from "../src/mango/validar";
 
 const datos = datosPublicos();
@@ -30,6 +31,7 @@ const falso = (
   intro: id,
   opciones: [],
   accesorio: null,
+  marca: null,
   sensible: false,
   sinAzar: false,
   ...extra,
@@ -44,10 +46,10 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos).toHaveLength(27);
+    expect(datos.eventos).toHaveLength(43);
     const ids = datos.eventos.map((e) => e.id);
     // retenidos: especialista, pendiente de imagen, descartados
-    for (const id of ["1650-H", "A-6", "A-10", "B-3", "1976-A", "1810-A"])
+    for (const id of ["1650-H", "A-6", "A-11", "B-3", "T-2", "T-5", "1976-A"])
       expect(ids).not.toContain(id);
     const json = JSON.stringify(datos);
     for (const e of contenido.eventos.filter((e) => !e.publicable))
@@ -222,5 +224,52 @@ describe("guardado", () => {
     b.cambiar((e) => (e.casa = "cripto"));
     expect(b.leer().casa).toBe("cripto");
     expect(b.persiste()).toBe(false);
+  });
+});
+
+describe("logros", () => {
+  const DIA = 86_400_000;
+
+  test("racha amable: baja 2 por día salteado y vuelve a empezar al 3.º", () => {
+    let r = contarDia(null, T0);
+    for (let i = 1; i < 6; i++) r = contarDia(r, T0 + i * DIA);
+    expect(r.dias).toBe(6);
+    expect(contarDia(r, T0 + 5 * DIA)).toBe(r);
+    expect(contarDia(r, T0)).toBe(r); // reloj atrasado
+    expect(contarDia(r, T0 + 7 * DIA).dias).toBe(5);
+    expect(contarDia(r, T0 + 9 * DIA)).toMatchObject({ dias: 1, mejor: 6 });
+  });
+
+  test("se consiguen jugando, una sola vez; lo sensible no cuenta", () => {
+    const e = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
+    jugar(e, falso("s", { sensible: true, marca: "nunca-mas" }), []);
+    expect(revisarLogros(e, datos.logros)).toEqual([]);
+    expect(e.marcas).toEqual(["nunca-mas"]);
+    e.pendiente = { id: "a", anio: 1650 };
+    jugar(e, falso("a"), []);
+    expect(revisarLogros(e, datos.logros).map((l) => l.id)).toEqual([
+      "primer-viaje",
+    ]);
+    e.pendiente = { id: "b", anio: 1720 };
+    jugar(e, falso("b"), []);
+    expect(revisarLogros(e, datos.logros).map((l) => l.id)).toEqual([
+      "dos-siglos",
+    ]);
+  });
+
+  test("todos se pueden cumplir con lo publicado", () => {
+    const publicos = datos.eventos.filter((e) => !e.sensible);
+    const acarette = publicos.filter((e) => e.id.startsWith("B-"));
+    for (const l of datos.logros) {
+      if (l.tipo === "historias")
+        expect(publicos.length).toBeGreaterThanOrEqual(l.meta);
+      if (l.tipo === "acarette")
+        expect(acarette.length).toBeGreaterThanOrEqual(l.meta);
+    }
+  });
+
+  test("la partida guardada conserva logros y marcas", () => {
+    const e = { ...nuevo(), logros: ["primer-viaje"], marcas: ["nunca-mas"] };
+    expect(interpretar(JSON.stringify(e))).toEqual(e);
   });
 });

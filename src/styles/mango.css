@@ -183,7 +183,6 @@ canvas:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: stretch;
-  flex-wrap: wrap;
   gap: 8px;
 }
 .boton {
@@ -200,6 +199,7 @@ canvas:focus-visible {
 .cotizacion {
   position: relative;
   flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -334,6 +334,35 @@ dialog ul.sombreros {
   flex: 1;
   display: grid;
 }
+dialog ul.logros {
+  padding: 0;
+  list-style: none;
+}
+.logros li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.logros li > div {
+  display: grid;
+}
+.insignia {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #c9c9c5;
+  border-radius: 50%;
+  color: #c9c9c5;
+  font-size: 22px;
+}
+.ganado .insignia {
+  border-color: var(--tinta);
+  background: var(--marca);
+  color: var(--tinta);
+}
 .campo {
   display: grid;
   gap: 4px;
@@ -414,5 +443,18 @@ dialog ul.sombreros {
   }
   dialog {
     margin: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .tarjeta {
+    padding: 6px 10px;
+  }
+  .barra > .boton {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .cambiar {
+    font-size: 13px;
   }
 }

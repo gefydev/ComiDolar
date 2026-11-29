@@ -126,7 +126,7 @@ El enrutamiento es estático y dinámico, estructurado de la siguiente forma:
 - **Mango (`/mango` - `src/pages/mango.astro`):** juego estático aparte del resto del sitio (sin encabezado, `global.css` ni `ClientRouter`; hoja `src/styles/mango.css`).
   - 1 peso = 1 año con el valor de venta de la cotización elegida. Zona jugable: 1580-1799; fuera de ella, aviso de zona en desarrollo.
   - Contenido en `src/mango/contenido/*.json`, validado en el build (`validar.ts`). `datos.ts` solo manda al navegador los eventos con `publicable: true`.
-  - Reglas puras en `logica.ts` (un evento cada 15 min, sin repetir en 2 h, tope de 24 h acumuladas, desenlace al azar salvo en eventos `sinAzar`), partida en `localStorage` `mango.v1` (`guardado.ts`), tablero en Canvas (`escena.ts`) e interfaz DOM (`juego.ts`). Tests en `tests/mango.test.ts`.
+  - Reglas puras en `logica.ts` (un evento cada 15 min, sin repetir en 2 h, tope de 24 h acumuladas, desenlace al azar salvo en eventos `sinAzar`), logros como insignias sin monedas (`logros.ts`), partida en `localStorage` `mango.v1` (`guardado.ts`), tablero en Canvas (`escena.ts`) e interfaz DOM (`juego.ts`). Tests en `tests/mango.test.ts`.
   - Escenas e imágenes en `public/mango/` (medidas nativas, ampliadas por enteros). Un anuncio debajo del área de juego (`mango`).
   - Solo en `localhost`, `*.trycloudflare.com` y `*.vercel.app`: `?anio=1652` fija el año y `?turno=20` acorta el turno a 20 s.
 

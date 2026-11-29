@@ -1,6 +1,7 @@
 /** Reglas del juego. Funciones puras: el reloj y el azar entran por parámetro. */
 import type { Datos } from "./tipos";
 import type { Estado } from "./guardado";
+import { contarDia } from "./logros";
 
 export const CADA_MS = 15 * 60_000;
 export const TOPE_TURNOS = 96; // 24 horas
@@ -138,12 +139,21 @@ export function jugar(
   evento: EventoPublico,
   accesorios: Datos["accesorios"],
   azar: () => number = Math.random,
+  ahora = Date.now(),
 ): Jugada | null {
   if (estado.pendiente?.id !== evento.id) return null;
+  const { anio } = estado.pendiente;
   estado.pendiente = null;
-  estado.jugados += 1;
+  if (!evento.sensible) estado.jugados += 1;
   const suerte = evento.sinAzar ? null : azar() < SUERTE;
+  if (evento.marca && !estado.marcas.includes(evento.marca))
+    estado.marcas.push(evento.marca);
+  // Lo sensible no cuenta para la racha ni para los logros
   if (evento.sensible) return { suerte, accesorio: null };
+  estado.racha = contarDia(estado.racha, ahora);
+  if (!estado.historias.includes(evento.id)) estado.historias.push(evento.id);
+  const siglo = Math.floor(anio / 100);
+  if (!estado.siglos.includes(siglo)) estado.siglos.push(siglo);
   const nuevo =
     evento.accesorio && !estado.accesorios.includes(evento.accesorio)
       ? evento.accesorio

@@ -30,7 +30,7 @@ export interface Evento {
   sinAzar: boolean;
   /** Por qué no se publica, si hay texto y fuente pero está retenido */
   motivo?: string;
-  /** `url` null: libro impreso, con la página en el título */
+  /** `url` null: la cita completa está en el título */
   fuentes: { titulo: string; url: string | null }[];
   estadoFuente: string;
   /** false mientras la fuente esté pendiente: no llega al navegador */

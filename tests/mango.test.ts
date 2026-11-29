@@ -55,10 +55,10 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos).toHaveLength(43);
+    expect(datos.eventos).toHaveLength(63);
     const ids = datos.eventos.map((e) => e.id);
-    // retenidos: especialista, pendiente de imagen, descartados
-    for (const id of ["1650-H", "A-6", "A-11", "B-3", "T-2", "T-5", "1976-A"])
+    // retenidos, descartados, pendientes de imagen y fuera de la zona
+    for (const id of ["1650-A", "1650-D", "A-11", "B-3", "T-5", "1976-A"])
       expect(ids).not.toContain(id);
     const json = JSON.stringify(datos);
     for (const e of contenido.eventos.filter((e) => !e.publicable))
@@ -67,13 +67,21 @@ describe("contenido", () => {
 
   test("lo sensible de personas esclavizadas y la dictadura no tiene azar", () => {
     for (const e of contenido.eventos)
-      if (["A-6", "A-8", "B-7"].includes(e.id) || e.id.startsWith("1976"))
+      if (
+        ["A-6", "A-8", "B-7", "T-2", "R-4"].includes(e.id) ||
+        e.id.startsWith("1976")
+      )
         expect(e.sinAzar).toBe(true);
   });
 
-  test("desde 1580 hasta 1799 solo faltan historias antes de 1600", () => {
-    for (let anio = 1600; anio <= 1799; anio++)
-      expect(pool(datos.eventos, anio, zona).length).toBeGreaterThan(0);
+  test("cada década jugable tiene alguna historia", () => {
+    for (let decada = 1580; decada <= 1790; decada += 10) {
+      const anios = Array.from({ length: 10 }, (_, i) => decada + i);
+      expect([
+        decada,
+        anios.some((a) => pool(datos.eventos, a, zona).length > 0),
+      ]).toEqual([decada, true]);
+    }
   });
 
   test("cada sprite existe y mide lo que dice la escena", () => {

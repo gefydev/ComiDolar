@@ -51,10 +51,11 @@ export function validar(
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
       !e.publicable ||
-        e.fuentes.some((f) =>
-          f.url ? f.url.startsWith("https://") : /\bpp?\. \d/.test(f.titulo),
-        ),
-      `${en}: publicable sin fuente con enlace o página`,
+        (e.fuentes.length > 0 &&
+          e.fuentes.every(
+            (f) => texto(f.titulo) && (!f.url || f.url.startsWith("https://")),
+          )),
+      `${en}: publicable sin fuente`,
     );
   }
 

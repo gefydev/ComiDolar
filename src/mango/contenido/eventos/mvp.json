@@ -121,26 +121,26 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos misiones.",
-        "desenlace": "El mensaje llega y Mango recibe un maíz tostado y una moneda.",
-        "sinSuerte": "El mensaje llega, pero ni maíz ni monedas. Mango se va con hambre.",
+        "desenlace": "El mensaje llega. Mango sigue su camino.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Observar la iglesia de la misión desde un árbol.",
-        "desenlace": "Queda como guardián de la campana y gana monedas.",
-        "sinSuerte": "No lo dejan quedarse con la campana. Se queda en el árbol, mirando.",
+        "desenlace": "Mango observa desde el árbol y no interviene.",
+        "sinSuerte": null,
         "creativa": true
       },
       {
         "texto": "Quedarse a ayudar a una familia guaraní a cosechar.",
-        "desenlace": "La cosecha sale bien y la familia le da monedas.",
-        "sinSuerte": "La cosecha sale bien igual, pero la familia no tiene nada para regalarle.",
+        "desenlace": "La cosecha se hace con la familia. Mango ayuda y no decide por ellos.",
+        "sinSuerte": null,
         "creativa": false
       }
     ],
     "accesorio": null,
-    "sensible": false,
-    "sinAzar": false,
+    "sensible": true,
+    "sinAzar": true,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -156,35 +156,34 @@
     "opciones": [
       {
         "texto": "Ayudar a un comerciante portugués a guardar sus cosas antes del registro.",
-        "desenlace": "El comerciante agradece y Mango recibe una moneda.",
-        "sinSuerte": "El comerciante agradece igual, y Mango se queda sin moneda.",
+        "desenlace": "Mango ayuda a guardar las cosas. El registro sigue igual.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Observar el registro desde un techo.",
-        "desenlace": "Se aleja antes de que lo vean y gana monedas.",
-        "sinSuerte": "Lo ve un soldado. Mango se aleja volando, sin nada.",
+        "desenlace": "Mango observa sin intervenir y se aleja cuando termina.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Llevar una carta de un vecino a su familia en Lisboa.",
-        "desenlace": "La carta llega y la familia lo recompensa con una moneda.",
-        "sinSuerte": "La carta llega, sin recompensa.",
+        "desenlace": "La carta llega a su destino. Mango no decide nada sobre la expulsión.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Trujillo, Historia, histórias (2014)",
         "url": "https://periodicos.unb.br/index.php/hh/article/download/10796/9481/19369"
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1650-G",
@@ -237,35 +236,34 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre el gobernador y los pueblos.",
-        "desenlace": "El mensaje llega a tiempo, la reunión se hace y Mango gana monedas.",
-        "sinSuerte": "El mensaje llega tarde, cuando la reunión ya terminó. Mango vuelve sin monedas.",
+        "desenlace": "El mensaje llega y la reunión se hace en Belén.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Observar la reunión desde un cardón.",
-        "desenlace": "Se aleja antes de que lo vean y gana monedas.",
-        "sinSuerte": "Lo ven mientras se aleja. No pasa nada, pero tampoco gana nada.",
+        "desenlace": "Mango observa desde lejos y se aleja al terminar.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Ayudar a un niño calchaquí a cuidar las llamas.",
-        "desenlace": "Las llamas vuelven al corral y el niño le da una moneda.",
-        "sinSuerte": "Una llama se escapa. Vuelve al corral más tarde, sin premio.",
+        "desenlace": "Mango cuida las llamas junto al niño, en silencio.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Cambridge, Fake Inca of Tucumán (resumen)",
         "url": "https://cambridge.org/core/journals/americas/article/fake-inca-of-tucuman-don-pedro-de-bohorques/C1A5FFB73C9C2E41CBD9C071B5D84B57"
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1650-I",
@@ -873,35 +871,34 @@
     "opciones": [
       {
         "texto": "Acompañar la procesión.",
-        "desenlace": "La gente reza y Mango gana monedas por llevar la vela.",
-        "sinSuerte": "La procesión es larga y Mango no llega a ver la ermita.",
+        "desenlace": "Mango acompaña la procesión, y la gente reza.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Ayudar a levantar la ermita.",
-        "desenlace": "La ermita queda lista y Mango gana monedas.",
-        "sinSuerte": "La ermita queda torcida. Mango le pone un techo nuevo igual.",
+        "desenlace": "Mango ayuda a levantar la ermita.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Llevar agua a los que cuidan a los enfermos.",
-        "desenlace": "Le agradecen con monedas.",
-        "sinSuerte": "Le piden que vuelva mañana, sin premio.",
+        "desenlace": "Mango lleva agua a quienes cuidan a los enfermos.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-4",
@@ -914,35 +911,34 @@
     "opciones": [
       {
         "texto": "Llevar comida a los que están en los toldos.",
-        "desenlace": "Le agradecen y le dan monedas.",
-        "sinSuerte": "La comida se enfría en el camino. Mango la reparte igual.",
+        "desenlace": "Mango lleva la comida y la reparte.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Mirar la cuarentena desde lejos.",
-        "desenlace": "Ve a un viajero conocido y gana monedas.",
-        "sinSuerte": "No ve a nadie conocido. Mango se aburre un rato.",
+        "desenlace": "Mango mira desde lejos, sin acercarse.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Llevar un papel con el nombre de un viajero a su familia.",
-        "desenlace": "La familia lo recompensa con monedas.",
-        "sinSuerte": "La familia no está en casa. Mango deja el papel en la puerta.",
+        "desenlace": "Mango deja el papel en la puerta de la familia.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
         "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "A-5",
@@ -1115,26 +1111,26 @@
     "opciones": [
       {
         "texto": "Llevar la carta del Gobernador al cuartel.",
-        "desenlace": "La carta llega y Mango gana monedas por el aviso.",
-        "sinSuerte": "El cuartel está cerrado. Mango deja la carta bajo la puerta.",
+        "desenlace": "Mango deja la carta bajo la puerta del cuartel.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Observar a los milicianos desde la torre.",
-        "desenlace": "Ve pasar a los milicianos y gana monedas por la vista.",
-        "sinSuerte": "Se duermen en la torre. Mango no ve nada.",
+        "desenlace": "Mango observa desde la torre y no interviene.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Llevar agua a los milicianos en la plaza.",
-        "desenlace": "Le agradecen con monedas.",
-        "sinSuerte": "El agua se derrama. Mango vuelve a llenar el balde.",
+        "desenlace": "Mango lleva agua a los milicianos.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
-    "sensible": false,
-    "sinAzar": false,
+    "sensible": true,
+    "sinAzar": true,
     "fuentes": [],
     "publicable": false,
     "marca": null
@@ -1340,35 +1336,34 @@
     "opciones": [
       {
         "texto": "Llevar una noticia de la fragata al barrio.",
-        "desenlace": "El barrio lo recompensa con monedas.",
-        "sinSuerte": "El barrio ya se había enterado. Mango se encoge de hombros.",
+        "desenlace": "Mango lleva la noticia. El barrio ya sabe lo que pasó.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Quedarse en el muelle esperando.",
-        "desenlace": "Llega un barco con noticias y Mango gana monedas.",
-        "sinSuerte": "No llega nada. Mango vuelve a casa.",
+        "desenlace": "Mango espera en el muelle y, al llegar un barco con noticias, vuelve a casa.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Ayudar a una familia a esperar noticias.",
-        "desenlace": "La familia le da monedas.",
-        "sinSuerte": "La familia no tiene nada para dar. Mango se queda con ellos un rato.",
+        "desenlace": "Mango se queda con la familia un rato, sin decir nada.",
+        "sinSuerte": null,
         "creativa": false
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Acarette du Biscay, p. 29. Nota: la violencia del reclutamiento no se muestra en escena.",
         "url": null
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "B-4",
@@ -2331,35 +2326,34 @@
     "opciones": [
       {
         "texto": "Avisar a un panadero que llega el bando.",
-        "desenlace": "El panadero le da monedas por el aviso.",
-        "sinSuerte": "El aviso llega tarde. El panadero ya conoce el bando.",
+        "desenlace": "Mango avisa al panadero. El bando sigue su curso.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Llevar el bando a la oficina del gobernador.",
-        "desenlace": "La oficina lo registra y Mango gana monedas.",
-        "sinSuerte": "La oficina cierra temprano. El bando queda en la puerta.",
+        "desenlace": "Mango lleva el bando. La oficina lo registra.",
+        "sinSuerte": null,
         "creativa": false
       },
       {
         "texto": "Observar la notificación desde la plaza.",
-        "desenlace": "Mango ve la notificación y gana monedas por la vista.",
-        "sinSuerte": "Desde la plaza no ve nada.",
+        "desenlace": "Mango observa desde la plaza y no interviene.",
+        "sinSuerte": null,
         "creativa": true
       }
     ],
     "accesorio": null,
     "sensible": true,
-    "sinAzar": false,
+    "sinAzar": true,
     "fuentes": [
       {
         "titulo": "Sidy (2015), texto leído.",
         "url": null
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "Sensible: falta el texto de un solo desenlace"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "P7-4",

@@ -6,8 +6,8 @@
   ],
   "evento": [
     "Ansina, pues: a enfrentar lo que venga.",
-    "¡Pucha, qué trance! Vamos con calma.\" [pucha] *(sentido inferido del verso)*",
-    "Traigo el pingo listo y tropilla de sobra: arrancamos.\" [pingo, tropilla] *(pingo, sentido de caballo por el verso)*"
+    "¡Pucha, qué trance! Vamos con calma.",
+    "Traigo el pingo listo y tropilla de sobra: arrancamos."
   ],
   "desenlace": [
     "Hasta los más viejos rezongaron, pero salí bien parado.",
@@ -21,5 +21,10 @@
   "epoca": [
     "Otro año, otro pingo: monto y sigo.",
     "Llevo la tropilla al nuevo siglo, ¡a galope!"
+  ],
+  "sinSuerte": [
+    "Y los más viejos rezongaron por el premio perdido, pero yo sigo.",
+    "Ansina, pues: esta vez no hubo monedas, pero sigo adelante.",
+    "No me gané nada, mesmo como pasa a veces."
   ]
 }

@@ -224,6 +224,16 @@ export function proximoTurno(
   return null;
 }
 
+/** Una frase al azar, nunca la misma que la anterior. */
+export function elegirFrase(
+  lista: string[],
+  anterior: string | undefined,
+  azar: () => number = Math.random,
+) {
+  const libres = lista.length > 1 ? lista.filter((f) => f !== anterior) : lista;
+  return libres[Math.floor(azar() * libres.length)] ?? "";
+}
+
 export function reloj(ms: number) {
   const s = Math.max(0, Math.ceil(ms / 1000));
   const dos = (n: number) => String(n).padStart(2, "0");

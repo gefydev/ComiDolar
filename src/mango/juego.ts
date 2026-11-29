@@ -12,6 +12,7 @@ import {
   CADA_MS,
   anioDe,
   avanzar,
+  elegirFrase,
   enZona,
   jugar,
   pool,
@@ -88,17 +89,40 @@ export function iniciar(datos: Datos) {
   let sucio = true;
   const escena = crearEscena(lienzo, datos, () => (sucio = true));
 
-  const frase = (momento: Momento) => {
-    const lista = datos.frases[almacen.leer().personalidad]?.[momento] ?? [];
-    return lista[Math.floor(Math.random() * lista.length)] ?? "";
-  };
+  // Forzar la personalidad para revisar (solo fuera de producción)
+  const forzada = prueba.get("personalidad");
+  const personalidadActual = () =>
+    forzada && forzada in datos.frases ? forzada : almacen.leer().personalidad;
+  const frase = (momento: Momento) =>
+    almacen.cambiar((e) => {
+      const lista = datos.frases[personalidadActual()]?.[momento] ?? [];
+      const elegida = elegirFrase(lista, e.dichas[momento]);
+      e.dichas[momento] = elegida;
+      return elegida;
+    });
+
+  /** Globo sobre Mango. Con un diálogo abierto espera a que se cierre. */
   let apagarDicho = 0;
+  let porDecir = "";
   const decir = (texto: string) => {
     const globo = $("dicho");
     clearTimeout(apagarDicho);
+    if (document.querySelector("dialog[open]")) {
+      porDecir = texto;
+      globo.hidden = true;
+      return;
+    }
+    porDecir = "";
     globo.textContent = texto;
+    globo.style.bottom = `calc(100% - ${Math.round(escena.cabeza())}px)`;
     globo.hidden = !texto;
-    apagarDicho = window.setTimeout(() => (globo.hidden = true), 7000);
+    apagarDicho = window.setTimeout(() => (globo.hidden = true), 8000);
+  };
+
+  /** Globo dentro de un diálogo, con la cara de Mango */
+  const globoEn = (id: string, texto: string) => {
+    $(`${id}-texto`).textContent = texto;
+    $(id).hidden = !texto;
   };
 
   let probando: string | null = null;
@@ -252,6 +276,7 @@ export function iniciar(datos: Datos) {
       ? `Juntaste ${monedas} monedas.`
       : "";
     $("resumen-sigue").hidden = !almacen.leer().pendiente;
+    globoEn("resumen-globo", frase("volver"));
     abrir("resumen");
   }
 
@@ -268,7 +293,8 @@ export function iniciar(datos: Datos) {
     if (!evento) return;
     $("evento-titulo").textContent = evento.titulo;
     $("evento-intro").textContent = evento.intro;
-    $("evento-frase").textContent = evento.sensible ? "" : frase("evento");
+    globoEn("evento-globo", evento.sensible ? "" : frase("evento"));
+    globoEn("evento-extra", "");
     $("evento-premio").textContent = "";
     $("evento-cerrar").hidden = true;
     $("evento-despues").hidden = false;
@@ -306,15 +332,19 @@ export function iniciar(datos: Datos) {
           $("evento-desenlace").textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
           $("evento-suerte").textContent = contarMonedas(jugada);
-          // Las frases de desenlace festejan: solo con suerte
-          $("evento-frase").textContent =
-            evento.sensible || !suerte ? "" : frase("desenlace");
+          // En lo sensible Mango no dice nada: texto neutro
+          globoEn(
+            "evento-globo",
+            evento.sensible ? "" : frase(suerte ? "desenlace" : "sinSuerte"),
+          );
           const accesorio = datos.accesorios.find(
             (a) => a.id === jugada.accesorio,
           );
-          if (accesorio)
+          if (accesorio) {
             $("evento-premio").textContent =
-              `Ganaste: ${accesorio.nombre.toLowerCase()}. ${frase("accesorio")}`;
+              `Ganaste: ${accesorio.nombre.toLowerCase()}.`;
+            globoEn("evento-extra", frase("accesorio"));
+          }
           $("evento-logro").textContent = logrados.length
             ? `${logrados.length > 1 ? "Logros nuevos" : "Logro nuevo"}: ${logrados.join(", ")}.`
             : "";
@@ -446,6 +476,8 @@ export function iniciar(datos: Datos) {
       vista.festejo = false;
       probando = null;
       pintarEstado();
+      // Después de que el resto de los avisos de cierre hayan corrido
+      setTimeout(() => porDecir && decir(porDecir));
     });
 
   function elegirCasa(casa: CasaMango) {
@@ -483,6 +515,8 @@ export function iniciar(datos: Datos) {
           else almacen.cambiar((e) => (e.personalidad = valor));
           for (const b of $("tutorial-opciones").children)
             b.setAttribute("aria-pressed", String(b === boton));
+          if (p.elegir === "personalidad")
+            globoEn("tutorial-globo", frase("evento"));
           $<HTMLSelectElement>("personalidad").value =
             almacen.leer().personalidad;
         };
@@ -490,6 +524,10 @@ export function iniciar(datos: Datos) {
       }),
     );
     const teniaFoco = document.activeElement === $("atras");
+    globoEn(
+      "tutorial-globo",
+      p.elegir === "personalidad" ? frase("evento") : "",
+    );
     $("atras").hidden = paso === 0;
     $("siguiente").textContent =
       paso === datos.tutorial.length - 1 ? "¡A viajar!" : "Siguiente";
@@ -630,13 +668,18 @@ export function iniciar(datos: Datos) {
   const casa = $<HTMLSelectElement>("casa");
   casa.onchange = () => elegirCasa(casa.value as CasaMango);
   const personalidad = $<HTMLSelectElement>("personalidad");
-  personalidad.value = almacen.leer().personalidad;
+  personalidad.value = personalidadActual();
   personalidad.onchange = () => {
     almacen.cambiar((e) => (e.personalidad = personalidad.value));
-    decir(frase("volver"));
+    const dicho = frase("volver");
+    globoEn("opciones-globo", dicho);
+    decir(dicho);
   };
   $("ayuda").onclick = abrirTutorial;
-  $("ajustes").onclick = () => abrir("opciones");
+  $("ajustes").onclick = () => {
+    globoEn("opciones-globo", "");
+    abrir("opciones");
+  };
   $("ver-logros").onclick = () => {
     pintarLogros();
     abrir("logros");

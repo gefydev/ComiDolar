@@ -41,6 +41,7 @@ export const MOMENTOS = [
   "volver",
   "evento",
   "desenlace",
+  "sinSuerte",
   "accesorio",
   "epoca",
 ] as const;

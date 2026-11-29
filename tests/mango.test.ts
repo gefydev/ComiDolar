@@ -10,6 +10,7 @@ import {
   jugar,
   pool,
   proximoTurno,
+  elegirFrase,
   recorrido,
   reloj,
   sortear,
@@ -55,10 +56,10 @@ describe("contenido", () => {
   test("es válido", () => expect(validar(contenido)).toEqual([]));
 
   test("al navegador solo viaja lo publicable y de la zona", () => {
-    expect(datos.eventos).toHaveLength(58);
+    expect(datos.eventos).toHaveLength(64);
     const ids = datos.eventos.map((e) => e.id);
     // retenidos, descartados, pendientes de imagen y fuera de la zona
-    for (const id of ["1650-A", "1650-D", "A-11", "B-3", "T-5", "1976-A"])
+    for (const id of ["1650-A", "1650-D", "A-11", "T-5", "1976-A"])
       expect(ids).not.toContain(id);
     const json = JSON.stringify(datos);
     for (const e of contenido.eventos.filter((e) => !e.publicable))
@@ -417,5 +418,39 @@ describe("monedas", () => {
     expect(datos.logros.reduce((s, l) => s + l.monedas, 0)).toBe(220);
     for (const a of datos.accesorios)
       if (a.precio) expect(Object.values(ECONOMIA.precios)).toContain(a.precio);
+  });
+});
+
+describe("frases", () => {
+  test("8 personalidades con 12 frases y 3 sin suerte", () => {
+    const todas = Object.values(datos.frases);
+    expect(todas).toHaveLength(8);
+    for (const f of todas) {
+      expect(f.sinSuerte).toHaveLength(3);
+      expect(
+        f.volver.length +
+          f.evento.length +
+          f.desenlace.length +
+          f.accesorio.length +
+          f.epoca.length,
+      ).toBe(12);
+    }
+  });
+
+  test("sin notas internas: ni corchetes, ni asteriscos, ni comillas sueltas", () => {
+    for (const { nombre, ...momentos } of Object.values(datos.frases))
+      for (const f of Object.values(momentos).flat())
+        expect([nombre, f, /[[\]*"]/.test(f)]).toEqual([nombre, f, false]);
+  });
+
+  test("nunca la misma dos veces seguidas", () => {
+    let anterior = "";
+    for (let i = 0; i < 50; i++) {
+      const f = elegirFrase(["a", "b"], anterior, () => 0);
+      expect(f).not.toBe(anterior);
+      anterior = f;
+    }
+    expect(elegirFrase(["sola"], "sola")).toBe("sola");
+    expect(elegirFrase([], undefined)).toBe("");
   });
 });

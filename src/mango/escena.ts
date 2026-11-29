@@ -317,6 +317,16 @@ export function crearEscena(
   return {
     medir,
     pintar,
+    /** Dónde queda la cabeza de Mango, en px CSS desde arriba del tablero */
+    cabeza() {
+      const base = datos.escenas[0];
+      const y0 = Math.min(
+        alto - ALTO + (alto >= ALTO ? 0 : 12),
+        alto - tapado - base.suelo,
+      );
+      // 70 px lógicos sobre los pies: por encima del sombrero y del lazo
+      return ((y0 + base.suelo - 70) * (lienzo.clientHeight || alto)) / alto;
+    },
     /** Píxeles lógicos por cada píxel CSS: para arrastrar el mundo */
     proporcion: () => ancho / (lienzo.clientWidth || ancho),
   };

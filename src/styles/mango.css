@@ -171,13 +171,58 @@ canvas:focus-visible {
   font-size: 14px;
   font-weight: 600;
 }
-.globo {
-  max-width: 300px;
+/* Globo de diálogo (simple: Diseño todavía no lo dibujó) */
+.globo,
+.habla p {
+  position: relative;
   background: var(--papel);
+  color: var(--tinta);
   border: 2px solid var(--tinta);
-  border-radius: 16px 16px 4px 16px;
+  border-radius: 16px;
   padding: 10px 14px;
   font-weight: 600;
+}
+.globo::after,
+.habla p::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--papel);
+  border: solid var(--tinta);
+  transform: rotate(45deg);
+}
+.globo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  translate: -50% -10px;
+  width: max-content;
+  max-width: min(300px, 100% - 24px);
+  text-align: center;
+  pointer-events: none;
+}
+.globo::after {
+  bottom: -8px;
+  left: calc(50% - 6px);
+  border-width: 0 2px 2px 0;
+}
+.habla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.habla p::after {
+  left: -8px;
+  top: calc(50% - 6px);
+  border-width: 0 0 2px 2px;
+}
+.cara {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  background: url("/mango/sprites/idle.png") 0 0 no-repeat;
+  image-rendering: pixelated;
 }
 
 .flotantes {
@@ -490,9 +535,12 @@ dialog ul.logros {
   .medio {
     top: 90px;
   }
-  .aviso,
-  .nota,
   .globo {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .aviso,
+  .nota {
     max-width: 420px;
     padding: 6px 12px;
     font-size: 13px;

@@ -61,6 +61,8 @@ export interface Estado {
   } | null;
   logros: string[];
   marcas: string[];
+  /** Última frase dicha en cada momento, para no repetirla */
+  dichas: Record<string, string>;
 }
 
 export const nuevo = (): Estado => ({
@@ -86,6 +88,7 @@ export const nuevo = (): Estado => ({
   hoy: null,
   logros: [],
   marcas: [],
+  dichas: {},
 });
 
 const objeto = (v: unknown): Record<string, unknown> =>
@@ -176,6 +179,11 @@ export function interpretar(crudo: string | null): Estado {
         : null,
     logros: textos(d.logros),
     marcas: textos(d.marcas),
+    dichas: Object.fromEntries(
+      Object.entries(objeto(d.dichas)).filter(
+        (par): par is [string, string] => typeof par[1] === "string",
+      ),
+    ),
   };
 }
 

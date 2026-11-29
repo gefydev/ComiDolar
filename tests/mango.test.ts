@@ -460,7 +460,7 @@ describe("frases", () => {
 
   test("al ganar el sombrero nadie habla de otra prenda de abajo", () => {
     for (const f of Object.values(datos.frases))
-      expect(f.accesorio.join(" ")).not.toContain("chiripá");
+      expect(f.accesorio.join(" ")).not.toMatch(/chiripá|zapa/);
   });
 
   test("1650-D no sale antes de que pase lo que cuenta", () => {

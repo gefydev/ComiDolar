@@ -264,7 +264,8 @@ describe("arte de las piezas", () => {
       const archivos = [
         ...(p.vistas?.frente.archivos ?? []),
         ...(p.vistas?.perfil.archivos ?? []),
-        p.icono ?? p.archivo!,
+        p.icono!,
+        ...(p.archivo ? [p.archivo] : []),
       ];
       for (const f of archivos)
         expect([f, existsSync(`public/mango/accesorios/${f}`)]).toEqual([

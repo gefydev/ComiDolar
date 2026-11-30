@@ -142,6 +142,7 @@ export function crearRopero(opciones: {
     img.src = `/mango/accesorios/${archivo}`;
     img.alt = "";
     img.width = img.height = 64;
+    img.loading = "lazy";
     return img;
   }
 

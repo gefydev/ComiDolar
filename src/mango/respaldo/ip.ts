@@ -61,10 +61,16 @@ export function esDeCloudflare(ip: string) {
   );
 }
 
+/** En IPv6 cada conexión tiene millones de direcciones: cuenta el /64 */
+function agrupar(ip: string) {
+  const d = numero(ip);
+  return d?.[1] === 128 ? `${(d[0] >> 64n).toString(16)}::/64` : ip;
+}
+
 export function ipDe(h: Headers) {
   const conectada =
     h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
   const delVisitante = h.get("cf-connecting-ip");
-  if (delVisitante && esDeCloudflare(conectada)) return delVisitante;
-  return conectada || "sin-ip";
+  if (delVisitante && esDeCloudflare(conectada)) return agrupar(delVisitante);
+  return agrupar(conectada) || "sin-ip";
 }

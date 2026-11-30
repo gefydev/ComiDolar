@@ -52,7 +52,7 @@ const resumir = async (texto: string) =>
   hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)));
 
 /** Con clave secreta: con la base sola no se pueden probar códigos */
-async function clavePartida(codigo: string, secreto: string) {
+async function firmar(texto: string, secreto: string) {
   const bytes = (t: string) => new TextEncoder().encode(t);
   const clave = await crypto.subtle.importKey(
     "raw",
@@ -61,7 +61,7 @@ async function clavePartida(codigo: string, secreto: string) {
     false,
     ["sign"],
   );
-  return `mango:p:${hex(await crypto.subtle.sign("HMAC", clave, bytes(codigo)))}`;
+  return hex(await crypto.subtle.sign("HMAC", clave, bytes(texto)));
 }
 
 /** Solo pedidos JSON del propio sitio: corta formularios y scripts de afuera */
@@ -104,10 +104,25 @@ export async function atender(
     return respuesta(400, { error: "formato" });
   }
 
-  const { almacen, sal, secreto } = config;
+  const { almacen, sal, secreto, prefijo } = config;
+  const clavePartida = async (codigo: string) =>
+    `${prefijo}:p:${await firmar(codigo, secreto)}`;
+  // Marca de la clave secreta con la que se empezó a guardar
+  const marca = `${prefijo}:clave`;
+  const miMarca = () => firmar("marca", secreto);
+  /**
+   * "Ese código no existe" hace que el juego lo olvide. Si lo que pasa es que
+   * cambió la clave, se responde que no hay respaldo y el código se conserva.
+   */
+  const noEncontrado = async () => {
+    const guardada = await almacen.leer(marca);
+    return guardada && guardada !== (await miMarca())
+      ? respuesta(503, { error: "sin-respaldo" })
+      : respuesta(404, { error: "codigo" });
+  };
   const contar = async (nombre: string, [tope, ventana]: [number, number]) => {
     const tramo = Math.floor(ahora / (ventana * 1000));
-    const n = await almacen.contar(`mango:l:${nombre}:${tramo}`, ventana);
+    const n = await almacen.contar(`${prefijo}:l:${nombre}:${tramo}`, ventana);
     return n <= tope;
   };
   const frenar = (ventana: number) =>
@@ -127,16 +142,12 @@ export async function atender(
     if (accion === "crear") {
       const partida = limpiar(cuerpo.partida);
       if (!partida) return respuesta(400, { error: "partida" });
+      if (!(await almacen.crear(marca, await miMarca(), VIGENCIA)))
+        await almacen.renovar(marca, VIGENCIA);
       for (let intento = 0; intento < 3; intento++) {
         const codigo = generarCodigo();
         const valor = JSON.stringify({ rev: 1, partida });
-        if (
-          await almacen.crear(
-            await clavePartida(codigo, secreto),
-            valor,
-            VIGENCIA,
-          )
-        )
+        if (await almacen.crear(await clavePartida(codigo), valor, VIGENCIA))
           return respuesta(201, { codigo, rev: 1 });
       }
       return respuesta(503, { error: "sin-respaldo" });
@@ -144,7 +155,7 @@ export async function atender(
 
     const codigo = normalizarCodigo(cuerpo.codigo);
     if (!codigo) return respuesta(404, { error: "codigo" });
-    const clave = await clavePartida(codigo, secreto);
+    const clave = await clavePartida(codigo);
 
     if (accion === "borrar") {
       await almacen.borrar(clave);
@@ -153,7 +164,7 @@ export async function atender(
 
     if (accion === "cargar") {
       const guardada = await almacen.leer(clave);
-      if (!guardada) return respuesta(404, { error: "codigo" });
+      if (!guardada) return noEncontrado();
       await almacen.renovar(clave, VIGENCIA);
       return respuesta(200, JSON.parse(guardada));
     }
@@ -164,7 +175,7 @@ export async function atender(
     if (!partida || !Number.isInteger(rev))
       return respuesta(400, { error: "partida" });
     const [tope, ventana] = LIMITES.porCodigo;
-    if (!(await contar(`c:${clave.slice(8, 40)}`, [tope, ventana])))
+    if (!(await contar(`c:${clave.slice(-64, -32)}`, [tope, ventana])))
       return frenar(ventana);
     const nueva = (rev as number) + 1;
     const resultado = await almacen.reemplazar(
@@ -174,7 +185,7 @@ export async function atender(
       VIGENCIA,
     );
     if (resultado === "ok") return respuesta(200, { rev: nueva });
-    if (resultado === "no-existe") return respuesta(404, { error: "codigo" });
+    if (resultado === "no-existe") return noEncontrado();
     const actual = await almacen.leer(clave);
     return respuesta(409, {
       error: "conflicto",

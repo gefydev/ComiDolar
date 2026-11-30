@@ -121,6 +121,8 @@ export interface Configurado {
    * cambiar: las copias guardadas quedarían sin dueño.
    */
   secreto: string;
+  /** Principio de todas las claves: previews y producción comparten la base */
+  prefijo: string;
 }
 
 /**
@@ -142,6 +144,7 @@ export function elegirAlmacen(
       almacen: almacenUpstash(url, token),
       sal: token,
       secreto: secreto || "solo-pruebas",
+      prefijo: env.VERCEL_ENV === "production" ? "mango" : "mango-prueba",
     };
   }
   if (env.MANGO_ALMACEN === "memoria" || desarrollo)
@@ -149,6 +152,7 @@ export function elegirAlmacen(
       almacen: almacenEnMemoria(),
       sal: "solo-desarrollo",
       secreto: "solo-pruebas",
+      prefijo: "mango-prueba",
     };
   return null;
 }

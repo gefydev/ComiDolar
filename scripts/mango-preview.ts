@@ -11,6 +11,7 @@ const config = {
   almacen: almacenEnMemoria(),
   sal: "preview",
   secreto: "preview",
+  prefijo: "mango-prueba",
 };
 
 Bun.serve({

@@ -30,7 +30,12 @@ function montaje() {
       return base.crear(k, v, t);
     },
   };
-  const config: Configurado = { almacen, sal: "x", secreto: "y" };
+  const config: Configurado = {
+    almacen,
+    sal: "x",
+    secreto: "y",
+    prefijo: "mango",
+  };
   const pedido = (
     accion: string,
     cuerpo?: unknown,
@@ -237,9 +242,8 @@ describe("API", () => {
       body: JSON.stringify({ partida: partida() }),
     });
     const r = await atender("crear", pedido, {
+      ...montaje().config,
       almacen: roto,
-      sal: "x",
-      secreto: "y",
     });
     expect(r.status).toBe(503);
   });
@@ -274,10 +278,32 @@ describe("IP y claves", () => {
       ipDe(new Headers({ "x-real-ip": real, "cf-connecting-ip": "9.9.9.9" }));
     for (const real of ["172.64.0.1", "162.159.255.254", "2606:4700::6810:1"])
       expect(con(real)).toBe("9.9.9.9");
-    for (const real of ["181.20.1.2", "172.63.255.255", "2800:810::1", "xx"])
+    for (const real of ["181.20.1.2", "172.63.255.255", "xx"])
       expect(con(real)).toBe(real);
+    expect(con("2800:810::1")).toBe("2800081000000000::/64");
     expect(esDeCloudflare("::1")).toBe(false);
     expect(ipDe(new Headers())).toBe("sin-ip");
+  });
+
+  test("en IPv6 cuenta el /64 entero", () => {
+    const de = (ip: string) => ipDe(new Headers({ "x-real-ip": ip }));
+    expect(de("2800:810:1:2::1")).toBe(de("2800:810:1:2:ffff:ffff:ffff:ffff"));
+    expect(de("2800:810:1:2::1")).not.toBe(de("2800:810:1:3::1"));
+  });
+
+  test("si cambia la clave, el juego no olvida su código", async () => {
+    const s = montaje();
+    const { codigo } = await (
+      await s.pedido("crear", { partida: partida() })
+    ).json();
+    s.config.secreto = "otra";
+    const cargar = await s.pedido("cargar", { codigo });
+    const guardar = await s.pedido("guardar", {
+      codigo,
+      rev: 1,
+      partida: partida(2),
+    });
+    expect([cargar.status, guardar.status]).toEqual([503, 503]);
   });
 
   test("a la base no llegan ni la IP ni el código", async () => {
@@ -304,7 +330,9 @@ describe("IP y claves", () => {
     expect(elegirAlmacen({ ...prod, MANGO_HMAC_SECRETO: "k" })?.secreto).toBe(
       "k",
     );
-    expect(elegirAlmacen({ ...upstash, VERCEL_ENV: "preview" })).not.toBeNull();
+    expect(elegirAlmacen({ ...upstash, VERCEL_ENV: "preview" })?.prefijo).toBe(
+      "mango-prueba",
+    );
   });
 });
 

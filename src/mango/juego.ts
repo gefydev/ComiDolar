@@ -724,6 +724,18 @@ export function iniciar(datos: Datos) {
       lienzoPremio.style.top = "0px";
     d.showModal();
     d.scrollTop = 0;
+    // Si el diálogo no entra, el navegador deja el foco en un botón que no se
+    // ve: va al diálogo, que se lee desde el título
+    const foco = document.activeElement;
+    if (
+      foco &&
+      foco !== d &&
+      d.contains(foco) &&
+      foco.getBoundingClientRect().bottom > d.getBoundingClientRect().bottom
+    ) {
+      d.tabIndex = -1;
+      d.focus();
+    }
   }
   for (const d of dialogos())
     d.addEventListener("close", () => {

@@ -15,7 +15,7 @@
     "maximoPorDia": 32
   },
   "racha": [0, 5, 10, 10, 15, 15, 30],
-  "topeDiario": 160,
+  "topeDiario": 180,
   "saldoMaximo": 3000,
   "precios": {
     "comun": 150,

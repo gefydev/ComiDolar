@@ -8,6 +8,7 @@ import {
   hoyDe,
   pagarAcumulados,
 } from "./economia";
+import { piezaDeHistoria, sumar } from "./ropero";
 
 export const CADA_MS = 15 * 60_000;
 export const TOPE_TURNOS = 96; // 24 horas
@@ -173,36 +174,33 @@ export function jugar(
   estado.racha = contarDia(previa, ahora);
   // Bono y racha solo por un día posterior al último cobrado
   if (!previa || estado.racha.dia > previa.dia) {
-    monedas.bono = cobrar(estado, ECONOMIA.bonoDelDia, ahora);
+    monedas.bono = cobrar(estado, ECONOMIA.bonoDelDia, ahora, "bono");
     monedas.racha = cobrar(
       estado,
       ECONOMIA.racha[estado.racha.paso - 1],
       ahora,
+      "racha",
     );
   }
   const { eventosPlenos, monedasDespues } = ECONOMIA.evento;
   const paga =
     hoy.jugados < eventosPlenos ? ECONOMIA.evento.monedas : monedasDespues;
   hoy.jugados += 1;
-  if (suerte) monedas.evento = cobrar(estado, paga, ahora);
+  if (suerte) monedas.evento = cobrar(estado, paga, ahora, "evento");
   if (!estado.historias.includes(evento.id)) estado.historias.push(evento.id);
   const siglo = Math.floor(anio / 100);
   if (!estado.siglos.includes(siglo)) estado.siglos.push(siglo);
 
   if (evento.sensible) return { suerte, accesorio: null, monedas };
+  // Una pieza por vez: la de esta historia o, la primera, el chambergo
   const nuevo =
-    evento.accesorio && !estado.accesorios.includes(evento.accesorio)
-      ? evento.accesorio
-      : accesorios.find(
-          (a) =>
-            a.obtencion === "primer-evento" &&
-            !estado.accesorios.includes(a.id),
-        )?.id;
-  if (nuevo) {
-    estado.accesorios.push(nuevo);
-    estado.puesto ??= nuevo;
-  }
-  return { suerte, accesorio: nuevo ?? null, monedas };
+    piezaDeHistoria(estado, evento.id, anio, accesorios) ??
+    accesorios.find(
+      (a) =>
+        a.vias.includes("primer-evento") && !estado.accesorios.includes(a.id),
+    );
+  if (nuevo) sumar(estado, nuevo);
+  return { suerte, accesorio: nuevo?.id ?? null, monedas };
 }
 
 /**

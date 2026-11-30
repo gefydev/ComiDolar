@@ -133,6 +133,10 @@ const url = "https://comidolar.com.ar/mango";
       </div>
 
       <div class="medio">
+        <div id="m-principal" class="tarjeta nota principal" hidden>
+          <p id="m-principal-texto" role="status"></p>
+          <button id="m-principal-boton" class="chip" type="button"></button>
+        </div>
         <div id="m-desarrollo" class="tarjeta aviso" hidden>
           <strong>Esta parte está en desarrollo</strong>
           <p id="m-desarrollo-texto"></p>
@@ -179,7 +183,7 @@ const url = "https://comidolar.com.ar/mango";
             </span>
           </label>
           <button id="m-ropero" class="boton" type="button">
-            Sombreros
+            Ropero
           </button>
         </div>
       </div>
@@ -290,9 +294,39 @@ const url = "https://comidolar.com.ar/mango";
       ></canvas>
     </dialog>
 
-    <dialog id="m-sombreros" aria-labelledby="m-sombreros-titulo">
-      <h2 id="m-sombreros-titulo">Sombreros</h2>
-      <ul id="m-sombreros-lista" class="sombreros"></ul>
+    <dialog id="m-vestidor" aria-labelledby="m-vestidor-titulo">
+      <h2 id="m-vestidor-titulo">Ropero</h2>
+      <p id="m-vestidor-saldo"></p>
+      <canvas
+        id="m-vestidor-retrato"
+        class="retrato"
+        aria-hidden="true"
+      ></canvas>
+      <p id="m-vestidor-aviso" role="status"></p>
+      <div
+        id="m-vestidor-solapas"
+        class="chips"
+        role="group"
+        aria-label="Qué ver"
+      ></div>
+      <p id="m-vestidor-nota" class="suave"></p>
+      <ul id="m-vestidor-lista" class="ropero"></ul>
+      <div id="m-vestidor-canje" hidden>
+        <p id="m-vestidor-pregunta"></p>
+        <div class="menu">
+          <button id="m-vestidor-si" class="boton verde entero" type="button">
+            Canjear
+          </button>
+          <button
+            id="m-vestidor-no"
+            class="boton entero"
+            type="button"
+            data-foco="canje-no"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
       </form>

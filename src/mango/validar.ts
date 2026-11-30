@@ -1,4 +1,5 @@
 /** Validación del contenido: si algo no cierra, el build falla. */
+import { ESPACIOS } from "./ropero";
 import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
 
 const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
@@ -12,6 +13,27 @@ export function validar(
   };
   const accesorios = new Set(datos.accesorios.map((a) => a.id));
   const ids = new Set<string>();
+
+  exigir(
+    accesorios.size === datos.accesorios.length,
+    "accesorios: id repetido",
+  );
+  for (const a of datos.accesorios) {
+    const en = `accesorio ${a.id}`;
+    exigir(
+      (ESPACIOS as readonly string[]).includes(a.espacio),
+      `${en}: espacio`,
+    );
+    exigir(a.precio === null || a.precio > 0, `${en}: precio`);
+    exigir(
+      a.precio === null || a.rareza !== "legendario",
+      `${en}: los legendarios no se venden`,
+    );
+    exigir(
+      a.evento === null || datos.eventos.some((e) => e.id === a.evento),
+      `${en}: historia inexistente (${a.evento})`,
+    );
+  }
 
   for (const e of datos.eventos) {
     const en = `evento ${e.id}`;

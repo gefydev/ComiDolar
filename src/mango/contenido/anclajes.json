@@ -1,5 +1,8 @@
 {
   "celda": [60, 60],
+  "celdaPieza": [80, 80],
+  "mangoEnPieza": [10, 20],
+  "fondo": { "tamano": [96, 96], "mango": [18, 26] },
   "suelo": [30, 57],
   "sombrero": {
     "tamano": [48, 36],
@@ -9,13 +12,33 @@
   "idle_ms": [420, 180, 260, 180, 180, 120],
   "caminata_ms": 90,
   "expresiones": ["alegria", "sorpresa", "miedo", "picardia", "cansancio"],
+  "capas": [
+    "fondo",
+    "efecto-atras",
+    "espalda",
+    "*-atras",
+    "mango",
+    "pies",
+    "cuerpo",
+    "cuello",
+    "plumas-ala",
+    "espalda-delante",
+    "ala",
+    "cabeza",
+    "efecto-adelante"
+  ],
   "cuadros": {
     "base-frente": [
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       }
     ],
     "base-perfil": [
@@ -23,7 +46,12 @@
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 41],
-        "ala": [21, 41]
+        "ala": [21, 41],
+        "espalda": [20, 30],
+        "pies": [
+          [32, 54],
+          [27, 54]
+        ]
       }
     ],
     "idle": [
@@ -31,37 +59,67 @@
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 41],
-        "cuerpo": [30, 44],
-        "ala": [47, 46]
+        "cuerpo": [30, 45],
+        "ala": [47, 46],
+        "espalda": [30, 34],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 41],
-        "cuerpo": [30, 44],
-        "ala": [48, 46]
+        "cuerpo": [30, 45],
+        "ala": [48, 46],
+        "espalda": [30, 34],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 41],
-        "cuerpo": [30, 44],
-        "ala": [48, 46]
+        "cuerpo": [30, 45],
+        "ala": [48, 46],
+        "espalda": [30, 34],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       }
     ],
     "caminata": [
@@ -69,49 +127,89 @@
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 41],
-        "ala": [21, 41]
+        "ala": [21, 41],
+        "espalda": [20, 30],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 41],
-        "ala": [20, 42]
+        "ala": [20, 42],
+        "espalda": [20, 31],
+        "pies": [
+          [26, 51],
+          [33, 54]
+        ]
       },
       {
         "cabeza": [35, 15],
         "cuello": [36, 36],
         "cuerpo": [30, 41],
-        "ala": [19, 41]
+        "ala": [19, 41],
+        "espalda": [20, 30],
+        "pies": [
+          [30, 50],
+          [30, 54]
+        ]
       },
       {
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 40],
-        "ala": [20, 41]
+        "ala": [20, 41],
+        "espalda": [20, 29],
+        "pies": [
+          [33, 51],
+          [26, 54]
+        ]
       },
       {
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 41],
-        "ala": [21, 41]
+        "ala": [21, 41],
+        "espalda": [20, 30],
+        "pies": [
+          [37, 54],
+          [23, 54]
+        ]
       },
       {
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 41],
-        "ala": [23, 42]
+        "ala": [23, 42],
+        "espalda": [20, 31],
+        "pies": [
+          [33, 54],
+          [26, 51]
+        ]
       },
       {
         "cabeza": [35, 15],
         "cuello": [36, 36],
         "cuerpo": [30, 41],
-        "ala": [23, 41]
+        "ala": [23, 41],
+        "espalda": [20, 30],
+        "pies": [
+          [30, 54],
+          [30, 50]
+        ]
       },
       {
         "cabeza": [35, 14],
         "cuello": [36, 35],
         "cuerpo": [30, 40],
-        "ala": [23, 41]
+        "ala": [23, 41],
+        "espalda": [20, 29],
+        "pies": [
+          [26, 54],
+          [33, 51]
+        ]
       }
     ],
     "expresiones": [
@@ -119,31 +217,56 @@
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [54, 23]
+        "ala": [54, 23],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [56, 38]
+        "ala": [56, 38],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [35, 39]
+        "ala": [35, 39],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 17],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       },
       {
         "cabeza": [29, 18],
         "cuello": [30, 40],
         "cuerpo": [30, 44],
-        "ala": [47, 45]
+        "ala": [47, 45],
+        "espalda": [30, 33],
+        "pies": [
+          [23, 54],
+          [37, 54]
+        ]
       }
     ]
   }

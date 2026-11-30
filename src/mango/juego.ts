@@ -29,6 +29,9 @@ import {
   corregirFechas,
 } from "./economia";
 import { progreso, revisarLogros } from "./logros";
+import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
+import { crearCargador, crearRopero, retratar } from "./ropero-ui";
+import { PIEZAS } from "./vestir";
 import {
   ajustarLienzo,
   dibujarMonedas,
@@ -42,7 +45,7 @@ import {
 import { crearRespaldo } from "./respaldo/cliente";
 import { copiar, crearTransferir } from "./transferir";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
-import type { Datos, Momento } from "./tipos";
+import type { Accesorio, Datos, Momento } from "./tipos";
 
 declare global {
   interface Window {
@@ -113,7 +116,7 @@ export function iniciar(datos: Datos) {
     caminando: false,
     atras: false,
     festejo: false,
-    sombrero: null,
+    ropa: {},
     destello: 0,
     quieta: calmo.matches,
   };
@@ -222,7 +225,7 @@ export function iniciar(datos: Datos) {
     $(id).hidden = !texto;
   };
 
-  let probando: string | null = null;
+  let probando: Accesorio | null = null;
 
   let porContar: Avance | null = null;
 
@@ -447,7 +450,7 @@ export function iniciar(datos: Datos) {
             $("evento-premio").replaceChildren(
               cartel(
                 "accesorio",
-                `/mango/sprites/${accesorio.sprite}-frente.png`,
+                imagenDe(accesorio),
                 "Ganaste",
                 accesorio.nombre,
               ),
@@ -598,6 +601,17 @@ export function iniciar(datos: Datos) {
     return caja;
   }
 
+  /** La pieza para el cartel: su dibujo, o Mango con ella puesta */
+  function imagenDe(a: Accesorio) {
+    if (a.sprite) return `/mango/sprites/${a.sprite}-frente.png`;
+    const icono = PIEZAS[a.id]?.icono;
+    if (icono) return `/mango/accesorios/${icono}`;
+    const lienzo = document.createElement("canvas");
+    retratar(lienzo, cargarVestido, { [a.espacio]: a.id }, datos.accesorios);
+    return lienzo.toDataURL();
+  }
+  const cargarVestido = crearCargador(() => {});
+
   function cartelLogro(l: Datos["logros"][number]) {
     // Si no entró por el tope, se avisa que queda guardado
     const pendiente = almacen.leer().porCobrar > 0;
@@ -631,7 +645,10 @@ export function iniciar(datos: Datos) {
   // --- Estado visible ---
   function pintarEstado() {
     const estado = almacen.leer();
-    vista.sombrero = probando ?? estado.puesto;
+    vista.ropa = probando
+      ? { ...estado.ropa, [probando.espacio]: probando.id }
+      : estado.ropa;
+    pintarPrincipal();
     $("saldo").hidden = !estado.tutorial;
     ponerSaldo($("saldo-n"), estado.monedas);
     sucio = true;
@@ -749,6 +766,7 @@ export function iniciar(datos: Datos) {
     });
 
   function elegirCasa(casa: CasaMango) {
+    confirmando = false;
     almacen.cambiar((e) => (e.casa = casa));
     medir("cotizacion", { casa });
     vista.camara = vista.mango;
@@ -891,6 +909,7 @@ export function iniciar(datos: Datos) {
     almacen.cambiar((e) => {
       e.tutorial = true;
       e.ultimo = Date.now() - cada;
+      cambiarPrincipal(e, e.casa, Date.now());
     });
     saludar();
     if (enlace === null && !almacen.leer().respaldo.apagado)
@@ -907,61 +926,77 @@ export function iniciar(datos: Datos) {
     if (regalo) decir(["Te regalo ", monto(regalo), " para empezar."]);
   }
 
-  // --- Sombreros ---
-  function pintarSombreros() {
+  // --- Ropero ---
+  const anioDeCasa = (casa: CasaMango) => {
+    const venta = anioPrueba ?? cotizaciones?.casas[casa]?.venta ?? null;
+    return venta === null ? null : anioDe(venta);
+  };
+  const ropero = crearRopero({
+    almacen,
+    accesorios: datos.accesorios,
+    anioPrincipal: () => {
+      const { principal, casa } = almacen.leer();
+      return anioDeCasa(principal?.casa ?? casa);
+    },
+    calmo: () => calmo.matches,
+    monto,
+    medir,
+    alCambiar: (pieza) => {
+      probando = pieza;
+      pintarEstado();
+    },
+  });
+
+  // --- Cotización principal ---
+  let confirmando = false;
+  function pintarPrincipal() {
     const estado = almacen.leer();
-    $("sombreros-lista").replaceChildren(
-      ...datos.accesorios.map((a) => {
-        const fila = crear("li");
-        const img = crear("img");
-        img.src = `/mango/sprites/${a.sprite}-frente.png`;
-        img.alt = "";
-        img.width = 96;
-        img.height = 72;
-        const tiene = estado.accesorios.includes(a.id);
-        const nota = crear(
-          "small",
-          tiene
-            ? estado.puesto === a.id
-              ? "Puesto"
-              : "Es tuyo"
-            : a.obtencion === "primer-evento"
-              ? "Se gana jugando un evento"
-              : "",
-        );
-        if (!tiene && a.precio)
-          nota.replaceChildren(monto(a.precio), " · el canje llega pronto");
-        const nombre = crear("div");
-        nombre.append(crear("strong", a.nombre), nota);
-        const boton = crear(
-          "button",
-          !tiene ? "Probar" : estado.puesto === a.id ? "Sacar" : "Usar",
-          "chip",
-        );
-        boton.type = "button";
-        boton.dataset.id = a.id;
-        boton.setAttribute(
-          "aria-label",
-          `${boton.textContent}: ${a.nombre.toLowerCase()}`,
-        );
-        boton.onclick = () => {
-          if (!tiene) probando = a.id;
-          else {
-            probando = null;
-            almacen.cambiar(
-              (e) => (e.puesto = e.puesto === a.id ? null : a.id),
-            );
-          }
-          pintarSombreros();
-          pintarEstado();
-          $("sombreros-lista")
-            .querySelector<HTMLElement>(`[data-id="${a.id}"]`)
-            ?.focus();
-        };
-        fila.append(img, nombre, boton);
-        return fila;
-      }),
+    const { principal } = estado;
+    const otra = !!principal && principal.casa !== estado.casa;
+    $("principal").hidden = !otra || !estado.tutorial;
+    if (!otra) return void (confirmando = false);
+    const suya = NOMBRES_MANGO[principal.casa].toLowerCase();
+    const nueva = NOMBRES_MANGO[estado.casa].toLowerCase();
+    const espera = esperaPrincipal(estado, Date.now());
+    poner(
+      "principal-texto",
+      confirmando
+        ? `Si elegís el ${nueva}, no la podés cambiar por ${DIAS_PRINCIPAL} días.`
+        : `Tus piezas salen con el dólar ${suya}.${
+            espera
+              ? ` La podés cambiar en ${espera} ${espera === 1 ? "día" : "días"}.`
+              : ""
+          }`,
     );
+    const boton = $<HTMLButtonElement>("principal-boton");
+    boton.hidden = espera > 0;
+    boton.textContent = confirmando
+      ? "Confirmar"
+      : `Hacer principal el ${nueva}`;
+  }
+  $("principal-boton").onclick = () => {
+    if (!confirmando) {
+      confirmando = true;
+      return pintarPrincipal();
+    }
+    confirmando = false;
+    const { casa } = almacen.leer();
+    if (almacen.cambiar((e) => cambiarPrincipal(e, casa, Date.now())))
+      medir("principal", { casa });
+    pintarEstado();
+  };
+
+  /** El resumen de monedas del último día terminado, una sola vez */
+  function medirDia() {
+    const ayer = almacen.leer().ayer;
+    if (!ayer) return;
+    almacen.cambiar((e) => (e.ayer = null));
+    medir("dia", {
+      ganado: ayer.ganado,
+      fuentes: ayer.fuentes,
+      saldo: almacen.leer().monedas,
+      tope: ayer.ganado >= ECONOMIA.topeDiario,
+    });
   }
 
   // --- Logros ---
@@ -1025,10 +1060,7 @@ export function iniciar(datos: Datos) {
     pintarLogros();
     abrir("logros");
   };
-  $("ropero").onclick = () => {
-    pintarSombreros();
-    abrir("sombreros");
-  };
+  $("ropero").onclick = () => ropero.abrir(() => abrir("vestidor"));
   $("ver-evento").onclick = mostrarEvento;
   $("saltear").onclick = llegar;
   $("volver").onclick = () => {
@@ -1113,6 +1145,7 @@ export function iniciar(datos: Datos) {
     if (anio === null || document.visibilityState === "hidden") return;
     turnos(anio);
     contar();
+    medirDia();
   }, 1000);
 
   // Hora del servidor: solo sirve si coincide con la del equipo (ya corregida)
@@ -1135,7 +1168,12 @@ export function iniciar(datos: Datos) {
   });
   actualizar();
 
+  // Partidas de antes de la cotización principal: la pueden cambiar ya
+  almacen.cambiar((e) => {
+    if (e.tutorial) e.principal ??= { casa: e.casa, dia: 0 };
+  });
   saludar();
+  medirDia();
   $("sin-guardado").hidden = almacen.persiste();
   if (!almacen.leer().tutorial) abrirTutorial();
 }

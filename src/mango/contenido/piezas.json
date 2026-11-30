@@ -1,0 +1,434 @@
+{
+  "a055": {
+    "nombre": "Tricornio de gala",
+    "espacio": "cabeza",
+    "destino": "1750-1799",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a055-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a055-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a055-icono.png"
+  },
+  "a056": {
+    "nombre": "Compás de náutica",
+    "espacio": "ala",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a056-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a056-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a056-icono.png"
+  },
+  "a057": {
+    "nombre": "Capa corta",
+    "espacio": "cuerpo",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a057-frente-atras.png", "a057-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a057-perfil.png"],
+        "cubreAla": true
+      }
+    },
+    "icono": "a057-icono.png"
+  },
+  "a058": {
+    "nombre": "Carpeta de dibujo",
+    "espacio": "espalda",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a058-frente-atras.png", "a058-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a058-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a058-icono.png"
+  },
+  "a059": {
+    "nombre": "Peluca empolvada",
+    "espacio": "cabeza",
+    "destino": "1750-1799",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a059-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a059-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a059-icono.png"
+  },
+  "a060": {
+    "nombre": "Casaca de paño",
+    "espacio": "cuerpo",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a060-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a060-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a060-icono.png"
+  },
+  "a061": {
+    "nombre": "Corbata de lazo",
+    "espacio": "cuello",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a061-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a061-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a061-icono.png"
+  },
+  "a062": {
+    "nombre": "Abanico pintado",
+    "espacio": "ala",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a062-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a062-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a062-icono.png"
+  },
+  "a063": {
+    "nombre": "Zapatos de hebilla de plata",
+    "espacio": "pies",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a063-frente-1.png", "a063-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a063-perfil-1.png", "a063-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a063-icono.png"
+  },
+  "a064": {
+    "nombre": "Telescopio de ópera",
+    "espacio": "cuello",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a064-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a064-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a064-icono.png"
+  },
+  "a065": {
+    "nombre": "Sombrero de paja",
+    "espacio": "cabeza",
+    "destino": "1750-1799",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a065-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a065-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a065-icono.png"
+  },
+  "a068": {
+    "nombre": "Libro de cuentas",
+    "espacio": "ala",
+    "destino": "1750-1799",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a068-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a068-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a068-icono.png"
+  },
+  "a001": {
+    "nombre": "Herreruelo",
+    "espacio": "cuerpo",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a001-frente-atras.png", "a001-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a001-perfil.png"],
+        "cubreAla": true
+      }
+    },
+    "icono": "a001-icono.png"
+  },
+  "a002": {
+    "nombre": "Golilla",
+    "espacio": "cuello",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a002-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a002-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a002-icono.png"
+  },
+  "a003": {
+    "nombre": "Cántaro de aguatero",
+    "espacio": "espalda",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a003-frente-atras.png", "a003-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a003-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a003-icono.png"
+  },
+  "a005": {
+    "nombre": "Chambergo de ala ancha",
+    "espacio": "cabeza",
+    "destino": "1580-1649",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a005-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a005-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a005-icono.png"
+  },
+  "a006": {
+    "nombre": "Jubón",
+    "espacio": "cuerpo",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a006-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a006-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a006-icono.png"
+  },
+  "a007": {
+    "nombre": "Escarcela",
+    "espacio": "cuello",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a007-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a007-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a007-icono.png"
+  },
+  "a009": {
+    "nombre": "Polainas de cuero",
+    "espacio": "pies",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a009-frente-1.png", "a009-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a009-perfil-1.png", "a009-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a009-icono.png"
+  },
+  "a010": {
+    "nombre": "Cofre de viaje",
+    "espacio": "espalda",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a010-frente-atras.png", "a010-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a010-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a010-icono.png"
+  },
+  "a012": {
+    "nombre": "Bolsa de trigo",
+    "espacio": "espalda",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a012-frente-atras.png", "a012-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a012-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a012-icono.png"
+  },
+  "a013": {
+    "nombre": "Delantal de pulpero",
+    "espacio": "cuerpo",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a013-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a013-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a013-icono.png"
+  },
+  "a014": {
+    "nombre": "Rama de rogativa",
+    "espacio": "ala",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a014-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a014-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a014-icono.png"
+  },
+  "a016": {
+    "nombre": "Cordón con llave",
+    "espacio": "cuello",
+    "destino": "1580-1649",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a016-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a016-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a016-icono.png"
+  }
+}

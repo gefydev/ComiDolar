@@ -72,7 +72,10 @@ const partida = (monedas = 100) => ({
 });
 
 /** Un navegador: su localStorage y su cliente contra el mismo servidor */
-function dispositivo(s: ReturnType<typeof montaje>) {
+function dispositivo(
+  s: ReturnType<typeof montaje>,
+  red: (r: Response) => Promise<Response> = async (r) => r,
+) {
   const mapa = new Map<string, string>();
   const local = crearAlmacen(() => ({
     getItem: (k) => mapa.get(k) ?? null,
@@ -83,10 +86,12 @@ function dispositivo(s: ReturnType<typeof montaje>) {
   const cliente = crearRespaldo(local, {
     ahora: s.ahora,
     alConflicto: (c) => conflictos.push(c),
-    pedir: ((ruta: string, o: RequestInit = {}) =>
-      s.pedido(
-        ruta.split("/").pop()!,
-        o.body === undefined ? undefined : String(o.body),
+    pedir: (async (ruta: string, o: RequestInit = {}) =>
+      red(
+        await s.pedido(
+          ruta.split("/").pop()!,
+          o.body === undefined ? undefined : String(o.body),
+        ),
       )) as typeof fetch,
   });
   return { local, cliente, conflictos };
@@ -315,5 +320,84 @@ describe("cliente", () => {
       apagado: true,
     });
     expect(await a.cliente.buscar("MANGO-7F3K-9QXD")).toBe("codigo");
+  });
+
+  test("subida sin respuesta (se cerró la página): no hay conflicto", async () => {
+    const s = montaje();
+    let cortar = false;
+    const a = dispositivo(s, async (r) => {
+      if (cortar) throw new Error("la página se fue");
+      return r;
+    });
+    await a.cliente.codigo();
+    cortar = true;
+    for (const monedas of [150, 160]) {
+      a.local.cambiar((e) => (e.monedas = monedas));
+      s.avanzar(CADA_SUBIDA_MS);
+      await a.cliente.subir(true);
+    }
+    cortar = false;
+    a.local.cambiar((e) => (e.monedas = 170));
+    s.avanzar(CADA_SUBIDA_MS);
+    await a.cliente.subir();
+    await a.cliente.subir();
+    expect(a.conflictos).toHaveLength(0);
+    expect(a.cliente.hayCambios()).toBe(false);
+    const { codigo } = a.local.leer().respaldo;
+    expect(
+      (await (await s.pedido("cargar", { codigo })).json()).partida.monedas,
+    ).toBe(170);
+  });
+
+  test("un 404 que no es de la API no borra el código", async () => {
+    const s = montaje();
+    let caida = false;
+    const a = dispositivo(s, async (r) =>
+      caida ? new Response("<html>", { status: 404 }) : r,
+    );
+    const codigo = await a.cliente.codigo();
+    caida = true;
+    a.local.cambiar((e) => (e.monedas = 150));
+    s.avanzar(CADA_SUBIDA_MS);
+    await a.cliente.subir();
+    expect(a.local.leer().respaldo).toMatchObject({ codigo, apagado: false });
+  });
+
+  test("cargar otra partida deja la anterior guardada y a mano", async () => {
+    const s = montaje();
+    const a = dispositivo(s);
+    const b = dispositivo(s);
+    const ajeno = (await a.cliente.codigo())!;
+    expect(await b.cliente.resguardar()).toBe("nada");
+    b.local.cambiar((e) => Object.assign(e, { jugados: 3, monedas: 555 }));
+    const propio = await b.cliente.resguardar();
+    expect(propio).toMatch(/^MANGO-/);
+    const copia = await b.cliente.buscar(ajeno);
+    if (typeof copia === "string") throw new Error(copia);
+    b.cliente.aplicar(ajeno, copia);
+    expect(b.local.leer().respaldo.anterior).toBe(propio);
+    expect(
+      (await (await s.pedido("cargar", { codigo: propio })).json()).partida
+        .monedas,
+    ).toBe(555);
+  });
+
+  test("agotar el tope del día de una acción no frena las otras", async () => {
+    const s = montaje();
+    const { codigo } = await (
+      await s.pedido("crear", { partida: partida() })
+    ).json();
+    let ultimo = 0;
+    for (let i = 0; i <= LIMITES.porDia.cargar; i++)
+      ultimo = (
+        await s.pedido("cargar", { codigo }, { "cf-connecting-ip": `ip${i}` })
+      ).status;
+    expect(ultimo).toBe(429);
+    const guardar = await s.pedido("guardar", {
+      codigo,
+      rev: 1,
+      partida: partida(2),
+    });
+    expect(guardar.status).toBe(200);
   });
 });

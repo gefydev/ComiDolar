@@ -78,6 +78,11 @@ export function crearTransferir(
     $("caja").hidden = !codigo || !mostrado;
     $("codigo").textContent = codigo ?? "";
     $("borrar").hidden = !codigo;
+    const { anterior } = local.leer().respaldo;
+    $("anterior").hidden = !anterior;
+    $("anterior").textContent = anterior
+      ? `Tu partida anterior quedó con el código ${anterior}.`
+      : "";
   }
 
   function inicio() {
@@ -121,11 +126,22 @@ export function crearTransferir(
     const boton = $<HTMLButtonElement>("buscar");
     boton.disabled = true;
     const copia = await respaldo.buscar(codigo);
+    if (typeof copia === "string") {
+      boton.disabled = false;
+      return mostrarError(MENSAJES[copia]);
+    }
+    const propio = local.leer().respaldo.codigo;
+    const previa = propio === codigo ? "nada" : await respaldo.resguardar();
     boton.disabled = false;
-    if (typeof copia === "string") return mostrarError(MENSAJES[copia]);
     pendiente = { codigo, copia };
+    const queda =
+      previa === "nada"
+        ? ""
+        : previa === "perdida"
+          ? "La partida de ahora no se pudo guardar: se pierde. "
+          : `La partida de ahora queda guardada con el código ${previa}: anotalo si querés volver. `;
     $("pregunta").textContent =
-      `Esto reemplaza la partida que tenés ahora en este dispositivo. ¿Querés cargar la partida del código ${codigo}?`;
+      `Esto reemplaza la partida de este dispositivo. ${queda}Cargá solo códigos tuyos: quien lo tenga puede ver y cambiar la partida. ¿Querés cargar la del código ${codigo}?`;
     ver("confirmar");
   }
 
@@ -193,7 +209,9 @@ export function crearTransferir(
   return {
     abrir: () => {
       mostrado = false;
-      inicio();
+      // Un conflicto cerrado sin elegir sigue pendiente
+      if (copiaAjena) ver("conflicto");
+      else inicio();
     },
     /** Abierto desde el enlace o el QR de otro dispositivo */
     desdeEnlace: async (codigo: string) => {

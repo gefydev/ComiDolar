@@ -775,6 +775,7 @@ export function iniciar(datos: Datos) {
     () => abrir("transferir"),
     (accion) => medir("respaldo", { accion }),
   );
+  const enlace = enlaceRecibido();
   void respaldo.hayServidor().then((hay) => {
     $("ir-transferir").hidden = !hay;
     if (hay)
@@ -782,9 +783,9 @@ export function iniciar(datos: Datos) {
         "Tu progreso se guarda en este navegador y en una copia anónima.";
     // Partidas que ya existían: reciben su código sin pedirlo
     const estado = almacen.leer();
-    if (hay && estado.tutorial && !estado.respaldo.apagado)
+    // Quien llega con un enlace trae su partida: no se le crea otra
+    if (hay && enlace === null && estado.tutorial && !estado.respaldo.apagado)
       void respaldo.codigo();
-    const enlace = enlaceRecibido();
     if (hay && enlace !== null) {
       if ($<HTMLDialogElement>("tutorial").open)
         $<HTMLDialogElement>("tutorial").close("salteado");
@@ -795,16 +796,6 @@ export function iniciar(datos: Datos) {
     $<HTMLDialogElement>("opciones").close();
     transferir.abrir();
   };
-  // Un enlace abierto en la misma pestaña: mismo camino que al entrar
-  window.addEventListener("hashchange", () => {
-    if (!location.hash.startsWith("#c=")) return;
-    try {
-      sessionStorage.setItem("mango.enlace", location.hash.slice(3, 43));
-    } catch {
-      // Sin almacenamiento: se carga escribiendo el código
-    }
-    location.replace(location.pathname + location.search);
-  });
   setInterval(() => {
     if (document.visibilityState === "visible") void respaldo.subir();
   }, 5000);
@@ -902,7 +893,8 @@ export function iniciar(datos: Datos) {
       e.ultimo = Date.now() - cada;
     });
     saludar();
-    if (!almacen.leer().respaldo.apagado) void respaldo.codigo();
+    if (enlace === null && !almacen.leer().respaldo.apagado)
+      void respaldo.codigo();
     if (anio !== null) turnos(anio);
     pintarEstado();
   });

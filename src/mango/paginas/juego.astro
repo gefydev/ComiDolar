@@ -42,17 +42,31 @@ const url = "https://comidolar.com.ar/mango";
       // El enlace trae el código en el fragmento. Borrarlo de la barra no
       // alcanza: el navegador conserva la dirección original y la analítica la
       // lee. Se guarda y se vuelve a cargar la página sin él, antes de todo.
-      if (location.hash.indexOf("#c=") === 0) {
-        try {
-          sessionStorage.setItem("mango.enlace", location.hash.slice(3, 43));
-        } catch (e) {
-          // Sin almacenamiento: se carga escribiendo el código
-          console.warn(e);
+      (function () {
+        function guardarEnlace() {
+          if (location.hash.indexOf("#c=") !== 0) return false;
+          try {
+            sessionStorage.setItem("mango.enlace", location.hash.slice(3, 43));
+          } catch (e) {
+            // Sin almacenamiento: se carga escribiendo el código
+            console.warn(e);
+          }
+          return true;
         }
-        // primero stop: después cancelaría la propia recarga
-        window.stop();
-        location.replace(location.pathname + location.search);
-      }
+        const limpia = location.pathname + location.search;
+        if (guardarEnlace()) {
+          // primero stop: después cancelaría la propia recarga
+          window.stop();
+          location.replace(limpia);
+        }
+        // Enlace pegado en una pestaña ya abierta: este aviso corre antes que
+        // los de la analítica, así que se saca de la dirección ya mismo
+        addEventListener("hashchange", function () {
+          if (!guardarEnlace()) return;
+          history.replaceState(null, "", location.pathname + location.search);
+          location.reload();
+        });
+      })();
     </script>
     <PostHog />
   </head>
@@ -313,6 +327,7 @@ const url = "https://comidolar.com.ar/mango";
         <p id="m-t-caja" class="codigo" hidden>
           <strong id="m-t-codigo"></strong>
         </p>
+        <p id="m-t-anterior" hidden></p>
         <p id="m-t-aviso" role="status"></p>
         <div class="menu">
           <button id="m-t-mostrar" class="boton verde" type="button">

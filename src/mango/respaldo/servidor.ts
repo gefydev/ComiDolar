@@ -22,9 +22,16 @@ export const LIMITES = {
   } satisfies Record<Accion, [number, number]>,
   /** Por partida: el juego sube como mucho una vez por minuto */
   porCodigo: [4, 60] as [number, number],
-  /** Topes globales por día, contra abusos desde muchas IP */
-  creadasPorDia: 2000,
-  pedidosPorDia: 20_000,
+  /**
+   * Topes globales por día contra abusos desde muchas IP, uno por acción: si
+   * alguien agota uno, los demás siguen andando.
+   */
+  porDia: {
+    crear: 2000,
+    cargar: 5000,
+    guardar: 100_000,
+    borrar: 2000,
+  } satisfies Record<Accion, number>,
 };
 
 const respuesta = (estado: number, cuerpo: object, extra?: HeadersInit) =>
@@ -110,14 +117,12 @@ export async function atender(
     const limite = LIMITES.porIp[accion as Accion];
     if (!(await contar(`${accion}:${quien}`, limite as [number, number])))
       return frenar(limite[1]);
-    if (!(await contar("dia", [LIMITES.pedidosPorDia, 86_400])))
-      return frenar(3600);
+    const delDia = LIMITES.porDia[accion as Accion];
+    if (!(await contar(`dia:${accion}`, [delDia, 86_400]))) return frenar(3600);
 
     if (accion === "crear") {
       const partida = limpiar(cuerpo.partida);
       if (!partida) return respuesta(400, { error: "partida" });
-      if (!(await contar("creadas", [LIMITES.creadasPorDia, 86_400])))
-        return frenar(3600);
       for (let intento = 0; intento < 3; intento++) {
         const codigo = generarCodigo();
         const valor = JSON.stringify({ rev: 1, partida });

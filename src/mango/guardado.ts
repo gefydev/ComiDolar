@@ -72,6 +72,10 @@ export interface Estado {
     huella: string;
     /** La persona borró su copia: no se vuelve a crear sola */
     apagado: boolean;
+    /** Resúmenes enviados sin respuesta: la copia puede ser una de estas */
+    enviadas: string[];
+    /** Código de la partida que había antes de cargar otra */
+    anterior: string | null;
   };
 }
 
@@ -99,7 +103,14 @@ export const nuevo = (): Estado => ({
   logros: [],
   marcas: [],
   dichas: {},
-  respaldo: { codigo: null, rev: 0, huella: "", apagado: false },
+  respaldo: {
+    codigo: null,
+    rev: 0,
+    huella: "",
+    apagado: false,
+    enviadas: [],
+    anterior: null,
+  },
 });
 
 const objeto = (v: unknown): Record<string, unknown> =>
@@ -196,6 +207,8 @@ export function interpretar(crudo: string | null): Estado {
       rev: numero(copia.rev, 0),
       huella: cadena(copia.huella, ""),
       apagado: copia.apagado === true,
+      enviadas: textos(copia.enviadas).slice(-5),
+      anterior: normalizarCodigo(copia.anterior),
     },
     dichas: Object.fromEntries(
       Object.entries(objeto(d.dichas)).filter(

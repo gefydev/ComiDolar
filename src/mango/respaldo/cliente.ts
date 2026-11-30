@@ -73,6 +73,7 @@ export function crearRespaldo(
           rev: json.rev,
           huella: huella(partida),
           apagado: false,
+          enviadas: [],
         });
         ultima = ahora();
         return json.codigo as string;
@@ -99,23 +100,38 @@ export function crearRespaldo(
     ultima = ahora();
     try {
       const estado = local.leer();
-      const { codigo, rev } = estado.respaldo;
+      const { codigo, rev, enviadas } = estado.respaldo;
       const partida = limpiar(estado)!;
+      const enviada = huella(partida);
+      // Se anota antes de enviar: si la página se cierra, la respuesta se pierde
+      const pendientes = [...enviadas.filter((h) => h !== enviada), enviada];
+      anotar({ enviadas: pendientes.slice(-5) });
       const { estado: http, json } = await llamar(
         "guardar",
         { codigo, rev, partida },
         alSalir,
       );
-      if (http === 200) anotar({ rev: json.rev, huella: huella(partida) });
-      else if (http === 404)
+      if (http === 200)
+        anotar({ rev: json.rev, huella: enviada, enviadas: [] });
+      // Solo si lo dice la API: un 404 de otra cosa no borra el código
+      else if (http === 404 && json.error === "codigo")
         // Se borró desde otro dispositivo: no se vuelve a crear sola
-        anotar({ codigo: null, rev: 0, huella: "", apagado: true });
+        anotar({
+          codigo: null,
+          rev: 0,
+          huella: "",
+          apagado: true,
+          enviadas: [],
+        });
       else if (http === 409 && json.partida) {
         // Otra pestaña de este navegador ya subió: no es un conflicto
         if (local.leer().respaldo.rev >= json.rev) return;
-        if (huella(json.partida) === huella(partida))
-          anotar({ rev: json.rev, huella: huella(partida) });
-        else {
+        const suya = huella(json.partida);
+        if (suya === enviada || pendientes.includes(suya)) {
+          // La copia es algo que subió este dispositivo: lo nuevo va enseguida
+          anotar({ rev: json.rev, huella: suya, enviadas: [] });
+          ultima = 0;
+        } else {
           enConflicto = true;
           opciones.alConflicto?.(json as Copia);
         }
@@ -129,7 +145,7 @@ export function crearRespaldo(
 
   /** Conflicto resuelto a favor de este dispositivo: pisa la copia. */
   async function quedarse(copia: Copia) {
-    anotar({ rev: copia.rev, huella: "" });
+    anotar({ rev: copia.rev, huella: "", enviadas: [] });
     enConflicto = false;
     ultima = 0;
     await subir();
@@ -146,17 +162,36 @@ export function crearRespaldo(
     }
   }
 
+  /**
+   * Antes de reemplazar la partida: la deja guardada con su código. Devuelve
+   * ese código, "nada" si no había progreso o "perdida" si no se pudo.
+   */
+  async function resguardar(): Promise<string> {
+    const { jugados, respaldo } = local.leer();
+    if (jugados === 0) return "nada";
+    if (respaldo.apagado) return "perdida";
+    const propio = await codigo();
+    ultima = 0;
+    await subir();
+    return propio && !hayCambios() ? propio : "perdida";
+  }
+
   /** Reemplaza la partida de este dispositivo por la copia. */
   function aplicar(codigo: string, copia: Copia) {
     // Se vuelve a limpiar: lo que llega de afuera no se usa tal cual
     const partida = limpiar(copia.partida)!;
     local.cambiar((e) => {
+      const previo = e.jugados > 0 ? e.respaldo.codigo : null;
+      const anterior =
+        previo && previo !== codigo ? previo : e.respaldo.anterior;
       Object.assign(e, partida);
       e.respaldo = {
         codigo,
         rev: copia.rev,
         huella: huella(partida),
         apagado: false,
+        enviadas: [],
+        anterior,
       };
     });
     enConflicto = false;
@@ -183,6 +218,7 @@ export function crearRespaldo(
     subir,
     quedarse,
     buscar,
+    resguardar,
     aplicar,
     borrar,
     reactivar,

@@ -38,6 +38,36 @@ const url = "https://comidolar.com.ar/mango";
       type="font/woff2"
       crossorigin
     />
+    <script is:inline>
+      // El enlace trae el código en el fragmento. Borrarlo de la barra no
+      // alcanza: el navegador conserva la dirección original y la analítica la
+      // lee. Se guarda y se vuelve a cargar la página sin él, antes de todo.
+      (function () {
+        function guardarEnlace() {
+          if (location.hash.indexOf("#c=") !== 0) return false;
+          try {
+            sessionStorage.setItem("mango.enlace", location.hash.slice(3, 43));
+          } catch (e) {
+            // Sin almacenamiento: se carga escribiendo el código
+            console.warn(e);
+          }
+          return true;
+        }
+        const limpia = location.pathname + location.search;
+        if (guardarEnlace()) {
+          // primero stop: después cancelaría la propia recarga
+          window.stop();
+          location.replace(limpia);
+        }
+        // Enlace pegado en una pestaña ya abierta: este aviso corre antes que
+        // los de la analítica, así que se saca de la dirección ya mismo
+        addEventListener("hashchange", function () {
+          if (!guardarEnlace()) return;
+          history.replaceState(null, "", location.pathname + location.search);
+          location.reload();
+        });
+      })();
+    </script>
     <PostHog />
   </head>
   <body>
@@ -161,6 +191,19 @@ const url = "https://comidolar.com.ar/mango";
       <p id="m-tutorial-texto"></p>
       <p id="m-tutorial-ejemplo" class="suave"></p>
       <div id="m-tutorial-opciones" class="chips"></div>
+      <div id="m-tutorial-codigo" hidden>
+        <p>Este es tu código:</p>
+        <p class="codigo">
+          <strong id="m-tutorial-clave"></strong>
+        </p>
+        <p class="suave">
+          Sirve para seguir en otro dispositivo o recuperar tu partida. Lo
+          encontrás siempre en Ajustes.
+        </p>
+        <button id="m-tutorial-copiar" class="boton" type="button">
+          Copiar
+        </button>
+      </div>
       <div id="m-tutorial-globo" class="habla" aria-live="polite" hidden>
         <span class="cara" aria-hidden="true"></span>
         <div class="globo globo--lado">
@@ -264,6 +307,142 @@ const url = "https://comidolar.com.ar/mango";
       </form>
     </dialog>
 
+    <dialog id="m-transferir" aria-label="Pasar a otro dispositivo">
+      <form method="dialog" class="cabecera">
+        <button id="m-t-atras" class="enlace" type="button" hidden>
+          Atrás
+        </button>
+        <button class="cerrar" aria-label="Cerrar">
+          ×
+        </button>
+      </form>
+
+      <section data-vista="inicio">
+        <h2 tabindex="-1">Pasar a otro dispositivo</h2>
+        <p>
+          Tu progreso queda guardado en este navegador y en una copia anónima.
+          Usá tu código para seguir en otro dispositivo o recuperar tu partida.
+          No necesitás cuenta.
+        </p>
+        <p id="m-t-caja" class="codigo" hidden>
+          <strong id="m-t-codigo"></strong>
+        </p>
+        <p id="m-t-anterior" hidden></p>
+        <p id="m-t-aviso" role="status"></p>
+        <div class="menu">
+          <button id="m-t-mostrar" class="boton verde" type="button">
+            Mostrar mi código
+          </button>
+          <button id="m-t-copiar-codigo" class="boton" type="button">
+            Copiar código
+          </button>
+          <button id="m-t-ver-qr" class="boton" type="button">
+            Ver código QR
+          </button>
+          <button id="m-t-ver-enlace" class="boton" type="button">
+            Copiar enlace
+          </button>
+          <button id="m-t-ir-cargar" class="boton entero" type="button">
+            Cargar partida con código
+          </button>
+        </div>
+        <p class="suave">El código da acceso a tu partida: no lo compartas.</p>
+        <button id="m-t-borrar" class="enlace" type="button" hidden>
+          Borrar mi copia
+        </button>
+      </section>
+
+      <section data-vista="qr" hidden>
+        <h2 tabindex="-1">Ver código QR</h2>
+        <canvas
+          id="m-t-lienzo"
+          class="qr"
+          role="img"
+          aria-label="Código QR para cargar tu partida"
+        ></canvas>
+        <p>
+          Escaneá este código desde otro dispositivo para cargar tu partida.
+        </p>
+      </section>
+
+      <section data-vista="enlace" hidden>
+        <h2 tabindex="-1">Copiar enlace</h2>
+        <p>Abrí este enlace en otro dispositivo para cargar tu partida.</p>
+        <p id="m-t-enlace" class="codigo enlace-largo"></p>
+        <button id="m-t-copiar-enlace" class="boton verde ancho" type="button">
+          Copiar enlace
+        </button>
+      </section>
+
+      <section data-vista="cargar" hidden>
+        <h2 tabindex="-1">Cargar partida con código</h2>
+        <form id="m-t-formulario" class="campo" novalidate>
+          <label for="m-t-entrada">Código (por ejemplo MANGO-7F3K-9QXD)</label>
+          <input
+            id="m-t-entrada"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="24"
+            aria-describedby="m-t-error"
+          />
+          <p id="m-t-error" class="error" role="alert"></p>
+          <button id="m-t-buscar" class="boton verde ancho">
+            Cargar partida
+          </button>
+        </form>
+      </section>
+
+      <section data-vista="confirmar" hidden>
+        <h2 tabindex="-1">¿Reemplazar la partida?</h2>
+        <p id="m-t-pregunta"></p>
+        <div class="menu">
+          <button id="m-t-reemplazar" class="boton verde entero" type="button">
+            Cargar y reemplazar
+          </button>
+          <button id="m-t-cancelar" class="boton entero" type="button">
+            Cancelar
+          </button>
+        </div>
+      </section>
+
+      <section data-vista="listo" hidden>
+        <h2 tabindex="-1">Listo: cargamos tu partida.</h2>
+        <form method="dialog" class="pie-dialogo">
+          <button class="boton verde">Seguir</button>
+        </form>
+      </section>
+
+      <section data-vista="conflicto" hidden>
+        <h2 tabindex="-1">Hay una partida más nueva</h2>
+        <p>
+          Tu copia cambió desde otro dispositivo. ¿Con cuál seguís? La otra se
+          pierde.
+        </p>
+        <div class="menu">
+          <button id="m-t-usar-copia" class="boton verde entero" type="button">
+            Usar la de la copia
+          </button>
+          <button id="m-t-quedarme" class="boton entero" type="button">
+            Quedarme con esta
+          </button>
+        </div>
+      </section>
+
+      <section data-vista="borrar" hidden>
+        <h2 tabindex="-1">¿Borrar tu copia?</h2>
+        <p>El código deja de funcionar. Tu partida sigue en este navegador.</p>
+        <div class="menu">
+          <button id="m-t-borrar-si" class="boton verde entero" type="button">
+            Borrar mi copia
+          </button>
+          <button id="m-t-borrar-no" class="boton entero" type="button">
+            Cancelar
+          </button>
+        </div>
+      </section>
+    </dialog>
+
     <dialog id="m-opciones" aria-labelledby="m-opciones-titulo">
       <h2 id="m-opciones-titulo">Ajustes</h2>
       <label class="campo">
@@ -280,7 +459,12 @@ const url = "https://comidolar.com.ar/mango";
           <p id="m-opciones-globo-texto"></p>
         </div>
       </div>
-      <p class="suave">Tu progreso se guarda solo en este navegador.</p>
+      <p id="m-guardado-nota" class="suave">
+        Tu progreso se guarda solo en este navegador.
+      </p>
+      <button id="m-ir-transferir" class="boton ancho" type="button" hidden>
+        Pasar a otro dispositivo
+      </button>
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
       </form>

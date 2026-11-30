@@ -39,6 +39,8 @@ import {
   type Variante,
   type Vuelo,
 } from "./premios";
+import { crearRespaldo } from "./respaldo/cliente";
+import { copiar, crearTransferir } from "./transferir";
 import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
 import type { Datos, Momento } from "./tipos";
 
@@ -753,7 +755,66 @@ export function iniciar(datos: Datos) {
     actualizar();
   }
 
+  // --- Respaldo con código ---
+  /** El código que venía en el enlace; la página ya recargó sin él */
+  const enlaceRecibido = () => {
+    try {
+      const codigo = sessionStorage.getItem("mango.enlace");
+      sessionStorage.removeItem("mango.enlace");
+      return codigo;
+    } catch {
+      return null;
+    }
+  };
+  const respaldo = crearRespaldo(almacen, {
+    alConflicto: (copia) => transferir.conflicto(copia),
+  });
+  const transferir = crearTransferir(
+    almacen,
+    respaldo,
+    () => abrir("transferir"),
+    (accion) => medir("respaldo", { accion }),
+  );
+  const enlace = enlaceRecibido();
+  void respaldo.hayServidor().then((hay) => {
+    $("ir-transferir").hidden = !hay;
+    if (hay)
+      $("guardado-nota").textContent =
+        "Tu progreso se guarda en este navegador y en una copia anónima.";
+    // Partidas que ya existían: reciben su código sin pedirlo
+    const estado = almacen.leer();
+    // Quien llega con un enlace trae su partida: no se le crea otra
+    if (hay && enlace === null && estado.tutorial && !estado.respaldo.apagado)
+      void respaldo.codigo();
+    if (hay && enlace !== null) {
+      if ($<HTMLDialogElement>("tutorial").open)
+        $<HTMLDialogElement>("tutorial").close("salteado");
+      void transferir.desdeEnlace(enlace);
+    }
+  });
+  $("ir-transferir").onclick = () => {
+    $<HTMLDialogElement>("opciones").close();
+    transferir.abrir();
+  };
+  setInterval(() => {
+    if (document.visibilityState === "visible") void respaldo.subir();
+  }, 5000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") void respaldo.subir(true);
+  });
+
+  /** Paso 5 del tutorial: genera y muestra el código */
+  async function mostrarCodigoDelTutorial(deEstePaso: number) {
+    const codigo = await respaldo.codigo();
+    if (!codigo || paso !== deEstePaso) return;
+    $("tutorial-clave").textContent = codigo;
+    $("tutorial-codigo").hidden = false;
+    $("tutorial-copiar").onclick = (e) =>
+      copiar(codigo, e.currentTarget as HTMLElement);
+  }
+
   // --- Tutorial ---
+  const PASO_CODIGO = 4;
   let paso = 0;
   function mostrarPaso() {
     const p = datos.tutorial[paso];
@@ -794,6 +855,9 @@ export function iniciar(datos: Datos) {
       "tutorial-globo",
       p.elegir === "personalidad" ? frase("evento") : "",
     );
+    $("tutorial-codigo").hidden = true;
+    if (paso === PASO_CODIGO && !almacen.leer().respaldo.apagado)
+      void mostrarCodigoDelTutorial(paso);
     $("atras").hidden = paso === 0;
     $("siguiente").textContent =
       paso === datos.tutorial.length - 1 ? "¡A viajar!" : "Siguiente";
@@ -829,6 +893,8 @@ export function iniciar(datos: Datos) {
       e.ultimo = Date.now() - cada;
     });
     saludar();
+    if (enlace === null && !almacen.leer().respaldo.apagado)
+      void respaldo.codigo();
     if (anio !== null) turnos(anio);
     pintarEstado();
   });

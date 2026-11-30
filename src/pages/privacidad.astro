@@ -1,6 +1,10 @@
 ---
 import AdSlot from "@/components/AdSlot.astro";
 import Layout from "@/layouts/layout.astro";
+import { juegoHabilitado } from "@/mango/acceso";
+
+// El párrafo de Mango aparece recién cuando el juego está publicado
+const conMango = juegoHabilitado(process.env);
 
 // Texto: textos.md §5 (Borges). Si cambia, actualizar la fecha.
 const descripcion =
@@ -18,45 +22,140 @@ const metadata = {
 <Layout metadata={metadata}>
   <main class="pagina angosta texto privacidad">
     <h1 class="h1">Política de privacidad</h1>
-    <p class="note">Última actualización: 28 de noviembre de 2026</p>
-    <p>En ComiDólar cuidamos tus datos. Esta página explica qué información se trata cuando visitás el sitio, quién la trata y qué podés hacer al respecto.</p>
+    <p class="note">Última actualización: 29 de noviembre de 2026</p>
+    <p>
+      En ComiDólar cuidamos tus datos. Esta página explica qué información se
+      trata cuando visitás el sitio, quién la trata y qué podés hacer al
+      respecto.
+    </p>
 
     <h2>1. Quién es responsable</h2>
-    <p>ComiDólar es operado por Genaro Febbo Yapur. Para cualquier consulta sobre privacidad, escribinos a <!--email_off--><a href="mailto:hi@gefy.dev">hi@gefy.dev</a><!--/email_off-->.</p>
+    <p>
+      ComiDólar es operado por Genaro Febbo Yapur. Para cualquier consulta sobre
+      privacidad, escribinos a <!--email_off-->
+      <a href="mailto:hi@gefy.dev">hi@gefy.dev</a>
+      <!--/email_off-->.
+    </p>
 
     <h2>2. Qué datos se tratan</h2>
     <ul>
-      <li><strong>Analítica (PostHog):</strong> registra visitas y eventos de uso del sitio, para saber qué páginas se visitan y cómo se usan. Se carga de forma diferida. No graba sesiones ni muestra encuestas.</li>
-      <li><strong>Anuncios (Google AdSense):</strong> el sitio muestra anuncios de Google y de terceros. Google y esos terceros usan cookies para mostrarlos.</li>
-      <li><strong>Hosting y red (Cloudflare y Vercel):</strong> sirven el sitio y registran datos técnicos de cada conexión. Cloudflare registra IP y datos técnicos de cada visita en sus registros de red, sin un plazo fijo; su analítica de plan gratuito conserva al menos 31 días. Vercel guarda los datos técnicos lo mínimo necesario; sus registros de ejecución duran 1 hora en el plan gratuito y 1 día en Pro.</li>
-      <li><strong>Lista de donantes:</strong> el sitio muestra públicamente el nombre y el monto de cada donación. La carga el administrador. Si tu donación figura y querés que se corrija o se quite, escribinos a <!--email_off--><a href="mailto:hi@gefy.dev">hi@gefy.dev</a><!--/email_off-->. Lo corregimos o lo quitamos dentro de los 5 días hábiles de recibido el pedido, como fija el artículo 16 de la Ley 25.326.</li>
+      <li>
+        <strong>Analítica (PostHog):</strong> registra visitas y eventos de uso
+        del sitio, para saber qué páginas se visitan y cómo se usan. Se carga de
+        forma diferida. No graba sesiones ni muestra encuestas.
+      </li>
+      <li>
+        <strong>Anuncios (Google AdSense):</strong> el sitio muestra anuncios de
+        Google y de terceros. Google y esos terceros usan cookies para
+        mostrarlos.
+      </li>
+      <li>
+        <strong>Hosting y red (Cloudflare y Vercel):</strong> sirven el sitio y
+        registran datos técnicos de cada conexión. Cloudflare registra IP y
+        datos técnicos de cada visita en sus registros de red, sin un plazo
+        fijo; su analítica de plan gratuito conserva al menos 31 días. Vercel
+        guarda los datos técnicos lo mínimo necesario; sus registros de
+        ejecución duran 1 hora en el plan gratuito y 1 día en Pro.
+      </li>
+      {conMango && (
+        <li>
+          <strong>
+            Copia de la partida de Mango (Upstash, a través de Vercel):
+          </strong>{" "}
+          el juego <a href="/mango">Mango</a> guarda tu progreso en tu navegador
+          y una copia anónima en la nube, para que puedas seguir en otro
+          dispositivo con un código. La copia tiene solo datos del juego
+          (monedas, logros, accesorios, ajustes, la cotización elegida, el año
+          al que llegó Mango, los eventos jugados y la racha, con las fechas y
+          horas de tu actividad en el juego), sin tu nombre, tu correo ni ningún
+          texto que escribas. Guardamos una huella del código y no el código.
+          Para frenar abusos se cuentan los pedidos por una huella de la IP, que
+          se borra a las pocas horas. Desde Ajustes, en "Pasar a otro
+          dispositivo", podés borrar cuando quieras la copia del código que está
+          en ese dispositivo. Las demás, por ejemplo la de un código que
+          perdiste, se eliminan después de 12 meses sin uso. Quien tenga tu
+          código puede cargar tu partida.
+        </li>
+      )}
+      <li>
+        <strong>Lista de donantes:</strong> el sitio muestra públicamente el
+        nombre y el monto de cada donación. La carga el administrador. Si tu
+        donación figura y querés que se corrija o se quite, escribinos a{" "}
+        <!--email_off-->
+        <a href="mailto:hi@gefy.dev">hi@gefy.dev</a>
+        <!--/email_off-->. Lo corregimos o lo quitamos dentro de los 5 días
+        hábiles de recibido el pedido, como fija el artículo 16 de la Ley
+        25.326.
+      </li>
     </ul>
 
     <h2>3. Cookies</h2>
-    <p>Usamos cookies y tecnologías similares. Las de Google para anuncios son de Google y de terceros. PostHog guarda una cookie <code>{"ph_<token>_posthog"}</code> que vence a los 365 días, y más datos en el almacenamiento local del navegador. Si el análisis se configura en modo memoria, no guarda nada entre páginas.</p>
+    <p>
+      Usamos cookies y tecnologías similares. Las de Google para anuncios son de
+      Google y de terceros. PostHog guarda una cookie{" "}
+      <code>{"ph_<token>_posthog"}</code> que vence a los 365 días, y más datos
+      en el almacenamiento local del navegador. Si el análisis se configura en
+      modo memoria, no guarda nada entre páginas.
+    </p>
 
     <h2>4. Anuncios personalizados</h2>
-    <p>Podés desactivar los anuncios personalizados en Mi centro de anuncios de Google (myadcenter.google.com). Si lo hacés, Google deja de usar tu actividad para elegirlos. Los anuncios siguen apareciendo, pero no personalizados.</p>
-    <p>Si visitás desde el Espacio Económico Europeo o el Reino Unido, Google te muestra un mensaje de consentimiento antes de cargar anuncios personalizados. Ahí elegís si aceptás las cookies de publicidad. Esa elección se gestiona desde ese mensaje.</p>
+    <p>
+      Podés desactivar los anuncios personalizados en Mi centro de anuncios de
+      Google (myadcenter.google.com). Si lo hacés, Google deja de usar tu
+      actividad para elegirlos. Los anuncios siguen apareciendo, pero no
+      personalizados.
+    </p>
+    <p>
+      Si visitás desde el Espacio Económico Europeo o el Reino Unido, Google te
+      muestra un mensaje de consentimiento antes de cargar anuncios
+      personalizados. Ahí elegís si aceptás las cookies de publicidad. Esa
+      elección se gestiona desde ese mensaje.
+    </p>
 
     <h2>5. Para qué usamos los datos</h2>
-    <p>La analítica sirve para entender cuánta gente visita el sitio y qué secciones usa. La lista de donantes sirve para mostrar las donaciones recibidas.</p>
+    <p>
+      La analítica sirve para entender cuánta gente visita el sitio y qué
+      secciones usa. La lista de donantes sirve para mostrar las donaciones
+      recibidas.
+    </p>
 
     <h2>6. Tus derechos</h2>
     <p>Según la Ley 25.326 de Protección de Datos Personales, podés pedir:</p>
     <ul>
-      <li><strong>Acceso:</strong> saber qué datos tuyos están en nuestros registros.</li>
-      <li><strong>Rectificación:</strong> corregir datos inexactos.</li>
-      <li><strong>Supresión:</strong> que borremos tus datos.</li>
+      <li>
+        <strong>Acceso:</strong> saber qué datos tuyos están en nuestros
+        registros.
+      </li>
+      <li>
+        <strong>Rectificación:</strong> corregir datos inexactos.
+      </li>
+      <li>
+        <strong>Supresión:</strong> que borremos tus datos.
+      </li>
     </ul>
-    <p>Para ejercer cualquiera de estos derechos, escribinos a <!--email_off--><a href="mailto:hi@gefy.dev">hi@gefy.dev</a><!--/email_off-->.</p>
-    <p>La autoridad de control es la Agencia de Acceso a la Información Pública (AAIP). Si considerás que no atendimos tu pedido, podés presentar un reclamo ante ella.</p>
+    <p>
+      Para ejercer cualquiera de estos derechos, escribinos a <!--email_off-->
+      <a href="mailto:hi@gefy.dev">hi@gefy.dev</a>
+      <!--/email_off-->.
+    </p>
+    <p>
+      La autoridad de control es la Agencia de Acceso a la Información Pública
+      (AAIP). Si considerás que no atendimos tu pedido, podés presentar un
+      reclamo ante ella.
+    </p>
 
     <h2>7. Cambios en esta política</h2>
-    <p>Podemos actualizar esta política. La fecha de "Última actualización" indica la versión vigente.</p>
+    <p>
+      Podemos actualizar esta política. La fecha de "Última actualización"
+      indica la versión vigente.
+    </p>
 
     <h2>8. Contacto</h2>
-    <p><!--email_off--><a href="mailto:hi@gefy.dev">hi@gefy.dev</a><!--/email_off--></p>
+    <p>
+      <!--email_off-->
+      <a href="mailto:hi@gefy.dev">hi@gefy.dev</a>
+      <!--/email_off-->
+    </p>
     <AdSlot ubicacion="interna" />
   </main>
 </Layout>

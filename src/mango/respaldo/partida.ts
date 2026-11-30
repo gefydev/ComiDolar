@@ -1,0 +1,65 @@
+/**
+ * Qué viaja al respaldo. La misma limpieza corre en el servidor: solo ids,
+ * números y fechas, sin texto libre, para que nadie pueda alojar contenido.
+ */
+import { interpretar, type Estado } from "../guardado";
+
+export type Partida = Omit<Estado, "dichas" | "respaldo">;
+
+export const MAXIMO_BYTES = 8 * 1024;
+
+const ID = /^[A-Za-z0-9-]{1,24}$/;
+const ids = (lista: string[], tope: number) =>
+  lista.filter((v) => ID.test(v)).slice(-tope);
+const id = (v: string, si: string) => (ID.test(v) ? v : si);
+
+export function limpiar(entrada: unknown): Partida | null {
+  if (typeof entrada !== "object" || entrada === null) return null;
+  if ((entrada as { v?: unknown }).v !== 1) return null;
+  const e: Partial<Estado> = interpretar(JSON.stringify(entrada));
+  const completo = e as Estado;
+  delete e.dichas;
+  delete e.respaldo;
+  return {
+    ...(e as Partida),
+    personalidad: id(completo.personalidad, "optimista"),
+    pendiente:
+      completo.pendiente && ID.test(completo.pendiente.id)
+        ? completo.pendiente
+        : null,
+    vistos: completo.vistos.filter((v) => ID.test(v.id)).slice(-100),
+    accesorios: ids(completo.accesorios, 200),
+    historias: ids(completo.historias, 300),
+    siglos: [...new Set(completo.siglos)].slice(-30),
+    logros: ids(completo.logros, 100),
+    marcas: ids(completo.marcas, 20),
+  };
+}
+
+/**
+ * Resumen del progreso, para saber si hay algo nuevo que subir. No cuenta lo
+ * que cambia solo (relojes y eventos vistos).
+ */
+export function huella(estado: Estado | Partida) {
+  const texto = JSON.stringify([
+    estado.casa,
+    estado.personalidad,
+    estado.tutorial,
+    estado.checkpoint?.anio ?? null,
+    estado.jugados,
+    estado.monedas,
+    estado.porCobrar,
+    estado.accesorios,
+    estado.puesto,
+    estado.historias,
+    estado.casas,
+    estado.logros,
+    estado.marcas,
+    estado.racha,
+  ]);
+  // FNV-1a: alcanza para comparar, no es de seguridad
+  let h = 0x811c9dc5;
+  for (let i = 0; i < texto.length; i++)
+    h = Math.imul(h ^ texto.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(36);
+}

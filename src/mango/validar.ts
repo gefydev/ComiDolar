@@ -18,6 +18,18 @@ export function validar(
     accesorios.size === datos.accesorios.length,
     "accesorios: id repetido",
   );
+  for (const l of datos.logros) {
+    const en = `logro ${l.id}`;
+    exigir(
+      (l.eventos ?? []).every((id) => datos.eventos.some((e) => e.id === id)),
+      `${en}: historia inexistente`,
+    );
+    exigir(!l.pieza || accesorios.has(l.pieza), `${en}: pieza inexistente`);
+    exigir(
+      l.secreto ? !!l.pista : !!l.condicion,
+      `${en}: sin condición o pista`,
+    );
+  }
   for (const a of datos.accesorios) {
     const en = `accesorio ${a.id}`;
     exigir(

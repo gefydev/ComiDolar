@@ -274,7 +274,8 @@ export function crearRopero(opciones: {
   /** `focos`: a dónde vuelve el foco después de redibujar la lista */
   function pintar(...focos: string[]) {
     // Redibujar la lista (también cuando llega una imagen) no pierde el foco
-    if (!focos.length) {
+    const quieto = !focos.length;
+    if (quieto) {
       const actual = document.activeElement as HTMLElement | null;
       if (actual?.dataset.foco) focos = [actual.dataset.foco];
     }
@@ -311,7 +312,8 @@ export function crearRopero(opciones: {
         dialogo.querySelector<HTMLButtonElement>(`[data-foco="${foco}"]`) ??
         null;
       if (el && !el.disabled) {
-        el.focus();
+        // Si solo llegó una imagen, la lista no se mueve
+        el.focus({ preventScroll: quieto });
         break;
       }
     }

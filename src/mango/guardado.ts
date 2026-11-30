@@ -72,6 +72,22 @@ export interface Estado {
   ayer: Estado["hoy"];
   logros: string[];
   marcas: string[];
+  // --- Solo para logros ---
+  /** Tramos de 1580-1799 en los que jugó (0 a 3) */
+  tramos: number[];
+  /** Años que caminó Mango con la misma cotización */
+  caminado: number;
+  /** Cosas que pasaron una vez */
+  hitos: string[];
+  canjes: number;
+  /** Días distintos jugados */
+  dias: number;
+  /** Eventos jugados con cada personalidad */
+  voces: Record<string, number>;
+  /** Frases leídas de cada una, un bit por frase */
+  leidas: Record<string, number>;
+  sinSuerte: number;
+  toques: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -115,6 +131,15 @@ export const nuevo = (): Estado => ({
   ayer: null,
   logros: [],
   marcas: [],
+  tramos: [],
+  caminado: 0,
+  hitos: [],
+  canjes: 0,
+  dias: 0,
+  voces: {},
+  leidas: {},
+  sinSuerte: 0,
+  toques: 0,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -164,6 +189,14 @@ const delDia = (v: unknown): Estado["hoy"] => {
     ),
   };
 };
+
+const numeros = (v: unknown): Record<string, number> =>
+  Object.fromEntries(
+    Object.entries(objeto(v)).filter(
+      (par): par is [string, number] =>
+        typeof par[1] === "number" && Number.isInteger(par[1]) && par[1] >= 0,
+    ),
+  );
 
 /** Lee campo por campo: una copia rota o vieja no rompe el juego. */
 export function interpretar(crudo: string | null): Estado {
@@ -248,6 +281,20 @@ export function interpretar(crudo: string | null): Estado {
     ayer: delDia(d.ayer),
     logros: textos(d.logros),
     marcas: textos(d.marcas),
+    tramos: Array.isArray(d.tramos)
+      ? [...new Set(d.tramos)].filter((t): t is number =>
+          [0, 1, 2, 3].includes(t as number),
+        )
+      : [],
+    caminado: numero(d.caminado, 0),
+    hitos: textos(d.hitos),
+    canjes: numero(d.canjes, 0),
+    // Antes no se contaban: la mejor racha es lo mínimo que se jugó
+    dias: numero(d.dias, numero(r.mejor, numero(r.dias, 0))),
+    voces: numeros(d.voces),
+    leidas: numeros(d.leidas),
+    sinSuerte: numero(d.sinSuerte, 0),
+    toques: numero(d.toques, 0),
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

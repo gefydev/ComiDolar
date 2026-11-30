@@ -493,6 +493,13 @@ dialog ul.ropero {
     height: 96px;
   }
 }
+#m-logros-lista h3 {
+  margin-top: 16px;
+  font-size: 16px;
+}
+#m-logros-lista ul {
+  margin-top: 8px;
+}
 dialog ul.logros {
   padding: 0;
   list-style: none;

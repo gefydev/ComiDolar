@@ -7,6 +7,7 @@ import {
   NOMBRES_MANGO,
   crearAlmacen,
   type CasaMango,
+  type Estado,
 } from "./guardado";
 import {
   CADA_MS,
@@ -28,7 +29,15 @@ import {
   cobrarPendiente,
   corregirFechas,
 } from "./economia";
-import { progreso, revisarLogros } from "./logros";
+import {
+  DIAS_SIN_VOLVER,
+  TOQUES_EN_SILENCIO,
+  anotar,
+  progreso,
+  revisarLogros,
+  type Contexto,
+} from "./logros";
+import { bitDeFrase, cuantasFrases } from "./frases";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -132,11 +141,21 @@ export function iniciar(datos: Datos) {
     forzada && forzada in datos.frases ? forzada : almacen.leer().personalidad;
   const frase = (momento: Momento) =>
     almacen.cambiar((e) => {
-      const lista = datos.frases[personalidadActual()]?.[momento] ?? [];
+      const voz = personalidadActual();
+      const lista = datos.frases[voz]?.[momento] ?? [];
       const elegida = elegirFrase(lista, e.dichas[momento]);
       e.dichas[momento] = elegida;
+      const bit = bitDeFrase(datos.frases[voz], momento, elegida);
+      if (bit !== null) e.leidas[voz] = (e.leidas[voz] ?? 0) | (1 << bit);
       return elegida;
     });
+
+  const contexto: Contexto = {
+    accesorios: datos.accesorios,
+    frases: Object.fromEntries(
+      Object.entries(datos.frases).map(([voz, f]) => [voz, cuantasFrases(f)]),
+    ),
+  };
 
   /** Globo sobre Mango. Con un diálogo abierto espera a que se cierre. */
   let apagarDicho = 0;
@@ -309,11 +328,14 @@ export function iniciar(datos: Datos) {
     }
     if (eco) return pintarEstado();
     // Viajar con cada cotización cuenta para un logro
-    const logrados = almacen.cambiar((e) => {
+    revisar((e) => {
       if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
-      return revisarLogros(e, datos.logros, Date.now());
+      const antes = e.checkpoint;
+      if (antes?.casa === e.casa) e.caminado += Math.abs(anio! - antes.anio);
+      else if (antes?.anio === anio) anotar(e, "mismo-anio-otro-dolar");
+      if (String(anio) === [...String(anio)].reverse().join(""))
+        anotar(e, "capicua");
     });
-    avisarLogros(logrados);
     const primera = !listo;
     listo = true;
     const checkpoint = {
@@ -348,6 +370,7 @@ export function iniciar(datos: Datos) {
         cada,
       }),
     );
+    if (avance) revisar();
     if (avance && avance.acumulados.length > 0) {
       if (viaje) porContar = avance;
       else resumen(avance);
@@ -420,11 +443,12 @@ export function iniciar(datos: Datos) {
           const jugada = almacen.cambiar((e) => {
             const hecha = jugar(e, evento, datos.accesorios);
             if (hecha && !evento.sinAzar)
-              logrados = revisarLogros(e, datos.logros, Date.now());
+              logrados = revisarLogros(e, datos.logros, Date.now(), contexto);
             return hecha;
           });
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
+          medirLogros(logrados);
           const { suerte } = jugada;
           medir("evento", {
             id: evento.id,
@@ -615,7 +639,8 @@ export function iniciar(datos: Datos) {
   function cartelLogro(l: Datos["logros"][number]) {
     // Si no entró por el tope, se avisa que queda guardado
     const pendiente = almacen.leer().porCobrar > 0;
-    return cartel(
+    const regalo = datos.accesorios.find((a) => a.id === l.pieza);
+    const aviso = cartel(
       "logro",
       `/mango/premios/insignias/${l.id}.png`,
       "Logro conseguido",
@@ -623,6 +648,11 @@ export function iniciar(datos: Datos) {
       l.monedas ? (pendiente ? `${l.monedas}` : `+${l.monedas}`) : "",
       pendiente ? "Pendiente: entra otro día" : "",
     );
+    if (regalo)
+      aviso.lastElementChild!.append(
+        crear("small", `Ganaste: ${regalo.nombre}`),
+      );
+    return aviso;
   }
 
   function ubicarCarteles() {
@@ -630,14 +660,54 @@ export function iniciar(datos: Datos) {
     $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
   }
 
-  /** Logros conseguidos en el tablero, sin diálogo */
-  function avisarLogros(nuevos: Datos["logros"]) {
-    for (const l of nuevos) {
+  const medirLogros = (nuevos: Datos["logros"]) => {
+    for (const l of nuevos) medir("logro", { id: l.id, secreto: l.secreto });
+  };
+
+  /** Anota lo que pasó, cobra los logros que se cumplan y avisa */
+  function revisar(cambio?: (estado: Estado) => void) {
+    const nuevos = almacen.cambiar((e) => {
+      cambio?.(e);
+      return revisarLogros(e, datos.logros, Date.now(), contexto);
+    });
+    medirLogros(nuevos);
+    porAvisar.push(...nuevos);
+    avisarLogros();
+  }
+
+  /** Con un diálogo abierto los carteles esperan: quedarían tapados */
+  let porAvisar: Datos["logros"] = [];
+  /** Los que no entraron en pantalla: se cuentan en un solo renglón */
+  let demas = 0;
+  let renglon: HTMLElement | null = null;
+  let apagarRenglon = 0;
+  function avisarLogros() {
+    if (!porAvisar.length || document.querySelector("dialog[open]")) return;
+    const caja = $("carteles");
+    // En pantallas bajas, uno por vez: no se tapa a Mango
+    const lugar = innerHeight < 500 ? 1 : 2;
+    for (const l of porAvisar) {
+      if (caja.querySelectorAll(".premio").length >= lugar) {
+        demas += 1;
+        continue;
+      }
       const aviso = cartelLogro(l);
       const sacar = () => aviso.remove();
       aviso.onclick = sacar;
-      $("carteles").append(aviso);
-      setTimeout(sacar, 4000);
+      caja.append(aviso);
+      setTimeout(sacar, 5000);
+    }
+    porAvisar = [];
+    if (demas) {
+      renglon ??= crear("p", "", "tarjeta nota");
+      renglon.textContent = `Y ${demas} ${demas === 1 ? "logro" : "logros"} más: miralos en ★.`;
+      caja.append(renglon);
+      clearTimeout(apagarRenglon);
+      apagarRenglon = window.setTimeout(() => {
+        renglon?.remove();
+        renglon = null;
+        demas = 0;
+      }, 5000);
     }
     ubicarCarteles();
   }
@@ -656,6 +726,16 @@ export function iniciar(datos: Datos) {
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
     const visible = mirando ? centro : anio;
     $("volver").hidden = !mirando || viaje !== null;
+    const extremo =
+      visible === null
+        ? null
+        : visible === zona[0]
+          ? "visto-1580"
+          : visible === zona[1]
+            ? "visto-1799"
+            : null;
+    if (extremo && estado.tutorial && !estado.hitos.includes(extremo))
+      revisar((e) => anotar(e, extremo));
     poner(
       "anio-titulo",
       mirando ? "Estás mirando el año" : "Mango está en el año",
@@ -762,7 +842,10 @@ export function iniciar(datos: Datos) {
       probando = null;
       pintarEstado();
       // Después de que el resto de los avisos de cierre hayan corrido
-      setTimeout(() => porDecir && decir(porDecir));
+      setTimeout(() => {
+        if (porDecir) decir(porDecir);
+        avisarLogros();
+      });
     });
 
   function elegirCasa(casa: CasaMango) {
@@ -943,6 +1026,7 @@ export function iniciar(datos: Datos) {
     medir,
     alCambiar: (pieza) => {
       probando = pieza;
+      revisar();
       pintarEstado();
     },
   });
@@ -957,7 +1041,7 @@ export function iniciar(datos: Datos) {
     if (!otra) return void (confirmando = false);
     const suya = NOMBRES_MANGO[principal.casa].toLowerCase();
     const nueva = NOMBRES_MANGO[estado.casa].toLowerCase();
-    const espera = esperaPrincipal(estado, Date.now());
+    const espera = esperaPrincipal(estado, Date.now() + desfase);
     poner(
       "principal-texto",
       confirmando
@@ -974,14 +1058,39 @@ export function iniciar(datos: Datos) {
       ? "Confirmar"
       : `Hacer principal el ${nueva}`;
   }
-  $("principal-boton").onclick = () => {
+  /** Cuánto se aparta el reloj del equipo del servidor */
+  let desfase = 0;
+  /** null: sin conexión */
+  const horaDelServidor = () =>
+    fetch(location.pathname, { method: "HEAD", cache: "no-store" })
+      .then((r) => {
+        const real = Date.parse(r.headers.get("date") ?? "");
+        if (!Number.isFinite(real)) return null;
+        desfase = real - Date.now();
+        // Para borrar fechas del futuro, solo si el equipo ya está en hora
+        if (Math.abs(desfase) < 12 * 3_600_000)
+          almacen.cambiar((e) => corregirFechas(e, real));
+        return real;
+      })
+      .catch(() => null);
+
+  $("principal-boton").onclick = async () => {
     if (!confirmando) {
       confirmando = true;
       return pintarPrincipal();
     }
     confirmando = false;
     const { casa } = almacen.leer();
-    if (almacen.cambiar((e) => cambiarPrincipal(e, casa, Date.now())))
+    // Con la hora del equipo alcanzaría con adelantarlo para cambiarla antes
+    const real = await horaDelServidor();
+    if (real === null) {
+      pintarPrincipal();
+      return poner(
+        "principal-texto",
+        "Para cambiar la principal necesito conexión. Probá de nuevo.",
+      );
+    }
+    if (almacen.cambiar((e) => cambiarPrincipal(e, casa, real)))
       medir("principal", { casa });
     pintarEstado();
     // El cartel desaparece: el foco no puede quedar en la nada
@@ -1002,37 +1111,58 @@ export function iniciar(datos: Datos) {
   }
 
   // --- Logros ---
-  function avance(
-    l: Datos["logros"][number],
-    tiene: boolean,
-    estado: Parameters<typeof progreso>[1],
-  ) {
-    const linea = crear(
-      "small",
-      tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+  function filaLogro(l: Datos["logros"][number], estado: Estado) {
+    const tiene = estado.logros.includes(l.id);
+    const oculto = l.secreto && !tiene;
+    const fila = crear("li", "", tiene ? "ganado" : "");
+    const insignia = crear("img", "", "insignia");
+    insignia.src = `/mango/premios/insignias/${l.id}${tiene ? "" : "-bloqueada"}.png`;
+    insignia.alt = "";
+    insignia.width = insignia.height = 48;
+    insignia.loading = "lazy";
+    const texto = crear("div");
+    texto.append(
+      crear("strong", oculto ? "???" : l.nombre),
+      crear("small", tiene ? l.descripcion : (l.pista ?? l.condicion)),
     );
-    if (l.monedas) linea.append(" · ", monto(l.monedas));
-    return linea;
+    const pie = crear(
+      "small",
+      tiene
+        ? "Conseguido"
+        : oculto
+          ? "Secreto"
+          : l.tipo === "pronto"
+            ? "Pronto"
+            : l.meta > 1
+              ? `${progreso(l, estado, contexto)} de ${l.meta}`
+              : "Sin conseguir",
+    );
+    if (!oculto && l.monedas) pie.append(" · ", monto(l.monedas));
+    const pieza = datos.accesorios.find((a) => a.id === l.pieza);
+    if (!oculto && pieza) pie.append(` · Premio: ${pieza.nombre}`);
+    texto.append(pie);
+    fila.append(insignia, texto);
+    return fila;
   }
 
   function pintarLogros() {
     const estado = almacen.leer();
+    const secretos = datos.logros.filter((l) => l.secreto).length;
+    const conseguidos = datos.logros.filter((l) =>
+      estado.logros.includes(l.id),
+    ).length;
+    $("logros-total").textContent =
+      `${conseguidos} de ${datos.logros.length} · hay ${secretos} secretos`;
+    const categorias = [...new Set(datos.logros.map((l) => l.categoria))];
     $("logros-lista").replaceChildren(
-      ...datos.logros.map((l) => {
-        const tiene = estado.logros.includes(l.id);
-        const fila = crear("li", "", tiene ? "ganado" : "");
-        const insignia = crear("img", "", "insignia");
-        insignia.src = `/mango/premios/insignias/${l.id}${tiene ? "" : "-bloqueada"}.png`;
-        insignia.alt = "";
-        insignia.width = insignia.height = 48;
-        const texto = crear("div");
-        texto.append(
-          crear("strong", l.nombre),
-          crear("small", l.descripcion),
-          avance(l, tiene, estado),
+      ...categorias.flatMap((categoria) => {
+        const lista = crear("ul", "", "logros");
+        lista.append(
+          ...datos.logros
+            .filter((l) => l.categoria === categoria)
+            .map((l) => filaLogro(l, estado)),
         );
-        fila.append(insignia, texto);
-        return fila;
+        return [crear("h3", categoria), lista];
       }),
     );
     $("marcas").replaceChildren(
@@ -1048,7 +1178,12 @@ export function iniciar(datos: Datos) {
   const personalidad = $<HTMLSelectElement>("personalidad");
   personalidad.value = personalidadActual();
   personalidad.onchange = () => {
-    almacen.cambiar((e) => (e.personalidad = personalidad.value));
+    revisar((e) => {
+      if (e.personalidad !== personalidad.value) anotar(e, "cambio-de-humor");
+      e.personalidad = personalidad.value;
+      if (e.personalidad === "turro" && anio !== null && anio >= 1650)
+        if (anio <= 1659) anotar(e, "todo-piola");
+    });
     const dicho = frase("volver");
     globoEn("opciones-globo", dicho);
     decir(dicho);
@@ -1081,8 +1216,26 @@ export function iniciar(datos: Datos) {
   };
   let arrastre: { x: number; t: number } | null = null;
   let inercia = 0;
+  /** Tocarlo mientras no está hablando: diez veces es un secreto */
+  const tocar = () => {
+    if (!$("dicho").hidden || !almacen.leer().tutorial) return;
+    revisar((e) => {
+      e.toques += 1;
+      if (e.toques >= TOQUES_EN_SILENCIO) anotar(e, "silencio");
+    });
+  };
+  const sobreMango = (x: number, y: number) => {
+    const marco = lienzo.getBoundingClientRect();
+    const cabeza = escena.cabeza(vista);
+    const px = 1 / escena.proporcion();
+    const dx = x - marco.left - cabeza.x;
+    const dy = y - marco.top - cabeza.y;
+    return Math.abs(dx) < 32 * px && dy > 0 && dy < 75 * px;
+  };
+  let apoyo = 0;
   lienzo.onpointerdown = (e) => {
     if (viaje) return llegar();
+    apoyo = e.clientX;
     lienzo.setPointerCapture(e.pointerId);
     arrastre = { x: e.clientX, t: e.timeStamp };
     inercia = 0;
@@ -1095,10 +1248,22 @@ export function iniciar(datos: Datos) {
     mover(dx);
   };
   lienzo.onpointerup = lienzo.onpointercancel = (e) => {
+    // Un toque es apoyar y soltar casi en el mismo lugar
+    if (
+      arrastre &&
+      e.type === "pointerup" &&
+      Math.abs(e.clientX - apoyo) < 6 &&
+      sobreMango(e.clientX, e.clientY)
+    )
+      tocar();
     if (arrastre && e.timeStamp - arrastre.t > 80) inercia = 0;
     arrastre = null;
   };
   lienzo.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      return tocar();
+    }
     const sentido = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!sentido) return;
     e.preventDefault();
@@ -1150,18 +1315,16 @@ export function iniciar(datos: Datos) {
     medirDia();
   }, 1000);
 
-  // Hora del servidor: solo sirve si coincide con la del equipo (ya corregida)
-  fetch(location.pathname, { method: "HEAD", cache: "no-store" })
-    .then((r) => {
-      const real = Date.parse(r.headers.get("date") ?? "");
-      if (Math.abs(Date.now() - real) < 12 * 3_600_000)
-        almacen.cambiar((e) => corregirFechas(e, real));
-    })
-    .catch(() => {});
+  void horaDelServidor().then((real) => real !== null && pintarEstado());
 
   window.addEventListener("storage", (e) => {
     if (e.key === CLAVE) actualizar(true);
   });
+
+  // Antes de que se pise el punto guardado: ¿cuánto hace que no venías?
+  const ultima = almacen.leer().checkpoint?.momento;
+  if (ultima && Date.now() - ultima >= DIAS_SIN_VOLVER * 86_400_000)
+    revisar((e) => anotar(e, "volviste"));
 
   mantenerCotizaciones(null, (c, fallo) => {
     cotizaciones = c;

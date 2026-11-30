@@ -8,13 +8,18 @@ import {
   hoyDe,
   pagarAcumulados,
 } from "./economia";
+import { SIN_SUERTE_SEGUIDOS, anotar, tramoDeAnio } from "./logros";
 import { piezaDeHistoria, sumar } from "./ropero";
+import logros from "./contenido/logros.json";
 
 export const CADA_MS = 15 * 60_000;
 export const TOPE_TURNOS = 96; // 24 horas
 export const SIN_REPETIR_MS = 2 * 60 * 60_000;
 export const ANIO_MAXIMO = 2500;
 export const SUERTE = ECONOMIA.suerte.aciertos / ECONOMIA.suerte.de;
+
+const FUNDACIONES =
+  logros.find((l) => l.id === "madrugador-del-cabildo")?.eventos ?? [];
 
 export type EventoPublico = Datos["eventos"][number];
 
@@ -168,12 +173,25 @@ export function jugar(
 
   estado.jugados += 1;
   const suerte = azar() < SUERTE;
+  estado.voces[estado.personalidad] =
+    (estado.voces[estado.personalidad] ?? 0) + 1;
+  estado.sinSuerte = suerte ? 0 : estado.sinSuerte + 1;
+  if (estado.sinSuerte >= SIN_SUERTE_SEGUIDOS)
+    anotar(estado, "sin-suerte-pero-con-estilo");
+  const tramo = tramoDeAnio(anio);
+  if (tramo !== null && !estado.tramos.includes(tramo))
+    estado.tramos.push(tramo);
+  // 11 de junio en Buenos Aires, jugando una fundación
+  const fecha = new Date(ahora - 3 * 3_600_000).toISOString().slice(5, 10);
+  if (fecha === "06-11" && FUNDACIONES.includes(evento.id))
+    anotar(estado, "madrugador-del-cabildo");
   // Primero lo fijo: bono del primer evento del día y racha
   const hoy = hoyDe(estado, ahora);
   const previa = estado.racha;
   estado.racha = contarDia(previa, ahora);
   // Bono y racha solo por un día posterior al último cobrado
   if (!previa || estado.racha.dia > previa.dia) {
+    estado.dias += 1;
     monedas.bono = cobrar(estado, ECONOMIA.bonoDelDia, ahora, "bono");
     monedas.racha = cobrar(
       estado,

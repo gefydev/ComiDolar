@@ -13,6 +13,7 @@ import {
   normalizarCodigo,
 } from "../src/mango/respaldo/codigo";
 import { huella, limpiar } from "../src/mango/respaldo/partida";
+import { esDeCloudflare, ipDe } from "../src/mango/respaldo/ip";
 import { LIMITES, atender } from "../src/mango/respaldo/servidor";
 
 const T0 = 1_800_000_000_000;
@@ -29,7 +30,7 @@ function montaje() {
       return base.crear(k, v, t);
     },
   };
-  const config: Configurado = { almacen, sal: "x" };
+  const config: Configurado = { almacen, sal: "x", secreto: "y" };
   const pedido = (
     accion: string,
     cuerpo?: unknown,
@@ -43,6 +44,8 @@ function montaje() {
           "content-type": "application/json",
           origin: SITIO,
           host: "comidolar.com.ar",
+          // como llega por Cloudflare: Vercel ve a Cloudflare
+          "x-real-ip": "172.64.0.1",
           "cf-connecting-ip": "1.2.3.4",
           ...cabeceras,
         },
@@ -233,7 +236,11 @@ describe("API", () => {
       },
       body: JSON.stringify({ partida: partida() }),
     });
-    const r = await atender("crear", pedido, { almacen: roto, sal: "x" });
+    const r = await atender("crear", pedido, {
+      almacen: roto,
+      sal: "x",
+      secreto: "y",
+    });
     expect(r.status).toBe(503);
   });
 
@@ -258,6 +265,46 @@ describe("API", () => {
       ["Bearer secreto", "EVAL"],
       ["Bearer secreto", "EVAL"],
     ]);
+  });
+});
+
+describe("IP y claves", () => {
+  test("cf-connecting-ip solo vale si quien conecta es Cloudflare", () => {
+    const con = (real: string) =>
+      ipDe(new Headers({ "x-real-ip": real, "cf-connecting-ip": "9.9.9.9" }));
+    for (const real of ["172.64.0.1", "162.159.255.254", "2606:4700::6810:1"])
+      expect(con(real)).toBe("9.9.9.9");
+    for (const real of ["181.20.1.2", "172.63.255.255", "2800:810::1", "xx"])
+      expect(con(real)).toBe(real);
+    expect(esDeCloudflare("::1")).toBe(false);
+    expect(ipDe(new Headers())).toBe("sin-ip");
+  });
+
+  test("a la base no llegan ni la IP ni el código", async () => {
+    const claves: string[] = [];
+    const base = almacenEnMemoria();
+    const s = montaje();
+    s.config.almacen = {
+      ...base,
+      contar: (k, t) => (claves.push(k), base.contar(k, t)),
+      crear: (k, v, t) => (claves.push(k, v), base.crear(k, v, t)),
+    };
+    const { codigo } = await (
+      await s.pedido("crear", { partida: partida() })
+    ).json();
+    await s.pedido("guardar", { codigo, rev: 1, partida: partida(2) });
+    expect(claves.length).toBeGreaterThan(4);
+    expect(claves.join()).not.toMatch(/1\.2\.3\.4|172\.64|MANGO-/);
+  });
+
+  test("en producción, sin la clave de los códigos no hay respaldo", () => {
+    const upstash = { KV_REST_API_URL: "https://u", KV_REST_API_TOKEN: "t" };
+    const prod = { ...upstash, VERCEL_ENV: "production" };
+    expect(elegirAlmacen(prod)).toBeNull();
+    expect(elegirAlmacen({ ...prod, MANGO_HMAC_SECRETO: "k" })?.secreto).toBe(
+      "k",
+    );
+    expect(elegirAlmacen({ ...upstash, VERCEL_ENV: "preview" })).not.toBeNull();
   });
 });
 

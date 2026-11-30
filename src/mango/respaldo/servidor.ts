@@ -4,6 +4,7 @@
  */
 import type { Configurado } from "./almacen";
 import { generarCodigo, normalizarCodigo } from "./codigo";
+import { ipDe } from "./ip";
 import { MAXIMO_BYTES, limpiar } from "./partida";
 
 export const ACCIONES = ["crear", "guardar", "cargar", "borrar"] as const;
@@ -50,15 +51,18 @@ const hex = (b: ArrayBuffer) =>
 const resumir = async (texto: string) =>
   hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)));
 
-const clavePartida = async (codigo: string) =>
-  `mango:p:${await resumir(codigo)}`;
-
-// Detrás de Cloudflare, la IP del visitante viene en su encabezado
-const ipDe = (h: Headers) =>
-  h.get("cf-connecting-ip") ??
-  h.get("x-real-ip") ??
-  h.get("x-forwarded-for")?.split(",")[0].trim() ??
-  "sin-ip";
+/** Con clave secreta: con la base sola no se pueden probar códigos */
+async function clavePartida(codigo: string, secreto: string) {
+  const bytes = (t: string) => new TextEncoder().encode(t);
+  const clave = await crypto.subtle.importKey(
+    "raw",
+    bytes(secreto),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  return `mango:p:${hex(await crypto.subtle.sign("HMAC", clave, bytes(codigo)))}`;
+}
 
 /** Solo pedidos JSON del propio sitio: corta formularios y scripts de afuera */
 function deLaPagina(pedido: Request) {
@@ -100,7 +104,7 @@ export async function atender(
     return respuesta(400, { error: "formato" });
   }
 
-  const { almacen, sal } = config;
+  const { almacen, sal, secreto } = config;
   const contar = async (nombre: string, [tope, ventana]: [number, number]) => {
     const tramo = Math.floor(ahora / (ventana * 1000));
     const n = await almacen.contar(`mango:l:${nombre}:${tramo}`, ventana);
@@ -126,7 +130,13 @@ export async function atender(
       for (let intento = 0; intento < 3; intento++) {
         const codigo = generarCodigo();
         const valor = JSON.stringify({ rev: 1, partida });
-        if (await almacen.crear(await clavePartida(codigo), valor, VIGENCIA))
+        if (
+          await almacen.crear(
+            await clavePartida(codigo, secreto),
+            valor,
+            VIGENCIA,
+          )
+        )
           return respuesta(201, { codigo, rev: 1 });
       }
       return respuesta(503, { error: "sin-respaldo" });
@@ -134,7 +144,7 @@ export async function atender(
 
     const codigo = normalizarCodigo(cuerpo.codigo);
     if (!codigo) return respuesta(404, { error: "codigo" });
-    const clave = await clavePartida(codigo);
+    const clave = await clavePartida(codigo, secreto);
 
     if (accion === "borrar") {
       await almacen.borrar(clave);

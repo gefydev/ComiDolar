@@ -7,7 +7,11 @@ import { atender } from "../src/mango/respaldo/servidor";
 
 const puerto = Number(Bun.argv[2] ?? 4321);
 const raiz = Bun.argv[3] ?? ".vercel/output/static";
-const config = { almacen: almacenEnMemoria(), sal: "preview" };
+const config = {
+  almacen: almacenEnMemoria(),
+  sal: "preview",
+  secreto: "preview",
+};
 
 Bun.serve({
   hostname: "127.0.0.1",

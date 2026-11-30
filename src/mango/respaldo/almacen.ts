@@ -116,6 +116,11 @@ export interface Configurado {
   almacen: Almacen;
   /** Clave para ocultar las IP en los contadores */
   sal: string;
+  /**
+   * Clave de la huella de los códigos (`MANGO_HMAC_SECRETO`). No se puede
+   * cambiar: las copias guardadas quedarían sin dueño.
+   */
+  secreto: string;
 }
 
 /**
@@ -129,8 +134,21 @@ export function elegirAlmacen(
 ): Configurado | null {
   const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
   const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
-  if (url && token) return { almacen: almacenUpstash(url, token), sal: token };
+  const secreto = env.MANGO_HMAC_SECRETO;
+  if (url && token) {
+    // En producción, sin la clave no hay respaldo; en previews, una de prueba
+    if (!secreto && env.VERCEL_ENV === "production") return null;
+    return {
+      almacen: almacenUpstash(url, token),
+      sal: token,
+      secreto: secreto || "solo-pruebas",
+    };
+  }
   if (env.MANGO_ALMACEN === "memoria" || desarrollo)
-    return { almacen: almacenEnMemoria(), sal: "solo-desarrollo" };
+    return {
+      almacen: almacenEnMemoria(),
+      sal: "solo-desarrollo",
+      secreto: "solo-pruebas",
+    };
   return null;
 }

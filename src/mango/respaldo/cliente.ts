@@ -105,7 +105,13 @@ export function crearRespaldo(
       const enviada = huella(partida);
       // Se anota antes de enviar: si la página se cierra, la respuesta se pierde
       const pendientes = [...enviadas.filter((h) => h !== enviada), enviada];
-      anotar({ enviadas: pendientes.slice(-5) });
+      // La primera sin respuesta se conserva: es la que pudo haber llegado
+      anotar({
+        enviadas:
+          pendientes.length > 5
+            ? [pendientes[0], ...pendientes.slice(-4)]
+            : pendientes,
+      });
       const { estado: http, json } = await llamar(
         "guardar",
         { codigo, rev, partida },
@@ -167,8 +173,8 @@ export function crearRespaldo(
    * ese código, "nada" si no había progreso o "perdida" si no se pudo.
    */
   async function resguardar(): Promise<string> {
-    const { jugados, respaldo } = local.leer();
-    if (jugados === 0) return "nada";
+    const { jugados, acumulados, respaldo } = local.leer();
+    if (!respaldo.codigo && jugados === 0 && acumulados === 0) return "nada";
     if (respaldo.apagado) return "perdida";
     const propio = await codigo();
     // Dos intentos: el primero puede ser solo ponerse al día con la copia
@@ -184,7 +190,7 @@ export function crearRespaldo(
     // Se vuelve a limpiar: lo que llega de afuera no se usa tal cual
     const partida = limpiar(copia.partida)!;
     local.cambiar((e) => {
-      const previo = e.jugados > 0 ? e.respaldo.codigo : null;
+      const previo = e.respaldo.codigo;
       const anterior =
         previo && previo !== codigo ? previo : e.respaldo.anterior;
       Object.assign(e, partida);

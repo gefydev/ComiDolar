@@ -125,13 +125,23 @@ export function crearTransferir(
     if (!codigo) return mostrarError(MENSAJES.codigo);
     const boton = $<HTMLButtonElement>("buscar");
     boton.disabled = true;
-    const copia = await respaldo.buscar(codigo);
+    let copia = await respaldo.buscar(codigo);
     if (typeof copia === "string") {
       boton.disabled = false;
       return mostrarError(MENSAJES[copia]);
     }
     const propio = local.leer().respaldo.codigo;
-    const previa = propio === codigo ? "nada" : await respaldo.resguardar();
+    let previa = "nada";
+    if (propio !== codigo) previa = await respaldo.resguardar();
+    else if (respaldo.hayCambios()) {
+      // Es el código propio: primero sube lo pendiente y relee la copia
+      previa = await respaldo.resguardar();
+      if (previa !== "perdida") {
+        previa = "nada";
+        const alDia = await respaldo.buscar(codigo);
+        if (typeof alDia !== "string") copia = alDia;
+      }
+    }
     boton.disabled = false;
     pendiente = { codigo, copia };
     const queda =

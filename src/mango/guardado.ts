@@ -207,7 +207,7 @@ export function interpretar(crudo: string | null): Estado {
       rev: numero(copia.rev, 0),
       huella: cadena(copia.huella, ""),
       apagado: copia.apagado === true,
-      enviadas: textos(copia.enviadas).slice(-5),
+      enviadas: textos(copia.enviadas).slice(0, 5),
       anterior: normalizarCodigo(copia.anterior),
     },
     dichas: Object.fromEntries(

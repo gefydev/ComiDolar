@@ -331,7 +331,7 @@ describe("cliente", () => {
     });
     await a.cliente.codigo();
     cortar = true;
-    for (const monedas of [150, 160]) {
+    for (const monedas of [150, 151, 152, 153, 154, 155, 156, 160]) {
       a.local.cambiar((e) => (e.monedas = monedas));
       s.avanzar(CADA_SUBIDA_MS);
       await a.cliente.subir(true);
@@ -368,6 +368,7 @@ describe("cliente", () => {
     const a = dispositivo(s);
     const b = dispositivo(s);
     const ajeno = (await a.cliente.codigo())!;
+    b.local.cambiar((e) => (e.jugados = 0));
     expect(await b.cliente.resguardar()).toBe("nada");
     b.local.cambiar((e) => Object.assign(e, { jugados: 3, monedas: 555 }));
     const propio = await b.cliente.resguardar();

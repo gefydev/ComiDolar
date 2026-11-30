@@ -372,6 +372,18 @@ describe("cliente", () => {
     b.local.cambiar((e) => Object.assign(e, { jugados: 3, monedas: 555 }));
     const propio = await b.cliente.resguardar();
     expect(propio).toMatch(/^MANGO-/);
+    // Quedó una subida sin respuesta y después hubo más progreso
+    const { rev } = b.local.leer().respaldo;
+    b.local.cambiar((e) => (e.monedas = 550));
+    s.avanzar(CADA_SUBIDA_MS);
+    await b.cliente.subir();
+    b.local.cambiar((e) => {
+      e.respaldo.rev = rev;
+      e.respaldo.huella = "";
+      e.respaldo.enviadas = [huella(e)];
+      e.monedas = 555;
+    });
+    expect(await b.cliente.resguardar()).toBe(propio);
     const copia = await b.cliente.buscar(ajeno);
     if (typeof copia === "string") throw new Error(copia);
     b.cliente.aplicar(ajeno, copia);

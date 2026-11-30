@@ -171,8 +171,11 @@ export function crearRespaldo(
     if (jugados === 0) return "nada";
     if (respaldo.apagado) return "perdida";
     const propio = await codigo();
-    ultima = 0;
-    await subir();
+    // Dos intentos: el primero puede ser solo ponerse al día con la copia
+    for (let i = 0; i < 2 && hayCambios(); i++) {
+      ultima = 0;
+      await subir();
+    }
     return propio && !hayCambios() ? propio : "perdida";
   }
 

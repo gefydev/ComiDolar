@@ -35,6 +35,7 @@ import {
   anotar,
   progreso,
   revisarLogros,
+  sinCobrar,
   type Contexto,
 } from "./logros";
 import { bitDeFrase, cuantasFrases } from "./frases";
@@ -150,7 +151,14 @@ export function iniciar(datos: Datos) {
       return elegida;
     });
 
+  /** Cuánto se aparta el reloj del equipo del servidor */
+  let desfase = 0;
+  /** Hora del servidor, una vez confirmada */
+  let confirmada = false;
   const contexto: Contexto = {
+    get real() {
+      return confirmada ? Date.now() + desfase : null;
+    },
     accesorios: datos.accesorios,
     frases: Object.fromEntries(
       Object.entries(datos.frases).map(([voz, f]) => [voz, cuantasFrases(f)]),
@@ -636,9 +644,11 @@ export function iniciar(datos: Datos) {
   }
   const cargarVestido = crearCargador(() => {});
 
+  /** Logros cuyo premio quedó sin cobrar, por el tope o el saldo */
+  let pendientes = new Set<string>();
+
   function cartelLogro(l: Datos["logros"][number]) {
-    // Si no entró por el tope, se avisa que queda guardado
-    const pendiente = almacen.leer().porCobrar > 0;
+    const pendiente = pendientes.has(l.id);
     const regalo = datos.accesorios.find((a) => a.id === l.pieza);
     const aviso = cartel(
       "logro",
@@ -646,7 +656,11 @@ export function iniciar(datos: Datos) {
       "Logro conseguido",
       l.nombre,
       l.monedas ? (pendiente ? `${l.monedas}` : `+${l.monedas}`) : "",
-      pendiente ? "Pendiente: entra otro día" : "",
+      !pendiente
+        ? ""
+        : almacen.leer().monedas >= ECONOMIA.saldoMaximo
+          ? "Pendiente: entra cuando gastes"
+          : "Pendiente: entra otro día",
     );
     if (regalo)
       aviso.lastElementChild!.append(
@@ -661,6 +675,10 @@ export function iniciar(datos: Datos) {
   }
 
   const medirLogros = (nuevos: Datos["logros"]) => {
+    pendientes = new Set([
+      ...pendientes,
+      ...sinCobrar(nuevos, almacen.leer().porCobrar),
+    ]);
     for (const l of nuevos) medir("logro", { id: l.id, secreto: l.secreto });
   };
 
@@ -992,9 +1010,10 @@ export function iniciar(datos: Datos) {
     almacen.cambiar((e) => {
       e.tutorial = true;
       e.ultimo = Date.now() - cada;
-      cambiarPrincipal(e, e.casa, Date.now());
+      cambiarPrincipal(e, e.casa, Date.now() + desfase);
     });
     saludar();
+    revisar();
     if (enlace === null && !almacen.leer().respaldo.apagado)
       void respaldo.codigo();
     if (anio !== null) turnos(anio);
@@ -1059,8 +1078,6 @@ export function iniciar(datos: Datos) {
       ? "Confirmar"
       : `Hacer principal el ${nueva}`;
   }
-  /** Cuánto se aparta el reloj del equipo del servidor */
-  let desfase = 0;
   /** null: sin conexión */
   const horaDelServidor = () =>
     fetch(location.pathname, { method: "HEAD", cache: "no-store" })
@@ -1068,6 +1085,7 @@ export function iniciar(datos: Datos) {
         const real = Date.parse(r.headers.get("date") ?? "");
         if (!Number.isFinite(real)) return null;
         desfase = real - Date.now();
+        confirmada = true;
         // Para borrar fechas del futuro, solo si el equipo ya está en hora
         if (Math.abs(desfase) < 12 * 3_600_000)
           almacen.cambiar((e) => corregirFechas(e, real));
@@ -1316,7 +1334,11 @@ export function iniciar(datos: Datos) {
     medirDia();
   }, 1000);
 
-  void horaDelServidor().then((real) => real !== null && pintarEstado());
+  void horaDelServidor().then((real) => {
+    if (real === null) return;
+    revisar();
+    pintarEstado();
+  });
 
   window.addEventListener("storage", (e) => {
     if (e.key === CLAVE) actualizar(true);

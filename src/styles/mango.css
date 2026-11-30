@@ -977,3 +977,33 @@ dialog h2:focus-visible {
 #m-tutorial-codigo > * + * {
   margin-top: 8px;
 }
+
+/* Pantallas bajas: carteles chicos al costado, sin tapar a Mango ni "Ver" */
+@media (max-height: 500px) and (min-width: 400px) {
+  .carteles {
+    left: auto;
+    right: 4px;
+    width: 160px;
+    justify-items: end;
+  }
+  .carteles .premio {
+    width: 100%;
+    gap: 4px;
+    border-width: 5px;
+  }
+  .carteles .premio__arte,
+  .carteles .premio__arte img {
+    width: 32px;
+    height: 32px;
+  }
+  .carteles .premio strong {
+    font-size: 12px;
+  }
+  .carteles .premio small {
+    font-size: 11px;
+  }
+  .carteles .nota {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}

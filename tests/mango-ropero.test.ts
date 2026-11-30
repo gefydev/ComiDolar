@@ -5,7 +5,7 @@ import { datosPublicos } from "../src/mango/datos";
 import { ECONOMIA, cobrar, corregirFechas } from "../src/mango/economia";
 import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
 import { jugar, type EventoPublico } from "../src/mango/logica";
-import { huella, limpiar } from "../src/mango/respaldo/partida";
+import { MAXIMO_BYTES, huella, limpiar } from "../src/mango/respaldo/partida";
 import {
   ESPACIOS,
   canjear,
@@ -249,7 +249,7 @@ describe("guardado y respaldo", () => {
     });
     for (const i of [0, 1, 2]) guardarConjunto(e, i);
     const bytes = JSON.stringify({ partida: limpiar(e) }).length;
-    expect(bytes).toBeLessThan(8 * 1024);
+    expect(bytes).toBeLessThan(MAXIMO_BYTES);
   });
 });
 

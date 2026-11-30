@@ -4,8 +4,13 @@ import { datosPublicos } from "../src/mango/datos";
 import { bitDeFrase, cuantasFrases } from "../src/mango/frases";
 import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
 import { jugar, type EventoPublico } from "../src/mango/logica";
-import { anotar, progreso, revisarLogros } from "../src/mango/logros";
-import { huella, limpiar } from "../src/mango/respaldo/partida";
+import {
+  anotar,
+  progreso,
+  revisarLogros,
+  sinCobrar,
+} from "../src/mango/logros";
+import { MAXIMO_BYTES, huella, limpiar } from "../src/mango/respaldo/partida";
 import { canjear, sumar } from "../src/mango/ropero";
 import { MOMENTOS } from "../src/mango/tipos";
 
@@ -98,10 +103,32 @@ describe("condiciones", () => {
     const dia = Math.floor((T - 3 * 3_600_000) / DIA);
     const principal = (d: number) =>
       con({ principal: { casa: "oficial", dia: d } });
-    expect(ganados(principal(dia - 6))).toEqual([]);
-    expect(ganados(principal(dia - 7))).toEqual(["fiel-a-una-cotizacion"]);
+    const fiel = (d: number, real: number | null) =>
+      revisarLogros(principal(d), logros, T + 30 * DIA, {
+        ...contexto,
+        real,
+      }).map((l) => l.id);
+    expect(fiel(dia - 6, T)).toEqual([]);
+    expect(fiel(dia - 7, T)).toEqual(["fiel-a-una-cotizacion"]);
+    // Reloj del equipo adelantado y sin hora del servidor: nada
+    expect(fiel(dia - 6, null)).toEqual([]);
     // Partidas migradas (dia 0) no lo regalan
-    expect(ganados(principal(0))).toEqual([]);
+    expect(fiel(0, T)).toEqual([]);
+  });
+
+  test("antes del tutorial no se da nada", () => {
+    const e = con({ tutorial: false, hitos: ["capicua"], jugados: 3 });
+    expect(ganados(e)).toEqual([]);
+    expect(e.monedas).toBe(0);
+  });
+
+  test("avisa pendiente solo en los que no se cobraron", () => {
+    const tres = logros.filter((l) =>
+      ["tres-seguidos", "semana-entera", "dos-siglos"].includes(l.id),
+    );
+    expect([...sinCobrar(tres, 0)]).toEqual([]);
+    expect([...sinCobrar(tres, 10)]).toEqual([tres[2].id]);
+    expect(sinCobrar(tres, 150).size).toBe(3);
   });
 
   test("volver entrega la valija, una sola vez", () => {
@@ -176,9 +203,9 @@ describe("piezas por logro", () => {
     const e = con({ logros: ["diez-historias"], monedas: 3000 });
     expect(ganados(e)).toEqual([]);
     expect(e.accesorios).toEqual(["a075"]);
+    expect(e.ropa).toEqual({});
     expect(e.monedas).toBe(3000);
-    // Si se la saca, no vuelve sola al cuerpo ni se repite
-    e.ropa = {};
+    // No se repite
     ganados(e);
     expect(e.ropa).toEqual({});
     expect(e.accesorios).toEqual(["a075"]);
@@ -193,12 +220,13 @@ describe("guardado y respaldo", () => {
     expect(e).toMatchObject({ dias: 5, hitos: [], voces: {}, canjes: 0 });
   });
 
-  test("viaja todo, con ids largos, sin texto libre y en 8 KB", () => {
+  test("viaja todo, con ids largos, sin texto libre y con lugar de sobra", () => {
     const e = con({
       accesorios: todas.map((a) => a.id),
       logros: logros.map((l) => l.id),
       hitos: logros.filter((l) => l.tipo === "hito").map((l) => l.id),
-      historias: datos.eventos.map((x) => x.id),
+      // 300 historias: hoy hay bastante menos
+      historias: Array.from({ length: 300 }, (_, i) => `HIST-${i}`),
       vistos: datos.eventos.map((x) => ({ id: x.id, t: T })),
       voces: Object.fromEntries(Object.keys(datos.frases).map((v) => [v, 999])),
       leidas: Object.fromEntries(
@@ -210,7 +238,9 @@ describe("guardado y respaldo", () => {
     expect(copia.logros).toEqual(e.logros);
     expect(copia.hitos).toEqual(e.hitos);
     expect(huella(copia)).toBe(huella(e));
-    expect(JSON.stringify({ partida: copia }).length).toBeLessThan(8 * 1024);
+    expect(JSON.stringify({ partida: copia }).length).toBeLessThan(
+      MAXIMO_BYTES,
+    );
     const mala = limpiar({
       ...e,
       hitos: ["texto libre largo"],

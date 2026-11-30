@@ -24,7 +24,6 @@ const OTRAS_VIAS: Record<string, string> = {
   minijuego: "Se gana en un minijuego (pronto)",
   temporada: "Es de temporada (pronto)",
   "mala suerte": "Consuelo por la mala suerte (pronto)",
-  regreso: "Te espera cuando volvés (pronto)",
 };
 
 /** Cargador de imágenes de `/mango`, compartido por las vistas del ropero */
@@ -155,7 +154,7 @@ export function crearRopero(opciones: {
     } else if (a.precio !== null) {
       el.append(monto(a.precio));
       if (a.vias.includes("viaje")) el.append(" · también en viajes (pronto)");
-    } else if (a.vias.includes("logro")) {
+    } else if (a.vias.includes("logro") || a.vias.includes("regreso")) {
       const l = opciones.logros.find((x) => x.pieza === a.id);
       el.textContent =
         !l || l.secreto

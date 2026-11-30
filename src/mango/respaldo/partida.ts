@@ -6,7 +6,7 @@ import { interpretar, type Estado } from "../guardado";
 
 export type Partida = Omit<Estado, "dichas" | "respaldo">;
 
-export const MAXIMO_BYTES = 8 * 1024;
+export const MAXIMO_BYTES = 16 * 1024;
 
 const ID = /^[A-Za-z0-9-]{1,32}$/;
 const ids = (lista: string[], tope: number) =>

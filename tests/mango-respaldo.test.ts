@@ -1,0 +1,319 @@
+import { describe, expect, test } from "bun:test";
+import { crearAlmacen, interpretar, nuevo } from "../src/mango/guardado";
+import {
+  almacenEnMemoria,
+  almacenUpstash,
+  elegirAlmacen,
+  type Configurado,
+} from "../src/mango/respaldo/almacen";
+import { CADA_SUBIDA_MS, crearRespaldo } from "../src/mango/respaldo/cliente";
+import {
+  ALFABETO,
+  generarCodigo,
+  normalizarCodigo,
+} from "../src/mango/respaldo/codigo";
+import { huella, limpiar } from "../src/mango/respaldo/partida";
+import { LIMITES, atender } from "../src/mango/respaldo/servidor";
+
+const T0 = 1_800_000_000_000;
+const SITIO = "https://comidolar.com.ar";
+
+function montaje() {
+  let ahora = T0;
+  const claves: string[] = [];
+  const base = almacenEnMemoria(() => ahora);
+  const almacen = {
+    ...base,
+    crear: (k: string, v: string, t: number) => {
+      claves.push(k, v);
+      return base.crear(k, v, t);
+    },
+  };
+  const config: Configurado = { almacen, sal: "x" };
+  const pedido = (
+    accion: string,
+    cuerpo?: unknown,
+    cabeceras: Record<string, string> = {},
+  ) =>
+    atender(
+      accion,
+      new Request(`${SITIO}/api/mango/${accion}`, {
+        method: cuerpo === undefined ? "GET" : "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: SITIO,
+          host: "comidolar.com.ar",
+          "cf-connecting-ip": "1.2.3.4",
+          ...cabeceras,
+        },
+        body:
+          cuerpo === undefined
+            ? undefined
+            : typeof cuerpo === "string"
+              ? cuerpo
+              : JSON.stringify(cuerpo),
+      }),
+      config,
+      ahora,
+    );
+  return {
+    config,
+    claves,
+    pedido,
+    avanzar: (ms: number) => (ahora += ms),
+    ahora: () => ahora,
+  };
+}
+
+const partida = (monedas = 100) => ({
+  ...nuevo(),
+  tutorial: true,
+  monedas,
+});
+
+/** Un navegador: su localStorage y su cliente contra el mismo servidor */
+function dispositivo(s: ReturnType<typeof montaje>) {
+  const mapa = new Map<string, string>();
+  const local = crearAlmacen(() => ({
+    getItem: (k) => mapa.get(k) ?? null,
+    setItem: (k, v) => void mapa.set(k, v),
+  }));
+  local.cambiar((e) => Object.assign(e, partida()));
+  const conflictos: unknown[] = [];
+  const cliente = crearRespaldo(local, {
+    ahora: s.ahora,
+    alConflicto: (c) => conflictos.push(c),
+    pedir: ((ruta: string, o: RequestInit = {}) =>
+      s.pedido(
+        ruta.split("/").pop()!,
+        o.body === undefined ? undefined : String(o.body),
+      )) as typeof fetch,
+  });
+  return { local, cliente, conflictos };
+}
+
+describe("código", () => {
+  test("8 caracteres sin los que se confunden", () => {
+    expect(ALFABETO).toHaveLength(31);
+    expect(ALFABETO).not.toMatch(/[01OIL]/);
+    for (let i = 0; i < 200; i++)
+      expect(generarCodigo()).toMatch(
+        /^MANGO-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/,
+      );
+  });
+
+  test("se acepta como lo escriba la persona; lo inválido no", () => {
+    for (const v of ["MANGO-7F3K-9QXD", "mango 7f3k 9qxd", " 7f3k9qxd "])
+      expect(normalizarCodigo(v)).toBe("MANGO-7F3K-9QXD");
+    for (const v of ["MANGO-7F3K", "MANGO-7F3K-9QX0", "", null, "x".repeat(99)])
+      expect(normalizarCodigo(v)).toBeNull();
+  });
+});
+
+describe("qué viaja", () => {
+  test("sin frases, sin el código y sin texto libre", () => {
+    const limpia = limpiar({
+      ...partida(),
+      dichas: { volver: "texto libre" },
+      respaldo: { codigo: "MANGO-7F3K-9QXD", rev: 3 },
+      accesorios: ["chambergo", "<script>alert(1)</script>"],
+      historias: ["A-1", "x".repeat(200)],
+      personalidad: "hola, esto es publicidad",
+      extra: "algo",
+    })!;
+    const json = JSON.stringify(limpia);
+    expect(json).not.toMatch(/texto libre|MANGO-|script|publicidad|extra|xxxx/);
+    expect(limpia.accesorios).toEqual(["chambergo"]);
+    expect(limpiar({ v: 2 })).toBeNull();
+    expect(limpiar("hola")).toBeNull();
+  });
+
+  test("la huella cambia con el progreso, no con el reloj", () => {
+    const a = partida();
+    expect(huella({ ...a, ultimo: T0 })).toBe(huella(a));
+    expect(huella({ ...a, monedas: 101 })).not.toBe(huella(a));
+  });
+
+  test("el guardado local conserva el código y descarta uno roto", () => {
+    const con = (codigo: unknown) =>
+      interpretar(JSON.stringify({ ...partida(), respaldo: { codigo } }))
+        .respaldo.codigo;
+    expect(con("MANGO-7F3K-9QXD")).toBe("MANGO-7F3K-9QXD");
+    expect(con("cualquier cosa")).toBeNull();
+  });
+});
+
+describe("API", () => {
+  test("crear, cargar, guardar, conflicto y borrar", async () => {
+    const s = montaje();
+    const creada = await s.pedido("crear", { partida: partida() });
+    expect(creada.status).toBe(201);
+    expect(creada.headers.get("cache-control")).toBe("no-store");
+    const { codigo, rev } = await creada.json();
+    // en la base no queda el código, solo su huella
+    expect(s.claves.join()).not.toContain(codigo.slice(6));
+
+    expect((await (await s.pedido("cargar", { codigo })).json()).rev).toBe(1);
+    const ok = await s.pedido("guardar", {
+      codigo,
+      rev,
+      partida: partida(200),
+    });
+    expect((await ok.json()).rev).toBe(2);
+    const viejo = await s.pedido("guardar", {
+      codigo,
+      rev,
+      partida: partida(5),
+    });
+    expect(viejo.status).toBe(409);
+    expect((await viejo.json()).partida.monedas).toBe(200);
+
+    expect((await s.pedido("borrar", { codigo })).status).toBe(200);
+    expect((await s.pedido("cargar", { codigo })).status).toBe(404);
+  });
+
+  test("rechaza otro origen, formularios, cuerpos grandes y basura", async () => {
+    const s = montaje();
+    const cuerpo = { partida: partida() };
+    const con = async (c: unknown, h: Record<string, string> = {}) =>
+      (await s.pedido("crear", c, h)).status;
+    expect(await con(cuerpo, { origin: "https://otro.com" })).toBe(403);
+    expect(await con(cuerpo, { origin: "" })).toBe(403);
+    expect(await con(cuerpo, { "content-type": "text/plain" })).toBe(403);
+    expect(await con("x".repeat(9000))).toBe(413);
+    expect(await con("{")).toBe(400);
+    expect(await con({ partida: { v: 9 } })).toBe(400);
+    expect((await s.pedido("crear")).status).toBe(405);
+    expect((await s.pedido("otra", {})).status).toBe(404);
+  });
+
+  test("límite por IP, que se libera con el tiempo", async () => {
+    const s = montaje();
+    const [tope, ventana] = LIMITES.porIp.cargar;
+    const probar = async (ip = "1.2.3.4") =>
+      (
+        await s.pedido(
+          "cargar",
+          { codigo: "MANGO-7F3K-9QXD" },
+          { "cf-connecting-ip": ip },
+        )
+      ).status;
+    for (let i = 0; i < tope; i++) expect(await probar()).toBe(404);
+    expect(await probar()).toBe(429);
+    expect(await probar("9.9.9.9")).toBe(404);
+    s.avanzar(ventana * 1000);
+    expect(await probar()).toBe(404);
+  });
+
+  test("sin configurar no guarda nada y lo dice", async () => {
+    expect(elegirAlmacen({})).toBeNull();
+    expect(elegirAlmacen({ MANGO_ALMACEN: "memoria" })).not.toBeNull();
+    expect(elegirAlmacen({}, true)).not.toBeNull();
+    const pedido = new Request(`${SITIO}/api/mango/crear`, { method: "POST" });
+    expect((await atender("crear", pedido, null)).status).toBe(503);
+    const estado = await atender("estado", new Request(SITIO), null);
+    expect(await estado.json()).toEqual({ disponible: false });
+  });
+
+  test("si el almacén falla responde 503", async () => {
+    const roto = almacenUpstash("https://x", "t", (async () => {
+      throw new Error("caído");
+    }) as unknown as typeof fetch);
+    const pedido = new Request(`${SITIO}/api/mango/crear`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin: SITIO,
+        host: "comidolar.com.ar",
+      },
+      body: JSON.stringify({ partida: partida() }),
+    });
+    const r = await atender("crear", pedido, { almacen: roto, sal: "x" });
+    expect(r.status).toBe(503);
+  });
+
+  test("Upstash: comandos como JSON y token en el encabezado", async () => {
+    const vistos: unknown[] = [];
+    const respuestas = [{ result: "OK" }, { result: 0 }, { result: 3 }];
+    const a = almacenUpstash("https://u", "secreto", (async (
+      _u: string,
+      o: RequestInit,
+    ) => {
+      vistos.push([
+        (o.headers as Record<string, string>).Authorization,
+        JSON.parse(String(o.body))[0],
+      ]);
+      return Response.json(respuestas.shift());
+    }) as unknown as typeof fetch);
+    expect(await a.crear("k", "v", 10)).toBe(true);
+    expect(await a.reemplazar("k", 1, "v", 10)).toBe("conflicto");
+    expect(await a.contar("k", 10)).toBe(3);
+    expect(vistos).toEqual([
+      ["Bearer secreto", "SET"],
+      ["Bearer secreto", "EVAL"],
+      ["Bearer secreto", "EVAL"],
+    ]);
+  });
+});
+
+describe("cliente", () => {
+  test("crea una sola vez y sube como mucho una vez por minuto", async () => {
+    const s = montaje();
+    const a = dispositivo(s);
+    const [uno, dos] = await Promise.all([
+      a.cliente.codigo(),
+      a.cliente.codigo(),
+    ]);
+    expect(uno).toBe(dos!);
+    expect(a.local.leer().respaldo.rev).toBe(1);
+
+    a.local.cambiar((e) => (e.monedas = 150));
+    await a.cliente.subir();
+    expect(a.local.leer().respaldo.rev).toBe(1); // todavía no pasó el minuto
+    s.avanzar(CADA_SUBIDA_MS);
+    await a.cliente.subir();
+    expect(a.local.leer().respaldo.rev).toBe(2);
+    s.avanzar(CADA_SUBIDA_MS);
+    await a.cliente.subir(); // sin cambios no sube
+    expect(a.local.leer().respaldo.rev).toBe(2);
+  });
+
+  test("pasa a otro dispositivo y avisa el conflicto", async () => {
+    const s = montaje();
+    const a = dispositivo(s);
+    const b = dispositivo(s);
+    a.local.cambiar((e) => (e.monedas = 700));
+    const codigo = (await a.cliente.codigo())!;
+    const copia = await b.cliente.buscar(codigo);
+    if (typeof copia === "string") throw new Error(copia);
+    b.cliente.aplicar(codigo, copia);
+    expect(b.local.leer()).toMatchObject({ monedas: 700 });
+    expect(b.local.leer().respaldo.codigo).toBe(codigo);
+
+    // b avanza y sube; a, que quedó atrás, se entera al querer subir
+    b.local.cambiar((e) => (e.monedas = 800));
+    s.avanzar(CADA_SUBIDA_MS);
+    await b.cliente.subir();
+    a.local.cambiar((e) => (e.monedas = 710));
+    await a.cliente.subir();
+    expect(a.conflictos).toHaveLength(1);
+    const ajena = a.conflictos[0] as Exclude<typeof copia, string>;
+    expect(ajena.partida.monedas).toBe(800);
+    await a.cliente.quedarse(ajena);
+    expect(
+      (await (await s.pedido("cargar", { codigo })).json()).partida.monedas,
+    ).toBe(710);
+  });
+
+  test("borrar apaga el respaldo y no se vuelve a crear solo", async () => {
+    const s = montaje();
+    const a = dispositivo(s);
+    await a.cliente.codigo();
+    expect(await a.cliente.borrar()).toBe(true);
+    expect(a.local.leer().respaldo).toMatchObject({
+      codigo: null,
+      apagado: true,
+    });
+    expect(await a.cliente.buscar("MANGO-7F3K-9QXD")).toBe("codigo");
+  });
+});

@@ -1,6 +1,7 @@
 /** Partida local: `localStorage` con versión. Nunca lanza. */
 import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA } from "./economia";
+import { normalizarCodigo } from "./respaldo/codigo";
 
 export const CLAVE = "mango.v1";
 
@@ -63,6 +64,15 @@ export interface Estado {
   marcas: string[];
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
+  /** Copia anónima en la nube. No viaja dentro de la propia copia. */
+  respaldo: {
+    codigo: string | null;
+    rev: number;
+    /** Resumen de lo último subido */
+    huella: string;
+    /** La persona borró su copia: no se vuelve a crear sola */
+    apagado: boolean;
+  };
 }
 
 export const nuevo = (): Estado => ({
@@ -89,6 +99,7 @@ export const nuevo = (): Estado => ({
   logros: [],
   marcas: [],
   dichas: {},
+  respaldo: { codigo: null, rev: 0, huella: "", apagado: false },
 });
 
 const objeto = (v: unknown): Record<string, unknown> =>
@@ -119,6 +130,7 @@ export function interpretar(crudo: string | null): Estado {
   const accesorios = textos(d.accesorios);
   const r = objeto(d.racha);
   const h = objeto(d.hoy);
+  const copia = objeto(d.respaldo);
   return {
     v: 1,
     casa: casa(d.casa),
@@ -179,6 +191,12 @@ export function interpretar(crudo: string | null): Estado {
         : null,
     logros: textos(d.logros),
     marcas: textos(d.marcas),
+    respaldo: {
+      codigo: normalizarCodigo(copia.codigo),
+      rev: numero(copia.rev, 0),
+      huella: cadena(copia.huella, ""),
+      apagado: copia.apagado === true,
+    },
     dichas: Object.fromEntries(
       Object.entries(objeto(d.dichas)).filter(
         (par): par is [string, string] => typeof par[1] === "string",

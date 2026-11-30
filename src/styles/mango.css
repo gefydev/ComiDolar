@@ -57,14 +57,14 @@ select {
   color: var(--tinta);
   background: #3f86c4;
 }
-canvas {
+#m-lienzo {
   position: absolute;
   inset: 0 auto auto 0;
   image-rendering: pixelated;
   touch-action: pan-y;
   cursor: grab;
 }
-canvas:focus-visible {
+#m-lienzo:focus-visible {
   outline-offset: -4px;
 }
 
@@ -838,4 +838,88 @@ dialog .premio-lienzo {
   gap: 4px;
   white-space: nowrap;
   vertical-align: bottom;
+}
+
+/* Respaldo con código (Diseño: diseno/ui/ajustes.html) */
+.codigo {
+  border: 2px dashed var(--tinta);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  container-type: inline-size;
+}
+.codigo strong {
+  display: block;
+  font-size: min(32px, 7.6cqw);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: all;
+}
+.enlace-largo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cerrar {
+  margin-left: auto;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+}
+dialog section > * + * {
+  margin-top: 12px;
+}
+dialog h2:focus-visible {
+  outline-offset: 4px;
+}
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.menu .boton {
+  padding: 4px 10px;
+  line-height: 1.15;
+}
+.menu .entero {
+  grid-column: 1 / -1;
+}
+.boton.ancho {
+  width: 100%;
+}
+.qr {
+  display: block;
+  width: min(100%, 232px, 40dvh);
+  margin-inline: auto;
+  image-rendering: pixelated;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+}
+.campo input {
+  min-height: 56px;
+  width: 100%;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+  padding: 0 12px;
+  font:
+    900 clamp(18px, 5.6vw, 24px) Archivo,
+    sans-serif;
+  text-transform: uppercase;
+}
+.campo input[aria-invalid] {
+  border-color: #b3261e;
+}
+.error {
+  color: #b3261e;
+}
+#m-tutorial-codigo > * + * {
+  margin-top: 8px;
 }

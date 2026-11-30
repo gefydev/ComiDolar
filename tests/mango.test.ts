@@ -235,7 +235,7 @@ describe("turnos", () => {
       accesorio: "chambergo",
       monedas: { evento: 0, bono: 20, racha: 0 },
     });
-    expect(e.puesto).toBe("chambergo");
+    expect(e.ropa.cabeza).toBe("chambergo");
     expect(jugar(e, evento, datos.accesorios, () => 0)).toBeNull();
     expect(e.jugados).toBe(1);
   });
@@ -415,22 +415,22 @@ describe("monedas", () => {
     expect(bienvenida(e)).toBe(100);
     expect(bienvenida(e)).toBe(0);
     e.monedas = 2990;
-    expect(cobrar(e, 50, T0)).toBe(10);
+    expect(cobrar(e, 50, T0, "evento")).toBe(10);
     expect(e.monedas).toBe(3000);
   });
 
   test("un premio que no entra queda pendiente y se cobra otro día", () => {
     const e = jugando();
     e.hoy = null;
-    cobrar(e, 150, T0);
+    cobrar(e, 170, T0, "evento");
     e.racha = contarDia(null, T0);
     e.racha.mejor = 3;
     expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
       "tres-seguidos",
     ]);
-    expect(e).toMatchObject({ monedas: 160, porCobrar: 20 });
+    expect(e).toMatchObject({ monedas: 180, porCobrar: 20 });
     revisarLogros(e, datos.logros, T0 + DIA);
-    expect(e).toMatchObject({ monedas: 180, porCobrar: 0 });
+    expect(e).toMatchObject({ monedas: 200, porCobrar: 0 });
   });
 
   test("los números coinciden con lo aprobado", () => {

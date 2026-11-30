@@ -413,37 +413,84 @@ dialog ul {
   text-decoration: underline;
   color: var(--suave);
 }
-dialog ul.sombreros {
+dialog ul.ropero {
   padding: 0;
   list-style: none;
 }
-.sombreros li {
+.ropero li {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
 }
-.sombreros img {
+.ropero li + li {
+  margin-top: 8px;
+}
+.ropero canvas,
+.ropero img {
+  flex: none;
+  width: 72px;
+  height: 72px;
   image-rendering: pixelated;
 }
-.sombreros li > div {
+.ropero li > div:not(.acciones) {
   flex: 1;
   min-width: 0;
   display: grid;
 }
-.sombreros .chip {
+.ropero .acciones {
+  flex: none;
+  display: grid;
+  gap: 6px;
+}
+.ropero .chip:disabled {
+  opacity: 0.45;
+}
+/* Las solapas en una fila que se desliza: queda lugar para las piezas */
+#m-vestidor-solapas {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+#m-vestidor-solapas .chip {
   flex: none;
 }
-@media (max-width: 359px) {
-  .sombreros li {
-    gap: 8px;
+#m-vestidor-retrato {
+  display: block;
+  width: 192px;
+  height: 192px;
+  margin-inline: auto;
+  image-rendering: pixelated;
+}
+.principal {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+/* Apaisado muy bajo: al costado, para no tapar a Mango */
+@media (max-height: 400px) and (min-width: 400px) {
+  .medio > #m-principal {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 150px;
+    padding: 8px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.25;
   }
-  .sombreros img {
-    width: 48px;
-    height: 36px;
+}
+@media (max-width: 360px) {
+  .ropero canvas,
+  .ropero img {
+    width: 56px;
+    height: 56px;
   }
-  .sombreros .chip {
-    padding: 0 10px;
+}
+@media (max-height: 600px) {
+  #m-vestidor-retrato {
+    width: 96px;
+    height: 96px;
   }
 }
 dialog ul.logros {

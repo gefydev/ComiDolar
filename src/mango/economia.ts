@@ -7,6 +7,8 @@ import type { Estado } from "./guardado";
 
 export const ECONOMIA = reglas;
 
+export type Fuente = "evento" | "bono" | "racha" | "acumulado" | "logro";
+
 /** Día calendario de Buenos Aires (UTC-3, sin horario de verano). */
 export const diaDe = (ms: number) =>
   Math.floor((ms - 3 * 3_600_000) / 86_400_000);
@@ -17,8 +19,10 @@ export const diaDe = (ms: number) =>
  */
 export function hoyDe(estado: Estado, ahora: number) {
   const dia = diaDe(ahora);
-  if (!estado.hoy || dia > estado.hoy.dia)
-    estado.hoy = { dia, ganado: 0, jugados: 0, acumulados: 0 };
+  if (!estado.hoy || dia > estado.hoy.dia) {
+    estado.ayer = estado.hoy ?? estado.ayer;
+    estado.hoy = { dia, ganado: 0, jugados: 0, acumulados: 0, fuentes: {} };
+  }
   return estado.hoy;
 }
 
@@ -26,20 +30,26 @@ const lugar = (estado: Estado) =>
   Math.max(0, reglas.saldoMaximo - estado.monedas);
 
 /** Suma respetando tope diario y saldo máximo. Devuelve lo que entró. */
-export function cobrar(estado: Estado, monto: number, ahora: number) {
+export function cobrar(
+  estado: Estado,
+  monto: number,
+  ahora: number,
+  fuente: Fuente,
+) {
   const hoy = hoyDe(estado, ahora);
   const entra = Math.max(
     0,
     Math.min(monto, reglas.topeDiario - hoy.ganado, lugar(estado)),
   );
   hoy.ganado += entra;
+  if (entra) hoy.fuentes[fuente] = (hoy.fuentes[fuente] ?? 0) + entra;
   estado.monedas += entra;
   return entra;
 }
 
 /** Premios de logros que no entraron: no se pierden. */
 export function cobrarPendiente(estado: Estado, ahora: number) {
-  const entra = cobrar(estado, estado.porCobrar, ahora);
+  const entra = cobrar(estado, estado.porCobrar, ahora, "logro");
   estado.porCobrar -= entra;
   return entra;
 }
@@ -63,6 +73,8 @@ export function corregirFechas(estado: Estado, real: number) {
   const dia = diaDe(real);
   if (estado.hoy && estado.hoy.dia - dia > 1) estado.hoy.dia = dia;
   if (estado.racha && estado.racha.dia - dia > 1) estado.racha.dia = dia;
+  if (estado.principal && estado.principal.dia - dia > 1)
+    estado.principal.dia = dia;
 }
 
 /** Eventos que pasaron con la página cerrada: pago fijo, sin azar. */
@@ -78,7 +90,7 @@ export function pagarAcumulados(
     Math.min(cuantos, maximoPorDia - hoy.acumulados),
   );
   hoy.acumulados += pagables;
-  return cobrar(estado, pagables * monedas, ahora);
+  return cobrar(estado, pagables * monedas, ahora, "acumulado");
 }
 
 /** Paso del ciclo de 7 días; cada día salteado baja 2 (3 o más: vuelve a 1). */

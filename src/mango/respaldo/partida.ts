@@ -11,6 +11,8 @@ export const MAXIMO_BYTES = 8 * 1024;
 const ID = /^[A-Za-z0-9-]{1,24}$/;
 const ids = (lista: string[], tope: number) =>
   lista.filter((v) => ID.test(v)).slice(-tope);
+const soloIds = (ropa: Estado["ropa"]) =>
+  Object.fromEntries(Object.entries(ropa).filter(([, v]) => ID.test(v)));
 const id = (v: string, si: string) => (ID.test(v) ? v : si);
 
 export function limpiar(entrada: unknown): Partida | null {
@@ -29,6 +31,12 @@ export function limpiar(entrada: unknown): Partida | null {
         : null,
     vistos: completo.vistos.filter((v) => ID.test(v.id)).slice(-100),
     accesorios: ids(completo.accesorios, 200),
+    // `interpretar` deja solo piezas propias; acá, además, solo ids
+    ropa: soloIds(completo.ropa),
+    conjuntos: completo.conjuntos.map((c) => c && soloIds(c)),
+    // Lo que es solo para medir no viaja (sus claves serían texto libre)
+    hoy: completo.hoy && { ...completo.hoy, fuentes: {} },
+    ayer: null,
     historias: ids(completo.historias, 300),
     siglos: [...new Set(completo.siglos)].slice(-30),
     logros: ids(completo.logros, 100),
@@ -50,7 +58,9 @@ export function huella(estado: Estado | Partida) {
     estado.monedas,
     estado.porCobrar,
     estado.accesorios,
-    estado.puesto,
+    estado.ropa,
+    estado.conjuntos,
+    estado.principal?.casa ?? null,
     estado.historias,
     estado.casas,
     estado.logros,

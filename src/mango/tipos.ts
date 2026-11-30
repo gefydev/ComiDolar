@@ -1,4 +1,5 @@
 /** Esquema de datos de Mango. El contenido vive en `contenido/*.json`. */
+import type { Espacio } from "./ropero";
 export interface Opcion {
   texto: string;
   /** Desenlace con suerte; en los eventos sin azar, el único */
@@ -51,12 +52,18 @@ export type Frases = { nombre: string } & Record<Momento, string[]>;
 export interface Accesorio {
   id: string;
   nombre: string;
-  epoca: number;
-  /** Nombre base de los PNG: `<sprite>-frente.png` y `<sprite>-perfil.png` */
-  sprite: string;
-  obtencion: "primer-evento" | "proximamente";
-  /** Monedas del canje (todavía no implementado); null: no se canjea */
+  espacio: Espacio;
+  rareza: "comun" | "epoca" | "especial" | "legendario";
+  /** Cómo se consigue: evento, canje, viaje, logro, minijuego… */
+  vias: string[];
+  /** Años (inclusive) de su época; null: no es de un destino */
+  destino: number[] | null;
+  /** Monedas del canje; null: no se canjea */
   precio: number | null;
+  /** Historia que la da; null: ninguna */
+  evento: string | null;
+  /** Dibujo en `public/mango`; null: todavía no está (se ve un provisorio) */
+  sprite: string | null;
 }
 
 export interface Logro {

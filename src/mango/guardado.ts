@@ -1,6 +1,7 @@
 /** Partida local: `localStorage` con versión. Nunca lanza. */
 import type { Casa } from "@/lib/cotizaciones";
-import { ECONOMIA } from "./economia";
+import { ECONOMIA, type Fuente } from "./economia";
+import { ESPACIOS, type Ropa } from "./ropero";
 import { normalizarCodigo } from "./respaldo/codigo";
 
 export const CLAVE = "mango.v1";
@@ -42,7 +43,12 @@ export interface Estado {
   jugados: number;
   acumulados: number;
   accesorios: string[];
-  puesto: string | null;
+  /** Lo que tiene puesto, una pieza por espacio */
+  ropa: Ropa;
+  /** Conjuntos guardados para cambiar de una */
+  conjuntos: (Ropa | null)[];
+  /** La que decide qué piezas dan las historias; `dia`: cuándo se eligió */
+  principal: { casa: CasaMango; dia: number } | null;
   /** Ids de eventos distintos jugados (sin los sensibles) */
   historias: string[];
   /** Siglos en los que jugó: 16 = los 1600 */
@@ -59,7 +65,11 @@ export interface Estado {
     ganado: number;
     jugados: number;
     acumulados: number;
+    /** Cuánto entró por cada fuente, solo para medir */
+    fuentes: Partial<Record<Fuente, number>>;
   } | null;
+  /** El último día terminado que falta medir */
+  ayer: Estado["hoy"];
   logros: string[];
   marcas: string[];
   /** Última frase dicha en cada momento, para no repetirla */
@@ -91,7 +101,9 @@ export const nuevo = (): Estado => ({
   jugados: 0,
   acumulados: 0,
   accesorios: [],
-  puesto: null,
+  ropa: {},
+  conjuntos: [null, null, null],
+  principal: null,
   historias: [],
   siglos: [],
   casas: [],
@@ -100,6 +112,7 @@ export const nuevo = (): Estado => ({
   porCobrar: 0,
   bienvenida: false,
   hoy: null,
+  ayer: null,
   logros: [],
   marcas: [],
   dichas: {},
@@ -126,6 +139,32 @@ const textos = (v: unknown) =>
     ? [...new Set(v.filter((a): a is string => typeof a === "string"))]
     : [];
 
+/** Una pieza propia por espacio; lo demás se descarta */
+const ropa = (v: unknown, propias: string[]): Ropa => {
+  const d = objeto(v);
+  return Object.fromEntries(
+    ESPACIOS.flatMap((e) =>
+      propias.includes(d[e] as string) ? [[e, d[e] as string]] : [],
+    ),
+  );
+};
+
+const delDia = (v: unknown): Estado["hoy"] => {
+  const h = objeto(v);
+  if (typeof h.dia !== "number") return null;
+  return {
+    dia: h.dia,
+    ganado: numero(h.ganado, 0),
+    jugados: numero(h.jugados, 0),
+    acumulados: numero(h.acumulados, 0),
+    fuentes: Object.fromEntries(
+      Object.entries(objeto(h.fuentes)).filter(
+        ([, n]) => typeof n === "number",
+      ),
+    ),
+  };
+};
+
 /** Lee campo por campo: una copia rota o vieja no rompe el juego. */
 export function interpretar(crudo: string | null): Estado {
   let d: Record<string, unknown>;
@@ -140,7 +179,12 @@ export function interpretar(crudo: string | null): Estado {
   const p = objeto(d.pendiente);
   const accesorios = textos(d.accesorios);
   const r = objeto(d.racha);
-  const h = objeto(d.hoy);
+  const principal = objeto(d.principal);
+  // Antes solo había sombreros, en un campo suelto
+  const puesta = ropa(
+    d.ropa ?? (d.puesto ? { cabeza: d.puesto } : {}),
+    accesorios,
+  );
   const copia = objeto(d.respaldo);
   return {
     v: 1,
@@ -169,9 +213,18 @@ export function interpretar(crudo: string | null): Estado {
     jugados: numero(d.jugados, 0),
     acumulados: numero(d.acumulados, 0),
     accesorios,
-    puesto: accesorios.includes(d.puesto as string)
-      ? (d.puesto as string)
-      : null,
+    ropa: puesta,
+    conjuntos: [0, 1, 2].map((i) => {
+      const c = ropa(
+        (Array.isArray(d.conjuntos) ? d.conjuntos : [])[i],
+        accesorios,
+      );
+      return Object.keys(c).length ? c : null;
+    }),
+    principal:
+      typeof principal.dia === "number"
+        ? { casa: casa(principal.casa), dia: principal.dia }
+        : null,
     historias: textos(d.historias),
     siglos: Array.isArray(d.siglos)
       ? d.siglos.filter((s): s is number => typeof s === "number")
@@ -191,15 +244,8 @@ export function interpretar(crudo: string | null): Estado {
     monedas: Math.min(numero(d.monedas, 0), ECONOMIA.saldoMaximo),
     porCobrar: numero(d.porCobrar, 0),
     bienvenida: d.bienvenida === true,
-    hoy:
-      typeof h.dia === "number"
-        ? {
-            dia: h.dia,
-            ganado: numero(h.ganado, 0),
-            jugados: numero(h.jugados, 0),
-            acumulados: numero(h.acumulados, 0),
-          }
-        : null,
+    hoy: delDia(d.hoy),
+    ayer: delDia(d.ayer),
     logros: textos(d.logros),
     marcas: textos(d.marcas),
     respaldo: {

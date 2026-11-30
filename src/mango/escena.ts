@@ -3,6 +3,8 @@
  * El lienzo mide en píxeles lógicos y se amplía siempre por enteros.
  */
 import anclajes from "./contenido/anclajes.json";
+import type { Ropa } from "./ropero";
+import { dibujarMango } from "./vestir";
 import type { Datos, Escena, ObjetoEscena } from "./tipos";
 import { enZona } from "./logica";
 
@@ -22,8 +24,8 @@ export interface Vista {
   caminando: boolean;
   atras: boolean;
   festejo: boolean;
-  /** Id del accesorio puesto */
-  sombrero: string | null;
+  /** Lo que Mango tiene puesto */
+  ropa: Ropa;
   /** 0 a 1: destello del salto en el tiempo */
   destello: number;
   /** Movimiento reducido: sin animación, vaivén ni apariciones */
@@ -264,7 +266,7 @@ export function crearEscena(
     const suyos = (quieto ? (escena?.objetos ?? []) : []).filter(
       (o) =>
         o.relativoA === "mango" &&
-        (o.requiere === null || o.requiere === v.sombrero),
+        (o.requiere === null || o.requiere === v.ropa.cabeza),
     );
     const dibujar = (delante: boolean) => {
       for (const o of suyos.filter((o) => o.delante === delante)) {
@@ -295,22 +297,18 @@ export function crearEscena(
       let resto = t % total;
       while (resto >= anclajes.idle_ms[n]) resto -= anclajes.idle_ms[n++];
     }
-    const sprite = datos.accesorios.find((a) => a.id === v.sombrero)?.sprite;
-    const img = imagen(`sprites/${hoja}${sprite ? "-sin-copete" : ""}.png`);
     ctx.save();
     ctx.translate(x, 0);
     if (v.atras) ctx.scale(-1, 1);
     const [pieX, pieY] = anclajes.suelo;
-    if (img) ctx.drawImage(img, n * 60, 0, 60, 60, -pieX, piso - pieY, 60, 60);
-    if (sprite) {
-      const gorro = imagen(
-        `sprites/${sprite}-${v.caminando ? "perfil" : "frente"}.png`,
-      );
-      const [cx, cy] = anclajes.cuadros[hoja][n].cabeza;
-      const [px, py] = anclajes.sombrero.pivote;
-      if (gorro)
-        ctx.drawImage(gorro, cx - px - pieX, piso - pieY + cy - py + 4);
-    }
+    ctx.translate(-pieX, piso - pieY);
+    dibujarMango(ctx, imagen, {
+      hoja,
+      n,
+      ropa: v.ropa,
+      accesorios: datos.accesorios,
+      t,
+    });
     ctx.restore();
   }
 

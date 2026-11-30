@@ -1,0 +1,38 @@
+[
+  {
+    "titulo": "¡Hola! Soy Mango",
+    "texto": "Viajo en el tiempo con el dólar: 1 peso = 1 año. Si sube, avanzo hacia adelante. Si baja, vuelvo para atrás.",
+    "ejemplo": "Ejemplo: dólar a $1.652 → Mango está en 1652.",
+    "elegir": null
+  },
+  {
+    "titulo": "¿Con qué dólar viajamos?",
+    "texto": "Uso siempre el valor de venta. Podés cambiar la cotización cuando quieras.",
+    "ejemplo": null,
+    "elegir": "cotizacion"
+  },
+  {
+    "titulo": "¿Cómo querés que hable?",
+    "texto": "Elegí mi personalidad. Cambia las frases que te digo.",
+    "ejemplo": null,
+    "elegir": "personalidad"
+  },
+  {
+    "titulo": "Cada 15 minutos pasa algo",
+    "texto": "Vos elegís qué hago. A veces hay suerte y a veces no, pero tranqui: nunca perdés nada y sigo mi camino.",
+    "ejemplo": "Ejemplo: próximo evento en 14:59.",
+    "elegir": null
+  },
+  {
+    "titulo": "Guardá y volvé cuando quieras",
+    "texto": "Tu progreso se guarda solo en este navegador. Cuando vuelvas, me vas a ver caminar desde el último punto hasta el año de hoy, y te cuento lo que pasó mientras no estabas.",
+    "ejemplo": null,
+    "elegir": null
+  },
+  {
+    "titulo": "Épocas y accesorios",
+    "texto": "Por ahora podés recorrer de 1580 a 1799. Jugando eventos juntás monedas y ganás tu primer sombrero. El canje, el mapa y compartir llegan más adelante.",
+    "ejemplo": null,
+    "elegir": null
+  }
+]

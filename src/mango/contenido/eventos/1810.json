@@ -1,0 +1,352 @@
+[
+  {
+    "id": "1810-A",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabildo abierto del 22 de mayo de 1810",
+    "intro": "Buenos Aires, 22 de mayo de 1810. El Cabildo convoca a un cabildo abierto para decidir qué hacer tras la caída de la Junta de Cádiz. Los vecinos se van juntando en la plaza.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje de la campana del Cabildo al barrio.",
+        "desenlace": "La gente se junta a tiempo y Mango gana monedas.",
+        "sinSuerte": "La gente se junta, pero el mensaje llega después del aplauso. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la votación desde una ventana.",
+        "desenlace": "Se lleva una copia de la esquela de convocatoria y gana una moneda.",
+        "sinSuerte": "Se olvida la esquela en la ventana. Nadie lo nota.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar el sombrero de un vecino en la plaza.",
+        "desenlace": "El sombrero vuelve limpio y el vecino le da monedas.",
+        "sinSuerte": "El sombrero vuelve con un poco de barro. El vecino se ríe, y Mango también.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-B",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera Junta",
+    "intro": "Buenos Aires, 25 de mayo de 1810. Se forma la Primera Junta tras la semana de mayo, con el virrey Cisneros removido. Cornelio Saavedra la preside.",
+    "opciones": [
+      {
+        "texto": "Seguir la noticia en la plaza.",
+        "desenlace": "Se entera del cambio de gobierno, lo cuenta en el barrio y gana monedas.",
+        "sinSuerte": "El barrio ya lo sabía. Mango llega tarde a la noticia.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una proclama a un vecino que no sabe leer.",
+        "desenlace": "El vecino lo entiende, se suma y le da una moneda.",
+        "sinSuerte": "El vecino no entiende nada, pero Mango lo intenta igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Subirse a la campana.",
+        "desenlace": "La campana suena sin accidente y Mango gana monedas.",
+        "sinSuerte": "La campana suena sin accidente, pero no hay premio. Mango se baja con cuidado.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-C",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Suipacha",
+    "intro": "Suipacha, actual Bolivia, 7 de noviembre de 1810. Es el primer triunfo patrio de la guerra de independencia, en la primera expedición auxiliadora al Alto Perú.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos tropas.",
+        "desenlace": "La victoria se consolida y Mango gana monedas.",
+        "sinSuerte": "El mensaje llega, la victoria igual se consolida, y Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos en la retaguardia.",
+        "desenlace": "Regresan con el ejército y Mango gana monedas.",
+        "sinSuerte": "Regresan con el ejército, pero Mango se queda un rato más con los caballos.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía desde lo alto.",
+        "desenlace": "Avisa a tiempo, no hay bajas de su lado y gana monedas.",
+        "sinSuerte": "Avisa, pero nadie lo escucha desde lo alto. Vuelve sin premio.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-D",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Tucumán",
+    "intro": "Cerca de San Miguel de Tucumán, 24 y 25 de septiembre de 1812. Belgrano, al mando del Ejército del Norte, enfrenta a las tropas de Pío de Tristán, que tienen ventaja numérica.",
+    "opciones": [
+      {
+        "texto": "Llevar agua a los soldados.",
+        "desenlace": "Belgrano lo saluda y Mango gana monedas.",
+        "sinSuerte": "Belgrano está ocupado. El saludo llega después, sin monedas.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar desde un árbol.",
+        "desenlace": "Avisa de un movimiento enemigo y gana monedas.",
+        "sinSuerte": "Avisa de un movimiento que resulta ser otro. Mango se resigna.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las provisiones.",
+        "desenlace": "Llegan intactas y Mango gana monedas.",
+        "sinSuerte": "Llegan intactas, pero Mango no recibe nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-E",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Salta",
+    "intro": "Salta, febrero de 1813. El Ejército del Norte obtiene un triunfo que, junto con Tucumán, afirma el control de la frontera.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un herido a llegar al hospital de campaña.",
+        "desenlace": "El herido se recupera y Mango gana monedas.",
+        "sinSuerte": "El herido llega al hospital, pero Mango se queda sin monedas.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar el combate desde lejos.",
+        "desenlace": "Se aleja antes de que empiece y gana monedas por la prudencia.",
+        "sinSuerte": "Se aleja, pero el combate lo encuentra igual en el camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar mensajes a la retaguardia.",
+        "desenlace": "El jefe lo premia con monedas.",
+        "sinSuerte": "El jefe lo saluda y nada más.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-F",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de San Lorenzo",
+    "intro": "San Lorenzo, Santa Fe, 3 de febrero de 1813. Los Granaderos a caballo de San Martín enfrentan el desembarco realista. Es el bautismo de fuego del regimiento.",
+    "opciones": [
+      {
+        "texto": "Llevar el parte de San Martín al Gobierno.",
+        "desenlace": "El parte llega y el Gobierno agradece con monedas.",
+        "sinSuerte": "El parte llega y el Gobierno agradece. Mango se queda con la mano vacía.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos de los Granaderos.",
+        "desenlace": "Los caballos regresan enteros y Mango gana monedas.",
+        "sinSuerte": "Los caballos regresan, pero uno se hace el remolón. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar el río.",
+        "desenlace": "Avisa del desembarco a tiempo y gana monedas.",
+        "sinSuerte": "Avisa, pero el desembarco ya había empezado. No gana nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-G",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Congreso de Tucumán y Declaración de la Independencia",
+    "intro": "Tucumán, 9 de julio de 1816. El Congreso declara la independencia. Los vecinos se acercan a la Casa de Tucumán.",
+    "opciones": [
+      {
+        "texto": "Llevar el acta a la plaza para que la lean.",
+        "desenlace": "Los vecinos celebran y le dan monedas.",
+        "sinSuerte": "Los vecinos celebran, a Mango no le toca nada, pero sí la música.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar afuera de la Casa de Tucumán.",
+        "desenlace": "Recibe una cinta de la bandera y gana monedas.",
+        "sinSuerte": "Pasa horas esperando y no recibe la cinta. La fiesta termina sin él.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar con la gente.",
+        "desenlace": "La fiesta termina con música y Mango gana monedas.",
+        "sinSuerte": "La fiesta termina con música, y Mango se queda cantando solo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-H",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Chacabuco",
+    "intro": "Chacabuco, Chile, 12 de febrero de 1817. Después del Cruce de los Andes, San Martín derrota a los realistas.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado a cruzar la cordillera a pie.",
+        "desenlace": "Llega a salvo y Mango gana monedas.",
+        "sinSuerte": "Llega a salvo, pero con frío. La cordillera no perdona.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de O'Higgins a San Martín.",
+        "desenlace": "El mensaje llega a tiempo y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero sin premio: San Martín está apurado.",
+        "creativa": false
+      },
+      {
+        "texto": "Volar sobre la cumbre.",
+        "desenlace": "Sigue su viaje sin percances y gana monedas.",
+        "sinSuerte": "Sigue su viaje, con un percance chico y sin premio.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-I",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Huaqui",
+    "intro": "Huaqui, cerca del río Desaguadero, Alto Perú, 20 de junio de 1811. El Ejército Auxiliar de Castelli sufre una derrota frente a los realistas. Después, el mando del Ejército del Norte pasa a Belgrano.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado herido a volver a Jujuy.",
+        "desenlace": "El soldado llega a salvo y Mango gana monedas.",
+        "sinSuerte": "El soldado llega a salvo, pero Mango no recibe nada. El camino es largo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a Belgrano.",
+        "desenlace": "El mensaje llega y Belgrano le agradece con monedas.",
+        "sinSuerte": "El mensaje llega, Belgrano agradece, y Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse con el carro de armas.",
+        "desenlace": "Las armas llegan a salvo al ejército y Mango gana monedas.",
+        "sinSuerte": "Las armas llegan, pero el carro se hunde un rato. Mango sigue igual.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1810-J",
+    "decada": 1810,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Ayohuma",
+    "intro": "Ayohuma, actual Bolivia, 14 de noviembre de 1813. Belgrano es derrotado por las tropas realistas de Pezuela, tras el revés de Vilcapugio. El ejército retrocede hacia Jujuy y Salta.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un soldado a cargar la bandera.",
+        "desenlace": "La bandera vuelve a salvo a Jujuy y Mango gana monedas.",
+        "sinSuerte": "La bandera vuelve, sin monedas para Mango.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a Belgrano.",
+        "desenlace": "El mensaje llega a tiempo y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero la retirada ya había empezado. Sin premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar un caballo cansado.",
+        "desenlace": "El caballo llega a la retaguardia y Mango gana monedas.",
+        "sinSuerte": "El caballo llega, pero cansado. Mango no gana nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  }
+]

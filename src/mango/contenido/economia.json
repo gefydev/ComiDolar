@@ -1,0 +1,25 @@
+{
+  "suerte": {
+    "aciertos": 2,
+    "de": 3
+  },
+  "bienvenida": 100,
+  "bonoDelDia": 20,
+  "evento": {
+    "monedas": 15,
+    "eventosPlenos": 8,
+    "monedasDespues": 3
+  },
+  "acumulado": {
+    "monedas": 1,
+    "maximoPorDia": 32
+  },
+  "racha": [0, 5, 10, 10, 15, 15, 30],
+  "topeDiario": 160,
+  "saldoMaximo": 3000,
+  "precios": {
+    "comun": 150,
+    "epoca": 450,
+    "especial": 1200
+  }
+}

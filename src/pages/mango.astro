@@ -1,0 +1,327 @@
+---
+// Mango: un juego aparte del resto del sitio (sin encabezado ni ClientRouter).
+// El contenido se valida acá, en el build, y solo viaja lo publicable.
+import AdSlot from "@/components/AdSlot.astro";
+import PostHog from "@/components/posthog.astro";
+import { datosPublicos } from "@/mango/datos";
+import { CASAS_MANGO, NOMBRES_MANGO } from "@/mango/guardado";
+import "@/styles/mango.css";
+
+const datos = datosPublicos();
+const json = JSON.stringify(datos).replace(/</g, "\\u003c");
+const titulo = "Mango: viajá en el tiempo con el dólar | ComiDólar";
+const descripcion =
+  "Mango es un hornero que viaja por la historia del Río de la Plata según la cotización del dólar: 1 peso es 1 año.";
+const url = "https://comidolar.com.ar/mango";
+---
+
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link type="image/webp" rel="icon" href="/assets/img/favicon.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta name="theme-color" content="#3f86c4" />
+    <link
+      rel="preload"
+      href="/fonts/archivo-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <PostHog />
+  </head>
+  <body>
+    <main class="juego">
+      <h1 class="oculto">Mango, viaje en el tiempo con el dólar</h1>
+      <canvas
+        id="m-lienzo"
+        tabindex="0"
+        role="img"
+        aria-label="Mango, un hornero en pixel art, en el paisaje de su época. Arrastrá o usá las flechas para mirar otros años."
+      ></canvas>
+
+      <div id="m-dicho" class="globo" aria-live="polite" hidden>
+        <p id="m-dicho-texto"></p>
+      </div>
+
+      <div id="m-carteles" class="carteles" role="status"></div>
+
+      <div class="arriba">
+        <div class="tarjeta" aria-live="polite">
+          <small id="m-anio-titulo">Mango está en el año</small>
+          <strong id="m-anio" class="anio">
+            …
+          </strong>
+          <small id="m-lugar">Buscando la cotización</small>
+          <small id="m-saldo" class="saldo" hidden>
+            <i class="moneda moneda--gira" aria-hidden="true"></i>
+            <span id="m-saldo-n"></span>
+          </small>
+        </div>
+        <div class="derecha">
+          <div class="herramientas">
+            <button
+              id="m-ver-logros"
+              class="redondo"
+              type="button"
+              aria-label="Logros"
+            >
+              ★
+            </button>
+            <button
+              id="m-ayuda"
+              class="redondo"
+              type="button"
+              aria-label="Ver el tutorial otra vez"
+            >
+              ?
+            </button>
+            <button
+              id="m-ajustes"
+              class="redondo"
+              type="button"
+              aria-label="Ajustes"
+            >
+              ⚙&#xFE0E;
+            </button>
+          </div>
+          <div id="m-proximo" class="tarjeta proximo" hidden>
+            <small id="m-cuenta-titulo">Próximo evento</small>
+            <strong id="m-cuenta">15:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="medio">
+        <div id="m-desarrollo" class="tarjeta aviso" hidden>
+          <strong>Esta parte está en desarrollo</strong>
+          <p id="m-desarrollo-texto"></p>
+          <button id="m-ir-zona" class="boton" type="button"></button>
+        </div>
+        <p id="m-borde" class="tarjeta nota" hidden>
+          Te acercás a una parte en desarrollo.
+        </p>
+        <p id="m-sin-historias" class="tarjeta nota" hidden>
+          Todavía no hay historias confirmadas para estos años.
+        </p>
+        <p id="m-agotado" class="tarjeta nota" role="status" hidden>
+          Ya viste las historias de estos años. Vuelven en un rato.
+        </p>
+        <p id="m-sin-fuente" class="tarjeta nota" role="status" hidden></p>
+        <p id="m-sin-guardado" class="tarjeta nota" hidden>
+          Este navegador no deja guardar: el progreso se pierde al salir.
+        </p>
+      </div>
+
+      <div class="abajo">
+        <div class="flotantes">
+          <button id="m-ver-evento" class="boton verde" type="button" hidden>
+            ¡Pasó algo! Ver
+          </button>
+          <button id="m-saltear" class="boton" type="button" hidden>
+            Saltear viaje
+          </button>
+          <button id="m-volver" class="boton" type="button" hidden>
+            Volver con Mango
+          </button>
+        </div>
+        <div class="barra">
+          <label class="tarjeta cotizacion">
+            <span id="m-fuente">Dólar · venta</span>
+            <strong id="m-venta">…</strong>
+            <span class="cambiar">
+              Cambiar
+              <select id="m-casa" aria-label="Cotización">
+                {CASAS_MANGO.map((c) => (
+                  <option value={c}>{NOMBRES_MANGO[c]}</option>
+                ))}
+              </select>
+            </span>
+          </label>
+          <button id="m-ropero" class="boton" type="button">
+            Sombreros
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="m-tutorial" aria-labelledby="m-tutorial-titulo">
+      <small id="m-tutorial-paso"></small>
+      <h2 id="m-tutorial-titulo"></h2>
+      <p id="m-tutorial-texto"></p>
+      <p id="m-tutorial-ejemplo" class="suave"></p>
+      <div id="m-tutorial-opciones" class="chips"></div>
+      <div id="m-tutorial-globo" class="habla" aria-live="polite" hidden>
+        <span class="cara" aria-hidden="true"></span>
+        <div class="globo globo--lado">
+          <p id="m-tutorial-globo-texto"></p>
+        </div>
+      </div>
+      <div class="pie-dialogo">
+        <button id="m-saltar-tutorial" class="enlace" type="button">
+          Saltar
+        </button>
+        <button id="m-atras" class="boton" type="button">
+          Atrás
+        </button>
+        <button id="m-siguiente" class="boton verde" type="button">
+          Siguiente
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="m-evento" aria-labelledby="m-evento-titulo">
+      <p id="m-evento-saldo" class="saldo-dialogo" hidden>
+        <i class="moneda moneda--gira" aria-hidden="true"></i>
+        <span></span>
+      </p>
+      <h2 id="m-evento-titulo"></h2>
+      <p id="m-evento-intro"></p>
+      <p id="m-evento-desenlace" class="desenlace" aria-live="polite"></p>
+      <p id="m-evento-suerte" aria-live="polite"></p>
+      <div id="m-evento-globo" class="habla" aria-live="polite" hidden>
+        <span class="cara" aria-hidden="true"></span>
+        <div class="globo globo--lado">
+          <p id="m-evento-globo-texto"></p>
+        </div>
+      </div>
+      <div id="m-evento-premio" aria-live="polite"></div>
+      <div id="m-evento-logro" aria-live="polite"></div>
+      <div id="m-evento-extra" class="habla" aria-live="polite" hidden>
+        <span class="cara" aria-hidden="true"></span>
+        <div class="globo globo--lado">
+          <p id="m-evento-extra-texto"></p>
+        </div>
+      </div>
+      <div id="m-evento-opciones" class="opciones"></div>
+      <form method="dialog" class="pie-dialogo">
+        <button id="m-evento-despues" class="enlace">
+          Después
+        </button>
+        <button id="m-evento-cerrar" class="boton verde" hidden>
+          Seguir
+        </button>
+      </form>
+      <canvas
+        id="m-evento-lienzo"
+        class="premio-lienzo"
+        aria-hidden="true"
+      ></canvas>
+    </dialog>
+
+    <dialog id="m-resumen" aria-labelledby="m-resumen-titulo">
+      <p id="m-resumen-saldo" class="saldo-dialogo" hidden>
+        <i class="moneda moneda--gira" aria-hidden="true"></i>
+        <span></span>
+      </p>
+      <h2 id="m-resumen-titulo">Mientras no estabas</h2>
+      <div id="m-resumen-globo" class="habla" aria-live="polite" hidden>
+        <span class="cara" aria-hidden="true"></span>
+        <div class="globo globo--lado">
+          <p id="m-resumen-globo-texto"></p>
+        </div>
+      </div>
+      <p id="m-resumen-total"></p>
+      <ul id="m-resumen-lista"></ul>
+      <p id="m-resumen-monedas"></p>
+      <p id="m-resumen-sigue" class="suave">
+        Y hay uno esperando que elijas.
+      </p>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Seguir</button>
+      </form>
+      <canvas
+        id="m-resumen-lienzo"
+        class="premio-lienzo"
+        aria-hidden="true"
+      ></canvas>
+    </dialog>
+
+    <dialog id="m-sombreros" aria-labelledby="m-sombreros-titulo">
+      <h2 id="m-sombreros-titulo">Sombreros</h2>
+      <ul id="m-sombreros-lista" class="sombreros"></ul>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
+    <dialog id="m-logros" aria-labelledby="m-logros-titulo">
+      <h2 id="m-logros-titulo">Logros</h2>
+      <ul id="m-logros-lista" class="logros"></ul>
+      <div id="m-marcas"></div>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
+    <dialog id="m-opciones" aria-labelledby="m-opciones-titulo">
+      <h2 id="m-opciones-titulo">Ajustes</h2>
+      <label class="campo">
+        Personalidad de Mango
+        <select id="m-personalidad">
+          {Object.entries(datos.frases).map(([clave, f]) => (
+            <option value={clave}>{f.nombre}</option>
+          ))}
+        </select>
+      </label>
+      <div id="m-opciones-globo" class="habla" aria-live="polite" hidden>
+        <span class="cara" aria-hidden="true"></span>
+        <div class="globo globo--lado">
+          <p id="m-opciones-globo-texto"></p>
+        </div>
+      </div>
+      <p class="suave">Tu progreso se guarda solo en este navegador.</p>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
+    <AdSlot ubicacion="mango" />
+    <footer class="pie">
+      <p>
+        Mango viaja con el valor de venta del dólar: 1 peso es 1 año. Los
+        eventos salen de fuentes históricas; las opciones y los premios son
+        parte del juego.
+      </p>
+      <p>
+        <a href="/">Ver cotizaciones</a> · <a href="/privacidad">Privacidad</a>{" "}
+        ·<a href="/terminos">Términos</a>
+      </p>
+    </footer>
+
+    <script is:inline type="application/json" id="m-datos" set:html={json} />
+    <script>
+      import { activarAnuncios } from "@/lib/anuncios";
+      import { iniciar } from "@/mango/juego";
+      import type { Datos } from "@/mango/tipos";
+
+      iniciar(
+        JSON.parse(document.getElementById("m-datos")!.textContent!) as Datos,
+      );
+      // El anuncio está debajo del juego: se pide recién cuando se ve
+      const anuncio = document.querySelector(".ad")!;
+      const cerca = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        cerca.disconnect();
+        activarAnuncios();
+      });
+      cerca.observe(anuncio);
+    </script>
+    <script
+      is:inline
+      src="/analytics/beacon.min.js"
+      data-cf-beacon='{"token": "4536a67fe2714c37845c5aaadcd0f4d2"}'
+      defer
+    ></script>
+  </body>
+</html>

@@ -64,7 +64,8 @@ document.addEventListener("astro:before-swap", () => {
   if (Array.isArray(window.adsbygoogle)) window.adsbygoogle.length = 0;
 });
 
-document.addEventListener("astro:page-load", () => {
+/** Pide los anuncios de la página. Sin ClientRouter se llama a mano. */
+export const activarAnuncios = () => {
   const unidades = document.querySelectorAll("ins.adsbygoogle");
   if (!unidades.length) return;
   // Las unidades de la calculadora ya piden su anuncio con su propio script
@@ -76,4 +77,6 @@ document.addEventListener("astro:page-load", () => {
     (window.adsbygoogle ||= []).push({});
   }
   cargarScript();
-});
+};
+
+document.addEventListener("astro:page-load", activarAnuncios);

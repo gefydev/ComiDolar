@@ -1,0 +1,841 @@
+/* /mango: hoja propia y chica (no carga global.css). Marca: dirección "Ticket". */
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --papel: #ffffff;
+  --tinta: #141414;
+  --suave: #55555a;
+  --marca: #7ee58f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  background: #151515;
+  color: #f3f3f1;
+  font:
+    16px/1.4 Archivo,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #2548c4;
+  outline-offset: 2px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.juego {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  color: var(--tinta);
+  background: #3f86c4;
+}
+canvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  image-rendering: pixelated;
+  touch-action: pan-y;
+  cursor: grab;
+}
+canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+.arriba,
+.medio,
+.abajo {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  pointer-events: none;
+}
+.arriba {
+  top: max(12px, env(safe-area-inset-top));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.medio {
+  top: 190px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.abajo {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+}
+.arriba > *,
+.derecha > *,
+.medio > *,
+.flotantes > *,
+.barra > * {
+  pointer-events: auto;
+}
+
+.tarjeta,
+.boton,
+.redondo,
+.chip,
+.opcion {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+}
+.tarjeta {
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+.tarjeta small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--suave);
+}
+.anio {
+  display: block;
+  font-size: 40px;
+  font-weight: 900;
+  font-stretch: 82%;
+  line-height: 1;
+  min-width: 4ch;
+}
+.tarjeta small.saldo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 900;
+}
+.derecha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.herramientas {
+  display: flex;
+  gap: 8px;
+}
+.redondo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 900;
+}
+.proximo {
+  text-align: right;
+}
+.proximo strong {
+  font-size: 26px;
+  font-weight: 900;
+}
+.aviso {
+  max-width: 340px;
+  display: grid;
+  gap: 8px;
+}
+.nota {
+  max-width: 340px;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Globo de diálogo en pixel art (Diseño: diseno/globo/globo.css).
+   1 px nativo = 3 px CSS. El motor decide dónde va. */
+:where(.globo) {
+  position: relative;
+}
+.globo {
+  width: max-content;
+  max-width: min(300px, 100% - 24px);
+  min-width: 72px;
+  border: 9px solid transparent;
+  border-image-source: url("/mango/globo/globo.png");
+  border-image-slice: 8 fill;
+  border-image-width: 24px;
+  border-image-repeat: stretch;
+  padding: 3px 7px 4px;
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.35;
+  image-rendering: pixelated;
+  transform-origin: var(--cola, 40px) calc(100% + 15px);
+}
+.globo p {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.globo::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--cola, 40px) - 25.5px);
+  top: calc(100% + 3px);
+  width: 33px;
+  height: 21px;
+  background: url("/mango/globo/cola.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.globo--lado {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 15px;
+  transform-origin: -15px 50%;
+}
+.globo--lado::after {
+  left: -24px;
+  top: calc(50% - 16.5px);
+  width: 21px;
+  height: 33px;
+  background-image: url("/mango/globo/cola-lado.png");
+}
+#m-dicho {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.globo.entra {
+  animation: globo-entra 0.24s steps(4, end) both;
+}
+@keyframes globo-entra {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globo.entra {
+    animation: none;
+  }
+}
+@media (min-width: 900px) {
+  .globo {
+    max-width: 380px;
+    font-size: 18px;
+  }
+}
+.habla {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cara {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  background: url("/mango/sprites/idle.png") 0 0 no-repeat;
+  image-rendering: pixelated;
+}
+
+.flotantes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 8px;
+}
+.boton {
+  min-height: 48px;
+  border-radius: 99px;
+  padding: 0 20px;
+  font-weight: 800;
+}
+.boton.verde {
+  background: #10200f;
+  border-color: #10200f;
+  color: var(--marca);
+}
+.cotizacion {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 56px;
+}
+.cotizacion > span:first-child {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--suave);
+}
+.cotizacion strong {
+  grid-row: 2;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.cambiar {
+  white-space: nowrap;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-weight: 800;
+  color: #2548c4;
+}
+.cambiar::after {
+  content: " ▾";
+}
+/* El select nativo cubre toda la tarjeta */
+.cotizacion select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.cotizacion:focus-within {
+  outline: 3px solid #2548c4;
+}
+.barra > .boton {
+  padding: 0 16px;
+  border-radius: 14px;
+}
+
+dialog {
+  width: min(460px, 100% - 16px);
+  max-height: calc(100% - 16px);
+  margin: auto auto 8px;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 20px;
+}
+dialog::backdrop {
+  background: rgba(10, 15, 20, 0.35);
+}
+dialog > * + * {
+  margin-top: 12px;
+}
+dialog h2 {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+dialog small,
+.suave {
+  color: var(--suave);
+}
+dialog p:empty {
+  display: none;
+}
+dialog ul {
+  padding-left: 20px;
+}
+.desenlace {
+  font-size: 18px;
+  font-weight: 700;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 99px;
+  padding: 0 14px;
+  font-weight: 700;
+}
+.chip[aria-pressed="true"] {
+  background: var(--marca);
+}
+.opciones {
+  display: grid;
+  gap: 8px;
+}
+.opcion {
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+}
+.pie-dialogo {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.enlace {
+  margin-right: auto;
+  min-height: 48px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  color: var(--suave);
+}
+dialog ul.sombreros {
+  padding: 0;
+  list-style: none;
+}
+.sombreros li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.sombreros img {
+  image-rendering: pixelated;
+}
+.sombreros li > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.sombreros .chip {
+  flex: none;
+}
+@media (max-width: 359px) {
+  .sombreros li {
+    gap: 8px;
+  }
+  .sombreros img {
+    width: 48px;
+    height: 36px;
+  }
+  .sombreros .chip {
+    padding: 0 10px;
+  }
+}
+dialog ul.logros {
+  padding: 0;
+  list-style: none;
+}
+.logros li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+.logros li > div {
+  display: grid;
+}
+.insignia {
+  flex: none;
+  image-rendering: pixelated;
+}
+.campo {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.campo select {
+  min-height: 48px;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--papel);
+}
+
+/* Anuncio: debajo del juego, con alto reservado (igual que en global.css) */
+.ad {
+  --ad-h: 250px;
+  max-width: 970px;
+  margin: 24px auto 0;
+  padding: 8px 16px 0;
+}
+.ad > span {
+  display: block;
+  height: 20px;
+  font-size: 11px;
+  color: #b6b6b2;
+  text-align: center;
+}
+.ad-slot {
+  min-height: var(--ad-h);
+  border-radius: 8px;
+  background: #1f1f1f;
+}
+.ad-slot ins {
+  display: block;
+  width: 100%;
+  min-height: var(--ad-h);
+}
+.ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  visibility: hidden;
+}
+.ad.ad-vacio {
+  display: none;
+}
+.pie {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: #b6b6b2;
+  text-align: center;
+}
+.pie a {
+  color: #8bea9b;
+}
+.pie a:focus-visible,
+.ad :focus-visible {
+  outline-color: #8bea9b;
+}
+
+@media (min-width: 900px) {
+  .arriba {
+    top: 24px;
+  }
+  .derecha {
+    flex-direction: row;
+  }
+  .abajo {
+    bottom: 24px;
+  }
+  .cotizacion {
+    flex: 0 0 340px;
+  }
+  .barra > .boton {
+    min-width: 190px;
+    align-self: center;
+    border-radius: 99px;
+  }
+  .ad {
+    --ad-h: 90px;
+  }
+  dialog {
+    margin: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .tarjeta {
+    padding: 6px 10px;
+  }
+  .barra > .boton {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .cambiar {
+    font-size: 13px;
+  }
+}
+
+/* Apaisado o pantallas bajas: arriba en una fila y avisos más chicos */
+@media (max-height: 500px) {
+  .arriba {
+    top: 8px;
+  }
+  .derecha {
+    flex-direction: row;
+  }
+  .abajo {
+    bottom: 8px;
+  }
+  .anio {
+    font-size: 28px;
+  }
+  .proximo strong {
+    font-size: 20px;
+  }
+  .medio {
+    top: 90px;
+  }
+  #m-dicho {
+    font-size: 13px;
+  }
+  /* El contador ya lo dice: el aviso largo taparía a Mango */
+  #m-agotado {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .aviso,
+  .nota {
+    max-width: 420px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Premios (Diseño: diseno/premios/premios.css) */
+.moneda {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("/mango/premios/moneda.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.moneda--gira {
+  background: url("/mango/premios/moneda-giro.png") 0 0 / 800% 100%;
+  animation: moneda-gira 0.8s steps(8) infinite;
+}
+@keyframes moneda-gira {
+  to {
+    background-position-x: 114.2857%;
+  }
+}
+.saldo-dialogo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+}
+.saldo-dialogo {
+  position: sticky;
+  top: -20px;
+  z-index: 1;
+  background: var(--papel);
+}
+dialog .premio-lienzo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#m-evento-premio:empty,
+#m-evento-logro:empty {
+  display: none;
+}
+#m-evento-logro {
+  display: grid;
+  gap: 8px;
+}
+.carteles {
+  position: absolute;
+  z-index: 2;
+  top: 150px;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.carteles > * {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.premio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(336px, 100%);
+  border: 9px solid transparent;
+  border-image: url("/mango/premios/panel.png") 8 fill / 24px stretch;
+  image-rendering: pixelated;
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 2px 4px;
+}
+.premio > div:last-child {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.premio small {
+  display: block;
+  font-size: 12px;
+  color: var(--suave);
+}
+.premio strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.premio__arte {
+  flex: none;
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.premio__arte::before,
+.premio__arte::after {
+  content: "";
+  position: absolute;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.premio__arte::before {
+  inset: 0;
+  background: url("/mango/premios/rayos.png") 0 0 / 200% 100%;
+}
+.premio__arte::after {
+  right: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  background: url("/mango/premios/brillo.png") 0 0 / 600% 100%;
+}
+.premio__arte img {
+  position: relative;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.premio--accesorio .premio__arte img {
+  width: 96px;
+  height: 72px;
+}
+.premio__pago {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+}
+.premio.entra {
+  animation: premio-entra 0.45s steps(7, end) both;
+}
+.premio.entra .premio__arte::before {
+  animation: premio-rayos 0.36s steps(1) 6 0.3s;
+}
+.premio.entra .premio__arte::after {
+  animation: premio-brillo 0.6s steps(6) 2 0.55s;
+}
+.premio.entra .premio__arte img {
+  animation: premio-salto 0.5s steps(6) 0.3s both;
+}
+@keyframes premio-entra {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.04);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes premio-rayos {
+  0% {
+    opacity: 0.9;
+    background-position-x: 0;
+  }
+  50% {
+    opacity: 0.9;
+    background-position-x: 100%;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes premio-brillo {
+  from {
+    opacity: 1;
+    background-position-x: 0;
+  }
+  to {
+    opacity: 1;
+    background-position-x: 120%;
+  }
+}
+@keyframes premio-salto {
+  0% {
+    transform: scale(0.2);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (max-height: 500px) {
+  .carteles .premio__arte,
+  .carteles .premio__arte img {
+    width: 56px;
+    height: 56px;
+  }
+  .carteles .premio strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .premio {
+    gap: 6px;
+  }
+  .premio__arte,
+  .premio__arte img,
+  .premio--accesorio .premio__arte img {
+    width: 64px;
+    height: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moneda--gira,
+  .premio.entra,
+  .premio.entra .premio__arte::before,
+  .premio.entra .premio__arte::after,
+  .premio.entra .premio__arte img {
+    animation: none;
+  }
+}
+
+/* Montos: ícono de moneda y número, sin cortarse */
+.monto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

@@ -1,0 +1,30 @@
+{
+  "nombre": "Turro",
+  "volver": [
+    "¿Todo piola, guacho? Volví.",
+    "Volví, perri. No tengo un mango, pero sí ganas de contarte todo."
+  ],
+  "evento": [
+    "Cortala, wacho, ya fue, que arranco.",
+    "Uh, se armó un bardo. Ojo, que cayó la gorra, pibe.",
+    "Hacela corta, que esto no es para mañana."
+  ],
+  "desenlace": [
+    "Pensé que me tocaba mandar fruta, y salió bien, chabón.",
+    "Ni gil, pibe: salió de una, como siempre.",
+    "Re zarpado, gato: me salió todo."
+  ],
+  "accesorio": [
+    "No flashees: este accesorio lo garpé yo.",
+    "Tirando facha con este accesorio nuevo, copado."
+  ],
+  "epoca": [
+    "Cambio de época, chabón, y la fiaca sigue conmigo.",
+    "Otra época, pibe, y el turro sigue siendo turro."
+  ],
+  "sinSuerte": [
+    "Pensé que tenía suerte, pero no, gato. Qué bardo.",
+    "Ni gil, pibe: hoy ando seco, pero pasa.",
+    "Cortala, wacho, que hoy la suerte no está."
+  ]
+}

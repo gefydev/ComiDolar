@@ -1,0 +1,66 @@
+[
+  {
+    "id": "primer-viaje",
+    "nombre": "Primer viaje",
+    "descripcion": "Jugá tu primer evento.",
+    "tipo": "jugados",
+    "meta": 1,
+    "monedas": 0
+  },
+  {
+    "id": "tres-seguidos",
+    "nombre": "Tres seguidos",
+    "descripcion": "Jugá tres días seguidos.",
+    "tipo": "racha",
+    "meta": 3,
+    "monedas": 30
+  },
+  {
+    "id": "semana-entera",
+    "nombre": "Semana entera",
+    "descripcion": "Llegá a siete días de racha.",
+    "tipo": "racha",
+    "meta": 7,
+    "monedas": 80
+  },
+  {
+    "id": "dos-siglos",
+    "nombre": "Dos siglos",
+    "descripcion": "Jugá un evento en los 1600 y otro en los 1700.",
+    "tipo": "siglos",
+    "meta": 2,
+    "monedas": 40
+  },
+  {
+    "id": "diez-historias",
+    "nombre": "Diez historias",
+    "descripcion": "Jugá 10 eventos distintos.",
+    "tipo": "historias",
+    "meta": 10,
+    "monedas": 40
+  },
+  {
+    "id": "cronista",
+    "nombre": "Cronista",
+    "descripcion": "Jugá 25 eventos distintos.",
+    "tipo": "historias",
+    "meta": 25,
+    "monedas": 0
+  },
+  {
+    "id": "viajero",
+    "nombre": "Viajero",
+    "descripcion": "Jugá 5 historias del relato de Acarette, de 1658.",
+    "tipo": "acarette",
+    "meta": 5,
+    "monedas": 0
+  },
+  {
+    "id": "todos-los-dolares",
+    "nombre": "Con todos los dólares",
+    "descripcion": "Viajá con las seis cotizaciones.",
+    "tipo": "casas",
+    "meta": 6,
+    "monedas": 30
+  }
+]

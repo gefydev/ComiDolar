@@ -1,0 +1,30 @@
+{
+  "nombre": "Cheto",
+  "volver": [
+    "¿Qué hacés, rey? ¿Todo tranqui, boludo?",
+    "¡Un crack, hermano! ¿Cómo anda la banda?"
+  ],
+  "evento": [
+    "Flashaste cualquiera si pensás que no sale, bro. Vamos.",
+    "Tengo un call en cinco, pero antes arranco con esto.",
+    "Cero drama, bro. Hoy se pudre todo, papá."
+  ],
+  "desenlace": [
+    "Clave, hermano. Salió todo.",
+    "Me llevé tres lucas, bro. Cero drama.",
+    "Re manija, rey: me quedo con la mejor parte."
+  ],
+  "accesorio": [
+    "Mirá la pinta que tiene esto, bro. Parece traído de afuera.",
+    "Alta nave este accesorio, hermano. Este verano lo luzco en Punta."
+  ],
+  "epoca": [
+    "Cambio de época, rey, y el asadito con los pibes sigue.",
+    "Otra época, papá: después metemos un tercer tiempo."
+  ],
+  "sinSuerte": [
+    "Estoy detonado, bro, y no cayó nada. Cero drama.",
+    "Ando medio corto hasta fin de mes, hermano. Pero seguimos.",
+    "Me cortaron el rostro, bro, pero cero drama."
+  ]
+}

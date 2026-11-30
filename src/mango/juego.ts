@@ -1,0 +1,1075 @@
+/** Une el tablero, las reglas y la interfaz (DOM) de /mango. */
+import { mantenerCotizaciones } from "@/lib/cotizaciones-cliente";
+import type { Cotizaciones } from "@/lib/cotizaciones";
+import {
+  CASAS_MANGO,
+  CLAVE,
+  NOMBRES_MANGO,
+  crearAlmacen,
+  type CasaMango,
+} from "./guardado";
+import {
+  CADA_MS,
+  anioDe,
+  avanzar,
+  elegirFrase,
+  enZona,
+  jugar,
+  pool,
+  proximoTurno,
+  recorrido,
+  reloj,
+  type Avance,
+  type Jugada,
+} from "./logica";
+import {
+  ECONOMIA,
+  bienvenida,
+  cobrarPendiente,
+  corregirFechas,
+} from "./economia";
+import { progreso, revisarLogros } from "./logros";
+import {
+  ajustarLienzo,
+  dibujarMonedas,
+  duracion,
+  puntoDe,
+  valorEn,
+  type Imagenes,
+  type Variante,
+  type Vuelo,
+} from "./premios";
+import { PX_ANIO, crearEscena, tramoDe, xDeAnio, type Vista } from "./escena";
+import type { Datos, Momento } from "./tipos";
+
+declare global {
+  interface Window {
+    posthog?: { capture: (evento: string, datos?: object) => void };
+  }
+}
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
+  document.getElementById(`m-${id}`) as T;
+
+const crear = <K extends keyof HTMLElementTagNameMap>(
+  etiqueta: K,
+  texto = "",
+  clase = "",
+) => {
+  const el = document.createElement(etiqueta);
+  el.textContent = texto;
+  if (clase) el.className = clase;
+  return el;
+};
+
+/** Texto corrido con montos en el medio */
+type Texto = string | (string | Node)[];
+const partes = (texto: Texto) => (typeof texto === "string" ? [texto] : texto);
+
+/** Un monto: ícono de moneda y número; el lector de pantalla oye "monedas" */
+const cifra = (valor: number | string) => [
+  `${valor}`,
+  crear("span", " monedas", "oculto"),
+];
+const monto = (valor: number | string) => {
+  const caja = crear("span", "", "monto");
+  const icono = crear("i", "", "moneda");
+  icono.setAttribute("aria-hidden", "true");
+  caja.append(icono, ...cifra(valor));
+  return caja;
+};
+
+const medir = (evento: string, datos?: object) =>
+  window.posthog?.capture(`mango_${evento}`, datos);
+
+const pesos = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+
+export function iniciar(datos: Datos) {
+  const almacen = crearAlmacen();
+  const { zona } = datos.manifiesto;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20
+  const prueba =
+    /^(localhost|127\.0\.0\.1)$|\.(trycloudflare\.com|vercel\.app)$/.test(
+      location.hostname,
+    )
+      ? new URLSearchParams(location.search)
+      : new URLSearchParams();
+  const anioPrueba = Number(prueba.get("anio")) || null;
+  const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
+
+  let cotizaciones: Cotizaciones | null = null;
+  let sinFuente = false;
+  let anio: number | null = null;
+  let venta: number | null = null;
+  let listo = false;
+
+  const vista: Vista = {
+    mango: xDeAnio(almacen.leer().checkpoint?.anio ?? 1650),
+    camara: 0,
+    caminando: false,
+    atras: false,
+    festejo: false,
+    sombrero: null,
+    destello: 0,
+    quieta: calmo.matches,
+  };
+  vista.camara = vista.mango;
+
+  const lienzo = $<HTMLCanvasElement>("lienzo");
+  let sucio = true;
+  const escena = crearEscena(lienzo, datos, () => (sucio = true));
+
+  // Forzar la personalidad para revisar (solo fuera de producción)
+  const forzada = prueba.get("personalidad");
+  const personalidadActual = () =>
+    forzada && forzada in datos.frases ? forzada : almacen.leer().personalidad;
+  const frase = (momento: Momento) =>
+    almacen.cambiar((e) => {
+      const lista = datos.frases[personalidadActual()]?.[momento] ?? [];
+      const elegida = elegirFrase(lista, e.dichas[momento]);
+      e.dichas[momento] = elegida;
+      return elegida;
+    });
+
+  /** Globo sobre Mango. Con un diálogo abierto espera a que se cierre. */
+  let apagarDicho = 0;
+  let porDecir: Texto = "";
+  const decir = (texto: Texto) => {
+    const globo = $("dicho");
+    clearTimeout(apagarDicho);
+    if (document.querySelector("dialog[open]")) {
+      porDecir = texto;
+      globo.hidden = true;
+      return;
+    }
+    porDecir = "";
+    $("dicho-texto").replaceChildren(...partes(texto));
+    globo.hidden = !texto.length;
+    globo.classList.remove("entra");
+    ubicarGlobo();
+    globo.classList.add("entra");
+    apagarDicho = window.setTimeout(() => (globo.hidden = true), 8000);
+  };
+
+  /**
+   * La punta de la cola va sobre la cabeza de Mango. Si arriba no entra sin
+   * tapar los controles, va al costado. Si Mango no está a la vista, se oculta.
+   */
+  function ubicarGlobo() {
+    const globo = $("dicho");
+    if (globo.hidden) return;
+    const marco = lienzo.parentElement!.getBoundingClientRect();
+    const { x, y } = escena.cabeza(vista);
+    globo.style.visibility = x < 0 || x > marco.width ? "hidden" : "";
+    const cajas = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)]
+        .map((el) => el.getBoundingClientRect())
+        // Los avisos escondidos para la vista miden 1 px
+        .filter((c) => c.height > 2);
+    // Los avisos del medio (como "en desarrollo") tampoco se tapan
+    const arriba = cajas(".arriba .tarjeta, .arriba .redondo, .medio > *");
+    const piso =
+      Math.min(...cajas(".barra, .flotantes > *").map((c) => c.top)) -
+      marco.top -
+      4;
+    /** Primer alto libre de controles para esa franja horizontal */
+    const techo = (izq: number, ancho: number) =>
+      Math.max(
+        4,
+        ...arriba
+          .filter(
+            (c) =>
+              c.left - marco.left < izq + ancho && c.right - marco.left > izq,
+          )
+          .map((c) => c.bottom - marco.top + 4),
+      );
+    const entre = (v: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, v));
+
+    globo.classList.remove("globo--lado");
+    globo.style.maxWidth = "";
+    globo.style.left = "0px";
+    let { offsetWidth: w, offsetHeight: h } = globo;
+    let left = entre(x - w / 2, 12, marco.width - w - 12);
+    let top = y - 21 - h;
+    if (top >= techo(left, w)) {
+      globo.style.setProperty("--cola", `${entre(x - left, 24, w - 24)}px`);
+    } else {
+      globo.classList.add("globo--lado");
+      // 15 px de margen para la cola, que apunta a la cara
+      const aLaDerecha = Math.max(120, marco.width - x - 34 - 15 - 12);
+      globo.style.maxWidth = `${Math.min(300, aLaDerecha)}px`;
+      globo.style.left = `${x + 34}px`;
+      ({ offsetWidth: w, offsetHeight: h } = globo);
+      left = x + 34;
+      const minimo = techo(left + 15, w);
+      top = entre(y + 25 - h / 2, minimo, piso - h);
+      // Si al costado tampoco entra sin salirse o tapar algo, no se muestra
+      if (left + 15 + w > marco.width - 4 || minimo > piso - h)
+        globo.style.visibility = "hidden";
+    }
+    globo.style.left = `${Math.round(left)}px`;
+    globo.style.top = `${Math.round(top)}px`;
+  }
+
+  /** Globo dentro de un diálogo, con la cara de Mango */
+  const globoEn = (id: string, texto: string) => {
+    $(`${id}-texto`).textContent = texto;
+    $(id).hidden = !texto;
+  };
+
+  let probando: string | null = null;
+
+  let porContar: Avance | null = null;
+
+  // --- Recorrido (caminata y salto en el tiempo) ---
+  let viaje: {
+    tramos: ReturnType<typeof recorrido>;
+    inicio: number;
+  } | null = null;
+
+  const llegar = () => {
+    viaje = null;
+    vista.caminando = false;
+    vista.atras = false;
+    vista.destello = 0;
+    if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
+    $("saltear").hidden = true;
+    sucio = true;
+    // El resumen espera a que Mango llegue
+    if (porContar) resumen(porContar);
+  };
+
+  const viajar = (desde: number, hasta: number) => {
+    const tramos = recorrido(desde, hasta);
+    if (!tramos.length || calmo.matches) return llegar();
+    viaje = { tramos, inicio: performance.now() };
+    $("saltear").hidden = false;
+  };
+
+  const moverViaje = (ahora: number) => {
+    if (!viaje) return;
+    let t = ahora - viaje.inicio;
+    for (const [i, tramo] of viaje.tramos.entries()) {
+      if (t < tramo.ms) {
+        const p = t / tramo.ms;
+        const a = tramo.desde + (tramo.hasta - tramo.desde) * p;
+        vista.mango = vista.camara = xDeAnio(a);
+        vista.caminando = true;
+        vista.atras = tramo.hasta < tramo.desde;
+        // Destello entre los dos tramos del salto
+        const salto = viaje.tramos.length > 1;
+        const resto = tramo.ms - t;
+        vista.destello = !salto
+          ? 0
+          : Math.max(0, 1 - (i === 0 ? resto : t) / 450);
+        sucio = true;
+        return;
+      }
+      t -= tramo.ms;
+    }
+    llegar();
+  };
+
+  // --- Cotización y año ---
+  /** `eco`: reacciona a otra pestaña, así que no vuelve a escribir */
+  function actualizar(eco = false) {
+    const estado = almacen.leer();
+    const dato = cotizaciones?.casas[estado.casa];
+    venta = anioPrueba ?? dato?.venta ?? null;
+    const antes = anio;
+    anio = venta === null ? null : anioDe(venta);
+    const nombre = NOMBRES_MANGO[estado.casa];
+    $("venta").textContent =
+      venta === null ? "Sin cotización" : `$${pesos.format(venta)}`;
+    $("fuente").textContent = `Dólar ${nombre.toLowerCase()} · venta`;
+    const aviso = $("sin-fuente");
+    aviso.hidden = !sinFuente || anioPrueba !== null;
+    aviso.textContent = dato
+      ? `Sin conexión con la cotización. Valor del ${new Date(dato.fecha).toLocaleDateString("es-AR")}.`
+      : "No pude traer la cotización. Probá de nuevo en un rato.";
+    $<HTMLSelectElement>("casa").value = estado.casa;
+    if (anio === null) return;
+
+    if (anio !== antes) {
+      const desde = antes ?? estado.checkpoint?.anio ?? anio;
+      const volviendo = antes === null && estado.checkpoint !== null;
+      viajar(desde, anio);
+      if (desde !== anio) decir(frase(volviendo ? "volver" : "epoca"));
+      else if (volviendo) decir(frase("volver"));
+      if (!enZona(anio, zona)) medir("zona_en_desarrollo", { anio });
+      sucio = true;
+    }
+    if (eco) return pintarEstado();
+    // Viajar con cada cotización cuenta para un logro
+    const logrados = almacen.cambiar((e) => {
+      if (!e.casas.includes(e.casa) && dato) e.casas.push(e.casa);
+      return revisarLogros(e, datos.logros, Date.now());
+    });
+    avisarLogros(logrados);
+    const primera = !listo;
+    listo = true;
+    const checkpoint = {
+      casa: estado.casa,
+      venta: venta!,
+      anio,
+      momento: Date.now(),
+    };
+    // Primero los turnos perdidos (usan el checkpoint viejo), después se pisa
+    turnos(primera ? (estado.checkpoint?.anio ?? anio) : anio);
+    almacen.cambiar((e) => (e.checkpoint = checkpoint));
+    pintarEstado();
+  }
+
+  // --- Eventos ---
+  const eventoDe = (id: string) => datos.eventos.find((e) => e.id === id);
+
+  function turnos(desde: number) {
+    if (!listo || anio === null || document.visibilityState === "hidden")
+      return;
+    // Con un evento abierto no se corre el turno: se pisaría lo que elegís
+    if ($<HTMLDialogElement>("evento").open) return;
+    const estado = almacen.leer();
+    const pasado = Date.now() - estado.ultimo;
+    if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;
+    const avance = almacen.cambiar((e) =>
+      avanzar(e, Date.now(), {
+        eventos: datos.eventos,
+        zona,
+        desde,
+        hasta: anio!,
+        cada,
+      }),
+    );
+    if (avance && avance.acumulados.length > 0) {
+      if (viaje) porContar = avance;
+      else resumen(avance);
+    }
+    pintarEstado();
+  }
+
+  function resumen({ acumulados, monedas }: Avance) {
+    porContar = null;
+    const n = acumulados.length;
+    $("resumen-total").textContent =
+      n === 1
+        ? "Pasó 1 cosa y Mango siguió su camino."
+        : `Pasaron ${n} cosas y Mango siguió su camino.`;
+    // Los sensibles no se destacan
+    const titulos = [
+      ...new Set(
+        acumulados
+          .map((a) => eventoDe(a.id))
+          .filter((e) => e && !e.sensible)
+          .map((e) => e!.titulo),
+      ),
+    ].slice(-3);
+    $("resumen-lista").replaceChildren(...titulos.map((t) => crear("li", t)));
+    $("resumen-monedas").replaceChildren(
+      ...(monedas ? ["Juntaste ", monto(monedas), "."] : []),
+    );
+    $("resumen-sigue").hidden = !almacen.leer().pendiente;
+    globoEn("resumen-globo", frase("volver"));
+    abrir("resumen");
+    volarMonedas(
+      "resumen",
+      [{ variante: "resumen", cantidad: monedas }],
+      "resumen-monedas",
+    );
+  }
+
+  function pendiente() {
+    const p = almacen.leer().pendiente;
+    if (!p || anio === null) return null;
+    const evento = eventoDe(p.id);
+    // Si cambiaste de época, ese evento ya no corresponde
+    return evento && pool([evento], anio, zona).length ? evento : null;
+  }
+
+  function mostrarEvento() {
+    const evento = pendiente();
+    if (!evento) return;
+    $("evento-titulo").textContent = evento.titulo;
+    $("evento-intro").textContent = evento.intro;
+    globoEn("evento-globo", evento.sensible ? "" : frase("evento"));
+    globoEn("evento-extra", "");
+    $("evento-premio").textContent = "";
+    $("evento-cerrar").hidden = true;
+    $("evento-despues").hidden = false;
+    $("evento-desenlace").textContent = "";
+    $("evento-suerte").textContent = "";
+    $("evento-logro").textContent = "";
+    tanda++;
+    saldoEn("evento", null);
+    const opciones = $("evento-opciones");
+    opciones.hidden = false;
+    opciones.replaceChildren(
+      ...evento.opciones.map((opcion, i) => {
+        const boton = crear("button", opcion.texto, "opcion");
+        boton.type = "button";
+        boton.onclick = () => {
+          const antes = almacen.leer().monedas;
+          let logrados: Datos["logros"] = [];
+          const jugada = almacen.cambiar((e) => {
+            const hecha = jugar(e, evento, datos.accesorios);
+            if (hecha && !evento.sinAzar)
+              logrados = revisarLogros(e, datos.logros, Date.now());
+            return hecha;
+          });
+          // Ya se jugó en otra pestaña
+          if (!jugada) return $<HTMLDialogElement>("evento").close();
+          const { suerte } = jugada;
+          medir("evento", {
+            id: evento.id,
+            opcion: i + 1,
+            suerte,
+            monedas: Object.values(jugada.monedas).reduce((a, b) => a + b, 0),
+            saldo: almacen.leer().monedas,
+          });
+          opciones.hidden = true;
+          $("evento-despues").hidden = true;
+          $("evento-desenlace").textContent =
+            suerte === false ? opcion.sinSuerte : opcion.desenlace;
+          $("evento-suerte").replaceChildren(...contarMonedas(jugada));
+          // En lo sensible Mango no dice nada: texto neutro
+          globoEn(
+            "evento-globo",
+            evento.sensible ? "" : frase(suerte ? "desenlace" : "sinSuerte"),
+          );
+          const accesorio = datos.accesorios.find(
+            (a) => a.id === jugada.accesorio,
+          );
+          if (accesorio) {
+            $("evento-premio").replaceChildren(
+              cartel(
+                "accesorio",
+                `/mango/sprites/${accesorio.sprite}-frente.png`,
+                "Ganaste",
+                accesorio.nombre,
+              ),
+            );
+            globoEn("evento-extra", frase("accesorio"));
+          }
+          $("evento-logro").replaceChildren(...logrados.map(cartelLogro));
+          const { monedas } = jugada;
+          // Bono, racha y premios de logros: todo lo que no es del evento
+          const extra = almacen.leer().monedas - antes - monedas.evento;
+          volarMonedas(
+            "evento",
+            [
+              { variante: "evento", cantidad: monedas.evento },
+              { variante: "bono", cantidad: extra },
+            ],
+            "evento-desenlace",
+          );
+          vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
+          $("evento-cerrar").hidden = false;
+          $("evento-cerrar").focus();
+          pintarEstado();
+        };
+        return boton;
+      }),
+    );
+    abrir("evento");
+  }
+
+  /** Lo que entró al jugar; vacío en los eventos sin azar */
+  function contarMonedas({ suerte, monedas }: Jugada) {
+    if (suerte === null) return [];
+    const { evento, bono, racha } = monedas;
+    const texto: (string | Node)[] = [
+      ...(suerte
+        ? evento
+          ? ["Hubo suerte: ", monto(`+${evento}`), "."]
+          : ["Hubo suerte."]
+        : ["Esta vez no hubo suerte. No perdés nada."]),
+      ...(bono ? [" Primer evento del día: ", monto(`+${bono}`), "."] : []),
+      ...(racha ? [" Racha: ", monto(`+${racha}`), "."] : []),
+    ];
+    const estado = almacen.leer();
+    if (estado.monedas >= ECONOMIA.saldoMaximo)
+      texto.push(" Llegaste al máximo que podés juntar.");
+    else if ((estado.hoy?.ganado ?? 0) >= ECONOMIA.topeDiario)
+      texto.push(" Ya juntaste el máximo de hoy.");
+    return texto;
+  }
+
+  // --- Premios: monedas que vuelan y carteles ---
+  let sprites: Promise<Imagenes> | null = null;
+  const cargarSprites = () =>
+    (sprites ??= Promise.all(
+      (["moneda-giro", "brillo", "numeros"] as const).map(async (nombre) => {
+        const img = new Image();
+        img.src = `/mango/premios/${nombre}.png`;
+        await img.decode();
+        return [nombre, img] as const;
+      }),
+    ).then((pares) => Object.fromEntries(pares) as unknown as Imagenes));
+
+  /** El ícono ya está al lado; solo se reescribe si cambió */
+  function ponerSaldo(el: HTMLElement, valor: number) {
+    if (el.dataset.valor === String(valor)) return;
+    el.dataset.valor = String(valor);
+    el.replaceChildren(...cifra(valor));
+  }
+
+  const saldoEn = (dialogo: string, monedas: number | null) => {
+    const caja = $(`${dialogo}-saldo`);
+    caja.hidden = monedas === null;
+    ponerSaldo(caja.lastElementChild as HTMLElement, monedas ?? 0);
+  };
+
+  /** Cada tanda reemplaza a la anterior */
+  let tanda = 0;
+  async function volarMonedas(
+    dialogo: "evento" | "resumen",
+    partes: { variante: Variante; cantidad: number }[],
+    origen: string,
+  ) {
+    const esta = ++tanda;
+    const total = partes.reduce((suma, p) => suma + p.cantidad, 0);
+    const final = almacen.leer().monedas;
+    saldoEn(dialogo, total ? final - total : null);
+    if (!total) return;
+    const img = await cargarSprites().catch(() => null);
+    const caja = $<HTMLDialogElement>(dialogo);
+    const lienzoPremio = $<HTMLCanvasElement>(`${dialogo}-lienzo`);
+    let base = final - total;
+    for (const parte of partes) {
+      if (!img || esta !== tanda || !caja.open || !parte.cantidad) continue;
+      // Sin mover lo que se está mirando: el lienzo va sobre la parte visible
+      lienzoPremio.style.top = `${caja.scrollTop}px`;
+      const g = ajustarLienzo(lienzoPremio);
+      const [ox, oy] = puntoDe(lienzoPremio, $(origen));
+      const vuelo: Vuelo = {
+        ...parte,
+        desde: [ox, Math.max(30, Math.min(lienzoPremio.height - 10, oy))],
+        hasta: puntoDe(lienzoPremio, $(`${dialogo}-saldo`).firstElementChild!),
+        reducido: calmo.matches,
+      };
+      await new Promise<void>((listo) => {
+        const inicio = performance.now();
+        const paso = (ahora: number) => {
+          const t = ahora - inicio;
+          g.clearRect(0, 0, lienzoPremio.width, lienzoPremio.height);
+          if (esta !== tanda || !caja.open || t >= duracion(vuelo))
+            return listo();
+          dibujarMonedas(g, img, t, vuelo);
+          saldoEn(dialogo, base + valorEn(t, vuelo));
+          requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+      lienzoPremio.style.top = "0px";
+      base += parte.cantidad;
+    }
+    if (esta === tanda) saldoEn(dialogo, final);
+  }
+
+  function cartel(
+    tipo: "logro" | "accesorio",
+    imagen: string,
+    sobre: string,
+    nombre: string,
+    pago = "",
+    nota = "",
+  ) {
+    const caja = crear("div", "", `premio premio--${tipo} entra`);
+    const arte = crear("div", "", "premio__arte");
+    const img = crear("img");
+    img.src = imagen;
+    img.alt = "";
+    img.width = 96;
+    img.height = tipo === "logro" ? 96 : 72;
+    arte.append(img);
+    const texto = crear("div");
+    texto.append(crear("small", sobre), crear("strong", nombre));
+    if (pago) {
+      const linea = crear("span", "", "premio__pago");
+      linea.append(crear("i", "", "moneda"), ...cifra(pago));
+      texto.append(linea);
+      if (nota) texto.append(crear("small", nota));
+    }
+    caja.append(arte, texto);
+    return caja;
+  }
+
+  function cartelLogro(l: Datos["logros"][number]) {
+    // Si no entró por el tope, se avisa que queda guardado
+    const pendiente = almacen.leer().porCobrar > 0;
+    return cartel(
+      "logro",
+      `/mango/premios/insignias/${l.id}.png`,
+      "Logro conseguido",
+      l.nombre,
+      l.monedas ? (pendiente ? `${l.monedas}` : `+${l.monedas}`) : "",
+      pendiente ? "Pendiente: entra otro día" : "",
+    );
+  }
+
+  function ubicarCarteles() {
+    const arriba = document.querySelector<HTMLElement>(".arriba")!;
+    $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
+  }
+
+  /** Logros conseguidos en el tablero, sin diálogo */
+  function avisarLogros(nuevos: Datos["logros"]) {
+    for (const l of nuevos) {
+      const aviso = cartelLogro(l);
+      const sacar = () => aviso.remove();
+      aviso.onclick = sacar;
+      $("carteles").append(aviso);
+      setTimeout(sacar, 4000);
+    }
+    ubicarCarteles();
+  }
+
+  // --- Estado visible ---
+  function pintarEstado() {
+    const estado = almacen.leer();
+    vista.sombrero = probando ?? estado.puesto;
+    $("saldo").hidden = !estado.tutorial;
+    ponerSaldo($("saldo-n"), estado.monedas);
+    sucio = true;
+    const centro = Math.floor(vista.camara / PX_ANIO);
+    const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
+    const visible = mirando ? centro : anio;
+    $("volver").hidden = !mirando || viaje !== null;
+    poner(
+      "anio-titulo",
+      mirando ? "Estás mirando el año" : "Mango está en el año",
+    );
+    poner("anio", visible === null ? "…" : String(visible));
+
+    const activo = visible !== null && enZona(visible, zona);
+    const lugar = tramoDe(datos, visible ?? 0)?.lugar;
+    poner(
+      "lugar",
+      visible === null
+        ? "Buscando la cotización"
+        : activo && lugar
+          ? lugar
+          : "Zona en desarrollo",
+    );
+
+    const fuera = anio !== null && !enZona(anio, zona);
+    $("desarrollo").hidden = !fuera;
+    if (fuera) {
+      $("desarrollo-texto").textContent =
+        `Con $${pesos.format(venta!)} Mango cae en ${anio}. Por ahora se puede jugar de ${zona[0]} a ${zona[1]}.`;
+      const otra = CASAS_MANGO.find((c) => {
+        const d = cotizaciones?.casas[c];
+        return d && enZona(anioDe(d.venta), zona);
+      });
+      const boton = $<HTMLButtonElement>("ir-zona");
+      boton.hidden = !otra;
+      if (otra) {
+        boton.textContent = `Viajar con el dólar ${NOMBRES_MANGO[otra].toLowerCase()}`;
+        boton.onclick = () => elegirCasa(otra);
+      }
+    }
+    const borde = $("borde");
+    borde.hidden = !(
+      activo &&
+      (visible! < zona[0] + 20 || visible! > zona[1] - 20)
+    );
+
+    const evento = pendiente();
+    $("ver-evento").hidden = !evento || !estado.tutorial;
+    const sinHistorias =
+      anio !== null && !fuera && !pool(datos.eventos, anio, zona).length;
+    $("sin-historias").hidden = !sinHistorias;
+    $("proximo").hidden = fuera || sinHistorias || !estado.tutorial;
+    if ($("proximo").hidden) $("agotado").hidden = true;
+    contar();
+    ubicarCarteles();
+  }
+
+  /** Solo escribe si cambió: las regiones `aria-live` no repiten */
+  function poner(id: string, texto: string) {
+    const el = $(id);
+    if (el.textContent !== texto) el.textContent = texto;
+  }
+
+  function contar() {
+    if (anio === null) return;
+    const estado = almacen.leer();
+    const ahora = Date.now();
+    // Reloj atrasado: no se promete una cuenta que no va a correr
+    if (estado.ultimo - ahora > 60_000) {
+      poner("cuenta-titulo", "Revisá la hora de tu equipo");
+      poner("cuenta", "--:--");
+      $("agotado").hidden = true;
+      return;
+    }
+    const candidatos = pool(datos.eventos, anio, zona);
+    const toca = proximoTurno(estado, candidatos, ahora, cada);
+    // El turno que viene queda vacío: ya viste todo lo de este tramo
+    const vacio = toca !== null && toca - ahora > cada;
+    poner("cuenta-titulo", vacio ? "Próxima historia en" : "Próximo evento");
+    poner("cuenta", toca === null ? "--:--" : reloj(toca - ahora));
+    $("agotado").hidden = !vacio || !$("ver-evento").hidden;
+  }
+
+  // --- Diálogos ---
+  const dialogos = () => [...document.querySelectorAll("dialog")];
+  function abrir(nombre: string) {
+    const d = $<HTMLDialogElement>(nombre);
+    if (d.open) return;
+    for (const lienzoPremio of d.querySelectorAll<HTMLElement>(
+      ".premio-lienzo",
+    ))
+      lienzoPremio.style.top = "0px";
+    d.showModal();
+    d.scrollTop = 0;
+    // Si el diálogo no entra, el navegador deja el foco en un botón que no se
+    // ve: va al diálogo, que se lee desde el título
+    const foco = document.activeElement;
+    if (
+      foco &&
+      foco !== d &&
+      d.contains(foco) &&
+      foco.getBoundingClientRect().bottom > d.getBoundingClientRect().bottom
+    ) {
+      d.tabIndex = -1;
+      d.focus();
+    }
+  }
+  for (const d of dialogos())
+    d.addEventListener("close", () => {
+      vista.festejo = false;
+      probando = null;
+      pintarEstado();
+      // Después de que el resto de los avisos de cierre hayan corrido
+      setTimeout(() => porDecir && decir(porDecir));
+    });
+
+  function elegirCasa(casa: CasaMango) {
+    almacen.cambiar((e) => (e.casa = casa));
+    medir("cotizacion", { casa });
+    vista.camara = vista.mango;
+    actualizar();
+  }
+
+  // --- Tutorial ---
+  let paso = 0;
+  function mostrarPaso() {
+    const p = datos.tutorial[paso];
+    const estado = almacen.leer();
+    $("tutorial-paso").textContent =
+      `Paso ${paso + 1} de ${datos.tutorial.length}`;
+    $("tutorial-titulo").textContent = p.titulo;
+    $("tutorial-texto").textContent = p.texto;
+    $("tutorial-ejemplo").textContent = p.ejemplo ?? "";
+    const opciones =
+      p.elegir === "cotizacion"
+        ? CASAS_MANGO.map((c) => [c, NOMBRES_MANGO[c]])
+        : p.elegir === "personalidad"
+          ? Object.entries(datos.frases).map(([c, f]) => [c, f.nombre])
+          : [];
+    const actual =
+      p.elegir === "cotizacion" ? estado.casa : estado.personalidad;
+    $("tutorial-opciones").replaceChildren(
+      ...opciones.map(([valor, nombre]) => {
+        const boton = crear("button", nombre, "chip");
+        boton.type = "button";
+        boton.setAttribute("aria-pressed", String(valor === actual));
+        boton.onclick = () => {
+          if (p.elegir === "cotizacion") elegirCasa(valor as CasaMango);
+          else almacen.cambiar((e) => (e.personalidad = valor));
+          for (const b of $("tutorial-opciones").children)
+            b.setAttribute("aria-pressed", String(b === boton));
+          if (p.elegir === "personalidad")
+            globoEn("tutorial-globo", frase("evento"));
+          $<HTMLSelectElement>("personalidad").value =
+            almacen.leer().personalidad;
+        };
+        return boton;
+      }),
+    );
+    const teniaFoco = document.activeElement === $("atras");
+    globoEn(
+      "tutorial-globo",
+      p.elegir === "personalidad" ? frase("evento") : "",
+    );
+    $("atras").hidden = paso === 0;
+    $("siguiente").textContent =
+      paso === datos.tutorial.length - 1 ? "¡A viajar!" : "Siguiente";
+    // "Atrás" desaparece en el paso 1: el foco no puede quedar en la nada
+    if (teniaFoco && paso === 0) $("siguiente").focus();
+  }
+
+  const abrirTutorial = () => {
+    paso = 0;
+    mostrarPaso();
+    abrir("tutorial");
+  };
+  $("atras").onclick = () => {
+    paso -= 1;
+    mostrarPaso();
+  };
+  $("siguiente").onclick = () => {
+    if (paso < datos.tutorial.length - 1) {
+      paso += 1;
+      mostrarPaso();
+    } else $<HTMLDialogElement>("tutorial").close("terminado");
+  };
+  $("saltar-tutorial").onclick = () =>
+    $<HTMLDialogElement>("tutorial").close("salteado");
+  $("tutorial").addEventListener("close", () => {
+    if (almacen.leer().tutorial) return;
+    medir("tutorial", {
+      salteado: $<HTMLDialogElement>("tutorial").returnValue !== "terminado",
+    });
+    // El primer evento llega enseguida, sin esperar 15 minutos
+    almacen.cambiar((e) => {
+      e.tutorial = true;
+      e.ultimo = Date.now() - cada;
+    });
+    saludar();
+    if (anio !== null) turnos(anio);
+    pintarEstado();
+  });
+
+  function saludar() {
+    const regalo = almacen.cambiar((e) => {
+      cobrarPendiente(e, Date.now());
+      return bienvenida(e);
+    });
+    if (regalo) decir(["Te regalo ", monto(regalo), " para empezar."]);
+  }
+
+  // --- Sombreros ---
+  function pintarSombreros() {
+    const estado = almacen.leer();
+    $("sombreros-lista").replaceChildren(
+      ...datos.accesorios.map((a) => {
+        const fila = crear("li");
+        const img = crear("img");
+        img.src = `/mango/sprites/${a.sprite}-frente.png`;
+        img.alt = "";
+        img.width = 96;
+        img.height = 72;
+        const tiene = estado.accesorios.includes(a.id);
+        const nota = crear(
+          "small",
+          tiene
+            ? estado.puesto === a.id
+              ? "Puesto"
+              : "Es tuyo"
+            : a.obtencion === "primer-evento"
+              ? "Se gana jugando un evento"
+              : "",
+        );
+        if (!tiene && a.precio)
+          nota.replaceChildren(monto(a.precio), " · el canje llega pronto");
+        const nombre = crear("div");
+        nombre.append(crear("strong", a.nombre), nota);
+        const boton = crear(
+          "button",
+          !tiene ? "Probar" : estado.puesto === a.id ? "Sacar" : "Usar",
+          "chip",
+        );
+        boton.type = "button";
+        boton.dataset.id = a.id;
+        boton.setAttribute(
+          "aria-label",
+          `${boton.textContent}: ${a.nombre.toLowerCase()}`,
+        );
+        boton.onclick = () => {
+          if (!tiene) probando = a.id;
+          else {
+            probando = null;
+            almacen.cambiar(
+              (e) => (e.puesto = e.puesto === a.id ? null : a.id),
+            );
+          }
+          pintarSombreros();
+          pintarEstado();
+          $("sombreros-lista")
+            .querySelector<HTMLElement>(`[data-id="${a.id}"]`)
+            ?.focus();
+        };
+        fila.append(img, nombre, boton);
+        return fila;
+      }),
+    );
+  }
+
+  // --- Logros ---
+  function avance(
+    l: Datos["logros"][number],
+    tiene: boolean,
+    estado: Parameters<typeof progreso>[1],
+  ) {
+    const linea = crear(
+      "small",
+      tiene ? "Conseguido" : `${progreso(l, estado)} de ${l.meta}`,
+    );
+    if (l.monedas) linea.append(" · ", monto(l.monedas));
+    return linea;
+  }
+
+  function pintarLogros() {
+    const estado = almacen.leer();
+    $("logros-lista").replaceChildren(
+      ...datos.logros.map((l) => {
+        const tiene = estado.logros.includes(l.id);
+        const fila = crear("li", "", tiene ? "ganado" : "");
+        const insignia = crear("img", "", "insignia");
+        insignia.src = `/mango/premios/insignias/${l.id}${tiene ? "" : "-bloqueada"}.png`;
+        insignia.alt = "";
+        insignia.width = insignia.height = 48;
+        const texto = crear("div");
+        texto.append(
+          crear("strong", l.nombre),
+          crear("small", l.descripcion),
+          avance(l, tiene, estado),
+        );
+        fila.append(insignia, texto);
+        return fila;
+      }),
+    );
+    $("marcas").replaceChildren(
+      ...datos.marcas
+        .filter((m) => estado.marcas.includes(m.id))
+        .map((m) => crear("p", m.texto)),
+    );
+  }
+
+  // --- Controles ---
+  const casa = $<HTMLSelectElement>("casa");
+  casa.onchange = () => elegirCasa(casa.value as CasaMango);
+  const personalidad = $<HTMLSelectElement>("personalidad");
+  personalidad.value = personalidadActual();
+  personalidad.onchange = () => {
+    almacen.cambiar((e) => (e.personalidad = personalidad.value));
+    const dicho = frase("volver");
+    globoEn("opciones-globo", dicho);
+    decir(dicho);
+  };
+  $("ayuda").onclick = abrirTutorial;
+  $("ajustes").onclick = () => {
+    globoEn("opciones-globo", "");
+    abrir("opciones");
+  };
+  $("ver-logros").onclick = () => {
+    pintarLogros();
+    abrir("logros");
+  };
+  $("ropero").onclick = () => {
+    pintarSombreros();
+    abrir("sombreros");
+  };
+  $("ver-evento").onclick = mostrarEvento;
+  $("saltear").onclick = llegar;
+  $("volver").onclick = () => {
+    vista.camara = vista.mango;
+    pintarEstado();
+  };
+
+  // Explorar: arrastrar con inercia o flechas
+  const limitar = (x: number) =>
+    Math.min(xDeAnio(zona[1] + 30), Math.max(xDeAnio(zona[0] - 30), x));
+  const mover = (dx: number) => {
+    // Si Mango está lejos de la zona, se puede mirar desde donde está
+    const cerca = Math.abs(vista.mango - limitar(vista.mango)) < 1;
+    vista.camara = cerca ? limitar(vista.camara + dx) : vista.camara + dx;
+    pintarEstado();
+  };
+  let arrastre: { x: number; t: number } | null = null;
+  let inercia = 0;
+  lienzo.onpointerdown = (e) => {
+    if (viaje) return llegar();
+    lienzo.setPointerCapture(e.pointerId);
+    arrastre = { x: e.clientX, t: e.timeStamp };
+    inercia = 0;
+  };
+  lienzo.onpointermove = (e) => {
+    if (!arrastre) return;
+    const dx = (arrastre.x - e.clientX) * escena.proporcion();
+    inercia = calmo.matches ? 0 : dx;
+    arrastre = { x: e.clientX, t: e.timeStamp };
+    mover(dx);
+  };
+  lienzo.onpointerup = lienzo.onpointercancel = (e) => {
+    if (arrastre && e.timeStamp - arrastre.t > 80) inercia = 0;
+    arrastre = null;
+  };
+  lienzo.onkeydown = (e) => {
+    const sentido = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!sentido) return;
+    e.preventDefault();
+    if (viaje) llegar();
+    mover(sentido * PX_ANIO * (e.shiftKey ? 10 : 1));
+  };
+
+  // Lugar que ocupan los controles de abajo, con el botón flotante incluido
+  const barra = document.querySelector<HTMLElement>(".barra")!;
+  const medirTablero = () => {
+    escena.medir(barra.offsetHeight + 12 + 56);
+    sucio = true;
+    ubicarGlobo();
+  };
+  const tamanio = new ResizeObserver(medirTablero);
+  tamanio.observe(lienzo.parentElement!);
+  tamanio.observe(barra);
+  medirTablero();
+
+  let ultimoCuadro = 0;
+  // Con el tablero fuera de la pantalla no se anima
+  let aLaVista = true;
+  new IntersectionObserver(([e]) => (aLaVista = e.isIntersecting)).observe(
+    lienzo,
+  );
+  calmo.addEventListener("change", () => (sucio = true));
+  const cuadro = (ahora: number) => {
+    requestAnimationFrame(cuadro);
+    if (!aLaVista) return;
+    moverViaje(ahora);
+    if (!arrastre && Math.abs(inercia) > 0.5) {
+      mover(inercia);
+      inercia *= 0.92;
+    }
+    vista.quieta = calmo.matches;
+    // Unos 20 cuadros por segundo; quieta, solo cuando algo cambia
+    if (!sucio && (calmo.matches || ahora - ultimoCuadro < 48)) return;
+    sucio = false;
+    ultimoCuadro = ahora;
+    escena.pintar(vista, ahora);
+    ubicarGlobo();
+  };
+  requestAnimationFrame(cuadro);
+
+  setInterval(() => {
+    if (anio === null || document.visibilityState === "hidden") return;
+    turnos(anio);
+    contar();
+  }, 1000);
+
+  // Hora del servidor: solo sirve si coincide con la del equipo (ya corregida)
+  fetch(location.pathname, { method: "HEAD", cache: "no-store" })
+    .then((r) => {
+      const real = Date.parse(r.headers.get("date") ?? "");
+      if (Math.abs(Date.now() - real) < 12 * 3_600_000)
+        almacen.cambiar((e) => corregirFechas(e, real));
+    })
+    .catch(() => {});
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === CLAVE) actualizar(true);
+  });
+
+  mantenerCotizaciones(null, (c, fallo) => {
+    cotizaciones = c;
+    sinFuente = fallo;
+    actualizar();
+  });
+  actualizar();
+
+  saludar();
+  $("sin-guardado").hidden = almacen.persiste();
+  if (!almacen.leer().tutorial) abrirTutorial();
+}

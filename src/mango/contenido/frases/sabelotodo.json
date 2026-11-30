@@ -1,0 +1,30 @@
+{
+  "nombre": "Sabelotodo",
+  "volver": [
+    "Volví, sabihondo como siempre: ya sé cómo sigue la historia.",
+    "Volví con más datos que nadie. Soy un cráneo."
+  ],
+  "evento": [
+    "Esto ya lo vi: soy bocho para estas cosas.",
+    "Con la chapa que tengo, esto no es problema.",
+    "Para salir de acá hay que ser piola."
+  ],
+  "desenlace": [
+    "Lo sabía: fui piola y salió bien.",
+    "Como cráneo, anticipé el resultado y sobreviví.",
+    "¿Viste? Cuando hay que pensar, el bocho gana."
+  ],
+  "accesorio": [
+    "Este accesorio le da chapa a cualquier sabihondo.",
+    "Me lo gané por piola, no por suerte."
+  ],
+  "epoca": [
+    "Otra época, y el cráneo de siempre ya se acomoda.",
+    "Cambio de época, y sigo siendo sabihondo. ¿Qué esperabas?"
+  ],
+  "sinSuerte": [
+    "Lo calculé todo y no alcanzó: hasta el cráneo se equivoca.",
+    "Fui piola, pero la suerte no me acompañó.",
+    "No me salió: soy un bocho, pero hoy la moneda no cayó."
+  ]
+}

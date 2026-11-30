@@ -1,0 +1,159 @@
+/** Esquema de datos de Mango. El contenido vive en `contenido/*.json`. */
+export interface Opcion {
+  texto: string;
+  /** Desenlace con suerte; en los eventos sin azar, el único */
+  desenlace: string;
+  /** null: el evento no tiene azar */
+  sinSuerte: string | null;
+  /** Idea de juego, no hecho histórico */
+  creativa: boolean;
+}
+
+export interface Evento {
+  id: string;
+  /** Década de origen; un evento histórico solo aparece en ella */
+  decada: number;
+  anio: number | null;
+  tipo: "historico" | "cotidiano" | "inventado";
+  /** Años (inclusive) en los que puede salir, si no es solo su década */
+  rango: [number, number] | null;
+  titulo: string;
+  intro: string;
+  opciones: Opcion[];
+  accesorio: string | null;
+  /** Marca permanente que deja el evento: no se compra, no se canjea ni cuenta */
+  marca: string | null;
+  accesorioPropuesto?: string;
+  /** Sin frases de personalidad, sin festejo y sin destacarlo en el resumen */
+  sensible: boolean;
+  /** Un solo desenlace por opción: ni suerte ni (cuando existan) monedas */
+  sinAzar: boolean;
+  /** Por qué no se publica, si hay texto y fuente pero está retenido */
+  motivo?: string;
+  /** `url` null: la cita completa está en el título */
+  fuentes: { titulo: string; url: string | null }[];
+  estadoFuente: string;
+  /** false mientras la fuente esté pendiente: no llega al navegador */
+  publicable: boolean;
+}
+
+export const MOMENTOS = [
+  "volver",
+  "evento",
+  "desenlace",
+  "sinSuerte",
+  "accesorio",
+  "epoca",
+] as const;
+export type Momento = (typeof MOMENTOS)[number];
+export type Frases = { nombre: string } & Record<Momento, string[]>;
+
+export interface Accesorio {
+  id: string;
+  nombre: string;
+  epoca: number;
+  /** Nombre base de los PNG: `<sprite>-frente.png` y `<sprite>-perfil.png` */
+  sprite: string;
+  obtencion: "primer-evento" | "proximamente";
+  /** Monedas del canje (todavía no implementado); null: no se canjea */
+  precio: number | null;
+}
+
+export interface Logro {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  tipo: "jugados" | "racha" | "siglos" | "historias" | "acarette" | "casas";
+  meta: number;
+  /** Premio; 0: solo insignia */
+  monedas: number;
+}
+
+export interface Marca {
+  id: string;
+  nombre: string;
+  texto: string;
+}
+
+export interface PasoTutorial {
+  titulo: string;
+  texto: string;
+  ejemplo: string | null;
+  elegir: "cotizacion" | "personalidad" | null;
+}
+
+/** Formato de escenas entregado por Diseño (contrato de bordes `pampa-v1`). */
+export interface Escena {
+  id: string;
+  ancho: number;
+  alto: number;
+  cielo: string;
+  /** y de los pies de Mango */
+  suelo: number;
+  capas: { id: string; png: string; parallax: number }[];
+  /** Se dibujan en el orden de la lista, sobre su capa */
+  objetos: ObjetoEscena[];
+}
+
+export interface ObjetoEscena {
+  id: string;
+  png: string;
+  /** Tamaño de cada cuadro de la hoja horizontal */
+  cuadro: number[];
+  cuadros: number;
+  ms: number;
+  secuencia?: number[];
+  desfaseMs?: number;
+  capa: string;
+  /** "escena": dx/dy en la tira; "mango": desde sus pies; "vista": cruza */
+  relativoA: string;
+  dx: number;
+  dy: number;
+  /** Mismo sprite repetido: [dx, dy, desfaseMs] */
+  instancias?: number[][];
+  espejo?: boolean;
+  vaiven?: { ax: number; ay: number; periodoMs: number };
+  /** Solo cuenta en la capa del campo */
+  delante: boolean;
+  reemplazaMango: boolean;
+  /** Accesorio que tiene que estar puesto */
+  requiere: string | null;
+  /** Aparición al azar: de a una por vez */
+  modo?: string;
+  velocidad?: number;
+  direccion?: number;
+  azar?: { minS: number; maxS: number };
+  /** Cuadro fijo con movimiento reducido; null: no se dibuja */
+  reducido?: number | null;
+}
+
+export interface Manifiesto {
+  /** Primer y último año jugables */
+  zona: [number, number];
+  /** Qué escena se ve en cada tramo de años (inclusive) */
+  escenas: { id: string; lugar: string; desde: number; hasta: number }[];
+}
+
+/** Lo que la página manda al navegador. */
+export interface Datos {
+  manifiesto: Manifiesto;
+  escenas: Escena[];
+  eventos: Pick<
+    Evento,
+    | "id"
+    | "decada"
+    | "rango"
+    | "titulo"
+    | "intro"
+    | "opciones"
+    | "accesorio"
+    | "marca"
+    | "sensible"
+    | "sinAzar"
+  >[];
+  frases: Record<string, Frases>;
+  accesorios: Accesorio[];
+  tutorial: PasoTutorial[];
+  logros: Logro[];
+  marcas: Marca[];
+}

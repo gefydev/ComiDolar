@@ -1,0 +1,352 @@
+[
+  {
+    "id": "1976-A",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe de Estado",
+    "intro": "Buenos Aires, 24 de marzo de 1976. Comienza la última dictadura cívico-militar. Las calles se quedan en silencio.",
+    "opciones": [
+      {
+        "texto": "Quedarse en el nido y mirar las calles vacías.",
+        "desenlace": "Mango se queda a salvo hasta que la calle vuelve a moverse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un vecino.",
+        "desenlace": "La carta llega sin problemas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Cantar bajito para los vecinos.",
+        "desenlace": "La gente se anima a salir.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-B",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noche de los Lápices",
+    "intro": "La Plata, 16 de septiembre de 1976. Fuerzas bajo el mando del general Ramón Camps secuestran a estudiantes secundarios. Según la Comisión por la Memoria, seis de los diez secuestrados siguen desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Acompañar a un compañero a la escuela sin decir nada.",
+        "desenlace": "Mango llega sano a la escuela, y el recuerdo de los chicos queda con él.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta de un estudiante a su casa.",
+        "desenlace": "La familia recibe el mensaje.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Dejar un lápiz en la mesa.",
+        "desenlace": "Queda como recuerdo de la escuela.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-C",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera ronda de las Madres en Plaza de Mayo",
+    "intro": "Plaza de Mayo, 30 de abril de 1977. Un grupo de madres de desaparecidos se reúne en la plaza. Son catorce mujeres. Los crímenes de lesa humanidad de la dictadura dejaron 30.000 desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Acompañar a las madres dando vueltas sin alzar la voz.",
+        "desenlace": "Una madre lo invita a dar la vuelta con ella.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta de una madre a un lugar seguro.",
+        "desenlace": "La carta llega.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse con las palomas.",
+        "desenlace": "La plaza queda en paz.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-D",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Nacimiento de Abuelas de Plaza de Mayo",
+    "intro": "Buenos Aires, 1977. Nacen las Abuelas de Plaza de Mayo para localizar y restituir la identidad a los niños desaparecidos. Según su sitio oficial, son más de 500 los niños y niñas desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Ayudar a una abuela a encontrar una foto.",
+        "desenlace": "La abuela sonríe.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota a un lugar de encuentro.",
+        "desenlace": "El encuentro se hace.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Cantar una canción de cuna.",
+        "desenlace": "La gente se junta a escuchar.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-E",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mundial de fútbol 1978",
+    "intro": "Argentina, 1978. Se juega el Mundial de fútbol durante la dictadura. Análisis académicos sostienen que el torneo buscó legitimarla. Mientras tanto, siguen las desapariciones.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido desde un balcón.",
+        "desenlace": "El barrio festeja, y Mango se queda cerca de casa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota de regalo a un chico.",
+        "desenlace": "El chico sonríe.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Hacerse hincha de un equipo de barrio.",
+        "desenlace": "El equipo gana el torneo local.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-F",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "ESMA: sonidos del Mundial desde el cautiverio",
+    "intro": "Escuela de Mecánica de la Armada (ESMA), Buenos Aires, durante el Mundial de 1978. Es un centro clandestino de detención. Sobrevivientes relatan que escucharon los festejos desde adentro.",
+    "opciones": [
+      {
+        "texto": "Quedarse afuera, en un árbol, en silencio.",
+        "desenlace": "Mango se queda cerca, sin irse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de afuera.",
+        "desenlace": "El mensaje llega a una familia que busca a alguien.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Visitar el Espacio Memoria de hoy.",
+        "desenlace": "Aprende la historia y se lleva una postal.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-G",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Guerra de Malvinas",
+    "intro": "Islas Malvinas, desde el 2 de abril de 1982. La guerra la decide la Junta Militar. Varios trabajos académicos la leen como un intento de legitimar la dictadura.",
+    "opciones": [
+      {
+        "texto": "Llevar una carta de una familia a un soldado.",
+        "desenlace": "La carta llega y la familia sigue en contacto.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Volar con las aves migratorias.",
+        "desenlace": "Llega a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar una caja de cartas de soldados.",
+        "desenlace": "Las cartas llegan a sus destinatarios.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-I",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Vuelta de la democracia",
+    "intro": "Buenos Aires, 10 de diciembre de 1983. Raúl Alfonsín asume como presidente constitucional y recibe el mando del dictador Reynaldo Benito Bignone. La democracia vuelve después de los crímenes de lesa humanidad de la dictadura, con 30.000 desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Volar hasta el Congreso y escuchar el discurso.",
+        "desenlace": "La gente lo recibe con alegría.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con la Constitución a un vecino.",
+        "desenlace": "El vecino lo lee en voz alta y el barrio festeja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Cantar en la plaza con la gente.",
+        "desenlace": "La fiesta sigue hasta la noche.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-J",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noche de las Corbatas",
+    "intro": "Mar del Plata, julio de 1977. Secuestran a abogados laboralistas. Varios fueron asesinados o están desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Acompañar a un familiar a la plaza a esperar noticias.",
+        "desenlace": "Mango se queda al lado de la familia, sin decir nada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con un nombre a la oficina de derechos humanos.",
+        "desenlace": "El nombre queda registrado.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor de la costa a la familia de un abogado.",
+        "desenlace": "La flor llega y la familia la recibe.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  },
+  {
+    "id": "1976-K",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Marcha de las Madres con la consigna \"Las Malvinas son argentinas, los desaparecidos también\"",
+    "intro": "Plaza de Mayo, 10 de abril de 1982. Las Madres convocan a una manifestación con la consigna \"Las Malvinas son argentinas, los desaparecidos también\".",
+    "opciones": [
+      {
+        "texto": "Acompañar a una madre con una pancarta de la plaza.",
+        "desenlace": "La madre sonríe y lo invita a la ronda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con la consigna a un vecino.",
+        "desenlace": "El vecino lo lee y se suma a la marcha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Cantar en la ronda con las madres.",
+        "desenlace": "La gente aplaude en paz.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": "nunca-mas"
+  }
+]

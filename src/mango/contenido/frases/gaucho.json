@@ -1,0 +1,30 @@
+{
+  "nombre": "Gaucho",
+  "volver": [
+    "Ansina, pues: volví del viaje. ¿Me extrañaron?",
+    "Vuelvo con la pilcha entera, como buen gaucho."
+  ],
+  "evento": [
+    "Ansina, pues: a enfrentar lo que venga.",
+    "¡Pucha, qué trance! Vamos con calma.",
+    "Traigo el pingo listo y tropilla de sobra: arrancamos."
+  ],
+  "desenlace": [
+    "Hasta los más viejos rezongaron, pero salí bien parado.",
+    "Salió bien, mesmo como lo imaginé.",
+    "Cuando el bagual se calmó, seguí con la cabeza en alto."
+  ],
+  "accesorio": [
+    "Ansina, pues: un accesorio nuevo, y no me pidan que lo devuelva.",
+    "Me gané esta pilcha con el lomo, como buen gaucho."
+  ],
+  "epoca": [
+    "Otro año, otro pingo: monto y sigo.",
+    "Llevo la tropilla al nuevo siglo, ¡a galope!"
+  ],
+  "sinSuerte": [
+    "Y los más viejos rezongaron por el premio perdido, pero yo sigo.",
+    "Ansina, pues: esta vez no hubo monedas, pero sigo adelante.",
+    "No me gané nada, mesmo como pasa a veces."
+  ]
+}

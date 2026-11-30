@@ -1,0 +1,30 @@
+{
+  "nombre": "Optimista",
+  "volver": [
+    "¡Volví! ¡Qué joya el viaje! Tranqui, que todo salió bien.",
+    "¡Bárbaro, volví! Ya te cuento lo bueno que vi."
+  ],
+  "evento": [
+    "Dale, que esto sale. ¡Arrancamos!",
+    "Macanudo, vamos a ver qué pasa.",
+    "Tranqui, que esto tiene arreglo."
+  ],
+  "desenlace": [
+    "¡Joya! Salió todo muy bien.",
+    "Bárbaro: lo logramos y vuelvo entero.",
+    "Macanudo: nos quedamos sanos y salvos."
+  ],
+  "accesorio": [
+    "Dale que sí, este accesorio es copado.",
+    "¡Qué joya! Me lo llevo y lo luzco en la próxima."
+  ],
+  "epoca": [
+    "Cambio de época, y tranqui: vamos a estar bien.",
+    "¡Dale, nueva época! Bárbaro el paseo."
+  ],
+  "sinSuerte": [
+    "Tranqui, que la próxima sale.",
+    "Dale, no pasa nada: seguimos.",
+    "Macanudo igual, aunque sin monedas."
+  ]
+}

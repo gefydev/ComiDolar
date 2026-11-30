@@ -1,0 +1,2883 @@
+[
+  {
+    "id": "1650-A",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Vaquería en las pampas",
+    "intro": "En la década de 1650, en la campaña bonaerense, hay mucho ganado cimarrón. Los vaqueros salen a cazarlo. Mango los ve desde el aire.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los vaqueros desde lo alto y mirar la caza.",
+        "desenlace": "Mango vuelve sano y se lleva una pluma de tero de regalo. Gana monedas.",
+        "sinSuerte": "Mango ve la caza entera, pero no se lleva nada. Igual vuelve sano, con el cuello duro de tanto mirar para arriba.",
+        "creativa": false
+      },
+      {
+        "texto": "Juntar un animal perdido y llevarlo de vuelta al grupo.",
+        "desenlace": "Los vaqueros le dan un mate y una moneda.",
+        "sinSuerte": "El animal se escapa dos veces. Los vaqueros se ríen y Mango se resigna: a veces el ganado gana.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos mientras los vaqueros trabajan.",
+        "desenlace": "Los caballos vuelven enteros y Mango gana monedas.",
+        "sinSuerte": "Un caballo se pone terco y tarda en volver. Llega después, sin problemas, y Mango no gana nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null,
+    "motivo": "Repite la vaquería de C1"
+  },
+  {
+    "id": "1650-B",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabildo fija lugares para carretas",
+    "intro": "Buenos Aires, año 1650. El Cabildo fija en qué lugares se permite circular y estacionar carretas.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un carretero a encontrar el lugar permitido.",
+        "desenlace": "El carretero le regala un poco de yerba y una moneda.",
+        "sinSuerte": "El carretero no tiene nada para dar. Mango le dice que la próxima.",
+        "creativa": false
+      },
+      {
+        "texto": "Avisar de una carreta mal estacionada.",
+        "desenlace": "Se evita un choque y el barrio lo reconoce con monedas.",
+        "sinSuerte": "Llega tarde; la carreta ya se corrió sola. Mango se consuela con el paseo.",
+        "creativa": false
+      },
+      {
+        "texto": "Subir a la carreta para viajar gratis.",
+        "desenlace": "Lo deja bajar en la plaza, con una moneda de propina.",
+        "sinSuerte": "Lo dejan bajar antes de la plaza, en el camino de tierra. Igual llega.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1650-C",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1600, 1760],
+    "titulo": "Comercio ilícito en el puerto de Buenos Aires",
+    "intro": "Puerto de Buenos Aires. El contrabando forma parte de la economía del puerto. Está en tensión con el control de la Corona.",
+    "opciones": [
+      {
+        "texto": "Observar a los comerciantes sin meterse.",
+        "desenlace": "Se entera de un buen lugar para comer y gana una moneda.",
+        "sinSuerte": "El lugar bueno ya está lleno. Mango come lo que queda.",
+        "creativa": false
+      },
+      {
+        "texto": "Avisar a un capitán de la llegada del inspector.",
+        "desenlace": "La mercadería se libra y Mango recibe una moneda.",
+        "sinSuerte": "El inspector llega igual. El capitán le dice \"otra será\" y Mango se queda sin nada.",
+        "creativa": true
+      },
+      {
+        "texto": "Irse volando antes de que llegue el inspector.",
+        "desenlace": "Sigue su viaje y encuentra una moneda en el camino.",
+        "sinSuerte": "Sigue su viaje sin nada en el bolsillo.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Perusset Veras, Fronteras de la Historia",
+        "url": "https://www.redalyc.org/pdf/833/83301009.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1650-D",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "historico",
+    "rango": [1661, 1680],
+    "titulo": "Presión de la Corona sobre las misiones guaraníes",
+    "intro": "Entre 1650 y 1680, la Corona emprende una ofensiva contra las misiones jesuíticas guaraníes del Paraguay. En 1661 se crea la Audiencia de Buenos Aires, que quita armas de fuego a las milicias guaraníes. Mango llega a una de esas misiones.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos misiones.",
+        "desenlace": "El mensaje llega. Mango sigue su camino.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar la iglesia de la misión desde un árbol.",
+        "desenlace": "Mango observa desde el árbol y no interviene.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse a ayudar a una familia guaraní a cosechar.",
+        "desenlace": "La cosecha se hace con la familia. Mango ayuda y no decide por ellos.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Dainotto, La ofensiva de la Corona contra las misiones jesuíticas del Paraguay, Revista TEFROS 21 (2023), pp. 70-100",
+        "url": "https://www2.hum.unrc.edu.ar/ojs/index.php/tefros/article/download/1553/1748/6548"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1650-F",
+    "decada": 1650,
+    "anio": 1650,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Orden de expulsar a vecinos portugueses",
+    "intro": "Buenos Aires, 1650. El gobernador Gerónimo Luis de Cabrera recibe la orden de registrar y expulsar a los vecinos portugueses de la ciudad. La orden se enmarca en la rebelión de Portugal contra la monarquía hispánica.",
+    "opciones": [
+      {
+        "texto": "Ayudar a un comerciante portugués a guardar sus cosas antes del registro.",
+        "desenlace": "Mango ayuda a guardar las cosas. El registro sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar el registro desde un techo.",
+        "desenlace": "Mango observa sin intervenir y se aleja cuando termina.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta de un vecino a su familia en Lisboa.",
+        "desenlace": "La carta llega a su destino. Mango no decide nada sobre la expulsión.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Trujillo, Historia, histórias (2014)",
+        "url": "https://periodicos.unb.br/index.php/hh/article/download/10796/9481/19369"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1650-G",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegada del viajero Acarette du Biscay",
+    "intro": "En 1658 llega a Buenos Aires el viajero francés Acarette du Biscay. Va a contar lo que ve de la ciudad, el ganado, el puerto y el comercio.",
+    "opciones": [
+      {
+        "texto": "Observar la llegada del barco desde el mástil.",
+        "desenlace": "Un marinero le convida un mate y Mango gana monedas.",
+        "sinSuerte": "El marinero está ocupado con las velas. Mango mira sin recibir nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a bajar un cajón del barco.",
+        "desenlace": "Recibe una moneda de cambio y otra de propina.",
+        "sinSuerte": "El cajón es demasiado pesado. Mango lo suelta y no recibe nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Aparecer en las notas del viajero como \"pájaro de la ciudad\".",
+        "desenlace": "El viajero lo recuerda con cariño y gana monedas.",
+        "sinSuerte": "El viajero no lo menciona. Mango se encoge de hombros.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata, pp. 12, 28-29 (texto leído en biblioteca.org.ar).",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1650-H",
+    "decada": 1650,
+    "anio": 1656,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pedro Bohórquez y el levantamiento calchaquí",
+    "intro": "Entre 1656 y 1659, en los valles Calchaquíes de Tucumán, Pedro Bohórquez se presenta ante los pueblos calchaquíes como Inca. En 1657 se reúne con el gobernador Alonso Mercado y Villacorta en Belén. En 1659 es entregado a los españoles.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre el gobernador y los pueblos.",
+        "desenlace": "El mensaje llega y la reunión se hace en Belén.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar la reunión desde un cardón.",
+        "desenlace": "Mango observa desde lejos y se aleja al terminar.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a un niño calchaquí a cuidar las llamas.",
+        "desenlace": "Mango cuida las llamas junto al niño, en silencio.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cambridge, Fake Inca of Tucumán (resumen)",
+        "url": "https://cambridge.org/core/journals/americas/article/fake-inca-of-tucuman-don-pedro-de-bohorques/C1A5FFB73C9C2E41CBD9C071B5D84B57"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1650-I",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Láriz y el denunciante de minas",
+    "intro": "Durante el gobierno de Jacinto de Láriz, que empieza en 1646, se ofrece un cargo de capitán, un traje y 200 pesos a quien indique dónde están unas minas. Los jesuitas terminan entregando a un falso denunciante.",
+    "opciones": [
+      {
+        "texto": "Llevar la denuncia a la casa de los jesuitas.",
+        "desenlace": "Se descubre el engaño y Mango gana monedas.",
+        "sinSuerte": "El engaño ya se descubrió por otro lado. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar al denunciante en la plaza.",
+        "desenlace": "Se va de la ciudad y Mango recibe una moneda por el aviso.",
+        "sinSuerte": "El denunciante se va sin que Mango lo note.",
+        "creativa": false
+      },
+      {
+        "texto": "Encontrar una piedra brillante.",
+        "desenlace": "Es cuarzo. Mango la regala y gana monedas.",
+        "sinSuerte": "Es solo una piedra, sin brillo. Mango la deja en el camino.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "1650-J",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1600, 1700],
+    "titulo": "Navíos de registro y armadores holandeses",
+    "intro": "Río de la Plata, siglo XVII. Los navíos de registro están ligados a armadores holandeses y al comercio clandestino.",
+    "opciones": [
+      {
+        "texto": "Avisar a un capitán de la llegada del inspector.",
+        "desenlace": "La carga se pone a salvo y Mango gana monedas.",
+        "sinSuerte": "La carga se pone a salvo, pero el capitán no se acuerda de Mango.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar desde el muelle la descarga.",
+        "desenlace": "Se entera del precio de los cueros y gana una moneda por el dato.",
+        "sinSuerte": "Se entera del precio, pero se le olvida al rato.",
+        "creativa": false
+      },
+      {
+        "texto": "Encontrar un papel con un mapa del río.",
+        "desenlace": "Lo entrega al capitán y gana monedas.",
+        "sinSuerte": "El papel se moja en el muelle. Mango lo recoge y sigue.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moutoukias, Anuario IEHS 3 (1988)",
+        "url": "https://ojs2.fch.unicen.edu.ar/ojs-3.1.0/index.php/anuario-ies/article/download/2630/2481"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "C1",
+    "decada": 1600,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1600, 1720],
+    "titulo": "Vaquería: caza de ganado cimarrón",
+    "intro": "Campaña bonaerense, entre 1600 y 1720. Los vaqueros cazan ganado cimarrón con lanza y cuchillo. Después cuerean el animal y secan el cuero.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cuerear un animal.",
+        "desenlace": "El cuero queda bien seco y los vaqueros le dan monedas.",
+        "sinSuerte": "El cuero se rompe un poco. Mango ayuda igual y no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar la caza desde un árbol.",
+        "desenlace": "Avisa de un animal que se escapa y gana monedas.",
+        "sinSuerte": "Ningún animal se escapa. Mango pasa la tarde mirando.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua al grupo.",
+        "desenlace": "Los vaqueros lo agradecen con monedas.",
+        "sinSuerte": "Mango llega con el agua tibia. Nadie le presta atención.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Libro UNLP, vaquerías",
+        "url": "https://libros.unlp.edu.ar/index.php/unlp/catalog/download/1393/1376/4493-1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "C2",
+    "decada": 1650,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1650, 1799],
+    "titulo": "Procesión del Corpus y fiestas patronales",
+    "intro": "Buenos Aires, entre 1650 y 1799. El Cabildo organiza la procesión del Corpus y las fiestas patronales. El alférez real lleva el estandarte.",
+    "opciones": [
+      {
+        "texto": "Seguir la procesión de cerca.",
+        "desenlace": "El alférez le guiña un ojo y Mango gana monedas.",
+        "sinSuerte": "La procesión es larga. Mango no ve bien y no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a cargar flores para la iglesia.",
+        "desenlace": "Las flores llegan a tiempo y gana monedas.",
+        "sinSuerte": "Se le caen algunas flores. La gente igual se queda con las buenas.",
+        "creativa": true
+      },
+      {
+        "texto": "Mirar desde el balcón.",
+        "desenlace": "Una señora le tira una moneda desde el balcón.",
+        "sinSuerte": "Nadie tira nada. El balcón está vacío.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Garavaglia, Del Corpus a los toros",
+        "url": "https://ojs2.fch.unicen.edu.ar/ojs-3.1.0/index.php/anuario-ies/article/download/2328/2193/6542"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "C3",
+    "decada": 1600,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1600, 1799],
+    "titulo": "Fiesta de San Martín de Tours",
+    "intro": "Buenos Aires, entre 1600 y 1799. En la fiesta de San Martín de Tours, el Cabildo prepara todo y sale una gran procesión a la iglesia mayor.",
+    "opciones": [
+      {
+        "texto": "Ayudar en los preparativos del Cabildo.",
+        "desenlace": "Lo ayudan a terminar y Mango gana monedas.",
+        "sinSuerte": "Lo mandan a buscar algo, no alcanza el tiempo y nadie le da nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar la procesión a la iglesia mayor.",
+        "desenlace": "Llega a la iglesia con la gente y gana monedas.",
+        "sinSuerte": "La procesión avanza lenta. Mango llega cuando ya cerraron la puerta.",
+        "creativa": false
+      },
+      {
+        "texto": "Subirse a un techo para ver la fiesta.",
+        "desenlace": "Los vecinos lo aplauden y gana monedas.",
+        "sinSuerte": "El techo está resbaladizo. Mango ve la fiesta igual, de lejos.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Gómez, capítulo UNLP",
+        "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/185757/Documento_completo.pdf?sequence=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "C6",
+    "decada": 1700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1700, 1760],
+    "titulo": "Contrabando en Colonia del Sacramento",
+    "intro": "Colonia del Sacramento, entre 1700 y 1760. El contrabando forma parte del comercio de la ciudad en la primera mitad del siglo XVIII.",
+    "opciones": [
+      {
+        "texto": "Observar los barcos sin meterse.",
+        "desenlace": "Se entera de un buen puesto de comida y gana monedas.",
+        "sinSuerte": "El puesto cerró temprano. Mango mira el mar y se conforma.",
+        "creativa": false
+      },
+      {
+        "texto": "Avisar a un comerciante que llega un guarda.",
+        "desenlace": "La mercadería se pone a salvo y gana monedas.",
+        "sinSuerte": "El aviso llega tarde. Mango se va sin nada.",
+        "creativa": true
+      },
+      {
+        "texto": "Llevar un recado entre dos casas.",
+        "desenlace": "El recado llega y gana monedas.",
+        "sinSuerte": "El recado llega, pero sin premio.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Possamai",
+        "url": "https://www.audhe.org.uy/images/stories/upload/pdf/possamai.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "C8",
+    "decada": 1720,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1720, 1760],
+    "titulo": "Ganadería en estancias mixtas",
+    "intro": "Campaña, entre 1720 y 1760. En algunas estancias se combinan la cría de ganado y la caza de animales cimarrones.",
+    "opciones": [
+      {
+        "texto": "Ayudar a marcar a los terneros.",
+        "desenlace": "Los terneros se marcan sin problemas y gana monedas.",
+        "sinSuerte": "Un ternero se escapa. Mango lo sigue y termina con la ropa sucia.",
+        "creativa": false
+      },
+      {
+        "texto": "Ir a cazar con los hombres.",
+        "desenlace": "Vuelve con un buen cuero y gana monedas.",
+        "sinSuerte": "Vuelve sin nada. El ganado se escondió bien.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar el corral de noche.",
+        "desenlace": "Ningún animal se escapa y gana monedas.",
+        "sinSuerte": "Se duerme un rato y se pierde la mejor parte.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pelozatto Reilly, Buenos Aires colonial",
+        "url": "https://revistaschilenas.uchile.cl/handle/2250/31074"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1580",
+    "decada": 1580,
+    "anio": 1580,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de Buenos Aires",
+    "intro": "11 de junio de 1580. Juan de Garay funda Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Ayudar a levantar el primer rancho.",
+        "desenlace": "El rancho queda en pie y Mango gana monedas.",
+        "sinSuerte": "Un poste se tuerce. El rancho sigue en pie, a medias.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a Garay en el primer recorrido.",
+        "desenlace": "Garay lo nombra mensajero y gana monedas.",
+        "sinSuerte": "Garay está ocupado. Mango lo sigue de lejos.",
+        "creativa": true
+      },
+      {
+        "texto": "Mirar la fundación desde una rama.",
+        "desenlace": "Ve todo y gana monedas.",
+        "sinSuerte": "La rama cruje. Mango se baja con cuidado.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Revista NEA, UNNE",
+        "url": "https://revistas.unne.edu.ar/index.php/nor/article/view/4860/4583"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1617",
+    "decada": 1610,
+    "anio": 1617,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real cédula que crea la gobernación del Río de la Plata",
+    "intro": "1617. Una real cédula crea la gobernación del Río de la Plata, con sede en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "El barrio lo recompensa con monedas.",
+        "sinSuerte": "El barrio ya se había enterado por otro lado.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar a los funcionarios desde el Cabildo.",
+        "desenlace": "Se entera de un buen cargo y gana monedas.",
+        "sinSuerte": "No hay cargos para Mango. Se va.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al gobernador.",
+        "desenlace": "El gobernador lo agradece con monedas.",
+        "sinSuerte": "El gobernador no lo ve. El papel queda en la mesa.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Trujillo, Anuario IHA (2017)",
+        "url": "https://www.anuarioiha.fahce.unlp.edu.ar/article/download/IHAe047/9097"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1680",
+    "decada": 1680,
+    "anio": 1680,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de la Colonia del Sacramento",
+    "intro": "6 de julio de 1680. Se funda la Colonia del Sacramento, en el sitio de San Gabriel.",
+    "opciones": [
+      {
+        "texto": "Ayudar a levantar las primeras casas.",
+        "desenlace": "Las casas quedan en pie y Mango gana monedas.",
+        "sinSuerte": "Una pared se cae. Mango se ríe y la vuelve a armar.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar la costa desde una altura.",
+        "desenlace": "Avisa de un barco y gana monedas.",
+        "sinSuerte": "No hay ningún barco. Mango se aburre, con embole.",
+        "creativa": true
+      },
+      {
+        "texto": "Llevar un mensaje a un colono.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "El colono no está. El mensaje queda en la puerta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Possamai",
+        "url": "https://www.audhe.org.uy/images/stories/upload/pdf/possamai.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1723",
+    "decada": 1720,
+    "anio": 1723,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Extinción oficial del ganado cimarrón por el Cabildo",
+    "intro": "1723. El Cabildo declara oficialmente extinguido el ganado cimarrón.",
+    "opciones": [
+      {
+        "texto": "Ayudar a reunir ganado para la campaña.",
+        "desenlace": "Reúne el ganado y gana monedas.",
+        "sinSuerte": "El ganado escapa al monte. Mango se queda sin nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la decisión desde la plaza.",
+        "desenlace": "Escucha el pregón y gana monedas.",
+        "sinSuerte": "El pregón se escucha, pero no hay premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del bando a un estanciero.",
+        "desenlace": "El estanciero le da monedas.",
+        "sinSuerte": "El estanciero no lee. El bando queda en el bolsillo de Mango.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pelozatto Reilly, Dialnet",
+        "url": "https://dialnet.unirioja.es/descarga/articulo/6067720.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1766-a",
+    "decada": 1760,
+    "anio": 1766,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llega el gobernador Bucareli",
+    "intro": "1766. Llega a Buenos Aires el gobernador Bucareli.",
+    "opciones": [
+      {
+        "texto": "Recibir al gobernador en el puerto.",
+        "desenlace": "Bucareli le sonríe y Mango gana monedas.",
+        "sinSuerte": "Bucareli llega sin ver a nadie. Mango saluda igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la casa de gobierno.",
+        "desenlace": "La carta llega y gana monedas.",
+        "sinSuerte": "La carta llega, pero sin respuesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Pasear por la ciudad con el gobernador.",
+        "desenlace": "Un vecino le da monedas por la vuelta.",
+        "sinSuerte": "El paseo es corto y no pasa nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Sidy, Revista Complutense (2015)",
+        "url": "https://revistas.ucm.es/index.php/RCHA/article/download/49904/46377/87907"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1766-b",
+    "decada": 1760,
+    "anio": 1766,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Censo ordenado por Bucareli",
+    "intro": "1766. Bucareli ordena un censo.",
+    "opciones": [
+      {
+        "texto": "Ayudar a contar casas.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Se confunde con las casas y empieza de nuevo.",
+        "creativa": false
+      },
+      {
+        "texto": "Preguntar a los vecinos cuántos son.",
+        "desenlace": "Los vecinos responden y gana monedas.",
+        "sinSuerte": "Nadie contesta. Mango anota igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la planilla al escribano.",
+        "desenlace": "La planilla llega y gana monedas.",
+        "sinSuerte": "La planilla se moja en el camino.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Sidy, Revista Complutense (2015)",
+        "url": "https://revistas.ucm.es/index.php/RCHA/article/download/49904/46377/87907"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-1",
+    "decada": 1620,
+    "anio": 1620,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Visita de tiendas y pulperías",
+    "intro": "Buenos Aires, 2 de enero de 1620. Los capitulares juran y salen a revisar las tiendas y pulperías de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los capitulares en la visita.",
+        "desenlace": "Los capitulares lo nombran ayudante de la visita y Mango gana monedas.",
+        "sinSuerte": "Revisan tres tiendas y Mango ya tiene sueño. Lo dejan en la puerta.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los géneros de una pulpería desde afuera.",
+        "desenlace": "Cuenta bien y el pulpero le da monedas por el dato.",
+        "sinSuerte": "Cuenta tres veces y le sale distinto cada vez. Lo deja para mañana.",
+        "creativa": false
+      },
+      {
+        "texto": "Avisar a un tendero que viene la visita.",
+        "desenlace": "El tendero le agradece con monedas. La tienda llega ordenada.",
+        "sinSuerte": "El tendero ya lo sabía. Mango se queda con el aviso y nada más.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
+        "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-2",
+    "decada": 1620,
+    "anio": 1620,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Falta de trigo",
+    "intro": "Buenos Aires, enero de 1620. Falta trigo: \"no hay pan en las plazas y pulperías\". El Cabildo manda ordenar el trigo cosechado.",
+    "opciones": [
+      {
+        "texto": "Llevar la orden de los capitulares a un panadero.",
+        "desenlace": "El panadero consigue harina y le regala monedas.",
+        "sinSuerte": "El panadero no tiene harina. Mango vuelve con la orden, con la misma cara que la ida.",
+        "creativa": false
+      },
+      {
+        "texto": "Recorrer las plazas buscando pan.",
+        "desenlace": "Encuentra un pan y gana monedas.",
+        "sinSuerte": "No hay pan en ningún lado. Mango vuelve con hambre.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a juntar el trigo cosechado.",
+        "desenlace": "El trigo llega al depósito y gana monedas.",
+        "sinSuerte": "Un bolsón se abre en el camino. Mango junta lo que puede y sigue.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
+        "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-3",
+    "decada": 1620,
+    "anio": 1621,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Epidemia de peste: procesión y San Roque",
+    "intro": "Buenos Aires, junio de 1621. Hay peste en la ciudad. El Cabildo organiza una procesión y dispone una ermita para San Roque, como abogado.",
+    "opciones": [
+      {
+        "texto": "Acompañar la procesión.",
+        "desenlace": "Mango acompaña la procesión, y la gente reza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a levantar la ermita.",
+        "desenlace": "Mango ayuda a levantar la ermita.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los que cuidan a los enfermos.",
+        "desenlace": "Mango lleva agua a quienes cuidan a los enfermos.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
+        "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-4",
+    "decada": 1620,
+    "anio": 1621,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cuarentena de los que llegan por mar",
+    "intro": "Buenos Aires, 14 de junio de 1621. Por la peste, la gente que llega por mar pasa la cuarentena en toldos de cueros.",
+    "opciones": [
+      {
+        "texto": "Llevar comida a los que están en los toldos.",
+        "desenlace": "Mango lleva la comida y la reparte.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la cuarentena desde lejos.",
+        "desenlace": "Mango mira desde lejos, sin acercarse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con el nombre de un viajero a su familia.",
+        "desenlace": "Mango deja el papel en la puerta de la familia.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
+        "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-5",
+    "decada": 1630,
+    "anio": 1631,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Seca y rogativas",
+    "intro": "Buenos Aires, enero de 1631. Hay una seca excesiva y se pierden semillas. El Cabildo pide rogativas y procesiones públicas para pedir agua.",
+    "opciones": [
+      {
+        "texto": "Seguir la procesión pidiendo agua.",
+        "desenlace": "Llega un poco de lluvia y Mango gana monedas.",
+        "sinSuerte": "No llueve. Mango vuelve con los pies secos y con ganas de agua.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a regar los pocos sembrados.",
+        "desenlace": "Un sembrado se salva y Mango gana monedas.",
+        "sinSuerte": "El balde se vacía antes de llegar. Mango reparte el poco que queda.",
+        "creativa": false
+      },
+      {
+        "texto": "Ir a buscar un pozo cerca.",
+        "desenlace": "Encuentra agua y gana monedas.",
+        "sinSuerte": "El pozo está seco. Mango se queda con la sed.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo IV",
+        "url": "https://archive.org/stream/acuerdosdelexti03cabigoog/acuerdosdelexti03cabigoog_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-6",
+    "decada": 1630,
+    "anio": 1631,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Indios de las chácaras que morían de contagio",
+    "intro": "Buenos Aires, 30 de octubre de 1631. Un contagio mata a indios de las chácaras. El Gobernador y el Obispo tratan cómo darles atención religiosa.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una familia de la chácara.",
+        "desenlace": "Mango acompaña a la familia hasta que termina la visita. Lo que cuenta es la compañía.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al Obispo.",
+        "desenlace": "El mensaje llega y es leído con atención.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse cerca de la chácara, sin molestar.",
+        "desenlace": "Mango se queda en silencio y se va cuando la familia se lo pide.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos, t. IV, pp. 317-318 (foja 44). Confirmado en imagen, con corrección de página. Revisión previa: asunto sensible, tratarlo con respeto y confirmar con un especialista.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-8",
+    "decada": 1670,
+    "anio": 1674,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cédulas sobre personas esclavizadas y fiesta de Santa Rosa",
+    "intro": "Buenos Aires, 9 de enero de 1674. Una cédula prohíbe que las personas esclavizadas anden de noche vendiendo. Pide que vistan con decencia. El Cabildo manda guardar la fiesta de Santa Rosa y no dejar pasar extranjeros.",
+    "opciones": [
+      {
+        "texto": "Observar la fiesta de Santa Rosa desde la calle.",
+        "desenlace": "Mango mira la fiesta y no se mete con la cédula. Es testigo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con la norma a una casa.",
+        "desenlace": "El papel llega. Mango se queda en la puerta, sin discutir.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a alguien que vuelve de noche.",
+        "desenlace": "Mango acompaña en silencio hasta la esquina, sin llamar la atención.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo XIV",
+        "url": "https://archive.org/stream/acuerdosdelextin14cabi/acuerdosdelextin14cabi_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-10",
+    "decada": 1720,
+    "anio": 1724,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fiesta de San Martín, patrón de la ciudad",
+    "intro": "Buenos Aires, 26 de octubre de 1724. El Cabildo designa diputados para la fiesta de San Martín, patrón de la ciudad, y para los toros.",
+    "opciones": [
+      {
+        "texto": "Ayudar a los diputados a armar la fiesta.",
+        "desenlace": "La fiesta sale bien y Mango gana monedas.",
+        "sinSuerte": "Se olvida de una mesa, pero la fiesta sigue igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Ir a los toros con el público.",
+        "desenlace": "Un vecino le da monedas por cuidarle el lugar.",
+        "sinSuerte": "No hay lugar. Mango mira desde el techo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el aviso de la fiesta a un vecino.",
+        "desenlace": "El vecino le da monedas.",
+        "sinSuerte": "El vecino ya tenía el aviso.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo V",
+        "url": "https://archive.org/stream/acuerdosdelextin05buen/acuerdosdelextin05buen_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-11",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Milicias de Buenos Aires contra los portugueses de Montevideo",
+    "intro": "Buenos Aires, 1725. Por una Real Cédula del 16 de abril, se prepara la milicia de Buenos Aires contra los portugueses de Montevideo.",
+    "opciones": [
+      {
+        "texto": "Llevar la carta del Gobernador al cuartel.",
+        "desenlace": "Mango deja la carta bajo la puerta del cuartel.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar a los milicianos desde la torre.",
+        "desenlace": "Mango observa desde la torre y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los milicianos en la plaza.",
+        "desenlace": "Mango lleva agua a los milicianos.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "A-12",
+    "decada": 1720,
+    "anio": 1723,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Carne para la Semana Santa",
+    "intro": "Buenos Aires, 8 de marzo de 1723. El Cabildo se ocupa del abasto de carne durante la Semana Santa.",
+    "opciones": [
+      {
+        "texto": "Ayudar a repartir la carne del abasto.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "La carne se acaba en la última cuadra. Mango reparte lo que hay.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar el puesto de carne.",
+        "desenlace": "Ve que todo se vende en orden y gana monedas.",
+        "sinSuerte": "Pasa la semana y no hay nada que vigilar.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso de precio a una carnicería.",
+        "desenlace": "El carnicero le da monedas.",
+        "sinSuerte": "El carnicero dice que ya lo sabía, con una sonrisa.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo V",
+        "url": "https://archive.org/stream/acuerdosdelextin05buen/acuerdosdelextin05buen_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "A-13",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Aranzel de precios para pulperías y tendejones",
+    "intro": "Buenos Aires, 1729 y 1730. El Cabildo fija un aranzel de precios para los géneros de abasto en pulperías y tendejones.",
+    "opciones": [
+      {
+        "texto": "Ayudar a copiar el aranzel en las pulperías.",
+        "desenlace": "Copia bien y Mango gana monedas.",
+        "sinSuerte": "Una pulpería ya tiene otro precio. Mango copia el de hoy.",
+        "creativa": false
+      },
+      {
+        "texto": "Comprar al precio fijado.",
+        "desenlace": "Le sobra una moneda del vuelto.",
+        "sinSuerte": "El precio ya subió. Mango se queda con lo que tiene.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el aranzel al tendejón de la esquina.",
+        "desenlace": "El tendero le da monedas.",
+        "sinSuerte": "El tendero dice que no lo necesita.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "A-14",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Petición de fiestas de Corpus Christi",
+    "intro": "Buenos Aires, 1734. Se pide que se celebren las fiestas de Corpus Christi.",
+    "opciones": [
+      {
+        "texto": "Ayudar a armar el altar del Corpus.",
+        "desenlace": "El altar queda lindo y Mango gana monedas.",
+        "sinSuerte": "El altar queda torcido. Mango lo acomoda como puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la petición al Cabildo.",
+        "desenlace": "El Cabildo la recibe y Mango gana monedas.",
+        "sinSuerte": "El Cabildo la guarda para después.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar la procesión con una vela.",
+        "desenlace": "La vela se mantiene encendida y Mango gana monedas.",
+        "sinSuerte": "El viento apaga la vela. Mango la vuelve a encender.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "B-1",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegada del barco y el puerto",
+    "intro": "Río de la Plata, 1658. Después de 105 días de viaje, Acarette du Biscay llega a Buenos Aires. A la vista de la ciudad hay 20 barcos holandeses y 2 ingleses que cargan cueros de toro, plata en láminas y lana de vicuña.",
+    "opciones": [
+      {
+        "texto": "Observar el puerto desde el mástil.",
+        "desenlace": "Cuenta los barcos y Mango gana monedas.",
+        "sinSuerte": "Pierde la cuenta en el veinte. Mango se resigna.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar la carga de cueros.",
+        "desenlace": "Ayuda a acomodar y gana monedas.",
+        "sinSuerte": "Los cueros pesan más de lo que parecen. Mango ayuda igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al capitán holandés.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán no la lee. Mango se la lleva de vuelta.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-2",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comerciantes extranjeros con licencia",
+    "intro": "Buenos Aires, 1658. La ciudad recibe comerciantes extranjeros con permiso de la Corona, que pone licencias para comerciar.",
+    "opciones": [
+      {
+        "texto": "Ayudar a revisar las licencias.",
+        "desenlace": "Revisa bien y Mango gana monedas.",
+        "sinSuerte": "Las licencias están en otro cajón. Mango busca un rato.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar mercancía de un comerciante a la aduana.",
+        "desenlace": "Llega a tiempo y recibe monedas.",
+        "sinSuerte": "La aduana cierra temprano. Mango vuelve con la mercancía.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar a los comerciantes desde la baranda.",
+        "desenlace": "Escucha un buen precio y gana monedas.",
+        "sinSuerte": "Nadie habla con él. Se queda mirando.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-3",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fragata francesa tomada y reclutamiento",
+    "intro": "Buenos Aires, 1658. Una fragata francesa es tomada por los holandeses. La ciudad se alarma y pide al virrey de Lima 100 hombres para defenderse. Según el relato, los reclutan con alguna violencia. Mango no participa de eso: lo mira de lejos.",
+    "opciones": [
+      {
+        "texto": "Llevar una noticia de la fragata al barrio.",
+        "desenlace": "Mango lleva la noticia. El barrio ya sabe lo que pasó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el muelle esperando.",
+        "desenlace": "Mango espera en el muelle y, al llegar un barco con noticias, vuelve a casa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a una familia a esperar noticias.",
+        "desenlace": "Mango se queda con la familia un rato, sin decir nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, p. 29. Nota: la violencia del reclutamiento no se muestra en escena.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-4",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llanuras y matanza de ganado por el cuero",
+    "intro": "Llanuras entre Buenos Aires y el Saladillo, 1658. Hay tanto ganado que se matan animales a diario por el cuero, sin señal de que disminuya.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los que cuerean.",
+        "desenlace": "Gana monedas por el cuero bien limpio.",
+        "sinSuerte": "El cuero se rompe, pero Mango lo lleva igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar las vacas desde un montículo.",
+        "desenlace": "Llega a cien y gana monedas.",
+        "sinSuerte": "Pierde la cuenta en cuarenta. Se resigna.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los que trabajan.",
+        "desenlace": "Le agradecen con monedas.",
+        "sinSuerte": "El agua se calienta al sol. Mango la reparte igual.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-5",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Perros cimarrones y terneros",
+    "intro": "Campos cerca de Buenos Aires, 1658. Hay perros cimarrones que comen terneros. Según el relato, si no fuera por ellos, el ganado se acabaría.",
+    "opciones": [
+      {
+        "texto": "Cuidar a los terneros de noche.",
+        "desenlace": "Ningún ternero se pierde y Mango gana monedas.",
+        "sinSuerte": "Un perro se lleva un ternero perdido. Mango lo busca al día siguiente.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar a los perros desde lejos.",
+        "desenlace": "Los ve correr y gana monedas.",
+        "sinSuerte": "Los perros se esconden. Mango no ve nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los estancieros.",
+        "desenlace": "El estanciero le da monedas.",
+        "sinSuerte": "El estanciero ya lo sabía, y lo dice con un suspiro.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-6",
+    "decada": 1650,
+    "anio": 1652,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El río casi seco",
+    "intro": "Buenos Aires, hacia 1652-1653, según el relato de Acarette. El río había quedado casi seco cinco o seis años antes de su llegada.",
+    "opciones": [
+      {
+        "texto": "Recorrer la orilla buscando agua.",
+        "desenlace": "Encuentra un charco y gana monedas.",
+        "sinSuerte": "Solo hay barro. Mango vuelve con los pies sucios.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde al barrio.",
+        "desenlace": "El barrio le da monedas.",
+        "sinSuerte": "El balde queda a medias. Mango lo lleva a la casa igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el río desde la barranca.",
+        "desenlace": "Ve algo que brilla en el agua y gana monedas.",
+        "sinSuerte": "Solo ve la barranca. Mango se queda pensando.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-7",
+    "decada": 1650,
+    "anio": 1658,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casas de familias acomodadas con personas esclavizadas",
+    "intro": "Buenos Aires, 1658. En las casas de familias acomodadas hay vajilla de plata y personas esclavizadas que sirven: negros, mulatos, mestizos, indios y zambos. Según el relato, todas son esclavas.",
+    "opciones": [
+      {
+        "texto": "Observar la casa desde la calle.",
+        "desenlace": "Mango mira la casa desde afuera y no entra. Es testigo de lo que pasa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de la casa a otra.",
+        "desenlace": "El mensaje llega. Mango no recibe nada a cambio: no se negocia con personas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse cerca de la cocina, en silencio.",
+        "desenlace": "Mango se queda en silencio y se va al rato, sin llamar la atención.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "B-8",
+    "decada": 1650,
+    "anio": 1659,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Salida de 1659 y revisión de los barcos",
+    "intro": "Buenos Aires, mayo de 1659. Antes de salir, se cargan primero mercancías voluminosas, como lana de vicuña y cueros, para ocultar la plata. Los oficiales del Rey revisan los barcos antes de salir.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cargar la lana y los cueros.",
+        "desenlace": "Ayuda sin que lo noten y gana monedas.",
+        "sinSuerte": "Lo ven cargando y lo mandan a otro lado.",
+        "creativa": false
+      },
+      {
+        "texto": "Avisar a un capitán de que llegan los oficiales.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "Los oficiales llegan igual. Mango se queda con el aviso.",
+        "creativa": true
+      },
+      {
+        "texto": "Observar la revisión desde la costa.",
+        "desenlace": "Cuenta los barcos revisados y gana monedas.",
+        "sinSuerte": "Se pierde en la cuenta. Mango vuelve a la costa.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acarette du Biscay, Relación de un viaje al Río de la Plata",
+        "url": "https://biblioteca.org.ar/libros/92819.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-1",
+    "decada": 1700,
+    "anio": 1701,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Permiso a navíos franceses para reabastecerse",
+    "intro": "Buenos Aires, 1701. Llegan permisos para que navíos franceses vengan a Buenos Aires a reabastecerse.",
+    "opciones": [
+      {
+        "texto": "Ayudar a descargar los víveres del navío.",
+        "desenlace": "Descarga rápido y Mango gana monedas.",
+        "sinSuerte": "La descarga se atrasa. Mango ayuda hasta la noche, sin premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el permiso al despacho del puerto.",
+        "desenlace": "El funcionario lo agradece con monedas.",
+        "sinSuerte": "El despacho ya cerró. Mango guarda el papel para mañana.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar las velas desde la costa.",
+        "desenlace": "Cuenta diez velas y gana monedas.",
+        "sinSuerte": "Se confunde con las velas de otros barcos y no cuenta nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 34",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-2",
+    "decada": 1700,
+    "anio": 1704,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asedio a la Colonia del Sacramento",
+    "intro": "Fines de 1704. Buenos Aires ataca la Colonia del Sacramento, con guaraníes de las misiones. A principios de febrero de 1705, los portugueses abandonan la plaza.",
+    "opciones": [
+      {
+        "texto": "Ayudar a los guaraníes a cargar las provisiones.",
+        "desenlace": "Mango ayuda a cargar y no se mete en el ataque. Su trabajo termina con la carga.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje dentro de la guarnición.",
+        "desenlace": "El mensaje llega. Mango se queda cerca del cuartel, sin decidir nada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar el asedio desde el muelle.",
+        "desenlace": "Mango mira desde el muelle y se va cuando empieza el movimiento.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, p. 34 (ataque y toma). Fecha de abandono (febrero de 1705): Wikipedia en inglés, Siege of Colonia del Sacramento. No es fuente académica: confirmar antes de publicar.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-3",
+    "decada": 1710,
+    "anio": 1710,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Tres embarcaciones de Alzaybar apresadas",
+    "intro": "1710. Tres embarcaciones de Alzaybar que iban a Buenos Aires son apresadas por los holandeses.",
+    "opciones": [
+      {
+        "texto": "Avisar a un capitán amigo del peligro.",
+        "desenlace": "El capitán lo recompensa con monedas.",
+        "sinSuerte": "El aviso llega tarde. Los barcos ya fueron tomados.",
+        "creativa": false
+      },
+      {
+        "texto": "Seguir a las embarcaciones desde la costa.",
+        "desenlace": "Ve el rumbo y gana monedas por el dato.",
+        "sinSuerte": "Las pierde de vista en la niebla.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con el manifiesto a Buenos Aires.",
+        "desenlace": "Llega a la aduana y gana monedas.",
+        "sinSuerte": "La aduana ya tiene el papel. Mango vuelve con él.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 37",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-4",
+    "decada": 1710,
+    "anio": 1710,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Alzaybar traslada misioneros jesuitas al Río de la Plata",
+    "intro": "1710. La empresa de Alzaybar traslada misioneros jesuitas al Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cargar el equipaje de los misioneros.",
+        "desenlace": "Llega con los equipajes y Mango gana monedas.",
+        "sinSuerte": "Un baúl se queda en el puerto. Mango lo lleva al día siguiente.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a los misioneros hasta la iglesia.",
+        "desenlace": "Le dan monedas por cuidar la ruta.",
+        "sinSuerte": "Se pierde en el camino y llega después.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la misión de destino.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "La misión está lejos. La carta queda con el correo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 38",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-5",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fin de la ocupación de la plaza por las fuerzas de Buenos Aires",
+    "intro": "1715. Según el capítulo, termina la ocupación de la plaza por las fuerzas de Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a la guarnición.",
+        "desenlace": "La guarnición lo recompensa con monedas.",
+        "sinSuerte": "La guarnición ya lo sabía.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la entrega desde la muralla.",
+        "desenlace": "Ve el momento y gana monedas por la vista.",
+        "sinSuerte": "La niebla tapa la escena.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a una familia a volver a su casa.",
+        "desenlace": "La familia le da monedas.",
+        "sinSuerte": "La casa está vacía. Mango se queda un rato.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "T-6",
+    "decada": 1720,
+    "anio": 1720,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Proyecto para Galeones, Flotas y Navíos de Registro",
+    "intro": "5 de abril de 1720. Se presenta un proyecto para los Galeones y Flotas del Perú y Nueva España, y para los Navíos de Registro.",
+    "opciones": [
+      {
+        "texto": "Llevar una copia del proyecto al puerto.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "El puerto ya tiene una copia. Mango se queda con la suya.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a contar los navíos de registro.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Se pierde en la cuenta de los barcos.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el proyecto en voz alta en la plaza.",
+        "desenlace": "La gente lo escucha y le da monedas.",
+        "sinSuerte": "Nadie llega a escuchar. Mango lo lee para sí.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 33",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-7",
+    "decada": 1720,
+    "anio": 1720,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto del sistema de correos",
+    "intro": "31 de mayo de 1720. Un decreto de la Secretaría de Guerra, a cargo de Fernández Durán, organiza el sistema de correos.",
+    "opciones": [
+      {
+        "texto": "Llevar una carta al correo.",
+        "desenlace": "La carta llega rápido y Mango gana monedas.",
+        "sinSuerte": "La carta llega una semana después.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a armar la valija del correo.",
+        "desenlace": "La valija sale completa y Mango gana monedas.",
+        "sinSuerte": "La valija pesa más de lo previsto. Mango la lleva igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Anunciar el decreto en la plaza.",
+        "desenlace": "Le dan monedas por el aviso.",
+        "sinSuerte": "La plaza ya lo sabía.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 33",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-8",
+    "decada": 1720,
+    "anio": 1724,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Felipe V aprueba el asiento de Alzaybar y Urquijo",
+    "intro": "12 de diciembre de 1724. Felipe V aprueba el asiento de Francisco de Alzaybar y Cristóbal de Urquijo.",
+    "opciones": [
+      {
+        "texto": "Llevar el papel del asiento a la oficina.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "La oficina está cerrada. Mango deja el papel.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el sello del rey desde la ventana.",
+        "desenlace": "Ve el sello y gana monedas.",
+        "sinSuerte": "Solo ve la ventana.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un escribano.",
+        "desenlace": "El escribano le da monedas por la compañía.",
+        "sinSuerte": "El escribano va a otra calle.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-9",
+    "decada": 1720,
+    "anio": 1726,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegan familias canarias a Montevideo",
+    "intro": "Noviembre de 1726. Llega a Montevideo el primer grupo de familias canarias, en el navío \"Nuestra Señora de la Encina\".",
+    "opciones": [
+      {
+        "texto": "Ayudar a bajar el equipaje de las familias.",
+        "desenlace": "Gana monedas por la ayuda.",
+        "sinSuerte": "El equipaje es mucho. Mango ayuda con lo que puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar a un niño a conocer la costa.",
+        "desenlace": "El niño le da monedas por el paseo.",
+        "sinSuerte": "El niño se cansa temprano.",
+        "creativa": true
+      },
+      {
+        "texto": "Dar la bienvenida en el muelle.",
+        "desenlace": "Una familia le da monedas.",
+        "sinSuerte": "Nadie se acerca. Mango saluda desde lejos.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 43",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-10",
+    "decada": 1720,
+    "anio": 1726,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Alzaybar transporta 60 misioneros jesuitas",
+    "intro": "1726. La empresa de Alzaybar transporta 60 misioneros jesuitas desde Cádiz.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acomodar los baúles del barco.",
+        "desenlace": "Los acomoda todos y Mango gana monedas.",
+        "sinSuerte": "Los baúles son muchos. Mango no llega a todos.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar el barco en el muelle.",
+        "desenlace": "Ve llegar el barco y gana monedas.",
+        "sinSuerte": "El barco llega sin que Mango lo vea.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la lista de los misioneros al capitán.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán ya la tiene.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-11",
+    "decada": 1720,
+    "anio": 1727,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real Cédula para comprar cueros en Buenos Aires",
+    "intro": "1 de octubre de 1727. Una Real Cédula autoriza a Alzaybar a comprar cueros en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la cédula al Cabildo.",
+        "desenlace": "El Cabildo lo recompensa con monedas.",
+        "sinSuerte": "El Cabildo la estudia con calma.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los cueros en el depósito.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Pierde la cuenta en el cuero veinte.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un comerciante al muelle.",
+        "desenlace": "El comerciante le da monedas.",
+        "sinSuerte": "El comerciante cambia de planes.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-12",
+    "decada": 1720,
+    "anio": 1729,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Cabildo se niega a comprar cueros fuera de los ajustes",
+    "intro": "1729. El Cabildo porteño se niega a que Alzaybar compre cueros fuera de los ajustes.",
+    "opciones": [
+      {
+        "texto": "Llevar la respuesta del Cabildo a la empresa.",
+        "desenlace": "La empresa le da monedas por el mensaje.",
+        "sinSuerte": "La empresa no quiere escucharlo.",
+        "creativa": false
+      },
+      {
+        "texto": "Escuchar la discusión desde la sala.",
+        "desenlace": "Escucha el acuerdo y gana monedas.",
+        "sinSuerte": "No lo dejan entrar.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a un comerciante de cueros a esperar la decisión.",
+        "desenlace": "El comerciante le da monedas.",
+        "sinSuerte": "La decisión tarda y el comerciante se va.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-13",
+    "decada": 1720,
+    "anio": 1729,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Segundo contingente de canarios a Montevideo",
+    "intro": "Marzo de 1729. Llega a Montevideo el segundo contingente de canarios.",
+    "opciones": [
+      {
+        "texto": "Ayudar a instalar a las familias.",
+        "desenlace": "Ayuda bien y Mango gana monedas.",
+        "sinSuerte": "Las carpas tardan. Mango ayuda igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los recién llegados.",
+        "desenlace": "Le agradecen con monedas.",
+        "sinSuerte": "El agua se calienta en el barco.",
+        "creativa": true
+      },
+      {
+        "texto": "Saludar a la gente en el muelle.",
+        "desenlace": "Una familia le da monedas.",
+        "sinSuerte": "Nadie responde. Mango sigue su camino.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 43",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-14",
+    "decada": 1730,
+    "anio": 1730,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Zavala intenta fortificar Maldonado",
+    "intro": "1730. Zavala intenta fortificar la plaza de Maldonado.",
+    "opciones": [
+      {
+        "texto": "Ayudar a levantar una parte de la muralla.",
+        "desenlace": "La muralla queda firme y Mango gana monedas.",
+        "sinSuerte": "La muralla queda torcida. Mango la acomoda como puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje entre el puerto y la plaza.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "El mensaje llega, pero sin premio.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar el puerto desde un mirador.",
+        "desenlace": "Ve un barco que se acerca y gana monedas.",
+        "sinSuerte": "No llega ningún barco.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 39",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-15",
+    "decada": 1730,
+    "anio": 1732,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El cabildo pierde la facultad de ajustar cueros",
+    "intro": "1732. El cabildo porteño pierde la facultad de ajustar cueros con los navíos de registro.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a los comerciantes.",
+        "desenlace": "Los comerciantes le dan monedas por el aviso.",
+        "sinSuerte": "Los comerciantes ya lo saben.",
+        "creativa": false
+      },
+      {
+        "texto": "Anotar los precios de cueros en el muelle.",
+        "desenlace": "Anota bien y Mango gana monedas.",
+        "sinSuerte": "Los precios cambian antes de anotarlos.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar al capitán del navío.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán sale temprano.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 41",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-16",
+    "decada": 1730,
+    "anio": 1738,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se suprimen los galeones a Tierra Firme",
+    "intro": "1738. Desde este año se suprimen los galeones a Tierra Firme.",
+    "opciones": [
+      {
+        "texto": "Mirar la salida de los galeones desde el muelle.",
+        "desenlace": "Ve la salida y gana monedas.",
+        "sinSuerte": "Llega tarde a la salida.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al capitán de la flota.",
+        "desenlace": "El capitán le da monedas.",
+        "sinSuerte": "El capitán ya se fue.",
+        "creativa": true
+      },
+      {
+        "texto": "Ayudar a guardar la carga de los barcos.",
+        "desenlace": "Guarda la carga y gana monedas.",
+        "sinSuerte": "La carga ya estaba guardada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tarragó y Guerrero Elecalde, Una Casa con dos salidas (UNC, 2022), p. 34",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "T-17",
+    "decada": 1620,
+    "anio": null,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Traslado de la Casa de Contratación",
+    "intro": "1717. Según el texto, se traslada la Casa de Contratación.",
+    "opciones": [
+      {
+        "texto": "Llevar un papel al despacho.",
+        "desenlace": "Con suerte: llega y Mango gana monedas. Sin suerte: el despacho está en otra calle.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el traslado desde el muelle.",
+        "desenlace": "Con suerte: ve los baúles pasar y gana monedas. Sin suerte: no ve nada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un funcionario.",
+        "desenlace": "Con suerte: el funcionario le da monedas. Sin suerte: el funcionario va en otro barco.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [],
+    "publicable": false,
+    "marca": null
+  },
+  {
+    "id": "P7-1",
+    "decada": 1740,
+    "anio": 1740,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Gobernadores retoman los bandos sobre la vida urbana",
+    "intro": "1740. Los gobernadores porteños retoman la costumbre de publicar bandos sobre la vida urbana.",
+    "opciones": [
+      {
+        "texto": "Leer el bando en la plaza en voz alta.",
+        "desenlace": "Los vecinos lo escuchan y Mango gana monedas.",
+        "sinSuerte": "El bando es largo y nadie llega al final. Mango lo guarda para después.",
+        "creativa": false
+      },
+      {
+        "texto": "Copiar el bando para el barrio.",
+        "desenlace": "El barrio le da monedas por la copia.",
+        "sinSuerte": "La copia sale borrosa. Mango la vuelve a hacer.",
+        "creativa": true
+      },
+      {
+        "texto": "Llevar el bando a la pulpería.",
+        "desenlace": "El pulpero le da monedas por el aviso.",
+        "sinSuerte": "El pulpero ya lo tenía colgado.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Sidy (2015), texto leído. El PDF no trae número de página.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "P7-2",
+    "decada": 1750,
+    "anio": 1750,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Firma del Tratado de Madrid",
+    "intro": "14 de enero de 1750. Se firma el Tratado de Madrid, que demarca la frontera hispano-portuguesa en el Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Llevar el documento de la firma a la plaza.",
+        "desenlace": "La gente lo lee y Mango gana monedas.",
+        "sinSuerte": "Nadie se acerca a escuchar. Mango lo lee solo.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar el mapa de la frontera desde el cabildo.",
+        "desenlace": "Ve la línea marcada y gana monedas por el dato.",
+        "sinSuerte": "El mapa está guardado en un cajón.",
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a un cartógrafo al río.",
+        "desenlace": "El cartógrafo le da monedas por cargar los instrumentos.",
+        "sinSuerte": "El cartógrafo se pierde en la orilla y Mango lo espera.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Zusman (2005), texto leído. La cita de archivo es AGI.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "P7-3",
+    "decada": 1750,
+    "anio": 1750,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabildo pide expulsar a panaderos extranjeros",
+    "intro": "1750. El Cabildo pide al gobernador Andonaegui que notifique y expulse a los panaderos extranjeros, según el bando que él mandó promulgar.",
+    "opciones": [
+      {
+        "texto": "Avisar a un panadero que llega el bando.",
+        "desenlace": "Mango avisa al panadero. El bando sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el bando a la oficina del gobernador.",
+        "desenlace": "Mango lleva el bando. La oficina lo registra.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar la notificación desde la plaza.",
+        "desenlace": "Mango observa desde la plaza y no interviene.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Sidy (2015), texto leído.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "P7-4",
+    "decada": 1750,
+    "anio": 1750,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bando que cierra las canchas de bolas durante la siega",
+    "intro": "1750. Un bando ordena cerrar todas las canchas de bolas durante las tareas de siega.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cerrar las canchas.",
+        "desenlace": "Todas quedan cerradas y Mango gana monedas.",
+        "sinSuerte": "Una cancha queda abierta. Mango la cierra a mano.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar en la siega.",
+        "desenlace": "La cosecha sale bien y Mango gana monedas.",
+        "sinSuerte": "La hoz pesa más de lo que parece. Mango la reparte entre los peones.",
+        "creativa": false
+      },
+      {
+        "texto": "Jugar una partida antes del cierre.",
+        "desenlace": "Gana la partida y le dan monedas.",
+        "sinSuerte": "Pierde la partida. Llega el cierre y se va a casa.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Sidy (2015), texto leído, que cita AGN, Sala IX, Gobierno, 8-10-1. El texto del bando dice \"canchas de bolas\", no \"bochas\".",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-1",
+    "decada": 1770,
+    "anio": 1776,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real Cédula de erección del Virreinato del Río de la Plata",
+    "intro": "1 de agosto de 1776. Desde San Ildefonso se firma la Real Cédula que erige el Virreinato del Río de la Plata, con Pedro de Cevallos al frente.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "El barrio lo recompensa con monedas.",
+        "sinSuerte": "El barrio ya se enteró por otro lado.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar el movimiento de la plaza desde el cabildo.",
+        "desenlace": "Ve llegar a los funcionarios y gana monedas.",
+        "sinSuerte": "Nada cambia a la vista. Mango se queda mirando.",
+        "creativa": true
+      },
+      {
+        "texto": "Acompañar a un escribano que copia la cédula.",
+        "desenlace": "El escribano le da monedas por la compañía.",
+        "sinSuerte": "El escribano termina antes de lo que esperaba y se va.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Real cédula de erección del virreinato del Río de la Plata (1776), Wikisource. Texto leído.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-2",
+    "decada": 1770,
+    "anio": 1777,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Declaración permanente del Virreinato",
+    "intro": "27 de octubre de 1777. Otra Real Cédula, firmada en San Lorenzo el Real, declara permanente la erección del Virreinato del Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Leer la cédula en voz alta en la plaza.",
+        "desenlace": "Los vecinos lo escuchan y Mango gana monedas.",
+        "sinSuerte": "El texto es largo y nadie se queda hasta el final.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia al correo.",
+        "desenlace": "El correo la despacha y Mango gana monedas.",
+        "sinSuerte": "El correo cierra temprano. Mango la guarda para mañana.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha en el libro del barrio.",
+        "desenlace": "El vecino le da monedas por el dato.",
+        "sinSuerte": "La fecha ya estaba anotada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Real cédula declarando permanente la erección del Virreinato del Río de la Plata, Wikisource. Texto leído.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-3",
+    "decada": 1780,
+    "anio": 1782,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Aranzel de precios para el abasto",
+    "intro": "Enero de 1782. El Cabildo fija un aranzel de precios para los géneros de abasto en pulperías y tendejones.",
+    "opciones": [
+      {
+        "texto": "Ayudar a copiar el aranzel en las pulperías.",
+        "desenlace": "Copia bien y Mango gana monedas.",
+        "sinSuerte": "Una pulpería ya tiene otro precio. Mango copia el de hoy.",
+        "creativa": false
+      },
+      {
+        "texto": "Comprar al precio fijado.",
+        "desenlace": "Le sobra una moneda del vuelto.",
+        "sinSuerte": "El precio ya subió. Mango se queda con lo que tiene.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el aranzel al tendejón de la esquina.",
+        "desenlace": "El tendero le da monedas.",
+        "sinSuerte": "El tendero dice que no lo necesita.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo 34, p. 21 (f. 54 v). Confirmado en imagen.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-4",
+    "decada": 1780,
+    "anio": 1783,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comedias a beneficio de los niños expósitos",
+    "intro": "17 de octubre de 1783. El virrey Vértiz ordena que se preparen comedias a beneficio de los niños expósitos, en el galpón del patio de la ranchería.",
+    "opciones": [
+      {
+        "texto": "Ayudar a armar el galpón para la función.",
+        "desenlace": "Mango ayuda a armar el galpón. La función se hace para los niños expósitos.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la entrada a una familia vecina.",
+        "desenlace": "La familia compra la entrada. El beneficio va a los niños.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar los ensayos desde la puerta.",
+        "desenlace": "Mango mira en silencio y se va cuando termina el ensayo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo 34, p. 260 (f. 90 v). Confirmado en imagen.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-5",
+    "decada": 1780,
+    "anio": 1785,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real Audiencia de Buenos Aires, restablecida",
+    "intro": "1785. Se restablece la Real Audiencia de Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a los escribanos.",
+        "desenlace": "Los escribanos le dan monedas por el aviso.",
+        "sinSuerte": "Los escribanos ya tenían la noticia.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la instalación desde la calle.",
+        "desenlace": "Ve llegar a los ministros y gana monedas.",
+        "sinSuerte": "Pasa demasiada gente. Mango no ve nada.",
+        "creativa": true
+      },
+      {
+        "texto": "Llevar un papel al despacho del escribano.",
+        "desenlace": "El escribano lo guarda y Mango gana monedas.",
+        "sinSuerte": "El despacho ya cerró.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Agustín Elías Casagrande, \"Erradicando los rústicos juzgamientos…\", Sudhistoria 5 (2012), pp. 15-40 (citado en CONICET). Secundaria con referencia académica.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-6",
+    "decada": 1790,
+    "anio": 1794,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Real Cédula del Consulado de Buenos Aires",
+    "intro": "30 de enero de 1794. Carlos IV firma la Real Cédula de erección del Consulado de Buenos Aires, en Aranjuez.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a los comerciantes del puerto.",
+        "desenlace": "Los comerciantes le dan monedas por el aviso.",
+        "sinSuerte": "Los comerciantes ya lo sabían.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la reunión del nuevo Consulado desde la puerta.",
+        "desenlace": "Ve a los consulares entrar y gana monedas.",
+        "sinSuerte": "Nadie sale a la puerta. Mango se queda esperando.",
+        "creativa": true
+      },
+      {
+        "texto": "Ayudar a contar la mercadería del puerto.",
+        "desenlace": "Cuenta bien y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la cuenta de los cajones.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Revista de Indias (CSIC), núm. 1467; Crespi y Salles, acuedi.org. Ambas coinciden en la fecha de la cédula. Secundaria con referencia académica.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-7",
+    "decada": 1590,
+    "anio": 1590,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casa del Pósito sin techo",
+    "intro": "Buenos Aires, 25 de junio de 1590. Se descubre que la casa del Pósito no tiene techo. El procurador pide que se repare para poder cobrar el trigo.",
+    "opciones": [
+      {
+        "texto": "Ayudar a tapar el techo de la casa del Pósito.",
+        "desenlace": "El techo queda firme y Mango gana monedas.",
+        "sinSuerte": "Faltan tejas. Mango tapa lo que puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el pedido del procurador al escribano.",
+        "desenlace": "El escribano lo anota y Mango gana monedas.",
+        "sinSuerte": "El escribano pide que vuelva mañana.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los sacos de trigo que quedan.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Algunos sacos se mojan. Mango los reparte.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo I, pp. 64-65 (acta del 25-VI-1590, foja 26). Confirmado en imagen. Corrige la fecha del 26 que daba el OCR.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-8",
+    "decada": 1780,
+    "anio": 1782,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bando de siega y reclamo de los cosecheros",
+    "intro": "7 de enero de 1782. El Cabildo dicta un bando de siega: obliga a artesanos y peones a segar el trigo, y prohíbe a los pulperos consentir el juego o la bebida en el local durante la cosecha. Los cosecheros también presentan un reclamo.",
+    "opciones": [
+      {
+        "texto": "Ayudar a segar el trigo.",
+        "desenlace": "La cosecha avanza y Mango gana monedas.",
+        "sinSuerte": "La hoz pesa más de lo que parece. Mango ayuda igual.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el bando a una pulpería.",
+        "desenlace": "El pulpero lo lee y le da monedas.",
+        "sinSuerte": "El pulpero dice que ya lo sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Vigilar que nadie juegue en la pulpería durante la cosecha.",
+        "desenlace": "Nadie juega y Mango gana monedas.",
+        "sinSuerte": "Alguien juega igual. Mango no gana nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo 34, pp. 15-16 (acta del 7-I-1782, foja 47). Confirmado en imagen.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-9",
+    "decada": 1780,
+    "anio": 1783,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegada de Francisco de Paula Sanz como intendente",
+    "intro": "2 de julio de 1783. Llega Francisco de Paula Sanz como nuevo intendente de la capital.",
+    "opciones": [
+      {
+        "texto": "Llevar el saludo del barrio al nuevo intendente.",
+        "desenlace": "El intendente le da monedas.",
+        "sinSuerte": "El intendente está en reunión y no lo recibe.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la llegada desde el muelle.",
+        "desenlace": "Ve bajar la comitiva y gana monedas.",
+        "sinSuerte": "La comitiva entra por otra puerta.",
+        "creativa": true
+      },
+      {
+        "texto": "Llevar un papel con el pedido de un vecino a la oficina.",
+        "desenlace": "La oficina lo registra y Mango gana monedas.",
+        "sinSuerte": "La oficina ya cerró.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos del extinguido Cabildo, tomo 34, pp. 225-226 (acta del 2-VII-1783, foja 45 v.). Confirmado en imagen.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-10",
+    "decada": 1790,
+    "anio": 1794,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Belgrano, secretario perpetuo del Consulado",
+    "intro": "Junio de 1794. Manuel Belgrano asume la secretaría perpetua del Consulado de Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar los papeles del Consulado al despacho.",
+        "desenlace": "Belgrano le agradece con monedas.",
+        "sinSuerte": "Belgrano está revisando otros papeles y no levanta la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a copiar las actas del Consulado.",
+        "desenlace": "Copia bien y Mango gana monedas.",
+        "sinSuerte": "Se equivoca en una fecha y empieza de nuevo.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la sesión desde la puerta.",
+        "desenlace": "Escucha un acuerdo y gana monedas.",
+        "sinSuerte": "La sesión es a puertas cerradas.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Billiken; Infobae; Wikipedia en inglés; Colegio de Escribanos, 42206 (designación del 6-XII-1793). Secundaria con referencia.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-11",
+    "decada": 1790,
+    "anio": 1799,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se crea la Escuela de Náutica del Consulado",
+    "intro": "30 de mayo de 1799. Se crea la Escuela de Náutica del Consulado. Las clases empiezan el 25 de noviembre de 1799.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia a los marineros del puerto.",
+        "desenlace": "Los marineros le dan monedas por el aviso.",
+        "sinSuerte": "Los marineros ya lo sabían.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a acomodar los mapas de la escuela.",
+        "desenlace": "Los acomoda bien y Mango gana monedas.",
+        "sinSuerte": "Los mapas están en otro cajón.",
+        "creativa": true
+      },
+      {
+        "texto": "Observar la primera clase desde la ventana.",
+        "desenlace": "Escucha la lección y gana monedas.",
+        "sinSuerte": "Pasan meses sin clases y Mango ya se fue.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Boletín del Centro Naval, núms. 858 (Morán) y 847 (Arnaud, citando a Destéfani, Belgrano y el mar, 1979). Secundaria con referencia.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "R-12",
+    "decada": 1790,
+    "anio": 1799,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se funda la Escuela de Dibujo",
+    "intro": "1799. Se funda la Escuela de Dibujo, a propuesta del tallista Juan Antonio Gaspar Hernández.",
+    "opciones": [
+      {
+        "texto": "Llevar un dibujo al tallista.",
+        "desenlace": "Hernández le da monedas por el dibujo.",
+        "sinSuerte": "El taller está lleno. Mango deja el dibujo en la puerta.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar a los alumnos dibujar desde la puerta.",
+        "desenlace": "Ve el primer dibujo terminado y gana monedas.",
+        "sinSuerte": "Solo ve manos y papeles.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a preparar los lápices y el papel.",
+        "desenlace": "Prepara todo y Mango gana monedas.",
+        "sinSuerte": "El papel se acaba antes de empezar.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Anales (CENDIE), \"Un saber en tensión: Manuel Belgrano y la enseñanza del dibujo…\". Secundaria con referencia.",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

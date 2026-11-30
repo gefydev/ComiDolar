@@ -1,0 +1,17 @@
+{
+  "zona": [1580, 1799],
+  "escenas": [
+    {
+      "id": "pampa-1650",
+      "lugar": "Pampa bonaerense",
+      "desde": 1580,
+      "hasta": 1699
+    },
+    {
+      "id": "estancia-1740",
+      "lugar": "Estancia en la campaña",
+      "desde": 1700,
+      "hasta": 1799
+    }
+  ]
+}

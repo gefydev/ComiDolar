@@ -193,7 +193,7 @@ describe("API", () => {
     expect(await con(cuerpo, { origin: "https://otro.com" })).toBe(403);
     expect(await con(cuerpo, { origin: "" })).toBe(403);
     expect(await con(cuerpo, { "content-type": "text/plain" })).toBe(403);
-    expect(await con("x".repeat(9000))).toBe(413);
+    expect(await con("x".repeat(17_000))).toBe(413);
     expect(await con("{")).toBe(400);
     expect(await con({ partida: { v: 9 } })).toBe(400);
     expect((await s.pedido("crear")).status).toBe(405);

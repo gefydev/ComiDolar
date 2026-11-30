@@ -6,13 +6,20 @@ import { interpretar, type Estado } from "../guardado";
 
 export type Partida = Omit<Estado, "dichas" | "respaldo">;
 
-export const MAXIMO_BYTES = 8 * 1024;
+export const MAXIMO_BYTES = 16 * 1024;
 
-const ID = /^[A-Za-z0-9-]{1,24}$/;
+const ID = /^[A-Za-z0-9-]{1,32}$/;
 const ids = (lista: string[], tope: number) =>
   lista.filter((v) => ID.test(v)).slice(-tope);
 const soloIds = (ropa: Estado["ropa"]) =>
   Object.fromEntries(Object.entries(ropa).filter(([, v]) => ID.test(v)));
+/** Claves que son ids, y no más que unas pocas */
+const porVoz = (v: Record<string, number>) =>
+  Object.fromEntries(
+    Object.entries(v)
+      .filter(([k]) => ID.test(k))
+      .slice(0, 12),
+  );
 const id = (v: string, si: string) => (ID.test(v) ? v : si);
 
 export function limpiar(entrada: unknown): Partida | null {
@@ -41,6 +48,9 @@ export function limpiar(entrada: unknown): Partida | null {
     siglos: [...new Set(completo.siglos)].slice(-30),
     logros: ids(completo.logros, 100),
     marcas: ids(completo.marcas, 20),
+    hitos: ids(completo.hitos, 40),
+    voces: porVoz(completo.voces),
+    leidas: porVoz(completo.leidas),
   };
 }
 
@@ -65,6 +75,13 @@ export function huella(estado: Estado | Partida) {
     estado.casas,
     estado.logros,
     estado.marcas,
+    estado.tramos,
+    estado.caminado,
+    estado.hitos,
+    estado.canjes,
+    estado.dias,
+    estado.voces,
+    estado.leidas,
     estado.racha,
   ]);
   // FNV-1a: alcanza para comparar, no es de seguridad

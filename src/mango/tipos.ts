@@ -69,11 +69,43 @@ export interface Accesorio {
 export interface Logro {
   id: string;
   nombre: string;
+  categoria: string;
+  /** Qué hay que hacer; vacío en los secretos (no se muestra) */
+  condicion: string;
+  /** Lo que dice Mango una vez conseguido */
   descripcion: string;
-  tipo: "jugados" | "racha" | "siglos" | "historias" | "acarette" | "casas";
-  meta: number;
   /** Premio; 0: solo insignia */
   monedas: number;
+  secreto: boolean;
+  pista?: string;
+  tipo:
+    | "jugados"
+    | "racha"
+    | "siglos"
+    | "historias"
+    | "acarette"
+    | "casas"
+    | "tramos"
+    | "caminado"
+    | "extremos"
+    | "canjes"
+    | "puestas"
+    | "piezas"
+    | "dias"
+    | "voces"
+    | "mismaVoz"
+    | "frases"
+    | "lista"
+    | "destino"
+    | "destinosPuestos"
+    | "hito"
+    /** Depende de algo que todavía no existe */
+    | "pronto";
+  meta: number;
+  /** Historias que cuentan (tipo "lista" y fundaciones) */
+  eventos?: string[];
+  /** Pieza que se gana con el logro */
+  pieza?: string;
 }
 
 export interface Marca {

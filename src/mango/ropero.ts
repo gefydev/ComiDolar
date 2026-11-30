@@ -80,6 +80,7 @@ export function canjear(estado: Estado, pieza: Accesorio): Canje {
   const resultado = puedeCanjear(estado, pieza);
   if (resultado !== "ok") return resultado;
   estado.monedas -= pieza.precio!;
+  estado.canjes += 1;
   sumar(estado, pieza);
   return resultado;
 }

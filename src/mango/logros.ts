@@ -1,27 +1,167 @@
-/** Logros: una vez cada uno, sin azar. Nunca se pierden. */
-import { cobrarPendiente } from "./economia";
+/**
+ * Logros (economia-v3.md §3.5): una vez cada uno, sin azar y sin depender de
+ * eventos sensibles. Nunca se pierden. Los premios entran bajo el tope del día.
+ */
+import { cobrarPendiente, diaDe } from "./economia";
 import type { Estado } from "./guardado";
-import type { Logro } from "./tipos";
+import type { Accesorio, Logro } from "./tipos";
 
-export function progreso(logro: Logro, estado: Estado) {
-  const cuanto = {
-    jugados: estado.jugados,
-    racha: estado.racha?.mejor ?? 0,
-    siglos: estado.siglos.filter((s) => s === 16 || s === 17).length,
-    historias: estado.historias.length,
-    acarette: estado.historias.filter((id) => id.startsWith("B-")).length,
-    casas: estado.casas.length,
-  }[logro.tipo];
-  return Math.min(cuanto, logro.meta);
+/** Tramos de §1.3, por año de inicio */
+export const TRAMOS = [1580, 1650, 1700, 1750];
+export const tramoDeAnio = (anio: number) =>
+  anio < 1580 || anio > 1799
+    ? null
+    : TRAMOS.filter((d) => anio >= d).length - 1;
+
+export const DIAS_SIN_VOLVER = 14;
+export const TOQUES_EN_SILENCIO = 10;
+export const SIN_SUERTE_SEGUIDOS = 5;
+
+export interface Contexto {
+  accesorios: Accesorio[];
+  /** Cuántas frases tiene cada personalidad */
+  frases: Record<string, number>;
+  /** Hora confirmada por el servidor; sin ella no se dan premios por días */
+  real?: number | null;
 }
 
-/** Anota los recién cumplidos, cobra lo que entre y devuelve los nuevos. */
-export function revisarLogros(estado: Estado, logros: Logro[], ahora: number) {
+const bits = (n: number) => n.toString(2).replace(/0/g, "").length;
+const mayor = (lista: number[]) => Math.max(0, ...lista);
+
+/** Anota algo que pasó una vez; los logros "hito" usan su propio id */
+export function anotar(estado: Estado, hito: string) {
+  if (!estado.hitos.includes(hito)) estado.hitos.push(hito);
+}
+
+export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
+  const puestas = () =>
+    Object.values(estado.ropa).map((id) =>
+      contexto.accesorios.find((a) => a.id === id),
+    );
+  const cuanto = (): number => {
+    switch (logro.tipo) {
+      case "jugados":
+        return estado.jugados;
+      case "racha":
+        return estado.racha?.mejor ?? 0;
+      case "siglos":
+        return estado.siglos.filter((s) => s === 16 || s === 17).length;
+      case "historias":
+        return estado.historias.length;
+      case "acarette":
+        return estado.historias.filter((id) => id.startsWith("B-")).length;
+      case "casas":
+        return estado.casas.length;
+      case "tramos":
+        return estado.tramos.length;
+      case "caminado":
+        return estado.caminado;
+      case "extremos":
+        return ["visto-1580", "visto-1799"].filter((h) =>
+          estado.hitos.includes(h),
+        ).length;
+      case "canjes":
+        return estado.canjes;
+      case "puestas":
+        return Object.keys(estado.ropa).length;
+      case "piezas":
+        return estado.accesorios.length;
+      case "dias":
+        return estado.dias;
+      case "voces":
+        return Object.keys(estado.voces).length;
+      case "mismaVoz":
+        return mayor(Object.values(estado.voces));
+      case "frases":
+        return Object.entries(estado.leidas).some(
+          ([voz, leidas]) => bits(leidas) >= (contexto.frases[voz] ?? Infinity),
+        )
+          ? 1
+          : 0;
+      case "lista":
+        return estado.historias.filter((id) => logro.eventos!.includes(id))
+          .length;
+      case "destino":
+        // El destino con más piezas de época propias
+        return mayor(
+          TRAMOS.map(
+            (desde) =>
+              contexto.accesorios.filter(
+                (a) =>
+                  a.rareza === "epoca" &&
+                  a.destino?.[0] === desde &&
+                  estado.accesorios.includes(a.id),
+              ).length,
+          ),
+        );
+      case "destinosPuestos":
+        return new Set(
+          puestas().flatMap((a) => (a?.destino ? [a.destino[0]] : [])),
+        ).size;
+      case "hito":
+        return estado.hitos.includes(logro.id) ? 1 : 0;
+      case "pronto":
+        return 0;
+    }
+  };
+  return Math.min(cuanto(), logro.meta);
+}
+
+/** Los que dependen de la fecha o del saldo de este momento */
+function hitosDeAhora(estado: Estado, ahora: number, real?: number | null) {
+  // Fecha de Buenos Aires (UTC-3)
+  const fecha = new Date(ahora - 3 * 3_600_000).toISOString().slice(5, 10);
+  if (fecha === "05-25") anotar(estado, "dos-de-mayo");
+  if (fecha === "07-09") anotar(estado, "julio-patrio");
+  if (estado.monedas === 1000) anotar(estado, "numero-redondo");
+  const { principal } = estado;
+  // dia 0: partidas de antes de que existiera la principal
+  // Con la hora del equipo alcanzaría con adelantarlo
+  if (real && principal?.dia && diaDe(real) - principal.dia >= 7)
+    anotar(estado, "fiel-a-una-cotizacion");
+}
+
+/** Anota los recién cumplidos, entrega sus premios y devuelve los nuevos. */
+export function revisarLogros(
+  estado: Estado,
+  logros: Logro[],
+  ahora: number,
+  contexto: Contexto,
+) {
+  // Antes del tutorial no se da nada
+  if (!estado.tutorial) return [];
+  hitosDeAhora(estado, ahora, contexto.real);
   const nuevos = logros.filter(
-    (l) => !estado.logros.includes(l.id) && progreso(l, estado) >= l.meta,
+    (l) =>
+      l.tipo !== "pronto" &&
+      !estado.logros.includes(l.id) &&
+      progreso(l, estado, contexto) >= l.meta,
   );
   estado.logros.push(...nuevos.map((l) => l.id));
   estado.porCobrar += nuevos.reduce((total, l) => total + l.monedas, 0);
+  // Todos los conseguidos, no solo los nuevos: así llega la pieza a quien
+  // tenía el logro de antes. `sumar` no repite ni vuelve a poner la ropa.
+  // Van al ropero sin ponerse: ponerlas solas cumpliría otros logros
+  for (const l of logros) {
+    if (!l.pieza || !estado.logros.includes(l.id)) continue;
+    if (!estado.accesorios.includes(l.pieza)) estado.accesorios.push(l.pieza);
+  }
   cobrarPendiente(estado, ahora);
   return nuevos;
+}
+
+/**
+ * De los recién conseguidos, cuáles quedaron sin cobrar: lo que falta pagar
+ * es lo último que se anotó.
+ */
+export function sinCobrar(nuevos: Logro[], porCobrar: number) {
+  const ids = new Set<string>();
+  let falta = porCobrar;
+  for (const l of [...nuevos].reverse()) {
+    if (falta <= 0) break;
+    if (!l.monedas) continue;
+    ids.add(l.id);
+    falta -= l.monedas;
+  }
+  return ids;
 }

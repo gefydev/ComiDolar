@@ -1,0 +1,251 @@
+import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
+import { datosPublicos } from "../src/mango/datos";
+import { bitDeFrase, cuantasFrases } from "../src/mango/frases";
+import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
+import { jugar, type EventoPublico } from "../src/mango/logica";
+import {
+  anotar,
+  progreso,
+  revisarLogros,
+  sinCobrar,
+} from "../src/mango/logros";
+import { MAXIMO_BYTES, huella, limpiar } from "../src/mango/respaldo/partida";
+import { canjear, sumar } from "../src/mango/ropero";
+import { MOMENTOS } from "../src/mango/tipos";
+
+const datos = datosPublicos();
+const logros = datos.logros;
+const todas = datos.accesorios;
+const pieza = (id: string) => todas.find((a) => a.id === id)!;
+const contexto = {
+  accesorios: todas,
+  frases: Object.fromEntries(
+    Object.entries(datos.frases).map(([v, f]) => [v, cuantasFrases(f)]),
+  ),
+};
+const DIA = 86_400_000;
+/** 15/1/2027, mediodía de Buenos Aires */
+const T = Date.UTC(2027, 0, 15, 15);
+
+const con = (cambios: Partial<Estado> = {}): Estado => ({
+  ...nuevo(),
+  tutorial: true,
+  ...cambios,
+});
+const ganados = (e: Estado, ahora = T) =>
+  revisarLogros(e, logros, ahora, contexto).map((l) => l.id);
+
+describe("catálogo de logros", () => {
+  test("59, 12 secretos, 1510 monedas y todas las insignias", () => {
+    expect(logros).toHaveLength(59);
+    expect(new Set(logros.map((l) => l.id)).size).toBe(59);
+    expect(logros.filter((l) => l.secreto)).toHaveLength(12);
+    expect(logros.reduce((s, l) => s + l.monedas, 0)).toBe(1510);
+    for (const l of logros)
+      for (const f of [l.id, `${l.id}-bloqueada`])
+        expect(existsSync(`public/mango/premios/insignias/${f}.png`)).toBe(
+          true,
+        );
+  });
+
+  test("las historias de cada lista se publican y no son sensibles", () => {
+    for (const l of logros) {
+      for (const id of l.eventos ?? []) {
+        const e = datos.eventos.find((x) => x.id === id);
+        expect([l.id, id, e?.sensible]).toEqual([l.id, id, false]);
+      }
+      if (l.tipo === "lista")
+        expect(l.eventos!.length).toBeGreaterThanOrEqual(l.meta);
+    }
+  });
+
+  test("partida nueva: ninguno; los que dependen de algo futuro, nunca", () => {
+    expect(ganados(con())).toEqual([]);
+    const lleno = con({
+      accesorios: todas.map((a) => a.id),
+      jugados: 999,
+      dias: 999,
+      canjes: 99,
+      monedas: 0,
+    });
+    const nuevos = ganados(lleno);
+    for (const l of logros.filter((x) => x.tipo === "pronto"))
+      expect(nuevos).not.toContain(l.id);
+  });
+});
+
+describe("condiciones", () => {
+  test("piezas, ropa, canje y destinos puestos", () => {
+    const e = con({ monedas: 2000 });
+    canjear(e, pieza("a005"));
+    expect(ganados(e)).toEqual(["primer-canje"]);
+    for (const id of ["a025", "a042", "a063"]) sumar(e, pieza(id));
+    expect(ganados(e).sort()).toEqual(["bien-vestido", "gran-vestuario"]);
+  });
+
+  test("destino completo: las 10 de época de un destino", () => {
+    const epoca = todas.filter(
+      (a) => a.rareza === "epoca" && a.destino?.[0] === 1750,
+    );
+    expect(epoca).toHaveLength(10);
+    const e = con({ accesorios: epoca.slice(1).map((a) => a.id) });
+    expect(ganados(e)).not.toContain("destino-completo");
+    e.accesorios.push(epoca[0].id);
+    expect(ganados(e)).toContain("destino-completo");
+  });
+
+  test("fechas de Buenos Aires, número redondo y principal fiel", () => {
+    // 25/5 a las 23 de Buenos Aires ya es 26 en UTC
+    expect(ganados(con(), Date.UTC(2027, 4, 26, 2))).toEqual(["dos-de-mayo"]);
+    expect(ganados(con(), Date.UTC(2027, 6, 9, 15))).toEqual(["julio-patrio"]);
+    expect(ganados(con({ monedas: 1000 }))).toEqual(["numero-redondo"]);
+    const dia = Math.floor((T - 3 * 3_600_000) / DIA);
+    const principal = (d: number) =>
+      con({ principal: { casa: "oficial", dia: d } });
+    const fiel = (d: number, real: number | null) =>
+      revisarLogros(principal(d), logros, T + 30 * DIA, {
+        ...contexto,
+        real,
+      }).map((l) => l.id);
+    expect(fiel(dia - 6, T)).toEqual([]);
+    expect(fiel(dia - 7, T)).toEqual(["fiel-a-una-cotizacion"]);
+    // Reloj del equipo adelantado y sin hora del servidor: nada
+    expect(fiel(dia - 6, null)).toEqual([]);
+    // Partidas migradas (dia 0) no lo regalan
+    expect(fiel(0, T)).toEqual([]);
+  });
+
+  test("antes del tutorial no se da nada", () => {
+    const e = con({ tutorial: false, hitos: ["capicua"], jugados: 3 });
+    expect(ganados(e)).toEqual([]);
+    expect(e.monedas).toBe(0);
+  });
+
+  test("avisa pendiente solo en los que no se cobraron", () => {
+    const tres = logros.filter((l) =>
+      ["tres-seguidos", "semana-entera", "dos-siglos"].includes(l.id),
+    );
+    expect([...sinCobrar(tres, 0)]).toEqual([]);
+    expect([...sinCobrar(tres, 10)]).toEqual([tres[2].id]);
+    expect(sinCobrar(tres, 150).size).toBe(3);
+  });
+
+  test("volver entrega la valija, una sola vez", () => {
+    const e = con();
+    anotar(e, "volviste");
+    expect(ganados(e)).toEqual(["volviste"]);
+    expect(e.accesorios).toContain("a100");
+    expect(ganados(e)).toEqual([]);
+  });
+
+  test("jugar cuenta voces, tramos, días, mala suerte y fundaciones", () => {
+    const e = con({ personalidad: "turro" });
+    const once = Date.UTC(2027, 5, 11, 15);
+    for (let i = 0; i < 5; i++) {
+      e.pendiente = { id: "1580", anio: 1585 };
+      const evento = datos.eventos.find((x) => x.id === "1580");
+      jugar(e, evento as EventoPublico, todas, () => 0.99, once);
+    }
+    expect(e).toMatchObject({
+      voces: { turro: 5 },
+      tramos: [0],
+      dias: 1,
+      sinSuerte: 5,
+    });
+    expect(ganados(e, once)).toEqual(
+      expect.arrayContaining([
+        "madrugador-del-cabildo",
+        "sin-suerte-pero-con-estilo",
+      ]),
+    );
+  });
+
+  test("todas las frases de una personalidad", () => {
+    const f = datos.frases.turro;
+    const bits = MOMENTOS.flatMap((m) =>
+      f[m].map((frase) => bitDeFrase(f, m, frase)!),
+    );
+    expect(new Set(bits).size).toBe(cuantasFrases(f));
+    // Entran en un número de 32 bits
+    for (const voz of Object.values(datos.frases))
+      expect(cuantasFrases(voz)).toBeLessThanOrEqual(31);
+    const e = con({
+      leidas: { turro: bits.slice(1).reduce((n, b) => n | (1 << b), 0) },
+    });
+    const logro = logros.find((l) => l.id === "se-te-pego")!;
+    expect(progreso(logro, e, contexto)).toBe(0);
+    e.leidas.turro |= 1 << bits[0];
+    expect(progreso(logro, e, contexto)).toBe(1);
+  });
+});
+
+describe("piezas por logro", () => {
+  const porLogro = todas.filter((a) => a.vias.includes("logro"));
+
+  test("las 10, una por logro que ya se puede conseguir", () => {
+    expect(porLogro).toHaveLength(10);
+    for (const a of porLogro) {
+      const de = logros.filter((l) => l.pieza === a.id);
+      expect([a.id, de.length, de[0]?.tipo === "pronto"]).toEqual([
+        a.id,
+        1,
+        false,
+      ]);
+    }
+    // Ningún logro da dos, y ninguna se canjea
+    const con = logros.filter((l) => l.pieza).map((l) => l.pieza);
+    expect(new Set(con).size).toBe(con.length);
+    expect(porLogro.filter((a) => a.precio !== null)).toEqual([]);
+  });
+
+  test("se entrega sin tocar monedas, también a quien ya tenía el logro", () => {
+    const e = con({ logros: ["diez-historias"], monedas: 3000 });
+    expect(ganados(e)).toEqual([]);
+    expect(e.accesorios).toEqual(["a075"]);
+    expect(e.ropa).toEqual({});
+    expect(e.monedas).toBe(3000);
+    // No se repite
+    ganados(e);
+    expect(e.ropa).toEqual({});
+    expect(e.accesorios).toEqual(["a075"]);
+  });
+});
+
+describe("guardado y respaldo", () => {
+  test("partidas anteriores: contadores en cero y días desde la racha", () => {
+    const e = interpretar(
+      JSON.stringify({ v: 1, racha: { dia: 1, dias: 2, paso: 2, mejor: 5 } }),
+    );
+    expect(e).toMatchObject({ dias: 5, hitos: [], voces: {}, canjes: 0 });
+  });
+
+  test("viaja todo, con ids largos, sin texto libre y con lugar de sobra", () => {
+    const e = con({
+      accesorios: todas.map((a) => a.id),
+      logros: logros.map((l) => l.id),
+      hitos: logros.filter((l) => l.tipo === "hito").map((l) => l.id),
+      // 300 historias: hoy hay bastante menos
+      historias: Array.from({ length: 300 }, (_, i) => `HIST-${i}`),
+      vistos: datos.eventos.map((x) => ({ id: x.id, t: T })),
+      voces: Object.fromEntries(Object.keys(datos.frases).map((v) => [v, 999])),
+      leidas: Object.fromEntries(
+        Object.keys(datos.frases).map((v) => [v, 2 ** 31 - 1]),
+      ),
+      tramos: [0, 1, 2, 3],
+    });
+    const copia = limpiar(e)!;
+    expect(copia.logros).toEqual(e.logros);
+    expect(copia.hitos).toEqual(e.hitos);
+    expect(huella(copia)).toBe(huella(e));
+    expect(JSON.stringify({ partida: copia }).length).toBeLessThan(
+      MAXIMO_BYTES,
+    );
+    const mala = limpiar({
+      ...e,
+      hitos: ["texto libre largo"],
+      voces: { "esto es publicidad": 1 },
+    })!;
+    expect(JSON.stringify(mala)).not.toMatch(/libre|publicidad/);
+  });
+});

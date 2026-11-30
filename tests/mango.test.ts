@@ -31,6 +31,7 @@ import { existsSync } from "node:fs";
 
 const datos = datosPublicos();
 const zona = datos.manifiesto.zona;
+const contexto = { accesorios: datos.accesorios, frases: {} };
 const T0 = 1_800_000_000_000;
 
 const falso = (
@@ -313,18 +314,18 @@ describe("logros", () => {
     const e = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
     const sensible = { sensible: true, sinAzar: true, marca: "nunca-mas" };
     jugar(e, falso("s", sensible), []);
-    expect(revisarLogros(e, datos.logros, T0)).toEqual([]);
+    expect(revisarLogros(e, datos.logros, T0, contexto)).toEqual([]);
     expect(e.marcas).toEqual(["nunca-mas"]);
     e.pendiente = { id: "a", anio: 1650 };
     jugar(e, falso("a"), []);
-    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
-      "primer-viaje",
-    ]);
+    expect(
+      revisarLogros(e, datos.logros, T0, contexto).map((l) => l.id),
+    ).toEqual(["primer-viaje"]);
     e.pendiente = { id: "b", anio: 1720 };
     jugar(e, falso("b"), []);
-    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
-      "dos-siglos",
-    ]);
+    expect(
+      revisarLogros(e, datos.logros, T0, contexto).map((l) => l.id),
+    ).toEqual(["dos-siglos"]);
   });
 
   test("todos se pueden cumplir con lo publicado", () => {
@@ -425,16 +426,16 @@ describe("monedas", () => {
     cobrar(e, 170, T0, "evento");
     e.racha = contarDia(null, T0);
     e.racha.mejor = 3;
-    expect(revisarLogros(e, datos.logros, T0).map((l) => l.id)).toEqual([
-      "tres-seguidos",
-    ]);
+    expect(
+      revisarLogros(e, datos.logros, T0, contexto).map((l) => l.id),
+    ).toEqual(["tres-seguidos"]);
     expect(e).toMatchObject({ monedas: 180, porCobrar: 20 });
-    revisarLogros(e, datos.logros, T0 + DIA);
+    revisarLogros(e, datos.logros, T0 + DIA, contexto);
     expect(e).toMatchObject({ monedas: 200, porCobrar: 0 });
   });
 
   test("los números coinciden con lo aprobado", () => {
-    expect(datos.logros.reduce((s, l) => s + l.monedas, 0)).toBe(220);
+    expect(datos.logros.reduce((s, l) => s + l.monedas, 0)).toBe(1510);
     for (const a of datos.accesorios)
       if (a.precio) expect(Object.values(ECONOMIA.precios)).toContain(a.precio);
   });

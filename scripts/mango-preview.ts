@@ -25,7 +25,11 @@ Bun.serve({
     const sinBarra = decodeURIComponent(ruta).replace(/\/+$/, "");
     for (const f of [`${raiz}${sinBarra}`, `${raiz}${sinBarra}/index.html`]) {
       const archivo = Bun.file(f);
-      if (await archivo.exists()) return new Response(archivo);
+      if (await archivo.exists())
+        // El juego mira la hora del servidor, como en Vercel
+        return new Response(archivo, {
+          headers: { date: new Date().toUTCString() },
+        });
     }
     return new Response("No encontrado", { status: 404 });
   },

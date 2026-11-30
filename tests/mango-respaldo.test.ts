@@ -303,7 +303,27 @@ describe("IP y claves", () => {
       rev: 1,
       partida: partida(2),
     });
-    expect([cargar.status, guardar.status]).toEqual([503, 503]);
+    const borrar = await s.pedido("borrar", { codigo });
+    expect([cargar.status, guardar.status, borrar.status]).toEqual([
+      503, 503, 503,
+    ]);
+    s.config.secreto = "y";
+    expect((await s.pedido("cargar", { codigo })).status).toBe(200);
+  });
+
+  test("si falla leer la marca responde 503, no se escapa el error", async () => {
+    const s = montaje();
+    const base = s.config.almacen;
+    s.config.almacen = {
+      ...base,
+      leer: async (k) => {
+        if (k === "mango:clave") throw new Error("caído");
+        return base.leer(k);
+      },
+    };
+    const cuerpo = { codigo: "MANGO-2222-3333", rev: 1, partida: partida() };
+    for (const accion of ["cargar", "guardar", "borrar"])
+      expect((await s.pedido(accion, cuerpo)).status).toBe(503);
   });
 
   test("a la base no llegan ni la IP ni el código", async () => {
@@ -333,6 +353,13 @@ describe("IP y claves", () => {
     expect(elegirAlmacen({ ...upstash, VERCEL_ENV: "preview" })?.prefijo).toBe(
       "mango-prueba",
     );
+    expect(
+      elegirAlmacen({
+        ...upstash,
+        VERCEL_ENV: "preview",
+        MANGO_HMAC_SECRETO: "k",
+      })?.prefijo,
+    ).toBe("mango-previa");
   });
 });
 

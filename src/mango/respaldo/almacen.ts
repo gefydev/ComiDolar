@@ -144,7 +144,13 @@ export function elegirAlmacen(
       almacen: almacenUpstash(url, token),
       sal: token,
       secreto: secreto || "solo-pruebas",
-      prefijo: env.VERCEL_ENV === "production" ? "mango" : "mango-prueba",
+      // En previews, con clave propia y con la de prueba no se mezclan datos
+      prefijo:
+        env.VERCEL_ENV === "production"
+          ? "mango"
+          : secreto
+            ? "mango-previa"
+            : "mango-prueba",
     };
   }
   if (env.MANGO_ALMACEN === "memoria" || desarrollo)

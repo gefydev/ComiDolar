@@ -114,12 +114,15 @@ export async function atender(
    * "Ese código no existe" hace que el juego lo olvide. Si lo que pasa es que
    * cambió la clave, se responde que no hay respaldo y el código se conserva.
    */
-  const noEncontrado = async () => {
+  const cambioLaClave = async () => {
     const guardada = await almacen.leer(marca);
-    return guardada && guardada !== (await miMarca())
-      ? respuesta(503, { error: "sin-respaldo" })
-      : respuesta(404, { error: "codigo" });
+    return !!guardada && guardada !== (await miMarca());
   };
+  const sinRespaldo = () => respuesta(503, { error: "sin-respaldo" });
+  const noEncontrado = async () =>
+    (await cambioLaClave())
+      ? sinRespaldo()
+      : respuesta(404, { error: "codigo" });
   const contar = async (nombre: string, [tope, ventana]: [number, number]) => {
     const tramo = Math.floor(ahora / (ventana * 1000));
     const n = await almacen.contar(`${prefijo}:l:${nombre}:${tramo}`, ventana);
@@ -158,13 +161,16 @@ export async function atender(
     const clave = await clavePartida(codigo);
 
     if (accion === "borrar") {
+      // Con otra clave no se encuentra la copia: no se dice que se borró
+      if (!(await almacen.leer(clave)) && (await cambioLaClave()))
+        return sinRespaldo();
       await almacen.borrar(clave);
       return respuesta(200, { ok: true });
     }
 
     if (accion === "cargar") {
       const guardada = await almacen.leer(clave);
-      if (!guardada) return noEncontrado();
+      if (!guardada) return await noEncontrado();
       await almacen.renovar(clave, VIGENCIA);
       return respuesta(200, JSON.parse(guardada));
     }
@@ -185,7 +191,7 @@ export async function atender(
       VIGENCIA,
     );
     if (resultado === "ok") return respuesta(200, { rev: nueva });
-    if (resultado === "no-existe") return noEncontrado();
+    if (resultado === "no-existe") return await noEncontrado();
     const actual = await almacen.leer(clave);
     return respuesta(409, {
       error: "conflicto",

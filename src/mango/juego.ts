@@ -984,6 +984,8 @@ export function iniciar(datos: Datos) {
     if (almacen.cambiar((e) => cambiarPrincipal(e, casa, Date.now())))
       medir("principal", { casa });
     pintarEstado();
+    // El cartel desaparece: el foco no puede quedar en la nada
+    $("casa").focus();
   };
 
   /** El resumen de monedas del último día terminado, una sola vez */

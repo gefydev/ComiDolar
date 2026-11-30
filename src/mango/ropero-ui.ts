@@ -204,9 +204,9 @@ export function crearRopero(opciones: {
         });
         if (puede === "faltan-monedas") {
           canje.disabled = true;
-          texto.append(
-            crear("small", `Te faltan ${a.precio! - estado.monedas}`),
-          );
+          const falta = crear("small", "Te faltan ");
+          falta.append(monto(a.precio! - estado.monedas));
+          texto.append(falta);
         }
         acciones.append(canje);
       }
@@ -273,6 +273,11 @@ export function crearRopero(opciones: {
 
   /** `focos`: a dónde vuelve el foco después de redibujar la lista */
   function pintar(...focos: string[]) {
+    // Redibujar la lista (también cuando llega una imagen) no pierde el foco
+    if (!focos.length) {
+      const actual = document.activeElement as HTMLElement | null;
+      if (actual?.dataset.foco) focos = [actual.dataset.foco];
+    }
     const estado = almacen.leer();
     $("vestidor-saldo").replaceChildren("Tenés ", monto(estado.monedas));
     for (const b of $("vestidor-solapas").querySelectorAll("button"))

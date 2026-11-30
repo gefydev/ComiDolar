@@ -467,6 +467,19 @@ dialog ul.ropero {
   gap: 8px;
   justify-items: center;
 }
+/* Apaisado muy bajo: al costado, para no tapar a Mango */
+@media (max-height: 400px) and (min-width: 400px) {
+  .medio > #m-principal {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 150px;
+    padding: 8px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
 @media (max-width: 360px) {
   .ropero canvas,
   .ropero img {

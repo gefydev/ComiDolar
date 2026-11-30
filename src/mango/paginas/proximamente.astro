@@ -1,0 +1,312 @@
+---
+/**
+ * `/mango` antes del lanzamiento. Solo HTML y CSS con los dibujos que ya
+ * existen: no importa nada del juego. Se elige en `astro.config.mjs`.
+ */
+import PostHog from "@/components/posthog.astro";
+
+const titulo = "Mango: próximamente | ComiDólar";
+const descripcion =
+  "Mango está preparando el viaje. Muy pronto vas a poder viajar en el tiempo con el dólar.";
+const url = "https://comidolar.com.ar/mango";
+
+/** Objetos de la tira de 1650: x e y en píxeles de la escena de 960 × 317 */
+const objetos = [
+  { png: "ombu", x: 43, y: 83, w: 213, h: 157 },
+  { png: "vaca-pasta-1", x: 59, y: 168, w: 37, h: 28, cuadros: 8, ms: 520 },
+  { png: "garza", x: 586, y: 184, w: 17, h: 17, cuadros: 8, ms: 300 },
+  { png: "carreta", x: 675, y: 160, w: 158, h: 77 },
+  { png: "vaca-pasta-3", x: 845, y: 170, w: 39, h: 29, cuadros: 8, ms: 520 },
+  { png: "tero-1", x: 287, y: 262, w: 17, h: 14, cuadros: 8, ms: 320 },
+];
+
+/** Hoja horizontal que avanza un cuadro cada `ms` */
+const hoja = (w: number, cuadros = 1, ms = 0) =>
+  cuadros > 1
+    ? `--cuadros:${cuadros};--tira:${w * cuadros};animation:cuadros ${cuadros * ms}ms steps(${cuadros}) infinite;`
+    : "";
+---
+
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <!-- Hasta el lanzamiento no se indexa: es una página sin contenido -->
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url} />
+    <link type="image/webp" rel="icon" href="/assets/img/favicon.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta name="theme-color" content="#3f86c4" />
+    <link
+      rel="preload"
+      href="/fonts/archivo-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <PostHog />
+  </head>
+  <body>
+    <main>
+      <div class="escena" aria-hidden="true">
+        <div class="capa cielo"></div>
+        <i class="nube uno"></i>
+        <i class="nube dos"></i>
+        <div class="capa lejos"></div>
+        <div class="suelo">
+          <div class="capa campo"></div>
+          {objetos.map((o) => (
+            <i
+              class="objeto"
+              style={`--x:${o.x};--y:${o.y};--w:${o.w};--h:${o.h};background-image:url(/mango/escenas/pampa-1650/${o.png}.png);${hoja(o.w, o.cuadros, o.ms)}`}
+            />
+          ))}
+          <i class="mango"></i>
+        </div>
+        <div class="capa frente"></div>
+      </div>
+
+      <div class="tarjeta">
+        <i class="moneda" aria-hidden="true"></i>
+        <h1>
+          <span>MANGO:</span> Próximamente
+        </h1>
+        <p>
+          Mango está preparando el viaje. Muy pronto vas a poder viajar en el
+          tiempo con el dólar.
+        </p>
+        <a href="/">Ver cotizaciones</a>
+      </div>
+    </main>
+    <script
+      is:inline
+      src="/analytics/beacon.min.js"
+      data-cf-beacon='{"token": "4536a67fe2714c37845c5aaadcd0f4d2"}'
+      defer
+    ></script>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: Archivo;
+    src: url("/fonts/archivo-var.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  body {
+    background: #3f86c4;
+    color: #141414;
+    font:
+      16px/1.4 Archivo,
+      system-ui,
+      sans-serif;
+  }
+  main {
+    /* --e: cuántas veces se agranda cada píxel (siempre un entero) */
+    --e: 2;
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 360px;
+    overflow: hidden;
+  }
+  i {
+    display: block;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+  }
+  .escena,
+  .capa,
+  .suelo {
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(317px * var(--e));
+  }
+  /* Las capas se repiten cada 960 px; la columna 240 queda al centro */
+  .capa {
+    left: -48px;
+    right: -48px;
+    background: repeat-x calc(50% + 240px * var(--e)) 100% /
+      calc(960px * var(--e)) calc(317px * var(--e));
+    image-rendering: pixelated;
+    animation: vaiven 28s ease-in-out infinite alternate;
+  }
+  .cielo {
+    background-image: url("/mango/escenas/pampa-1650/cielo.png");
+    --lado: 6px;
+  }
+  .lejos {
+    background-image: url("/mango/escenas/pampa-1650/lejos.png");
+    --lado: 14px;
+  }
+  .campo {
+    background-image: url("/mango/escenas/pampa-1650/campo.png");
+  }
+  .frente {
+    background-image: url("/mango/escenas/pampa-1650/frente.png");
+    --lado: 40px;
+    pointer-events: none;
+  }
+  /* El campo y lo que está parado en él se mueven juntos */
+  .suelo {
+    --lado: 24px;
+    animation: vaiven 28s ease-in-out infinite alternate;
+  }
+  .suelo .campo {
+    animation: none;
+  }
+  @keyframes vaiven {
+    from {
+      transform: translateX(var(--lado, 0));
+    }
+    to {
+      transform: translateX(calc(var(--lado, 0px) * -1));
+    }
+  }
+  .objeto,
+  .mango {
+    position: absolute;
+    left: calc(50% + (var(--x) - 240) * var(--e) * 1px);
+    top: calc(var(--y) * var(--e) * 1px);
+    width: calc(var(--w) * var(--e) * 1px);
+    height: calc(var(--h) * var(--e) * 1px);
+    background-size: calc(var(--tira, var(--w)) * var(--e) * 1px) 100%;
+  }
+  @keyframes cuadros {
+    to {
+      background-position-x: calc(var(--tira) * var(--e) * -1px);
+    }
+  }
+  /* Hornero quieto: 6 cuadros de 60 × 60, pies en (30, 57) */
+  .mango {
+    --x: 210;
+    --y: 206;
+    --w: 60;
+    --h: 60;
+    --tira: 360;
+    background-image: url("/mango/sprites/idle.png");
+    animation: cuadros 1.4s steps(6) infinite;
+  }
+  .nube {
+    position: absolute;
+    width: calc(125px * var(--e));
+    height: calc(35px * var(--e));
+    background: url("/mango/escenas/comun/nube-1.png") 0 0 / 100% 100%;
+    animation: nube 90s linear infinite;
+  }
+  .nube.uno {
+    bottom: calc(240px * var(--e));
+  }
+  .nube.dos {
+    bottom: calc(200px * var(--e));
+    animation-duration: 130s;
+    animation-delay: -70s;
+    opacity: 0.85;
+  }
+  @keyframes nube {
+    from {
+      left: -260px;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  .tarjeta {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: min(420px, 100% - 24px);
+    margin: max(24px, env(safe-area-inset-top)) auto 0;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #141414;
+    border-radius: 20px;
+    text-align: center;
+  }
+  .moneda {
+    width: 48px;
+    height: 48px;
+    background: url("/mango/premios/moneda-giro.png") 0 0 / 800% 100%;
+    animation: gira 0.8s steps(8) infinite;
+  }
+  @keyframes gira {
+    to {
+      background-position-x: 114.2857%;
+    }
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+    font-stretch: 105%;
+    line-height: 1.05;
+  }
+  h1 span {
+    display: block;
+    font-size: 48px;
+  }
+  .tarjeta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 2px solid #10200f;
+    border-radius: 99px;
+    background: #10200f;
+    color: #7ee58f;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .tarjeta a:focus-visible {
+    outline: 3px solid #2548c4;
+    outline-offset: 3px;
+  }
+  @media (min-width: 900px) and (min-height: 700px) {
+    main {
+      --e: 3;
+    }
+  }
+  /* Apaisado o pantallas bajas: escena chica y tarjeta compacta */
+  @media (max-height: 640px) {
+    main {
+      --e: 1;
+    }
+    .tarjeta {
+      margin-top: 12px;
+      padding: 12px 16px;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .moneda {
+      width: 32px;
+      height: 32px;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    h1 span {
+      display: inline;
+      font-size: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    i {
+      animation: none !important;
+    }
+  }
+</style>

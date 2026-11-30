@@ -1,8 +1,26 @@
+/* global process */
 import { defineConfig } from "astro/config";
 import vercel from "@astrojs/vercel";
 import react from "@astrojs/react";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
+import { juegoHabilitado } from "./src/mango/acceso.ts";
+
+// /mango no vive en src/pages: solo se compila la página que corresponde, así
+// el juego no se sirve en producción antes del lanzamiento
+const mango = {
+  name: "mango",
+  hooks: {
+    "astro:config:setup": ({ injectRoute }) =>
+      injectRoute({
+        pattern: "/mango",
+        entrypoint: juegoHabilitado(process.env)
+          ? "./src/mango/paginas/juego.astro"
+          : "./src/mango/paginas/proximamente.astro",
+        prerender: true,
+      }),
+  },
+};
 
 export default defineConfig({
   site: "https://comidolar.com.ar",
@@ -11,6 +29,7 @@ export default defineConfig({
       experimentalReactChildren: true,
     }),
     mdx(),
+    mango,
   ],
   vite: {
     plugins: [tailwindcss()],

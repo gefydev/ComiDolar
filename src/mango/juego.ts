@@ -1017,6 +1017,7 @@ export function iniciar(datos: Datos) {
   const ropero = crearRopero({
     almacen,
     accesorios: datos.accesorios,
+    logros: datos.logros,
     anioPrincipal: () => {
       const { principal, casa } = almacen.leer();
       return anioDeCasa(principal?.casa ?? casa);

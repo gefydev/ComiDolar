@@ -14,13 +14,12 @@ import {
   type Espacio,
   type Ropa,
 } from "./ropero";
-import type { Accesorio } from "./tipos";
+import type { Accesorio, Logro } from "./tipos";
 import { PIEZAS, dibujarFondo, dibujarMango, type Cargar } from "./vestir";
 
 type Solapa = "vidriera" | "conjuntos" | Espacio;
 
 const OTRAS_VIAS: Record<string, string> = {
-  logro: "Se consigue con logros (pronto)",
   colección: "Premio de colección (pronto)",
   minijuego: "Se gana en un minijuego (pronto)",
   temporada: "Es de temporada (pronto)",
@@ -63,6 +62,7 @@ export function retratar(
 export function crearRopero(opciones: {
   almacen: ReturnType<typeof crearAlmacen>;
   accesorios: Accesorio[];
+  logros: Logro[];
   /** Año de la cotización principal, para armar la vidriera */
   anioPrincipal: () => number | null;
   calmo: () => boolean;
@@ -155,6 +155,12 @@ export function crearRopero(opciones: {
     } else if (a.precio !== null) {
       el.append(monto(a.precio));
       if (a.vias.includes("viaje")) el.append(" · también en viajes (pronto)");
+    } else if (a.vias.includes("logro")) {
+      const l = opciones.logros.find((x) => x.pieza === a.id);
+      el.textContent =
+        !l || l.secreto
+          ? "Premio de un logro secreto"
+          : `Premio del logro "${l.nombre}"`;
     } else if (a.vias.includes("primer-evento"))
       el.textContent = "Se gana jugando tu primera historia";
     else if (a.vias.includes("evento") && a.destino)

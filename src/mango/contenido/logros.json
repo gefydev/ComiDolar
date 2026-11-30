@@ -52,7 +52,8 @@
     "monedas": 40,
     "secreto": false,
     "tipo": "historias",
-    "meta": 10
+    "meta": 10,
+    "pieza": "a075"
   },
   {
     "id": "cronista",
@@ -63,7 +64,8 @@
     "monedas": 0,
     "secreto": false,
     "tipo": "historias",
-    "meta": 25
+    "meta": 25,
+    "pieza": "a074"
   },
   {
     "id": "viajero",
@@ -96,7 +98,8 @@
     "monedas": 40,
     "secreto": false,
     "tipo": "tramos",
-    "meta": 4
+    "meta": 4,
+    "pieza": "a082"
   },
   {
     "id": "caminante",
@@ -107,7 +110,8 @@
     "monedas": 20,
     "secreto": false,
     "tipo": "caminado",
-    "meta": 100
+    "meta": 100,
+    "pieza": "a077"
   },
   {
     "id": "de-punta-a-punta",
@@ -184,7 +188,8 @@
     "monedas": 60,
     "secreto": false,
     "tipo": "piezas",
-    "meta": 40
+    "meta": 40,
+    "pieza": "a078"
   },
   {
     "id": "una-coleccion",
@@ -217,7 +222,8 @@
     "monedas": 80,
     "secreto": false,
     "tipo": "dias",
-    "meta": 30
+    "meta": 30,
+    "pieza": "a073"
   },
   {
     "id": "cien-dias",
@@ -228,7 +234,8 @@
     "monedas": 100,
     "secreto": false,
     "tipo": "dias",
-    "meta": 100
+    "meta": 100,
+    "pieza": "a080"
   },
   {
     "id": "semana-de-misiones",
@@ -382,7 +389,8 @@
     "monedas": 60,
     "secreto": false,
     "tipo": "destino",
-    "meta": 10
+    "meta": 10,
+    "pieza": "a081"
   },
   {
     "id": "ocho-voces",
@@ -393,7 +401,8 @@
     "monedas": 40,
     "secreto": false,
     "tipo": "voces",
-    "meta": 8
+    "meta": 8,
+    "pieza": "a076"
   },
   {
     "id": "siempre-igual",
@@ -603,7 +612,8 @@
     "secreto": true,
     "pista": "Un montón de monedas, bien redondito.",
     "tipo": "hito",
-    "meta": 1
+    "meta": 1,
+    "pieza": "a079"
   },
   {
     "id": "silencio",

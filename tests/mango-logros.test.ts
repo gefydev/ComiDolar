@@ -153,6 +153,38 @@ describe("condiciones", () => {
   });
 });
 
+describe("piezas por logro", () => {
+  const porLogro = todas.filter((a) => a.vias.includes("logro"));
+
+  test("las 10, una por logro que ya se puede conseguir", () => {
+    expect(porLogro).toHaveLength(10);
+    for (const a of porLogro) {
+      const de = logros.filter((l) => l.pieza === a.id);
+      expect([a.id, de.length, de[0]?.tipo === "pronto"]).toEqual([
+        a.id,
+        1,
+        false,
+      ]);
+    }
+    // Ningún logro da dos, y ninguna se canjea
+    const con = logros.filter((l) => l.pieza).map((l) => l.pieza);
+    expect(new Set(con).size).toBe(con.length);
+    expect(porLogro.filter((a) => a.precio !== null)).toEqual([]);
+  });
+
+  test("se entrega sin tocar monedas, también a quien ya tenía el logro", () => {
+    const e = con({ logros: ["diez-historias"], monedas: 3000 });
+    expect(ganados(e)).toEqual([]);
+    expect(e.accesorios).toEqual(["a075"]);
+    expect(e.monedas).toBe(3000);
+    // Si se la saca, no vuelve sola al cuerpo ni se repite
+    e.ropa = {};
+    ganados(e);
+    expect(e.ropa).toEqual({});
+    expect(e.accesorios).toEqual(["a075"]);
+  });
+});
+
 describe("guardado y respaldo", () => {
   test("partidas anteriores: contadores en cero y días desde la racha", () => {
     const e = interpretar(

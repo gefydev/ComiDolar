@@ -136,7 +136,10 @@ export function revisarLogros(
   );
   estado.logros.push(...nuevos.map((l) => l.id));
   estado.porCobrar += nuevos.reduce((total, l) => total + l.monedas, 0);
-  for (const l of nuevos) {
+  // Todos los conseguidos, no solo los nuevos: así llega la pieza a quien
+  // tenía el logro de antes. `sumar` no repite ni vuelve a poner la ropa.
+  for (const l of logros) {
+    if (!l.pieza || !estado.logros.includes(l.id)) continue;
     const pieza = contexto.accesorios.find((a) => a.id === l.pieza);
     if (pieza) sumar(estado, pieza);
   }

@@ -10,7 +10,8 @@ import { asegurar, registrar } from "../src/mango/misiones";
 import { revisarLogros } from "../src/mango/logros";
 import { datosPublicos } from "../src/mango/datos";
 import { huella, limpiar } from "../src/mango/respaldo/partida";
-import { atender } from "../src/mango/respaldo/servidor";
+import { almacenEnMemoria } from "../src/mango/respaldo/almacen";
+import { atender, atenderSerie } from "../src/mango/respaldo/servidor";
 import { obtenerSerie } from "../src/mango/serie";
 import {
   MAXIMO_PENDIENTES,
@@ -119,6 +120,35 @@ describe("serie con valor nuevo", () => {
     expect(await obtenerSerie("oficial", caido, 3500)).toEqual([
       dia("2026-12-01", 130),
     ]);
+  });
+  test("las confirmaciones frescas tienen tope por IP y dicen cuánto falta", async () => {
+    const config = {
+      almacen: almacenEnMemoria(),
+      sal: "s",
+      secreto: "k",
+      prefijo: "t",
+    };
+    const fuente = (async () =>
+      new Response(
+        JSON.stringify([{ fecha: "2026-12-01", venta: 5 }]),
+      )) as unknown as typeof fetch;
+    // 10 minutos = 600 s; la ventana empieza en 1.200.000 s y estamos 100 s adentro
+    const ahora = (1_200_000 + 100) * 1000;
+    const pedido = () =>
+      new Request(
+        "https://comidolar.com.ar/api/mango/serie?casa=cripto&fresca=1",
+        {
+          headers: { "x-forwarded-for": "203.0.113.9" },
+        },
+      );
+    let ultimo: Response | null = null;
+    for (let i = 0; i < 41; i++)
+      ultimo = await atenderSerie(pedido(), config, ahora, fuente);
+    expect(ultimo!.status).toBe(429);
+    expect(ultimo!.headers.get("retry-after")).toBe("500");
+    expect((await atenderSerie(pedido(), config, ahora, fuente)).status).toBe(
+      429,
+    );
   });
   test("la API no responde antes del lanzamiento ni con casas raras", async () => {
     const url = (c: string) =>

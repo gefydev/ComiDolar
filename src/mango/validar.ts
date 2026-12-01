@@ -5,7 +5,7 @@ import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
 const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
 export function validar(
-  datos: Omit<Datos, "eventos"> & { eventos: Evento[] },
+  datos: Omit<Datos, "eventos" | "libreta"> & { eventos: Evento[] },
 ): string[] {
   const errores: string[] = [];
   const exigir = (ok: boolean, mensaje: string) => {

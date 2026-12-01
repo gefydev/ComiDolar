@@ -344,13 +344,23 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
       return;
     }
     const dos = el("div", { className: "mj-sb-dos" });
+    let decidiendo = false;
     for (const eleccion of ["sube", "baja"] as const) {
       const b = el("button", {
         type: "button",
         className: `boton ${eleccion === "sube" ? "verde" : ""}`,
       });
       b.innerHTML = `${FLECHA[eleccion]}${eleccion === "sube" ? "Sube" : "Baja"}`;
-      b.onclick = () => void elegir(casa, serie!, eleccion, mia);
+      b.onclick = () => {
+        if (decidiendo || !vigente()) return;
+        decidiendo = true;
+        for (const boton of [
+          ...casasEl.querySelectorAll("button"),
+          ...dos.querySelectorAll("button"),
+        ])
+          boton.disabled = true;
+        void elegir(casa, serie, eleccion, mia);
+      };
       dos.append(b);
     }
     nodos.push(dos);

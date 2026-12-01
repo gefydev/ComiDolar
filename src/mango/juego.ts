@@ -49,6 +49,7 @@ import {
   type Hecho,
   type Regreso,
 } from "./misiones";
+import { crearLibreta } from "./libreta-ui";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
@@ -1525,6 +1526,7 @@ export async function iniciar(datos: Datos) {
     const estado = almacen.leer();
     $("misiones-boton").hidden = !estado.tutorial;
     $("minijuegos-boton").hidden = !estado.tutorial;
+    $("libreta-boton").hidden = !estado.tutorial;
     poner("misiones-boton", misionesUi.etiqueta());
   }
 
@@ -1560,14 +1562,21 @@ export async function iniciar(datos: Datos) {
   }
 
   /** Anota lo que pasó y cobra las misiones que se cumplan */
-  async function registrarMision(hecho: Hecho) {
+  async function registrarMision(
+    hecho: Hecho | ((e: Estado, ahora: number) => Hecho | null),
+  ) {
     // Sin la hora del servidor no se sortea ni se cobra nada (reloj del equipo)
-    if (!confirmada) return;
+    if (!confirmada) return false;
     // Leer, anotar y guardar bajo el bloqueo entre pestañas: cada misión se
     // cobra una sola vez y no se pisa con la de otra pestaña
     const cumplidas = await exclusivo(() =>
-      almacen.cambiar((e) => registrarEnMisiones(e, hecho, ahoraReal())),
+      almacen.cambiar((e) => {
+        const ahora = ahoraReal();
+        const accion = typeof hecho === "function" ? hecho(e, ahora) : hecho;
+        return accion && registrarEnMisiones(e, accion, ahora);
+      }),
     );
+    if (!cumplidas) return false;
     for (const c of cumplidas)
       medir("mision", { tipo: c.tipo, id: c.id, completada: true });
     if (cumplidas.length) {
@@ -1576,6 +1585,7 @@ export async function iniciar(datos: Datos) {
       avisarMisiones();
     }
     pintarMisiones();
+    return true;
   }
 
   /** Las misiones de hoy y el cofre por volver, con la hora del servidor */
@@ -1598,6 +1608,15 @@ export async function iniciar(datos: Datos) {
     pintarMisiones();
   }
   $("misiones-boton").onclick = () => misionesUi.abrir();
+
+  // --- Libreta y ánimo ---
+  $("libreta-boton").onclick = crearLibreta({
+    datos: datos.libreta,
+    estado: almacen.leer,
+    hora: () => (confirmada ? ahoraReal() : null),
+    abrir: () => abrir("libreta"),
+    registrar: registrarMision,
+  });
 
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({
@@ -1784,7 +1803,14 @@ export async function iniciar(datos: Datos) {
     decir(dicho);
   };
   $("ayuda").onclick = abrirTutorial;
+  const gestoMate = $<HTMLInputElement>("gesto-mate");
+  gestoMate.onchange = () => {
+    void exclusivo(() =>
+      almacen.cambiar((e) => (e.sinMate = !gestoMate.checked)),
+    );
+  };
   $("ajustes").onclick = () => {
+    gestoMate.checked = !almacen.leer().sinMate;
     globoEn("opciones-globo", "");
     abrir("opciones");
   };

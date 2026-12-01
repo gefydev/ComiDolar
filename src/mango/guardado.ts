@@ -136,6 +136,11 @@ export interface Estado {
   /** Fecha del valor sobre el que se hizo el último pronóstico (una por día válido) */
   ultimoPronostico: string;
   aciertos: number;
+  /** También guarda las historias sin azar, que no cuentan para logros. */
+  paginasJugadas: string[];
+  paginasLeidas: string[];
+  sinMate: boolean;
+  mateDia: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -211,6 +216,10 @@ export const nuevo = (): Estado => ({
   pronosticos: [],
   ultimoPronostico: "",
   aciertos: 0,
+  paginasJugadas: [],
+  paginasLeidas: [],
+  sinMate: false,
+  mateDia: -1,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -497,6 +506,15 @@ export function interpretar(crudo: string | null): Estado {
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
     sinAvisos: d.sinAvisos === true,
+    paginasJugadas: [...new Set(textos(d.paginasJugadas))].slice(-300),
+    paginasLeidas: [...new Set(textos(d.paginasLeidas))].slice(-300),
+    sinMate: d.sinMate === true,
+    mateDia:
+      typeof d.mateDia === "number" &&
+      Number.isSafeInteger(d.mateDia) &&
+      d.mateDia >= 0
+        ? d.mateDia
+        : -1,
     oros: Object.fromEntries(
       JUEGOS.map((j) => [
         j,

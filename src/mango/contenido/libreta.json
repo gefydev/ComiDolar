@@ -1,0 +1,580 @@
+{
+  "dibujo": [64, 40],
+  "sello": {
+    "archivo": "sello.png",
+    "tamano": [16, 16]
+  },
+  "enBlanco": "dibujos/en-blanco.png",
+  "destinos": ["1580-1649", "1650-1699", "1700-1749", "1750-1799", "Otras"],
+  "paginas": [
+    {
+      "id": "fundacion-1580",
+      "fecha": "1580",
+      "titulo": "Fundación de Buenos Aires",
+      "dia": "11 de junio",
+      "destino": "1580-1649",
+      "nota": "Llegué con barro hasta los tobillos. Me dicen que la ciudad empieza hoy.",
+      "dibujo": "dibujos/fundacion-1580.png"
+    },
+    {
+      "id": "cedula-1617",
+      "fecha": "1617",
+      "titulo": "Real cédula que crea la gobernación del Río de la Plata",
+      "dia": "",
+      "destino": "1580-1649",
+      "nota": "Mucho sello para un solo papel. Acá parece que manda un gobernador.",
+      "dibujo": "dibujos/cedula-1617.png"
+    },
+    {
+      "id": "colonia-1680",
+      "fecha": "1680",
+      "titulo": "Fundación de la Colonia del Sacramento",
+      "dia": "",
+      "destino": "1650-1699",
+      "nota": "Otra orilla, otra ciudad. Desde acá se ve el agua marrón.",
+      "dibujo": "dibujos/colonia-1680.png"
+    },
+    {
+      "id": "vaqueria",
+      "fecha": "C1",
+      "titulo": "Vaquería: caza de ganado cimarrón",
+      "dia": "",
+      "destino": "1650-1699",
+      "nota": "Corrí tras el ganado y no me quedé con ninguno. Vuelvo a casa con cuatro plumas nuevas.",
+      "dibujo": "dibujos/vaqueria.png"
+    },
+    {
+      "id": "cimarron-1723",
+      "fecha": "1723",
+      "titulo": "Extinción del ganado cimarrón por el Cabildo",
+      "dia": "",
+      "destino": "1700-1749",
+      "nota": "Los toros ya no corren como antes. Ahora se trabaja más despacio.",
+      "dibujo": "dibujos/cimarron-1723.png"
+    },
+    {
+      "id": "bucareli-1766",
+      "fecha": "1766",
+      "titulo": "Llega el gobernador Bucareli",
+      "dia": "",
+      "destino": "1750-1799",
+      "nota": "Llegó con mucha gente y mucho papel. Yo solo quería ver el puerto.",
+      "dibujo": "dibujos/bucareli-1766.png"
+    },
+    {
+      "id": "virreinato-1776",
+      "fecha": "1776",
+      "titulo": "Real Cédula de erección del Virreinato del Río de la Plata",
+      "dia": "",
+      "destino": "1750-1799",
+      "nota": "Otro papel con sello, pero esta vez dice que somos un virreinato.",
+      "dibujo": "dibujos/virreinato-1776.png"
+    },
+    {
+      "id": "corpus",
+      "fecha": "C2",
+      "titulo": "Procesión del Corpus y fiestas patronales",
+      "dia": "",
+      "destino": "Otras",
+      "nota": "Hay velas, flores y un montón de gente. Me tocó marcar el paso.",
+      "dibujo": "dibujos/corpus.png"
+    },
+    {
+      "id": "cabildo-1810",
+      "fecha": "1810",
+      "titulo": "Cabildo abierto del 22 de mayo",
+      "dia": "",
+      "destino": "Otras",
+      "nota": "Todos hablan a la vez. Yo escucho desde el alero.",
+      "dibujo": "dibujos/cabildo-1810.png"
+    },
+    {
+      "id": "junta-1810",
+      "fecha": "1810",
+      "titulo": "Primera Junta",
+      "dia": "",
+      "destino": "Otras",
+      "nota": "Se formó una junta nueva. Espero que alguien me cuente qué pasa después.",
+      "dibujo": "dibujos/junta-1810.png"
+    }
+  ],
+  "animos": {
+    "contento": {
+      "imagen": "animo-contento.png",
+      "frases": [
+        "¡Qué lindo día para caminar!",
+        "Hoy me salieron las cosas.",
+        "Me alegra verte por acá."
+      ],
+      "textos": "textos-fase2.md §5.2"
+    },
+    "curioso": {
+      "imagen": "animo-curioso.png",
+      "frases": [
+        "¿Y eso qué es? Quiero verlo de cerca.",
+        "Me pregunto qué pasó después.",
+        "Vamos a ver qué hay del otro lado."
+      ],
+      "textos": "textos-fase2.md §5.2"
+    },
+    "inspirado": {
+      "imagen": "animo-inspirado.png",
+      "frases": [
+        "Me vino una idea para el nido.",
+        "Hoy me dan ganas de dibujar algo.",
+        "Esto se merece una página en la libreta."
+      ],
+      "textos": "textos-fase2.md §5.2"
+    },
+    "tranquilo": {
+      "imagen": "animo-tranquilo.png",
+      "frases": [
+        "Qué paz hay hoy.",
+        "Un mate y a mirar el campo.",
+        "No apuro nada, hay tiempo.",
+        "Hoy todo está en su lugar.",
+        "Se está bien acá, sin apuro."
+      ],
+      "textos": "textos-fase2.md §5.2"
+    },
+    "orgulloso": {
+      "imagen": "animo-orgulloso.png",
+      "frases": [
+        "Mirá todo lo que juntamos.",
+        "Esto nos quedó lindo.",
+        "Me llena de orgullo lo que hicimos.",
+        "Esto lo hicimos entre los dos.",
+        "Cada página es un poco nuestra."
+      ],
+      "textos": "textos-fase2.md §5.2"
+    }
+  },
+  "gesto": {
+    "archivo": "gesto-mate.png",
+    "cuadros": 4,
+    "ms": 180,
+    "texto": "Mango te ofrece un mate.",
+    "apagable": "Ajustes"
+  },
+  "celda": [80, 80],
+  "categorias": [
+    {
+      "id": "campo",
+      "nombre": "Vaquería y campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    {
+      "id": "puerto",
+      "nombre": "Puerto y comercio",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    {
+      "id": "ciudad",
+      "nombre": "Ciudad y Cabildo",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    {
+      "id": "fiestas",
+      "nombre": "Fiestas y religión",
+      "dibujo": "dibujos/cat-fiestas.png"
+    },
+    {
+      "id": "clima",
+      "nombre": "Clima y río",
+      "dibujo": "dibujos/cat-clima.png"
+    },
+    {
+      "id": "gobierno",
+      "nombre": "Gobierno y política",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    {
+      "id": "encuentros",
+      "nombre": "Viajeros y encuentros",
+      "dibujo": "dibujos/cat-encuentros.png"
+    },
+    {
+      "id": "independencia",
+      "nombre": "Independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    {
+      "id": "sensible",
+      "nombre": "Temas sensibles (sobrio)",
+      "dibujo": "dibujos/cat-sensible.png"
+    }
+  ],
+  "eventos": {
+    "C1": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "C8": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "1650-A": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "B-4": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "B-5": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "R-8": {
+      "categoria": "campo",
+      "dibujo": "dibujos/cat-campo.png"
+    },
+    "C6": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-16": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "1650-C": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "1650-J": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "B-1": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "B-2": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "B-8": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-1": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-3": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-4": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-6": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-10": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "T-11": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png"
+    },
+    "P7-1": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "P7-4": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "R-7": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "R-12": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "A-1": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "A-2": {
+      "categoria": "ciudad",
+      "dibujo": "dibujos/cat-ciudad.png"
+    },
+    "C2": {
+      "categoria": "fiestas",
+      "dibujo": "dibujos/cat-fiestas.png"
+    },
+    "C3": {
+      "categoria": "fiestas",
+      "dibujo": "dibujos/cat-fiestas.png"
+    },
+    "A-10": {
+      "categoria": "fiestas",
+      "dibujo": "dibujos/cat-fiestas.png"
+    },
+    "A-12": {
+      "categoria": "fiestas",
+      "dibujo": "dibujos/cat-fiestas.png"
+    },
+    "A-5": {
+      "categoria": "clima",
+      "dibujo": "dibujos/cat-clima.png"
+    },
+    "B-6": {
+      "categoria": "clima",
+      "dibujo": "dibujos/cat-clima.png"
+    },
+    "1766-Censo": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "T-7": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "T-8": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "T-12": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "T-14": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "T-15": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-2": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-3": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-5": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-9": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-10": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "R-11": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png"
+    },
+    "1650-G": {
+      "categoria": "encuentros",
+      "dibujo": "dibujos/cat-encuentros.png"
+    },
+    "T-9": {
+      "categoria": "encuentros",
+      "dibujo": "dibujos/cat-encuentros.png"
+    },
+    "T-13": {
+      "categoria": "encuentros",
+      "dibujo": "dibujos/cat-encuentros.png"
+    },
+    "1810-C": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-D": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-E": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-F": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-H": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-I": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1810-J": {
+      "categoria": "independencia",
+      "dibujo": "dibujos/cat-independencia.png"
+    },
+    "1650-D": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1650-F": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1650-H": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "A-3": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "A-4": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "A-6": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "A-8": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "B-3": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "B-7": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "T-2": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "P7-3": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "R-4": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-A": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-B": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-C": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-D": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-E": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-F": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-G": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-I": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-J": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "1976-K": {
+      "categoria": "sensible",
+      "dibujo": "dibujos/cat-sensible.png"
+    },
+    "C4": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png",
+      "alias": "1650-C"
+    },
+    "C5": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png",
+      "alias": "1650-J"
+    },
+    "C15": {
+      "categoria": "puerto",
+      "dibujo": "dibujos/cat-puerto.png",
+      "alias": "1650-J"
+    },
+    "1580": {
+      "categoria": "propio",
+      "dibujo": "dibujos/fundacion-1580.png",
+      "propio": true
+    },
+    "1617": {
+      "categoria": "propio",
+      "dibujo": "dibujos/cedula-1617.png",
+      "propio": true
+    },
+    "1680": {
+      "categoria": "propio",
+      "dibujo": "dibujos/colonia-1680.png",
+      "propio": true
+    },
+    "1723": {
+      "categoria": "propio",
+      "dibujo": "dibujos/cimarron-1723.png",
+      "propio": true
+    },
+    "P7-2": {
+      "categoria": "propio",
+      "dibujo": "dibujos/tratado-madrid-1750.png",
+      "propio": true
+    },
+    "1766-Bucareli": {
+      "categoria": "propio",
+      "dibujo": "dibujos/bucareli-1766.png",
+      "propio": true
+    },
+    "R-1": {
+      "categoria": "propio",
+      "dibujo": "dibujos/virreinato-1776.png",
+      "propio": true
+    },
+    "R-6": {
+      "categoria": "propio",
+      "dibujo": "dibujos/consulado-1794.png",
+      "propio": true
+    },
+    "1810-A": {
+      "categoria": "propio",
+      "dibujo": "dibujos/cabildo-1810.png",
+      "propio": true
+    },
+    "1810-B": {
+      "categoria": "propio",
+      "dibujo": "dibujos/junta-1810.png",
+      "propio": true
+    },
+    "1810-G": {
+      "categoria": "propio",
+      "dibujo": "dibujos/tucuman-1816.png",
+      "propio": true
+    }
+  },
+  "nota": "eventos: id del encabezado en textos-eventos.md (\"1810-A\", \"R-6\", \"C1\"…) -> dibujo. Los eventos con propio:true tienen dibujo propio; el resto usa el de su categoría. Todo evento \"sin azar\" usa el dibujo sobrio."
+}

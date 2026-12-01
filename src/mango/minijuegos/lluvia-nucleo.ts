@@ -17,7 +17,7 @@ export interface Cosa {
 export function nucleoLluvia(reducido: boolean, semilla: number) {
   const R = rng(semilla);
   const V = reducido
-    ? { mango: 70, moneda: 38, cascote: 48, cMs: 950, rMs: 2700, stun: 700 }
+    ? { mango: 80, moneda: 38, cascote: 48, cMs: 650, rMs: 2700, stun: 700 }
     : { mango: 115, moneda: 55, cascote: 72, cMs: 650, rMs: 1500, stun: 900 };
   const s = {
     t: 0,

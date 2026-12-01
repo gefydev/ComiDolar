@@ -10,12 +10,16 @@ const pct = (n: number) => `${((100 * n) / N).toFixed(0)} %`;
 console.info(
   `Umbrales: ${JSON.stringify(UMBRALES)} · ${N} partidas por perfil\n`,
 );
-for (const juego of ["lluvia", "memoria"] as const) {
-  console.info(`== ${juego} ==`);
+for (const [juego, reducido] of [
+  ["lluvia", false],
+  ["lluvia", true],
+  ["memoria", false],
+] as const) {
+  console.info(`== ${juego}${reducido ? " (movimiento reducido)" : ""} ==`);
   for (const perfil of PERFILES) {
-    const { valores, incompletas } = medir(perfil, juego, N);
+    const { valores, incompletas } = medir(perfil, juego, N, reducido);
     const cuenta = { oro: 0, plata: 0, bronce: 0, nada: incompletas };
-    for (const v of valores) cuenta[medallaDe(juego, v)]++;
+    for (const v of valores) cuenta[medallaDe(juego, v, reducido)]++;
     const mediana = valores[Math.floor(valores.length / 2)];
     const p = (q: number) => valores[Math.floor(valores.length * q)];
     console.info(

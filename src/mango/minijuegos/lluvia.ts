@@ -70,6 +70,7 @@ export async function lluvia(
         puntaje: s.pts,
         segundos: T / 1000,
         espera: reducido ? 0 : 900,
+        reducido,
       });
     }
   }
@@ -121,6 +122,9 @@ export async function lluvia(
 
   function pinta() {
     g.drawImage(fondo, 0, 0);
+    // Mango va atrás: monedas y cascotes siempre se ven por encima de la ropa
+    const top = SUELO - 57;
+    mango(top);
     for (const m of s.monedas)
       g.drawImage(moneda, Math.round(m.x - 8), Math.round(m.y - 8));
     for (const r of s.rocas)
@@ -137,8 +141,6 @@ export async function lluvia(
         16,
         16,
       );
-    const top = SUELO - 57;
-    mango(top);
     if (!reducido && s.aturdido > 0)
       for (let k = 0; k < 3; k++) {
         const a = s.t / 120 + k * 2.1;
@@ -207,7 +209,7 @@ export async function lluvia(
       s.fin = true;
       activo = false;
       limpiar();
-      alFin({ puntaje: s.pts, segundos: s.t / 1000, oculta: true });
+      alFin({ puntaje: s.pts, segundos: s.t / 1000, oculta: true, reducido });
     }
   };
   document.addEventListener("visibilitychange", oculta);

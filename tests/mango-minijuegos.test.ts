@@ -188,9 +188,14 @@ describe("antitrampa", () => {
     expect(
       posible("memoria", { puntaje: 4, completo: true, segundos: 40 }),
     ).toBe(false);
-    // 12 cartas no se dan vuelta en 2 s, pero sí en 4 (sin pausas)
+    // Sin mínimo de tiempo: con las cartas conocidas se puede ir muy rápido
     expect(
       posible("memoria", { puntaje: 6, completo: true, segundos: 2 }),
+    ).toBe(true);
+    // Los puntajes son enteros
+    expect(posible("lluvia", { puntaje: 28.5, segundos: 45 })).toBe(false);
+    expect(
+      posible("memoria", { puntaje: 6.5, completo: true, segundos: 20 }),
     ).toBe(false);
     expect(
       posible("memoria", { puntaje: 6, completo: true, segundos: 4 }),
@@ -377,10 +382,14 @@ describe("guardado, respaldo y arte", () => {
 describe("umbrales medidos con jugadores simulados", () => {
   test("oro en menos del 60 % del bueno; plata al alcance del promedio", () => {
     const N = 600;
-    const tasa = (perfil: (typeof PERFILES)[number], juego: Juego) => {
-      const { valores, incompletas } = medir(perfil, juego, N);
+    const tasa = (
+      perfil: (typeof PERFILES)[number],
+      juego: Juego,
+      reducido: boolean,
+    ) => {
+      const { valores, incompletas } = medir(perfil, juego, N, reducido);
       const c = { oro: 0, plata: 0, bronce: 0, nada: incompletas };
-      for (const v of valores) c[medallaDe(juego, v)]++;
+      for (const v of valores) c[medallaDe(juego, v, reducido)]++;
       return {
         oro: c.oro / N,
         platayMas: (c.oro + c.plata) / N,
@@ -388,10 +397,15 @@ describe("umbrales medidos con jugadores simulados", () => {
       };
     };
     const [principiante, promedio, bueno] = PERFILES;
-    for (const juego of JUEGOS) {
-      const b = tasa(bueno, juego);
-      const p = tasa(promedio, juego);
-      const n = tasa(principiante, juego);
+    const casos: [Juego, boolean][] = [
+      ["lluvia", false],
+      ["lluvia", true],
+      ["memoria", false],
+    ];
+    for (const [juego, reducido] of casos) {
+      const b = tasa(bueno, juego, reducido);
+      const p = tasa(promedio, juego, reducido);
+      const n = tasa(principiante, juego, reducido);
       expect(b.oro).toBeLessThan(0.6);
       // Que el oro se gane: el bueno lo logra en una de cada cuatro o más
       expect(b.oro).toBeGreaterThan(0.2);
@@ -402,5 +416,5 @@ describe("umbrales medidos con jugadores simulados", () => {
       expect(n.bronceyMas).toBeGreaterThan(0.2);
       expect(n.oro).toBeLessThan(0.05);
     }
-  });
+  }, 30_000);
 });

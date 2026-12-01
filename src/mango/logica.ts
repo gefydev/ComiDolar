@@ -81,6 +81,8 @@ export function avanzar(
     hasta: number;
     azar?: () => number;
     cada?: number;
+    /** Hora para el día de los cobros (la del servidor); por defecto `ahora` */
+    cobro?: number;
   },
 ): Avance | null {
   const { eventos, zona, desde, hasta } = opciones;
@@ -135,7 +137,7 @@ export function avanzar(
     estado,
     acumulados.filter((a) => !eventos.find((e) => e.id === a.id)?.sinAzar)
       .length,
-    ahora,
+    opciones.cobro ?? ahora,
   );
   estado.vistos = estado.vistos.filter(
     (v) => estado.ultimo - v.t < SIN_REPETIR_MS,

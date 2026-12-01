@@ -41,21 +41,26 @@ export const PIEZAS: Record<Juego, string> = {
  */
 export const UMBRALES = {
   lluvia: { bronce: 35, plata: 45, oro: 55 },
+  /** Con movimiento reducido (todo cae más lento): se mide aparte */
+  lluviaReducido: { bronce: 30, plata: 40, oro: 54 },
   memoria: { oro: 9, plata: 13, bronce: 17 },
 };
 /**
- * Lluvia: nunca caen más de ~100 monedas y la partida dura 45 s; Memoria: dar
- * vuelta 12 cartas lleva más de 3 s y el reloj corta a los 60 s.
+ * Lluvia: nunca caen más de ~100 monedas y la partida dura 45 s; Memoria: el
+ * reloj corta a los 60 s (sin mínimo: con las cartas conocidas se puede ir muy rápido).
  */
 export const MAXIMO_LLUVIA = 100;
 export const DURACION_LLUVIA_S = 45;
-export const MINIMO_MEMORIA_S = 3;
 export const DURACION_MEMORIA_S = 60;
 const MARGEN_S = 2;
 
-export function medallaDe(juego: Juego, valor: number): Medalla {
+export function medallaDe(
+  juego: Juego,
+  valor: number,
+  reducido = false,
+): Medalla {
   if (juego === "lluvia") {
-    const u = UMBRALES.lluvia;
+    const u = reducido ? UMBRALES.lluviaReducido : UMBRALES.lluvia;
     return valor >= u.oro
       ? "oro"
       : valor >= u.plata
@@ -112,6 +117,8 @@ export interface Final {
   espera?: number;
   /** Memoria sin ningún error */
   perfecta?: boolean;
+  /** Lluvia con movimiento reducido */
+  reducido?: boolean;
 }
 
 export interface Resultado {
@@ -128,7 +135,7 @@ export interface Resultado {
 
 /** Puntajes y tiempos que no se pueden conseguir jugando */
 export function posible(juego: Juego, f: Final) {
-  if (f.puntaje < 0) return false;
+  if (!Number.isInteger(f.puntaje) || f.puntaje < 0) return false;
   if (juego === "lluvia")
     return (
       f.puntaje <= MAXIMO_LLUVIA &&
@@ -137,7 +144,7 @@ export function posible(juego: Juego, f: Final) {
   if (f.completo)
     return (
       f.puntaje >= 6 &&
-      f.segundos >= MINIMO_MEMORIA_S &&
+      f.segundos >= 0 &&
       f.segundos <= DURACION_MEMORIA_S + MARGEN_S
     );
   // Sin terminar: se acabó el tiempo
@@ -172,7 +179,9 @@ export function terminar(
     return { ...vacio, anulada: true };
   }
   const medalla =
-    juego === "memoria" && !f.completo ? "nada" : medallaDe(juego, f.puntaje);
+    juego === "memoria" && !f.completo
+      ? "nada"
+      : medallaDe(juego, f.puntaje, f.reducido);
   if (!paga) return { ...vacio, medalla };
   const hoy = hoyDe(estado, ahora);
   const resultado: Resultado = { ...vacio, medalla };

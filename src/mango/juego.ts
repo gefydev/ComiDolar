@@ -514,6 +514,7 @@ export async function iniciar(datos: Datos) {
         desde,
         hasta: anio!,
         cada,
+        cobro: ahoraReal(),
       }),
     );
     if (avance) revisar();

@@ -185,6 +185,17 @@ describe("turnos", () => {
     expect(e.pendiente).toEqual(queda);
   });
 
+  test("el día de los cobros sale de `cobro`, no del reloj de los turnos", () => {
+    const e = jugando();
+    // El reloj local adelantó un día; la hora confirmada sigue en T0
+    avanzar(e, T0 + 3 * CADA_MS + 86_400_000, {
+      ...opciones,
+      eventos: [falso("uno"), falso("dos"), falso("tres")],
+      cobro: T0 + 3 * CADA_MS,
+    });
+    expect(e.hoy?.dia).toBe(Math.floor((T0 + 3 * CADA_MS) / 86_400_000));
+  });
+
   test("tope de 24 horas y año interpolado", () => {
     const e = jugando();
     const r = avanzar(e, T0 + 500 * CADA_MS + 60_000, {

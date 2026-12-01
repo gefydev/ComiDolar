@@ -162,11 +162,12 @@ export function medir(
   perfil: Perfil,
   juego: "lluvia" | "memoria",
   partidas: number,
+  reducido = false,
 ): Distribucion {
   const valores: number[] = [];
   let incompletas = 0;
   for (let i = 1; i <= partidas; i++) {
-    if (juego === "lluvia") valores.push(jugarLluvia(perfil, i));
+    if (juego === "lluvia") valores.push(jugarLluvia(perfil, i, reducido));
     else {
       const r = jugarMemoria(perfil, i);
       if (r.completo) valores.push(r.jugadas);

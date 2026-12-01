@@ -31,7 +31,6 @@ import {
   diaDe,
 } from "./economia";
 import {
-  DIAS_SIN_VOLVER,
   TOQUES_EN_SILENCIO,
   anotar,
   progreso,
@@ -43,6 +42,7 @@ import { bitDeFrase, cuantasFrases } from "./frases";
 import {
   abrirCofre,
   asegurar,
+  cambiar as cambiarMision,
   registrar as registrarEnMisiones,
   visitar,
   type Cumplida,
@@ -1396,8 +1396,8 @@ export function iniciar(datos: Datos) {
   }
 
   $("viajar").onclick = () => {
-    registrarMision({ tipo: "monedas" });
     abrirElegir();
+    void registrarMision({ tipo: "monedas" });
   };
   $("viajando-boton").onclick = () =>
     (almacen.leer().travesia?.paso ?? 0) >= 2
@@ -1410,8 +1410,19 @@ export function iniciar(datos: Datos) {
     datos,
     abrir: () => abrir("misiones"),
     ahora: ahoraReal,
-    abrirCofre: () =>
-      exclusivo(() => almacen.cambiar((e) => abrirCofre(e, datos.accesorios))),
+    abrirCofre: (tipo) =>
+      exclusivo(() =>
+        almacen.cambiar((e) =>
+          abrirCofre(e, datos.accesorios, Math.random, tipo),
+        ),
+      ),
+    confirmada: () => confirmada,
+    cambiarDiaria: (indice) =>
+      exclusivo(() =>
+        confirmada
+          ? almacen.cambiar((e) => cambiarMision(e, indice, ahoraReal()))
+          : false,
+      ),
     alCambiar: () => {
       pintarMisiones();
       revisar();
@@ -1458,11 +1469,13 @@ export function iniciar(datos: Datos) {
   }
 
   /** Anota lo que pasó y cobra las misiones que se cumplan */
-  function registrarMision(hecho: Hecho) {
+  async function registrarMision(hecho: Hecho) {
     // Sin la hora del servidor no se sortea ni se cobra nada (reloj del equipo)
     if (!confirmada) return;
-    const cumplidas = almacen.cambiar((e) =>
-      registrarEnMisiones(e, hecho, ahoraReal()),
+    // Leer, anotar y guardar bajo el bloqueo entre pestañas: cada misión se
+    // cobra una sola vez y no se pisa con la de otra pestaña
+    const cumplidas = await exclusivo(() =>
+      almacen.cambiar((e) => registrarEnMisiones(e, hecho, ahoraReal())),
     );
     for (const c of cumplidas)
       medir("mision", { tipo: c.tipo, id: c.id, completada: true });
@@ -1485,6 +1498,7 @@ export function iniciar(datos: Datos) {
       asegurar(e, ahoraReal());
       return visitar(e, ahoraReal());
     });
+    revisar();
     if (regreso) {
       medir("regreso", { dias: regreso.ausente });
       regresoPorMostrar = regreso;
@@ -1661,9 +1675,10 @@ export function iniciar(datos: Datos) {
     abrir("logros");
   };
   $("ropero").onclick = () => {
-    registrarMision({ tipo: "ropero" });
-    registrarMision({ tipo: "monedas" });
     ropero.abrir(() => abrir("vestidor"));
+    // Con el diálogo ya abierto, el aviso espera a que se cierre
+    void registrarMision({ tipo: "ropero" });
+    void registrarMision({ tipo: "monedas" });
   };
   $("ver-evento").onclick = mostrarEvento;
   $("saltear").onclick = () => (salto ? terminarSalto() : llegar());
@@ -1827,11 +1842,6 @@ export function iniciar(datos: Datos) {
     )
       abierto.close();
   });
-
-  // Antes de que se pise el punto guardado: ¿cuánto hace que no venías?
-  const ultima = almacen.leer().checkpoint?.momento;
-  if (ultima && Date.now() - ultima >= DIAS_SIN_VOLVER * 86_400_000)
-    revisar((e) => anotar(e, "volviste"));
 
   mantenerCotizaciones(null, (c, fallo) => {
     cotizaciones = c;

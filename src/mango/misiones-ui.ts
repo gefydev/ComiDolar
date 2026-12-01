@@ -4,11 +4,11 @@ import {
   BARRO_SIN_PIEZAS,
   DIARIAS,
   avanceSemanal,
-  cambiar as cambiarMision,
   diariaDe,
   posibles,
   semanalDe,
   type Apertura,
+  type Cofre,
   type Regreso,
 } from "./misiones";
 import type { Datos } from "./tipos";
@@ -18,8 +18,12 @@ export function crearMisiones(o: {
   datos: Datos;
   abrir: () => void;
   ahora: () => number;
-  /** Abre el primer cofre, con el bloqueo entre pestañas */
-  abrirCofre: () => Promise<Apertura | null>;
+  /** Abre ese cofre, con el bloqueo entre pestañas; null si ya no está */
+  abrirCofre: (tipo: Cofre) => Promise<Apertura | null>;
+  /** Hay hora del servidor: sin ella no se cambia ninguna misión */
+  confirmada: () => boolean;
+  /** Cambia una diaria bajo el bloqueo entre pestañas */
+  cambiarDiaria: (indice: number) => Promise<boolean>;
   /** Cambió algo que se ve afuera (insignia del botón) */
   alCambiar: () => void;
   medir: (evento: string, datos?: object) => void;
@@ -87,10 +91,10 @@ export function crearMisiones(o: {
         crear("small", d.hecha ? "Hecha" : "Pendiente · 1 barro y 1 sello"),
       );
       li.append(t);
-      if (!d.hecha && !m.cambio) {
-        const c = boton("Cambiar", "chip", () => {
-          almacen.cambiar((x) => cambiarMision(x, i, o.ahora()));
-          o.medir("mision", { tipo: "diaria", id: d.id, cambiada: true });
+      if (!d.hecha && !m.cambio && o.confirmada()) {
+        const c = boton("Cambiar", "chip", async () => {
+          if (await o.cambiarDiaria(i))
+            o.medir("mision", { tipo: "diaria", id: d.id, cambiada: true });
           o.alCambiar();
           lista();
           // Después de redibujar, el foco vuelve a la lista
@@ -159,9 +163,9 @@ export function crearMisiones(o: {
   }
 
   /** Muestra lo que puede salir antes de abrir (la lista es visible) */
-  function cofre() {
+  function cofre(pedido?: Cofre) {
     const e = almacen.leer();
-    const tipo = e.cofres[0];
+    const tipo = pedido && e.cofres.includes(pedido) ? pedido : e.cofres[0];
     if (!tipo) return lista();
     const posibles_ = posibles(e, tipo, datos.accesorios);
     const detalle = crear("details");
@@ -172,7 +176,7 @@ export function crearMisiones(o: {
     const abrir = boton(
       "Abrir",
       "boton verde entero",
-      () => void abrirYMostrar(),
+      () => void abrirYMostrar(tipo),
     );
     const no = boton("Ahora no", "boton entero", () => lista());
     const menu = crear("div", "", "menu");
@@ -193,11 +197,11 @@ export function crearMisiones(o: {
     );
   }
 
-  async function abrirYMostrar() {
-    const antes = almacen.leer().cofres[0];
-    const r = await o.abrirCofre();
+  async function abrirYMostrar(tipo: Cofre) {
+    const r = await o.abrirCofre(tipo);
+    // Otra pestaña ya lo abrió: se muestra lo que queda, no se abre otro
     if (!r) return lista();
-    o.medir("cofre", { origen: antes ?? "semanal", pieza: r.pieza });
+    o.medir("cofre", { origen: tipo, pieza: r.pieza });
     o.alCambiar();
     const seguir = boton("Seguir", "boton verde ancho", () =>
       almacen.leer().cofres.length ? lista() : cerrar(),
@@ -214,10 +218,9 @@ export function crearMisiones(o: {
 
   /** Saludo al volver después de unos días */
   function regreso(r: Regreso) {
-    const abrir = boton(
-      "Abrir el cofre",
-      "boton verde ancho",
-      () => void abrirYMostrar(),
+    // Primero la lista de lo que puede salir, como en cualquier cofre
+    const abrir = boton("Ver el cofre", "boton verde ancho", () =>
+      cofre("regreso"),
     );
     const mas = boton("Después", "boton ancho", cerrar);
     const hijos: Node[] = [

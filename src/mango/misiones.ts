@@ -6,7 +6,7 @@
  */
 import { diaDe } from "./economia";
 import type { Estado } from "./guardado";
-import { tramoDeAnio } from "./logros";
+import { DIAS_SIN_VOLVER, anotar, tramoDeAnio } from "./logros";
 import { semanaDe } from "./ropero";
 import type { Accesorio } from "./tipos";
 
@@ -240,14 +240,7 @@ function avanzaSemanal(
       return s.marcas.length >= DIAS_DE_LA_SEMANA;
     case "s2": {
       if (completaronHoy) sumar(dia);
-      const dias = [...s.marcas].sort((a, b) => a - b);
-      let seguidos = 1;
-      let mejor = dias.length ? 1 : 0;
-      for (let i = 1; i < dias.length; i++) {
-        seguidos = dias[i] === dias[i - 1] + 1 ? seguidos + 1 : 1;
-        mejor = Math.max(mejor, seguidos);
-      }
-      return mejor >= DIAS_SEGUIDOS;
+      return masSeguidos(s.marcas) >= DIAS_SEGUIDOS;
     }
     case "s4":
       if (hecho.tipo === "evento") {
@@ -310,12 +303,25 @@ export function registrar(
   return cumplidas;
 }
 
+/** La racha más larga de días consecutivos entre los anotados */
+export function masSeguidos(dias: number[]) {
+  const orden = [...dias].sort((a, b) => a - b);
+  let seguidos = 0;
+  let mejor = 0;
+  orden.forEach((d, i) => {
+    seguidos = i && d === orden[i - 1] + 1 ? seguidos + 1 : 1;
+    mejor = Math.max(mejor, seguidos);
+  });
+  return mejor;
+}
+
 /** Avance de la semanal para mostrar: [hecho, meta] */
 export function avanceSemanal(s: Semanal): [number, number] | null {
   if (s.hecha) return null;
   if (s.id === "s1") return [s.marcas.length, DIAS_DE_LA_SEMANA];
   if (s.id === "s4") return [s.marcas.length, 4];
-  if (s.id === "s2") return [s.marcas.length, DIAS_SEGUIDOS];
+  if (s.id === "s2")
+    return [Math.min(masSeguidos(s.marcas), DIAS_SEGUIDOS), DIAS_SEGUIDOS];
   return null;
 }
 
@@ -344,8 +350,11 @@ export function abrirCofre(
   estado: Estado,
   accesorios: Accesorio[],
   azar: () => number = Math.random,
+  /** El cofre que se mostró: si ya no está (otra pestaña), no se abre otro */
+  tipo?: Cofre,
 ): Apertura | null {
-  const cofre = estado.cofres.shift();
+  const lugar = tipo ? estado.cofres.indexOf(tipo) : 0;
+  const cofre = lugar < 0 ? undefined : estado.cofres.splice(lugar, 1)[0];
   if (!cofre) return null;
   const lista = posibles(estado, cofre, accesorios);
   if (!lista.length) {
@@ -375,6 +384,8 @@ export function visitar(estado: Estado, ahora: number): Regreso | null {
   const antes = estado.visita;
   // Solo avanza: atrasar el reloj no cuenta como una vuelta
   if (dia > antes) estado.visita = dia;
+  // Volver después de dos semanas es un logro, con o sin cofre
+  if (antes && dia - antes >= DIAS_SIN_VOLVER) anotar(estado, "volviste");
   if (!antes || dia - antes < DIAS_PARA_REGRESO) return null;
   if (estado.ultimoRegreso && dia - estado.ultimoRegreso < DIAS_ENTRE_REGRESOS)
     return null;

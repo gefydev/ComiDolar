@@ -263,7 +263,10 @@ function misiones(v: unknown): Misiones {
         id: d.id as string,
         hecha: d.hecha === true,
         n: numero(d.n, 0),
-        base: typeof d.base === "string" ? d.base.slice(0, 24) : "",
+        base:
+          typeof d.base === "string" && /^[A-Za-z0-9-]{1,24}$/.test(d.base)
+            ? d.base
+            : "",
       })),
     semana,
     semanal:
@@ -428,7 +431,7 @@ export function interpretar(crudo: string | null): Estado {
     semanalesHechas: numero(d.semanalesHechas, 0),
     cofres: (Array.isArray(d.cofres) ? d.cofres : [])
       .filter((c): c is Cofre => c === "semanal" || c === "regreso")
-      .slice(0, 20),
+      .slice(0, 100),
     visita: numero(d.visita, 0),
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),

@@ -9,6 +9,8 @@ import {
   SEMANALES,
   abrirCofre,
   asegurar,
+  avanceSemanal,
+  masSeguidos,
   cambiar,
   ofrecibles,
   posibles,
@@ -83,6 +85,15 @@ describe("misiones del día y de la semana", () => {
     expect(e.monedas).toBe(100);
     expect(registrar(e, evento(1650), LUNES)).toEqual([]);
     expect(e.sellos).toBe(3);
+  });
+
+  test("la de tres días seguidos cuenta los consecutivos, no los marcados", () => {
+    expect(masSeguidos([10, 12, 14])).toBe(1);
+    expect(masSeguidos([10, 11, 13, 14, 15])).toBe(3);
+    expect(masSeguidos([])).toBe(0);
+    expect(
+      avanceSemanal({ id: "s2", hecha: false, marcas: [10, 12, 14] }),
+    ).toEqual([1, 3]);
   });
 
   test("cada misión se cumple con lo suyo", () => {
@@ -229,6 +240,22 @@ describe("misión semanal y cofres", () => {
     expect(abrirCofre(lleno, todas)).toBeNull();
   });
 
+  test("abrir pide el cofre que se mostró: si ya no está, no abre otro", () => {
+    const e = con({ cofres: ["semanal", "regreso"] });
+    expect(abrirCofre(e, todas, semilla(1), "regreso")).not.toBeNull();
+    expect(e.cofres).toEqual(["semanal"]);
+    // Otra pestaña lo abrió antes: el semanal queda sin tocar
+    expect(abrirCofre(e, todas, semilla(2), "regreso")).toBeNull();
+    expect(e.cofres).toEqual(["semanal"]);
+    expect(abrirCofre(e, todas, semilla(3))).not.toBeNull();
+    expect(e.cofres).toEqual([]);
+  });
+
+  test("hasta 100 cofres sin perder ninguno al releer", () => {
+    const e = con({ cofres: Array(21).fill("semanal") });
+    expect(interpretar(JSON.stringify(e)).cofres).toHaveLength(21);
+  });
+
   test("todos los cofres posibles salen de la lista visible", () => {
     const e = con();
     const lista = posibles(e, "semanal", todas);
@@ -271,6 +298,19 @@ describe("regreso y racha en pausa", () => {
     expect(visitar(e, LUNES)).toBeNull();
     expect(e.visita).toBe(antes);
     expect(e.regresos).toBe(2);
+  });
+
+  test("volver después de 2 semanas da el logro, haya o no cofre", () => {
+    const e = con();
+    visitar(e, LUNES);
+    visitar(e, LUNES + 14 * DIA);
+    expect(e.hitos).toContain("volviste");
+    const f = con({ ultimoRegreso: Math.floor((LUNES - 3 * 36e5) / DIA) });
+    visitar(f, LUNES);
+    visitar(f, LUNES + 14 * DIA);
+    // Dentro de los 30 días del último cofre: sin cofre, pero con logro
+    expect(f.cofres).toEqual([]);
+    expect(f.hitos).toContain("volviste");
   });
 
   test("faltar no quita nada: ni monedas, ni racha ni piezas", () => {
@@ -330,7 +370,7 @@ describe("logros, guardado y respaldo", () => {
     expect(roto.misiones.semanal?.marcas).toEqual([1, 3]);
   });
 
-  test("a la copia van los materiales y los cofres, no las misiones del día", () => {
+  test("a la copia van los materiales, los cofres y las misiones (con su cobro semanal)", () => {
     const e = con({
       sellos: 5,
       barro: 7,
@@ -340,12 +380,22 @@ describe("logros, guardado y respaldo", () => {
       regresos: 1,
     });
     asegurar(e, LUNES, semilla(1));
+    e.misiones.semanal = { id: "s6", hecha: true, marcas: [] };
     e.visita = 20_000;
     const antes = huella(e);
     const copia = limpiar(e)!;
     expect(copia).toMatchObject({ sellos: 5, barro: 7, cofres: ["semanal"] });
-    expect(copia.misiones.diarias).toEqual([]);
-    expect(copia.visita).toBe(0);
+    // La semanal ya cobrada no se vuelve a cobrar al cargar la copia
+    expect(copia.misiones.semanal).toEqual({
+      id: "s6",
+      hecha: true,
+      marcas: [],
+    });
+    expect(copia.misiones.semana).toBe(e.misiones.semana);
+    expect(copia.misiones.diarias).toHaveLength(3);
+    const cargada = { ...nuevo(), ...copia } as Estado;
+    asegurar(cargada, LUNES + 2 * DIA, semilla(2));
+    expect(cargada.misiones.semanal?.hecha).toBe(true);
     expect(huella(copia)).toBe(antes);
     // Cambiar las misiones de hoy o la visita no obliga a subir la copia
     e.misiones.diarias[0].hecha = true;

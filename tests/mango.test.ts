@@ -543,4 +543,16 @@ describe("guardado entre pestañas", () => {
     });
     expect(a.leer()).toMatchObject({ monedas: 10, barro: 1, sellos: 7 });
   });
+
+  test("entre comprobar y escribir no queda nada en el medio", () => {
+    const mapa = new Map<string, string>();
+    const orden: string[] = [];
+    const a = crearAlmacen(() => ({
+      getItem: (k) => (orden.push("leer"), mapa.get(k) ?? null),
+      setItem: (k, v) => (orden.push("escribir"), void mapa.set(k, v)),
+    }));
+    a.cambiar((e) => (e.monedas = 5));
+    // Lo último antes de escribir es la comprobación, sin lecturas ni trabajo
+    expect(orden.slice(-2)).toEqual(["leer", "escribir"]);
+  });
 });

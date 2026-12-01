@@ -490,10 +490,13 @@ export function crearAlmacen(
         const estado = leer();
         const resultado = cambio(estado);
         try {
-          // Justo antes de escribir: ¿sigue igual?
-          if (persiste && intento < 4 && almacen().getItem(CLAVE) !== antes)
+          // Todo lo lento (armar el texto) va antes: entre comprobar y escribir
+          // quedan dos llamadas seguidas, sin nada en el medio
+          const texto = JSON.stringify(estado);
+          const guardado = almacen();
+          if (persiste && intento < 4 && guardado.getItem(CLAVE) !== antes)
             continue;
-          almacen().setItem(CLAVE, JSON.stringify(estado));
+          guardado.setItem(CLAVE, texto);
         } catch {
           persiste = false;
         }

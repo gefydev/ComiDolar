@@ -481,16 +481,7 @@
     "secreto": false,
     "tipo": "lista",
     "meta": 8,
-    "eventos": [
-      "1650-C",
-      "1650-J",
-      "C6",
-      "B-1",
-      "B-2",
-      "B-8",
-      "T-1",
-      "T-3"
-    ]
+    "eventos": ["1650-C", "1650-J", "C6", "B-1", "B-2", "B-8", "T-1", "T-3"]
   },
   {
     "id": "fundaciones",
@@ -502,10 +493,7 @@
     "secreto": false,
     "tipo": "lista",
     "meta": 2,
-    "eventos": [
-      "1580",
-      "1680"
-    ]
+    "eventos": ["1580", "1680"]
   },
   {
     "id": "viaje-en-vano",
@@ -564,10 +552,7 @@
     "pista": "Algunas fundaciones empiezan temprano.",
     "tipo": "hito",
     "meta": 1,
-    "eventos": [
-      "1580",
-      "1680"
-    ]
+    "eventos": ["1580", "1680"]
   },
   {
     "id": "dos-de-mayo",

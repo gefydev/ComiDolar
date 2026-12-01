@@ -40,9 +40,9 @@ export const PIEZAS: Record<Juego, string> = {
  * está al alcance del promedio. Hay que cotejarlos con PostHog.
  */
 export const UMBRALES = {
-  lluvia: { bronce: 35, plata: 45, oro: 55 },
+  lluvia: { bronce: 44, plata: 51, oro: 59 },
   /** Con movimiento reducido (todo cae más lento): se mide aparte */
-  lluviaReducido: { bronce: 30, plata: 40, oro: 54 },
+  lluviaReducido: { bronce: 40, plata: 48, oro: 59 },
   memoria: { oro: 9, plata: 13, bronce: 17 },
 };
 /**

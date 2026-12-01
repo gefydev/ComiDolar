@@ -67,18 +67,16 @@ export function memoria(
     for (const p of pendientes) clearTimeout(p);
     const completo = st.pares === 6;
     const segundos = st.t0 ? (performance.now() - st.t0) / 1000 : 0;
-    setTimeout(
-      () =>
-        alFin({
-          puntaje: st.jugadas,
-          completo,
-          // Sin errores: 6 jugadas, todas aciertos
-          perfecta: completo && st.jugadas === 6,
-          segundos,
-          oculta,
-        }),
-      reducido || oculta ? 0 : 600,
-    );
+    // El cobro es ahora; la pantalla de resultado espera un momento
+    alFin({
+      puntaje: st.jugadas,
+      completo,
+      // Sin errores: 6 jugadas, todas aciertos
+      perfecta: completo && st.jugadas === 6,
+      segundos,
+      oculta,
+      espera: reducido || oculta ? 0 : 600,
+    });
   }
   function voltear(i: number) {
     if (st.fin || st.bloq || btns[i].classList.contains("arriba")) return;
@@ -128,7 +126,8 @@ export function memoria(
   }
   // Si la pestaña se oculta, la partida termina
   const ocultaFn = () => {
-    if (document.hidden && st.t0 && !st.fin) terminar(true);
+    // También antes de dar vuelta la primera carta: la paga ya se descontó
+    if (document.hidden && !st.fin) terminar(true);
   };
   document.addEventListener("visibilitychange", ocultaFn);
   barra.style.transform = "scaleX(1)";

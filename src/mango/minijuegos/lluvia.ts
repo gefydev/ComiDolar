@@ -1,66 +1,57 @@
 /** Lluvia de monedas: 45 s, Mango atrapa monedas y esquiva cascotes. */
-import {
-  H,
-  SUELO,
-  W,
-  del,
-  rng,
-  sprite,
-  type Opciones,
-  type Partida,
-} from "./comun";
+import type { Ropa } from "../ropero";
+import { crearCargador } from "../ropero-ui";
+import type { Accesorio } from "../tipos";
+import { archivosDe, dibujarMango, precargar } from "../vestir";
+import { H, SUELO, W, del, sprite, type Opciones, type Partida } from "./comun";
+import { DURACION as T, nucleoLluvia } from "./lluvia-nucleo";
 
-const T = 45_000;
+/** Lo que Mango lleva puesto; el fondo y el efecto no entran: tapan el juego */
+export interface Vestimenta {
+  ropa: Ropa;
+  accesorios: Accesorio[];
+}
 
 export async function lluvia(
   el: HTMLElement,
   { reducido, semilla, alFin }: Opciones,
+  vestimenta?: Vestimenta,
 ): Promise<Partida> {
-  const [fondo, moneda, cascote, estall, brillo, caminata, idle, expr] =
-    await Promise.all([
-      del("fondo-lluvia"),
-      del("moneda"),
-      del("cascote"),
-      del("estallido"),
-      del("brillo"),
-      sprite("caminata"),
-      sprite("idle"),
-      sprite("expresiones"),
-    ]);
+  const ropa: Ropa = { ...vestimenta?.ropa };
+  delete ropa.fondo;
+  delete ropa.efecto;
+  const vestido = !!vestimenta && Object.keys(ropa).length > 0;
+  const cargar = crearCargador(() => {});
+  const [fondo, moneda, cascote, estall, brillo] = await Promise.all([
+    del("fondo-lluvia"),
+    del("moneda"),
+    del("cascote"),
+    del("estallido"),
+    del("brillo"),
+    // Con ropa, las hojas de Mango se dibujan en capas: se espera a que estén
+    vestido
+      ? precargar(cargar, archivosDe(ropa, vestimenta!.accesorios), 2500)
+      : null,
+  ]);
+  const [caminata, idle, expr] = vestido
+    ? [null, null, null]
+    : await Promise.all([
+        sprite("caminata"),
+        sprite("idle"),
+        sprite("expresiones"),
+      ]);
   const cv = el.querySelector("canvas")!;
   const g = cv.getContext("2d")!;
   cv.width = W;
   cv.height = H;
   g.imageSmoothingEnabled = false;
-  const R = rng(semilla);
-  const V = reducido
-    ? { mango: 70, moneda: 38, cascote: 48, cMs: 950, rMs: 2700, stun: 700 }
-    : { mango: 115, moneda: 55, cascote: 72, cMs: 650, rMs: 1500, stun: 900 };
-  interface Cosa {
-    x: number;
-    y: number;
-    cogida?: boolean;
-    rota?: boolean;
-    t?: number;
-  }
-  const s = {
-    t: 0,
-    x: W / 2,
-    meta: W / 2,
-    dir: 1,
-    mov: false,
-    aturdido: 0,
-    alegre: 0,
-    monedas: [] as Cosa[],
-    rocas: [] as Cosa[],
-    polvo: [] as Cosa[],
-    chispas: [] as Cosa[],
-    pts: 0,
-    fin: false,
-    nc: V.cMs / 2,
-    nr: 3000,
-    teclas: new Set<string>(),
-  };
+  const { s, paso: avanzar } = nucleoLluvia(reducido, semilla);
+  // Celda de 80 × 80 con Mango en (10, 20): las prendas se salen de los 60 × 60
+  const celda = document.createElement("canvas");
+  celda.width = celda.height = 80;
+  const cg = celda.getContext("2d")!;
+  cg.imageSmoothingEnabled = false;
+
   const barra = el.querySelector<HTMLElement>(".mj-barra i")!;
   const pts = el.querySelector(".mj-pts")!;
   const seg = el.querySelector(".mj-seg")!;
@@ -69,75 +60,63 @@ export async function lluvia(
   const campo = el.querySelector<HTMLElement>(".mj-campo")!;
 
   function paso(dt: number) {
-    if (s.fin) return;
-    s.t += dt;
-    if (s.aturdido > 0) s.aturdido -= dt;
-    else {
-      if (s.teclas.has("ArrowLeft")) s.meta = Math.max(14, s.x - 40);
-      if (s.teclas.has("ArrowRight")) s.meta = Math.min(W - 14, s.x + 40);
-      const d = s.meta - s.x;
-      const st = (V.mango * dt) / 1000;
-      s.mov = Math.abs(d) > 1;
-      if (s.mov) {
-        s.dir = d > 0 ? 1 : -1;
-        s.x += Math.sign(d) * Math.min(Math.abs(d), st);
-      }
-    }
-    if (s.alegre > 0) s.alegre -= dt;
-    s.nc -= dt;
-    if (s.nc <= 0) {
-      s.nc += V.cMs * (0.7 + R() * 0.6);
-      s.monedas.push({ x: 12 + R() * (W - 24), y: -16 });
-    }
-    if (s.t >= s.nr) {
-      s.nr += V.rMs * (0.7 + R() * 0.6);
-      s.rocas.push({ x: 12 + R() * (W - 24), y: -14 });
-    }
-    const v = reducido ? V.moneda : V.moneda + (s.t / 1000) * 0.6;
-    for (const m of s.monedas) {
-      m.y += (v * dt) / 1000;
-      if (Math.abs(m.x - s.x) <= 18 && m.y > 138 && m.y < 176 && !m.cogida) {
-        m.cogida = true;
-        s.pts++;
-        s.alegre = 300;
-        if (!reducido) s.chispas.push({ x: m.x, y: m.y, t: 0 });
-      }
-    }
-    for (const r of s.rocas) {
-      r.y += (V.cascote * dt) / 1000;
-      if (
-        !r.rota &&
-        s.aturdido <= 0 &&
-        Math.abs(r.x - s.x) <= 13 &&
-        r.y > 135 &&
-        r.y < 182
-      ) {
-        r.rota = true;
-        s.aturdido = V.stun;
-        s.meta = s.x;
-      }
-      if (!r.rota && r.y >= SUELO - 12) {
-        r.rota = true;
-        s.polvo.push({ x: r.x, y: SUELO, t: 0 });
-      }
-    }
-    s.monedas = s.monedas.filter((m) => !m.cogida && m.y < SUELO + 6);
-    s.rocas = s.rocas.filter((r) => !r.rota);
-    for (const p of s.polvo) p.t = (p.t ?? 0) + dt;
-    for (const c of s.chispas) c.t = (c.t ?? 0) + dt;
-    s.polvo = s.polvo.filter((p) => (p.t ?? 0) < 360);
-    s.chispas = s.chispas.filter((c) => (c.t ?? 0) < 360);
-    if (s.t >= T) {
-      s.fin = true;
+    if (avanzar(dt)) {
       pinta();
       fin.hidden = false;
       activo = false;
       limpiar();
-      setTimeout(
-        () => alFin({ puntaje: s.pts, segundos: T / 1000 }),
-        reducido ? 0 : 900,
-      );
+      // El cobro es ahora; la pantalla de resultado espera un momento
+      alFin({
+        puntaje: s.pts,
+        segundos: T / 1000,
+        espera: reducido ? 0 : 900,
+      });
     }
+  }
+
+  function mango(top: number) {
+    let hoja: "idle" | "caminata" | "expresiones" = "idle";
+    let n = 0;
+    if (s.aturdido > 0) {
+      hoja = "expresiones";
+      n = 2;
+    } else if (s.mov) {
+      hoja = "caminata";
+      n = Math.floor(s.t / 90) % 8;
+    } else if (s.alegre > 0) {
+      hoja = "expresiones";
+      n = 0;
+    }
+    const izquierda = s.dir < 0 && hoja === "caminata";
+    g.save();
+    if (vestido) {
+      cg.clearRect(0, 0, 80, 80);
+      cg.save();
+      cg.translate(10, 20);
+      dibujarMango(cg, cargar, {
+        hoja,
+        n,
+        ropa,
+        accesorios: vestimenta!.accesorios,
+        t: 0,
+      });
+      cg.restore();
+      if (izquierda) {
+        g.translate(Math.round(s.x) + 30, 0);
+        g.scale(-1, 1);
+        g.drawImage(celda, -10, top - 20);
+      } else g.drawImage(celda, Math.round(s.x) - 40, top - 20);
+    } else {
+      const img =
+        hoja === "idle" ? idle! : hoja === "caminata" ? caminata! : expr!;
+      if (izquierda) {
+        g.translate(Math.round(s.x) + 30, 0);
+        g.scale(-1, 1);
+        g.drawImage(img, n * 60, 0, 60, 60, 0, top, 60, 60);
+      } else
+        g.drawImage(img, n * 60, 0, 60, 60, Math.round(s.x) - 30, top, 60, 60);
+    }
+    g.restore();
   }
 
   function pinta() {
@@ -159,26 +138,7 @@ export async function lluvia(
         16,
       );
     const top = SUELO - 57;
-    let hoja = idle;
-    let n = 0;
-    if (s.aturdido > 0) {
-      hoja = expr;
-      n = 2;
-    } else if (s.mov) {
-      hoja = caminata;
-      n = Math.floor(s.t / 90) % 8;
-    } else if (s.alegre > 0) {
-      hoja = expr;
-      n = 0;
-    }
-    g.save();
-    if (s.dir < 0 && hoja === caminata) {
-      g.translate(Math.round(s.x) + 30, 0);
-      g.scale(-1, 1);
-      g.drawImage(hoja, n * 60, 0, 60, 60, 0, top, 60, 60);
-    } else
-      g.drawImage(hoja, n * 60, 0, 60, 60, Math.round(s.x) - 30, top, 60, 60);
-    g.restore();
+    mango(top);
     if (!reducido && s.aturdido > 0)
       for (let k = 0; k < 3; k++) {
         const a = s.t / 120 + k * 2.1;
@@ -264,6 +224,9 @@ export async function lluvia(
     empezar() {
       velo.hidden = true;
       fin.hidden = true;
+      // El botón desaparece: el foco pasa al campo
+      campo.tabIndex = -1;
+      campo.focus({ preventScroll: true });
       activo = true;
       ult = performance.now();
       raf = requestAnimationFrame(bucle);

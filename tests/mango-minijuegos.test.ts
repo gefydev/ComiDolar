@@ -24,6 +24,7 @@ import {
 } from "../src/mango/minijuegos";
 import { asegurar, registrar } from "../src/mango/misiones";
 import { huella, limpiar } from "../src/mango/respaldo/partida";
+import { PERFILES, medir } from "../src/mango/minijuegos/simulacion";
 
 const datos = datosPublicos();
 const todas = datos.accesorios;
@@ -37,7 +38,7 @@ const con = (cambios: Partial<Estado> = {}): Estado => ({
 });
 const oro = (juego: Juego): Final =>
   juego === "lluvia"
-    ? { puntaje: 30, segundos: 45 }
+    ? { puntaje: 56, segundos: 45 }
     : { puntaje: 7, completo: true, segundos: 40 };
 const jugada = (e: Estado, juego: Juego, f: Final, ahora = LUNES) => {
   const g = empezar(e, ahora)!;
@@ -47,7 +48,7 @@ const jugada = (e: Estado, juego: Juego, f: Final, ahora = LUNES) => {
 describe("medallas", () => {
   test("Lluvia: más monedas es mejor; Memoria: menos jugadas es mejor", () => {
     expect(
-      [0, 11, 12, 19, 20, 27, 28, 60].map((n) => medallaDe("lluvia", n)),
+      [0, 34, 35, 44, 45, 54, 55, 80].map((n) => medallaDe("lluvia", n)),
     ).toEqual([
       "nada",
       "nada",
@@ -59,15 +60,15 @@ describe("medallas", () => {
       "oro",
     ]);
     expect(
-      [6, 8, 9, 11, 12, 15, 16].map((n) => medallaDe("memoria", n)),
+      [6, 9, 10, 13, 14, 17, 18].map((n) => medallaDe("memoria", n)),
     ).toEqual(["oro", "oro", "plata", "plata", "bronce", "bronce", "nada"]);
   });
 
   test("premios: bronce 4, plata 7, oro 10, y 1 de barro", () => {
     for (const [f, monedas] of [
-      [{ puntaje: 13, segundos: 45 }, 4],
-      [{ puntaje: 22, segundos: 45 }, 7],
-      [{ puntaje: 30, segundos: 45 }, 10],
+      [{ puntaje: 36, segundos: 45 }, 4],
+      [{ puntaje: 46, segundos: 45 }, 7],
+      [{ puntaje: 56, segundos: 45 }, 10],
     ] as const) {
       // Un día en que lluvia no es el del día: sin el +5
       const dia = [LUNES, LUNES + DIA].find(
@@ -187,8 +188,24 @@ describe("antitrampa", () => {
     expect(
       posible("memoria", { puntaje: 4, completo: true, segundos: 40 }),
     ).toBe(false);
+    // 12 cartas no se dan vuelta en 2 s, pero sí en 4 (sin pausas)
     expect(
-      posible("memoria", { puntaje: 6, completo: true, segundos: 3 }),
+      posible("memoria", { puntaje: 6, completo: true, segundos: 2 }),
+    ).toBe(false);
+    expect(
+      posible("memoria", { puntaje: 6, completo: true, segundos: 4 }),
+    ).toBe(true);
+    // Los tiempos tienen que ser los del juego
+    expect(posible("lluvia", { puntaje: 28, segundos: 1 })).toBe(false);
+    expect(posible("lluvia", { puntaje: 28, segundos: 45 })).toBe(true);
+    expect(
+      posible("memoria", { puntaje: 8, completo: true, segundos: 121 }),
+    ).toBe(false);
+    expect(
+      posible("memoria", { puntaje: 5, completo: false, segundos: 60 }),
+    ).toBe(true);
+    expect(
+      posible("memoria", { puntaje: 5, completo: false, segundos: 20 }),
     ).toBe(false);
     const imposible = jugada(e, "lluvia", { puntaje: 500, segundos: 45 });
     expect(imposible).toMatchObject({
@@ -197,7 +214,7 @@ describe("antitrampa", () => {
       monedas: 0,
     });
     const cortada = jugada(e, "lluvia", {
-      puntaje: 30,
+      puntaje: 56,
       segundos: 20,
       oculta: true,
     });
@@ -354,5 +371,36 @@ describe("guardado, respaldo y arte", () => {
       "barro",
     ])
       expect(existsSync(`public/mango/minijuegos/${f}.png`)).toBe(true);
+  });
+});
+
+describe("umbrales medidos con jugadores simulados", () => {
+  test("oro en menos del 60 % del bueno; plata al alcance del promedio", () => {
+    const N = 600;
+    const tasa = (perfil: (typeof PERFILES)[number], juego: Juego) => {
+      const { valores, incompletas } = medir(perfil, juego, N);
+      const c = { oro: 0, plata: 0, bronce: 0, nada: incompletas };
+      for (const v of valores) c[medallaDe(juego, v)]++;
+      return {
+        oro: c.oro / N,
+        platayMas: (c.oro + c.plata) / N,
+        bronceyMas: (c.oro + c.plata + c.bronce) / N,
+      };
+    };
+    const [principiante, promedio, bueno] = PERFILES;
+    for (const juego of JUEGOS) {
+      const b = tasa(bueno, juego);
+      const p = tasa(promedio, juego);
+      const n = tasa(principiante, juego);
+      expect(b.oro).toBeLessThan(0.6);
+      // Que el oro se gane: el bueno lo logra en una de cada cuatro o más
+      expect(b.oro).toBeGreaterThan(0.2);
+      // La plata es alcanzable para el promedio, y el oro le cuesta
+      expect(p.platayMas).toBeGreaterThan(0.4);
+      expect(p.oro).toBeLessThan(0.25);
+      // El principiante a veces saca bronce, y no todo es oro
+      expect(n.bronceyMas).toBeGreaterThan(0.2);
+      expect(n.oro).toBeLessThan(0.05);
+    }
   });
 });

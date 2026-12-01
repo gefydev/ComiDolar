@@ -137,6 +137,40 @@ export function dibujarFondo(
   g.fillRect(-18, 52, 96, 18);
 }
 
+/** Todas las imágenes que hacen falta para dibujar a Mango con esa ropa */
+export function archivosDe(ropa: Ropa, accesorios: Accesorio[]) {
+  const rutas = new Set<string>();
+  const hojas: Hoja[] = ["idle", "caminata", "expresiones"];
+  for (const hoja of hojas) {
+    rutas.add(`sprites/${hoja}.png`);
+    rutas.add(`sprites/${hoja}-sin-copete.png`);
+    rutas.add(`accesorios/${hoja}-ala.png`);
+  }
+  for (const id of Object.values(ropa)) {
+    const a = accesorios.find((x) => x.id === id);
+    if (!a) continue;
+    if (a.sprite)
+      for (const lado of ["frente", "perfil"])
+        rutas.add(`sprites/${a.sprite}-${lado}.png`);
+    for (const lado of Object.values(PIEZAS[a.id]?.vistas ?? {}))
+      for (const archivo of lado.archivos) rutas.add(`accesorios/${archivo}`);
+  }
+  return [...rutas];
+}
+
+/** Espera (hasta `ms`) a que estén cargadas; sigue igual si alguna falla */
+export function precargar(cargar: Cargar, rutas: string[], ms: number) {
+  return new Promise<void>((listo) => {
+    const limite = performance.now() + ms;
+    const revisar = () => {
+      const faltan = rutas.filter((r) => !cargar(r));
+      if (!faltan.length || performance.now() > limite) return listo();
+      setTimeout(revisar, 60);
+    };
+    revisar();
+  });
+}
+
 /** Mango con todo puesto. El (0, 0) es la esquina de su celda. */
 export function dibujarMango(
   g: CanvasRenderingContext2D,

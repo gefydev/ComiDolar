@@ -46,15 +46,20 @@ export function crearMinijuegos(o: {
   let partida: Partida | null = null;
   let actual: Juego | null = null;
   let jugando = false;
+  /** Cada partida y cada vuelta a la lista tienen el suyo: lo que llega tarde se descarta */
+  let sesion = 0;
 
   const ver = (nombre: string, foco?: string) => {
     for (const s of secciones) s.hidden = s.dataset.mj !== nombre;
     if (!dialogo.open) o.abrir();
     dialogo.scrollTop = 0;
-    (foco ? $(foco) : $(`[data-mj=${nombre}] h2`)).focus();
+    const objetivo = foco ? $(foco) : $(`[data-mj=${nombre}] h2`);
+    objetivo.focus();
+    objetivo.scrollIntoView({ block: "nearest" });
   };
 
   const cortar = () => {
+    sesion++;
     partida?.salir();
     partida = null;
     jugando = false;
@@ -65,7 +70,8 @@ export function crearMinijuegos(o: {
     cortar();
     const estado = almacen.leer();
     const hora = o.hora();
-    const hay = hora === null || hayMinijuegos(estado, hora);
+    // Sin la hora del servidor se usa la del equipo, solo para este aviso
+    const hay = hayMinijuegos(estado, hora ?? Date.now());
     const quedaN = hora === null ? 0 : quedan(estado, hora);
     $("#m-mj-cupo").textContent = `Te quedan ${quedaN} de ${PARTIDAS_POR_DIA}`;
     $("#m-mj-pips").replaceChildren(
@@ -108,19 +114,24 @@ export function crearMinijuegos(o: {
       paga = r.paga;
     }
     actual = juego;
+    const mia = ++sesion;
     const semilla = (Date.now() + Math.floor(Math.random() * 1e6)) % 1e6;
-    const final = (f: Final) => void terminarPartida(juego, f, paga, hora);
+    const final = (f: Final) => void terminarPartida(juego, f, paga, hora, mia);
     const reducido = o.calmo();
     if (juego === "lluvia") {
       ajustar();
       $("#m-mj-fin").hidden = true;
       $("#m-mj-velo").hidden = false;
       ver("lluvia", "#m-mj-empezar");
-      partida = await lluvia($("[data-mj=lluvia]"), {
-        reducido,
-        semilla,
-        alFin: final,
-      });
+      const { ropa } = almacen.leer();
+      const nueva = await lluvia(
+        $("[data-mj=lluvia]"),
+        { reducido, semilla, alFin: final },
+        { ropa, accesorios: datos.accesorios },
+      );
+      // Salió o cerró mientras cargaba: no se vuelve a abrir
+      if (mia !== sesion) return nueva.salir();
+      partida = nueva;
       ver("lluvia", "#m-mj-empezar");
       $("#m-mj-empezar").onclick = () => partida?.empezar?.();
     } else {
@@ -145,9 +156,14 @@ export function crearMinijuegos(o: {
     f: Final,
     paga: boolean,
     hora: number | null,
+    mia: number,
   ) {
-    partida = null;
-    jugando = false;
+    // El cobro no depende de la pantalla: si ya salió, igual se cobra lo jugado
+    const abierta = mia === sesion;
+    if (abierta) {
+      partida = null;
+      jugando = false;
+    }
     const r = await o.exclusivo(() =>
       almacen.cambiar((e) =>
         terminar(
@@ -169,7 +185,11 @@ export function crearMinijuegos(o: {
       anulada: r.anulada,
     });
     o.alTerminar(juego, r, !paga);
-    resultado(juego, f, r);
+    // La pantalla de resultado espera un momento y solo si sigue en esta partida
+    setTimeout(
+      () => mia === sesion && dialogo.open && resultado(juego, f, r),
+      f.espera ?? 0,
+    );
   }
 
   function resultado(juego: Juego, f: Final, r: Resultado) {

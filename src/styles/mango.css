@@ -1076,7 +1076,7 @@ dialog ul.misiones {
 }
 @media (max-height: 400px) {
   .barra2 > * {
-    min-height: 36px;
+    min-height: 40px;
     font-size: 13px;
   }
 }

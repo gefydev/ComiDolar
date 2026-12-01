@@ -107,6 +107,16 @@ export function huella(estado: Estado | Partida) {
     estado.misiones,
     estado.regresos,
     estado.oroTotal,
+    // El cupo y los topes del día: si no, restaurar una copia vieja los reabre
+    estado.hoy && [
+      estado.hoy.dia,
+      estado.hoy.ganado,
+      estado.hoy.jugados,
+      estado.hoy.acumulados,
+      estado.hoy.partidas,
+      estado.hoy.minijuego,
+      estado.hoy.bonoJuego,
+    ],
     estado.oros,
     estado.sensibleDia,
     estado.sinAvisos,

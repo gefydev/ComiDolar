@@ -270,8 +270,16 @@ export async function iniciar(datos: Datos) {
    * cambiar el reloj del equipo con la página abierta no la mueve. Sin
    * confirmar, la del equipo.
    */
-  const ahoraReal = () =>
-    confirmada ? servidor0 + (performance.now() - t0) : Date.now();
+  const ahoraReal = () => {
+    if (confirmada) return servidor0 + (performance.now() - t0);
+    // Sin confirmar, el reloj del equipo no puede pasar el último día conocido:
+    // adelantarlo no abre un día nuevo (cupo, topes) antes de hablar con el servidor
+    const e = almacen.leer();
+    const conocido = Math.max(e.hoy?.dia ?? -1, e.visita, e.misiones.dia);
+    return conocido > 0
+      ? Math.min(Date.now(), (conocido + 1) * 86_400_000 + 3 * 3_600_000 - 1)
+      : Date.now();
+  };
   const contexto: Contexto = {
     get real() {
       return confirmada ? ahoraReal() : null;
@@ -628,7 +636,7 @@ export async function iniciar(datos: Datos) {
                     evento,
                     datos.accesorios,
                     Math.random,
-                    Date.now(),
+                    ahoraReal(),
                     enViaje && {
                       anio: enViaje.anio,
                       // Si ya la canjeaste, otra del destino o nada
@@ -648,7 +656,12 @@ export async function iniciar(datos: Datos) {
                 );
               }
               if (hecha && !evento.sinAzar)
-                logrados = revisarLogros(e, datos.logros, Date.now(), contexto);
+                logrados = revisarLogros(
+                  e,
+                  datos.logros,
+                  ahoraReal(),
+                  contexto,
+                );
               return hecha;
             }),
           );
@@ -895,7 +908,7 @@ export async function iniciar(datos: Datos) {
   function revisar(cambio?: (estado: Estado) => void) {
     const nuevos = almacen.cambiar((e) => {
       cambio?.(e);
-      return revisarLogros(e, datos.logros, Date.now(), contexto);
+      return revisarLogros(e, datos.logros, ahoraReal(), contexto);
     });
     medirLogros(nuevos);
     porAvisar.push(...nuevos);
@@ -1261,7 +1274,7 @@ export async function iniciar(datos: Datos) {
 
   function saludar() {
     const regalo = almacen.cambiar((e) => {
-      cobrarPendiente(e, Date.now());
+      cobrarPendiente(e, ahoraReal());
       return bienvenida(e);
     });
     if (regalo) decir(["Te regalo ", monto(regalo), " para empezar."]);

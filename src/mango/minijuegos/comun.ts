@@ -39,6 +39,7 @@ export interface Opciones {
     perfecta?: boolean;
     segundos: number;
     oculta?: boolean;
+    espera?: number;
   }) => void;
 }
 

@@ -35,15 +35,23 @@ export const PIEZAS: Record<Juego, string> = {
 
 /**
  * Lluvia: monedas atrapadas (más es mejor). Memoria: jugadas (menos es
- * mejor). De ejemplo: se ajustan jugando; el oro tiene que ser menos del 60 %.
+ * mejor). Medidos con jugadores simulados (`bun scripts/mango-umbrales.ts`):
+ * el oro sale en menos del 60 % de las partidas del jugador bueno y la plata
+ * está al alcance del promedio. Hay que cotejarlos con PostHog.
  */
 export const UMBRALES = {
-  lluvia: { bronce: 12, plata: 20, oro: 28 },
-  memoria: { oro: 8, plata: 11, bronce: 15 },
+  lluvia: { bronce: 35, plata: 45, oro: 55 },
+  memoria: { oro: 9, plata: 13, bronce: 17 },
 };
-/** Lluvia: nunca caen más de ~100 monedas en 45 s; Memoria: no hay 6 parejas en menos de 6 s */
+/**
+ * Lluvia: nunca caen más de ~100 monedas y la partida dura 45 s; Memoria: dar
+ * vuelta 12 cartas lleva más de 3 s y el reloj corta a los 60 s.
+ */
 export const MAXIMO_LLUVIA = 100;
-export const MINIMO_MEMORIA_S = 6;
+export const DURACION_LLUVIA_S = 45;
+export const MINIMO_MEMORIA_S = 3;
+export const DURACION_MEMORIA_S = 60;
+const MARGEN_S = 2;
 
 export function medallaDe(juego: Juego, valor: number): Medalla {
   if (juego === "lluvia") {
@@ -100,6 +108,8 @@ export interface Final {
   segundos: number;
   /** La pestaña se ocultó: la partida se corta */
   oculta?: boolean;
+  /** Cuánto esperar antes de mostrar el resultado (la pantalla, no el cobro) */
+  espera?: number;
   /** Memoria sin ningún error */
   perfecta?: boolean;
 }
@@ -116,13 +126,22 @@ export interface Resultado {
   anulada: boolean;
 }
 
-/** Puntajes que no se pueden conseguir jugando */
+/** Puntajes y tiempos que no se pueden conseguir jugando */
 export function posible(juego: Juego, f: Final) {
-  if (juego === "lluvia") return f.puntaje >= 0 && f.puntaje <= MAXIMO_LLUVIA;
-  return (
-    f.puntaje >= 0 &&
-    (!f.completo || (f.puntaje >= 6 && f.segundos >= MINIMO_MEMORIA_S))
-  );
+  if (f.puntaje < 0) return false;
+  if (juego === "lluvia")
+    return (
+      f.puntaje <= MAXIMO_LLUVIA &&
+      Math.abs(f.segundos - DURACION_LLUVIA_S) <= MARGEN_S
+    );
+  if (f.completo)
+    return (
+      f.puntaje >= 6 &&
+      f.segundos >= MINIMO_MEMORIA_S &&
+      f.segundos <= DURACION_MEMORIA_S + MARGEN_S
+    );
+  // Sin terminar: se acabó el tiempo
+  return Math.abs(f.segundos - DURACION_MEMORIA_S) <= MARGEN_S;
 }
 
 /** Cobra el premio con el subtope de 40 por día; no hay azar. */

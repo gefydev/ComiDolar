@@ -3,6 +3,7 @@
  * números y fechas, sin texto libre, para que nadie pueda alojar contenido.
  */
 import { interpretar, type Estado } from "../guardado";
+import { sinMisiones } from "../misiones";
 
 export type Partida = Omit<Estado, "dichas" | "respaldo">;
 
@@ -46,6 +47,9 @@ export function limpiar(entrada: unknown): Partida | null {
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
+    // Las misiones de hoy se vuelven a sortear en cada dispositivo
+    misiones: sinMisiones(),
+    visita: 0,
     destinosViajados: completo.destinosViajados.slice(0, 4),
     diasDeViaje: completo.diasDeViaje.slice(-10),
     historias: ids(completo.historias, 300),
@@ -91,6 +95,13 @@ export function huella(estado: Estado | Partida) {
     estado.sinNadaSeguidos,
     estado.destinosViajados,
     estado.diasDeViaje,
+    estado.sellos,
+    estado.barro,
+    estado.misionesHechas,
+    estado.semanalesHechas,
+    estado.cofres,
+    estado.regresos,
+    estado.sinAvisos,
     estado.racha,
   ]);
   // FNV-1a: alcanza para comparar, no es de seguridad

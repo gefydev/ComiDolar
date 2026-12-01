@@ -98,6 +98,10 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
         return new Set(
           puestas().flatMap((a) => (a?.destino ? [a.destino[0]] : [])),
         ).size;
+      case "misiones":
+        return estado.misionesHechas;
+      case "semanales":
+        return estado.semanalesHechas;
       case "viajes":
         return estado.viajes;
       case "viajesSinNada":

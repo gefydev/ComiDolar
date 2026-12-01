@@ -1024,3 +1024,64 @@ dialog h2:focus-visible {
     font-size: 11px;
   }
 }
+
+/* Misiones y cofres */
+#m-misiones-cuerpo > * + * {
+  margin-top: 12px;
+}
+#m-misiones h3 {
+  font-size: 16px;
+}
+dialog ul.misiones {
+  padding: 0;
+  list-style: none;
+}
+.misiones li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.misiones li > div {
+  flex: 1;
+  display: grid;
+}
+.misiones li.ganado strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+#m-misiones label.campo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#m-misiones summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.barra2 {
+  display: flex;
+  gap: 8px;
+}
+.barra2 > * {
+  flex: 1;
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 14px;
+}
+.barra2 > [hidden] {
+  display: none;
+}
+@media (max-height: 400px) {
+  .barra2 > * {
+    min-height: 36px;
+    font-size: 13px;
+  }
+}
+#m-misiones input[type="checkbox"] {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}

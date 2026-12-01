@@ -245,7 +245,7 @@
     "descripcion": "Completaste la misión semanal. Mango te lo agradece con un silbido.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "semanales",
     "meta": 1
   },
   {
@@ -256,8 +256,8 @@
     "descripcion": "Veinte misiones diarias. Mango perdió la cuenta de tus sellos.",
     "monedas": 40,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "misiones",
+    "meta": 20
   },
   {
     "id": "probalo-todo",

@@ -2,6 +2,7 @@
 import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
+import { sinMisiones, type Cofre, type Misiones } from "./misiones";
 import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
 
@@ -101,6 +102,21 @@ export interface Estado {
   destinosViajados: number[];
   /** Días (de Buenos Aires) en que pagó un viaje, solo los últimos */
   diasDeViaje: number[];
+  // --- Misiones, cofres y regreso ---
+  misiones: Misiones;
+  /** Materiales y recuerdos: no valen nada fuera del juego */
+  sellos: number;
+  barro: number;
+  misionesHechas: number;
+  semanalesHechas: number;
+  /** Cofres ganados que todavía no abrió */
+  cofres: Cofre[];
+  /** Último día (de Buenos Aires) en que vino, y de la última vuelta premiada */
+  visita: number;
+  ultimoRegreso: number;
+  regresos: number;
+  /** No mostrar avisos de misiones ni el saludo al volver */
+  sinAvisos: boolean;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -159,6 +175,16 @@ export const nuevo = (): Estado => ({
   sinNadaSeguidos: 0,
   destinosViajados: [],
   diasDeViaje: [],
+  misiones: sinMisiones(),
+  sellos: 0,
+  barro: 0,
+  misionesHechas: 0,
+  semanalesHechas: 0,
+  cofres: [],
+  visita: 0,
+  ultimoRegreso: 0,
+  regresos: 0,
+  sinAvisos: false,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -216,6 +242,42 @@ const numeros = (v: unknown): Record<string, number> =>
         typeof par[1] === "number" && Number.isInteger(par[1]) && par[1] >= 0,
     ),
   );
+
+const ID_CORTO = /^[a-z0-9]{1,6}$/;
+
+/** Las misiones de hoy y de la semana, solo con ids y números */
+function misiones(v: unknown): Misiones {
+  const m = objeto(v);
+  const vacia = sinMisiones();
+  const dia = typeof m.dia === "number" ? m.dia : -1;
+  const semana = typeof m.semana === "number" ? m.semana : -1;
+  const s = objeto(m.semanal);
+  return {
+    dia,
+    cambio: m.cambio === true,
+    diarias: (Array.isArray(m.diarias) ? m.diarias : [])
+      .map(objeto)
+      .filter((d) => typeof d.id === "string" && ID_CORTO.test(d.id))
+      .slice(0, 3)
+      .map((d) => ({
+        id: d.id as string,
+        hecha: d.hecha === true,
+        n: numero(d.n, 0),
+        base: typeof d.base === "string" ? d.base.slice(0, 24) : "",
+      })),
+    semana,
+    semanal:
+      typeof s.id === "string" && ID_CORTO.test(s.id)
+        ? {
+            id: s.id,
+            hecha: s.hecha === true,
+            marcas: (Array.isArray(s.marcas) ? s.marcas : [])
+              .filter((n): n is number => Number.isInteger(n))
+              .slice(0, 10),
+          }
+        : vacia.semanal,
+  };
+}
 
 /** El viaje en curso, solo si está entero y es coherente */
 function travesia(v: unknown): Travesia | null {
@@ -359,6 +421,18 @@ export function interpretar(crudo: string | null): Estado {
           .filter((n): n is number => Number.isInteger(n) && n >= 0)
           .slice(-10)
       : [],
+    misiones: misiones(d.misiones),
+    sellos: numero(d.sellos, 0),
+    barro: numero(d.barro, 0),
+    misionesHechas: numero(d.misionesHechas, 0),
+    semanalesHechas: numero(d.semanalesHechas, 0),
+    cofres: (Array.isArray(d.cofres) ? d.cofres : [])
+      .filter((c): c is Cofre => c === "semanal" || c === "regreso")
+      .slice(0, 20),
+    visita: numero(d.visita, 0),
+    ultimoRegreso: numero(d.ultimoRegreso, 0),
+    regresos: numero(d.regresos, 0),
+    sinAvisos: d.sinAvisos === true,
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

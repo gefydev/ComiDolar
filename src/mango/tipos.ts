@@ -98,6 +98,8 @@ export interface Logro {
     | "lista"
     | "destino"
     | "destinosPuestos"
+    | "misiones"
+    | "semanales"
     | "viajes"
     | "viajesSinNada"
     | "destinosViajados"

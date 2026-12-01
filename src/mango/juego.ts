@@ -28,6 +28,7 @@ import {
   bienvenida,
   cobrarPendiente,
   corregirFechas,
+  diaDe,
 } from "./economia";
 import {
   DIAS_SIN_VOLVER,
@@ -39,6 +40,16 @@ import {
   type Contexto,
 } from "./logros";
 import { bitDeFrase, cuantasFrases } from "./frases";
+import {
+  abrirCofre,
+  asegurar,
+  registrar as registrarEnMisiones,
+  visitar,
+  type Cumplida,
+  type Hecho,
+  type Regreso,
+} from "./misiones";
+import { crearMisiones } from "./misiones-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
 import {
   DESTINOS,
@@ -159,8 +170,8 @@ export function iniciar(datos: Datos) {
   const forzada = prueba.get("personalidad");
   const personalidadActual = () =>
     forzada && forzada in datos.frases ? forzada : almacen.leer().personalidad;
-  const frase = (momento: Momento) =>
-    almacen.cambiar((e) => {
+  const frase = (momento: Momento) => {
+    const elegida = almacen.cambiar((e) => {
       const voz = personalidadActual();
       const lista = datos.frases[voz]?.[momento] ?? [];
       const elegida = elegirFrase(lista, e.dichas[momento]);
@@ -169,6 +180,9 @@ export function iniciar(datos: Datos) {
       if (bit !== null) e.leidas[voz] = (e.leidas[voz] ?? 0) | (1 << bit);
       return elegida;
     });
+    registrarMision({ tipo: "frase" });
+    return elegida;
+  };
 
   /** Cuánto se aparta el reloj del equipo del servidor */
   /** Última hora confirmada por el servidor y el momento en que llegó */
@@ -495,6 +509,8 @@ export function iniciar(datos: Datos) {
     if (!actual) return;
     const { evento, viaje: enViaje } = actual;
     eventoAbierto = evento.id;
+    // El año del turno, antes de que jugarlo borre el evento pendiente
+    const anioDelEvento = almacen.leer().pendiente?.anio ?? anio ?? 0;
     $("evento-cerrar").textContent = "Seguir";
     $("evento-titulo").textContent = evento.titulo;
     $("evento-intro").textContent = evento.intro;
@@ -563,6 +579,12 @@ export function iniciar(datos: Datos) {
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
+          if (!evento.sinAzar)
+            registrarMision({
+              tipo: "evento",
+              anio: enViaje ? enViaje.anio : anioDelEvento,
+              voz: almacen.leer().personalidad,
+            });
           const { suerte } = jugada;
           medir("evento", {
             id: evento.id,
@@ -848,6 +870,7 @@ export function iniciar(datos: Datos) {
       ? { ...estado.ropa, [probando.espacio]: probando.id }
       : estado.ropa;
     pintarPrincipal();
+    pintarMisiones();
     $("saldo").hidden = !estado.tutorial;
     ponerSaldo($("saldo-n"), estado.monedas);
     sucio = true;
@@ -1002,6 +1025,7 @@ export function iniciar(datos: Datos) {
       setTimeout(() => {
         if (porDecir) decir(porDecir);
         avisarLogros();
+        avisarMisiones();
       });
     });
 
@@ -1183,6 +1207,9 @@ export function iniciar(datos: Datos) {
     calmo: () => calmo.matches,
     monto,
     medir,
+    alProbar: () => registrarMision({ tipo: "probar" }),
+    alCanjear: () => registrarMision({ tipo: "canje" }),
+    alConjunto: () => registrarMision({ tipo: "conjunto" }),
     alCambiar: (pieza) => {
       probando = pieza;
       revisar();
@@ -1300,6 +1327,7 @@ export function iniciar(datos: Datos) {
     if (motivo !== "ok")
       return abrirElegir(AVISOS[motivo] ?? "No se pudo viajar.");
     revisar();
+    registrarMision({ tipo: "viaje" });
     medir("viaje_pago", { destino: DESTINOS[destino], precio: PRECIO });
     iniciarSalto(
       () => {
@@ -1367,11 +1395,104 @@ export function iniciar(datos: Datos) {
     actualizar();
   }
 
-  $("viajar").onclick = () => abrirElegir();
+  $("viajar").onclick = () => {
+    registrarMision({ tipo: "monedas" });
+    abrirElegir();
+  };
   $("viajando-boton").onclick = () =>
     (almacen.leer().travesia?.paso ?? 0) >= 2
       ? volverDelViaje()
       : travesiaUi.volverAntes();
+
+  // --- Misiones, cofres y regreso ---
+  const misionesUi = crearMisiones({
+    almacen,
+    datos,
+    abrir: () => abrir("misiones"),
+    ahora: ahoraReal,
+    abrirCofre: () =>
+      exclusivo(() => almacen.cambiar((e) => abrirCofre(e, datos.accesorios))),
+    alCambiar: () => {
+      pintarMisiones();
+      revisar();
+    },
+    medir,
+    alAvisos: pintarMisiones,
+  });
+
+  function pintarMisiones() {
+    const estado = almacen.leer();
+    $("misiones-boton").hidden = !estado.tutorial;
+    poner("misiones-boton", misionesUi.etiqueta());
+  }
+
+  /** Avisos de misiones cumplidas; con un diálogo abierto esperan */
+  let misionesPorAvisar: Cumplida[] = [];
+  let regresoPorMostrar: Regreso | null = null;
+  function avisarMisiones() {
+    if (document.querySelector("dialog[open]")) return;
+    const estado = almacen.leer();
+    if (regresoPorMostrar && !estado.sinAvisos) {
+      const r = regresoPorMostrar;
+      regresoPorMostrar = null;
+      return misionesUi.regreso(r);
+    }
+    regresoPorMostrar = null;
+    const lista = misionesPorAvisar.slice(0, 2);
+    misionesPorAvisar = [];
+    if (estado.sinAvisos) return;
+    for (const c of lista) {
+      const aviso = crear(
+        "p",
+        c.tipo === "semanal"
+          ? `Misión de la semana cumplida: ${c.texto} Ganaste un cofre.`
+          : `Misión cumplida: ${c.texto} +1 barro, +1 sello.`,
+        "tarjeta nota",
+      );
+      const sacar = () => aviso.remove();
+      aviso.onclick = sacar;
+      $("carteles").append(aviso);
+      setTimeout(sacar, 5000);
+    }
+    ubicarCarteles();
+  }
+
+  /** Anota lo que pasó y cobra las misiones que se cumplan */
+  function registrarMision(hecho: Hecho) {
+    // Sin la hora del servidor no se sortea ni se cobra nada (reloj del equipo)
+    if (!confirmada) return;
+    const cumplidas = almacen.cambiar((e) =>
+      registrarEnMisiones(e, hecho, ahoraReal()),
+    );
+    for (const c of cumplidas)
+      medir("mision", { tipo: c.tipo, id: c.id, completada: true });
+    if (cumplidas.length) {
+      misionesPorAvisar.push(...cumplidas);
+      revisar();
+      avisarMisiones();
+    }
+    pintarMisiones();
+  }
+
+  /** Las misiones de hoy y el cofre por volver, con la hora del servidor */
+  let diaVisto = -1;
+  function nuevoDia() {
+    if (!confirmada) return;
+    const dia = diaDe(ahoraReal());
+    if (dia === diaVisto) return;
+    diaVisto = dia;
+    const regreso = almacen.cambiar((e) => {
+      asegurar(e, ahoraReal());
+      return visitar(e, ahoraReal());
+    });
+    if (regreso) {
+      medir("regreso", { dias: regreso.ausente });
+      regresoPorMostrar = regreso;
+      avisarMisiones();
+    }
+    pintarMisiones();
+  }
+  $("misiones-boton").onclick = () => misionesUi.abrir();
 
   // --- Cotización principal ---
   let confirmando = false;
@@ -1539,7 +1660,11 @@ export function iniciar(datos: Datos) {
     pintarLogros();
     abrir("logros");
   };
-  $("ropero").onclick = () => ropero.abrir(() => abrir("vestidor"));
+  $("ropero").onclick = () => {
+    registrarMision({ tipo: "ropero" });
+    registrarMision({ tipo: "monedas" });
+    ropero.abrir(() => abrir("vestidor"));
+  };
   $("ver-evento").onclick = mostrarEvento;
   $("saltear").onclick = () => (salto ? terminarSalto() : llegar());
   $("volver").onclick = () => {
@@ -1560,6 +1685,7 @@ export function iniciar(datos: Datos) {
   let inercia = 0;
   /** Tocarlo mientras no está hablando: diez veces es un secreto */
   const tocar = () => {
+    registrarMision({ tipo: "toque" });
     if (!$("dicho").hidden || !almacen.leer().tutorial) return;
     revisar((e) => {
       e.toques += 1;
@@ -1616,14 +1742,18 @@ export function iniciar(datos: Datos) {
 
   // Lugar que ocupan los controles de abajo, con el botón flotante incluido
   const barra = document.querySelector<HTMLElement>(".barra")!;
+  /** Viajar y misiones: una fila fija arriba de la barra */
+  const barra2 = document.querySelector<HTMLElement>(".barra2")!;
   const medirTablero = () => {
-    escena.medir(barra.offsetHeight + 12 + 56);
+    const fila = barra2.offsetHeight ? barra2.offsetHeight + 8 : 0;
+    escena.medir(barra.offsetHeight + fila + 12 + 56);
     sucio = true;
     ubicarGlobo();
   };
   const tamanio = new ResizeObserver(medirTablero);
   tamanio.observe(lienzo.parentElement!);
   tamanio.observe(barra);
+  tamanio.observe(barra2);
   medirTablero();
 
   let ultimoCuadro = 0;
@@ -1653,18 +1783,22 @@ export function iniciar(datos: Datos) {
   requestAnimationFrame(cuadro);
 
   setInterval(() => {
-    if (anio === null || document.visibilityState === "hidden") return;
-    // Un viaje retomado espera la hora del servidor: se reintenta
-    if (almacen.leer().travesia && !confirmada && !consultando) {
+    if (document.visibilityState === "hidden") return;
+    // Sin la hora del servidor (viaje retomado, misiones, regreso) se reintenta,
+    // también si todavía no hay cotización
+    if (!confirmada && !consultando && almacen.leer().tutorial) {
       consultando = true;
       void horaDelServidor()
         .then((real) => {
           if (real === null) return;
+          nuevoDia();
           cerrarViajeVencido();
           pintarEstado();
         })
         .finally(() => setTimeout(() => (consultando = false), 4000));
     }
+    nuevoDia();
+    if (anio === null) return;
     cerrarViajeVencido();
     turnos(anio);
     contar();
@@ -1673,6 +1807,7 @@ export function iniciar(datos: Datos) {
 
   void horaDelServidor().then((real) => {
     if (real === null) return;
+    nuevoDia();
     cerrarViajeVencido();
     revisar();
     pintarEstado();

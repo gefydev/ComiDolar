@@ -300,14 +300,20 @@ describe("guardado", () => {
 describe("logros", () => {
   const DIA = 86_400_000;
 
-  test("racha amable: baja 2 por día salteado y vuelve a empezar al 3.º", () => {
+  test("racha en pausa: faltar no baja nada, al volver sigue en el mismo escalón", () => {
     let r = contarDia(null, T0);
     for (let i = 1; i < 6; i++) r = contarDia(r, T0 + i * DIA);
     expect(r.dias).toBe(6);
     expect(contarDia(r, T0 + 5 * DIA)).toBe(r);
     expect(contarDia(r, T0)).toBe(r); // reloj atrasado
-    expect(contarDia(r, T0 + 7 * DIA).dias).toBe(5);
-    expect(contarDia(r, T0 + 9 * DIA)).toMatchObject({ dias: 1, mejor: 6 });
+    expect(r.paso).toBe(6);
+    expect(contarDia(r, T0 + 7 * DIA)).toMatchObject({ dias: 7, paso: 7 });
+    // Faltar un mes no la baja ni la reinicia
+    expect(contarDia(r, T0 + 40 * DIA)).toMatchObject({
+      dias: 7,
+      paso: 7,
+      mejor: 7,
+    });
   });
 
   test("se consiguen jugando, una sola vez; lo sensible no cuenta", () => {
@@ -369,7 +375,7 @@ describe("monedas", () => {
     expect(jugarUno(e, 41, T0)).toMatchObject({ bono: 0, racha: 0 });
   });
 
-  test("la racha paga por un ciclo de 7 y baja 2 por día salteado", () => {
+  test("la racha paga por un ciclo de 7 y al faltar queda en pausa", () => {
     const e = jugando();
     const pagos = Array.from(
       { length: 8 },
@@ -377,7 +383,9 @@ describe("monedas", () => {
     );
     expect(pagos).toEqual([0, 5, 10, 10, 15, 15, 30, 0]);
     expect(e.racha).toMatchObject({ dias: 8, paso: 1, mejor: 8 });
-    expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(0); // no repite el 30
+    // Después de faltar un día sigue en el mismo escalón (el 2.º: 5), no baja
+    expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(5);
+    expect(e.racha).toMatchObject({ dias: 9, paso: 2 });
   });
 
   test("atrasar el reloj y volver no reabre el tope", () => {

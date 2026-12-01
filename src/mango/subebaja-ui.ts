@@ -70,13 +70,17 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
   const pedir = o.pedir ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
 
   /** La serie de una cotización, o null si no se pudo traer */
-  async function traer(casa: CasaMango): Promise<Dia[] | null> {
+  async function traer(casa: CasaMango, fresca = false): Promise<Dia[] | null> {
     try {
-      const res = await pedir(`/api/mango/serie?casa=${casa}`, {
-        signal: limite(6000),
-      });
+      const res = await pedir(
+        `/api/mango/serie?casa=${casa}${fresca ? "&fresca=1" : ""}`,
+        { signal: limite(6000) },
+      );
       if (!res.ok) return null;
-      const dias = leerSerie(Object(await res.json()).dias);
+      const cuerpo = Object(await res.json());
+      // Una confirmación vale solo si el servidor consultó la fuente ahora
+      if (fresca && cuerpo.fresca !== true) return null;
+      const dias = leerSerie(cuerpo.dias);
       if (!dias.length) return null;
       series.set(casa, dias);
       return dias;
@@ -406,7 +410,7 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
     if (hora === null) return;
     // La serie que se ve puede ser vieja: antes de registrar se confirma que
     // el último cierre siga siendo el mismo
-    const vigente = await traer(casa);
+    const vigente = await traer(casa, true);
     if (mia !== o.sesion() || !o.dialogo.open) return;
     if (!vigente) {
       poner("No pude confirmar la cotización", "", [
@@ -416,14 +420,21 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
       o.ver("sb", "#m-sb-titulo");
       return;
     }
-    if (ultimoDia(vigente)?.fecha !== ultimoDia(serie)?.fecha) {
-      poner("Salió un cierre nuevo", "", [
+    const visto = ultimoDia(serie);
+    const ahoraDia = ultimoDia(vigente);
+    // Mismo cierre y mismo precio que el jugador tenía a la vista
+    if (ahoraDia?.fecha !== visto?.fecha || ahoraDia?.venta !== visto?.venta) {
+      poner("Cambió la cotización", "", [
         el(
           "p",
           {},
-          `El dólar ${NOMBRES_MANGO[casa].toLowerCase()} tiene un valor nuevo. Tu pronóstico no se registró: mirá el precio de ahora y decidí de nuevo.`,
+          `El dólar ${NOMBRES_MANGO[casa].toLowerCase()} cambió mientras decidías. Tu pronóstico no se registró: mirá el precio de ahora y decidí de nuevo.`,
         ),
-        volver("Ver el valor nuevo", () => void jugar(casa, o.nueva()), true),
+        volver(
+          "Ver el precio de ahora",
+          () => void jugar(casa, o.nueva()),
+          true,
+        ),
       ]);
       o.ver("sb", "#m-sb-titulo");
       return;

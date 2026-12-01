@@ -94,6 +94,32 @@ describe("serie con valor nuevo", () => {
     ]);
     expect(await obtenerSerie("cripto", roto, 90_000)).toBeNull();
   });
+  test("la confirmación siempre consulta la fuente y nunca usa una copia", async () => {
+    let valor = 100;
+    const fuente = (async () =>
+      new Response(
+        JSON.stringify([{ fecha: "2026-12-01", venta: valor }]),
+      )) as unknown as typeof fetch;
+    const caido = (async () =>
+      new Response("", { status: 500 })) as unknown as typeof fetch;
+    expect(await obtenerSerie("oficial", fuente, 1000)).toEqual([
+      dia("2026-12-01", 100),
+    ]);
+    valor = 130;
+    // dos segundos después la copia sigue siendo la vieja…
+    expect(await obtenerSerie("oficial", fuente, 3000)).toEqual([
+      dia("2026-12-01", 100),
+    ]);
+    // …pero la confirmación mira la fuente
+    expect(await obtenerSerie("oficial", fuente, 3000, true)).toEqual([
+      dia("2026-12-01", 130),
+    ]);
+    // y si la fuente falla no devuelve la copia
+    expect(await obtenerSerie("oficial", caido, 3500, true)).toBeNull();
+    expect(await obtenerSerie("oficial", caido, 3500)).toEqual([
+      dia("2026-12-01", 130),
+    ]);
+  });
   test("la API no responde antes del lanzamiento ni con casas raras", async () => {
     const url = (c: string) =>
       `https://comidolar.com.ar/api/mango/serie?casa=${c}`;

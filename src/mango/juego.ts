@@ -1,6 +1,6 @@
 /** Une el tablero, las reglas y la interfaz (DOM) de /mango. */
 import { mantenerCotizaciones } from "@/lib/cotizaciones-cliente";
-import type { Cotizaciones } from "@/lib/cotizaciones";
+import { limite, type Cotizaciones } from "@/lib/cotizaciones";
 import {
   CASAS_MANGO,
   CLAVE,
@@ -178,9 +178,7 @@ async function adquirirPestana() {
     const tomada = await new Promise<boolean>((listo) => {
       // Sin canal no hay relevo de común acuerdo: la pestaña nueva espera
       const opciones: LockOptions =
-        robar && canal
-          ? { signal: AbortSignal.timeout(5000) }
-          : { ifAvailable: true };
+        robar && canal ? { signal: limite(5000) } : { ifAvailable: true };
       if (robar && canal) canal.postMessage("pedir");
       navigator.locks
         .request(CERRADURA, opciones, (cerradura) => {

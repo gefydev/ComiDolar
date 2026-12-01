@@ -12,10 +12,10 @@
   },
   {
     "id": "tres-seguidos",
-    "nombre": "Tres seguidos",
+    "nombre": "Tres días con Mango",
     "categoria": "Rachas",
-    "condicion": "Llegá a 3 días de racha.",
-    "descripcion": "Tres días seguidos con Mango. Mañana sigue.",
+    "condicion": "Jugá tres días con Mango, vengan seguidos o no.",
+    "descripcion": "Tres días jugados con Mango. Mañana sigue.",
     "monedas": 30,
     "secreto": false,
     "tipo": "racha",
@@ -23,10 +23,10 @@
   },
   {
     "id": "semana-entera",
-    "nombre": "Semana entera",
+    "nombre": "Una semana con Mango",
     "categoria": "Rachas",
-    "condicion": "Llegá a 7 días de racha.",
-    "descripcion": "Siete días seguidos. Una semana entera con Mango.",
+    "condicion": "Jugá siete días con Mango, vengan seguidos o no.",
+    "descripcion": "Siete días jugados con Mango, vengan seguidos o no.",
     "monedas": 80,
     "secreto": false,
     "tipo": "racha",
@@ -481,7 +481,16 @@
     "secreto": false,
     "tipo": "lista",
     "meta": 8,
-    "eventos": ["1650-C", "1650-J", "C6", "B-1", "B-2", "B-8", "T-1", "T-3"]
+    "eventos": [
+      "1650-C",
+      "1650-J",
+      "C6",
+      "B-1",
+      "B-2",
+      "B-8",
+      "T-1",
+      "T-3"
+    ]
   },
   {
     "id": "fundaciones",
@@ -493,7 +502,10 @@
     "secreto": false,
     "tipo": "lista",
     "meta": 2,
-    "eventos": ["1580", "1680"]
+    "eventos": [
+      "1580",
+      "1680"
+    ]
   },
   {
     "id": "viaje-en-vano",
@@ -552,7 +564,10 @@
     "pista": "Algunas fundaciones empiezan temprano.",
     "tipo": "hito",
     "meta": 1,
-    "eventos": ["1580", "1680"]
+    "eventos": [
+      "1580",
+      "1680"
+    ]
   },
   {
     "id": "dos-de-mayo",

@@ -133,6 +133,10 @@ const url = "https://comidolar.com.ar/mango";
       </div>
 
       <div class="medio">
+        <div id="m-viajando" class="tarjeta nota principal" hidden>
+          <p id="m-viajando-texto" role="status"></p>
+          <button id="m-viajando-boton" class="chip" type="button"></button>
+        </div>
         <div id="m-principal" class="tarjeta nota principal" hidden>
           <p id="m-principal-texto" role="status"></p>
           <button id="m-principal-boton" class="chip" type="button"></button>
@@ -161,6 +165,9 @@ const url = "https://comidolar.com.ar/mango";
         <div class="flotantes">
           <button id="m-ver-evento" class="boton verde" type="button" hidden>
             ¡Pasó algo! Ver
+          </button>
+          <button id="m-viajar" class="boton" type="button" hidden>
+            Viajar en el tiempo
           </button>
           <button id="m-saltear" class="boton" type="button" hidden>
             Saltear viaje
@@ -292,6 +299,11 @@ const url = "https://comidolar.com.ar/mango";
         class="premio-lienzo"
         aria-hidden="true"
       ></canvas>
+    </dialog>
+
+    <dialog id="m-travesia" aria-labelledby="m-travesia-titulo">
+      <h2 id="m-travesia-titulo" tabindex="-1"></h2>
+      <div id="m-travesia-cuerpo"></div>
     </dialog>
 
     <dialog id="m-vestidor" aria-labelledby="m-vestidor-titulo">

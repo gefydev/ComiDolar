@@ -39,6 +39,16 @@ import {
   type Contexto,
 } from "./logros";
 import { bitDeFrase, cuantasFrases } from "./frases";
+import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
+import {
+  DESTINOS,
+  PRECIO,
+  caducada,
+  pagar,
+  terminar,
+  type Motivo,
+} from "./travesia";
+import { crearTravesia } from "./travesia-ui";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -121,7 +131,15 @@ export function iniciar(datos: Datos) {
   let listo = false;
 
   const vista: Vista = {
-    mango: xDeAnio(almacen.leer().checkpoint?.anio ?? 1650),
+    mango: xDeAnio(
+      (() => {
+        // Un viaje en curso se retoma en su destino
+        const t = almacen.leer().travesia;
+        return t
+          ? t.anios[Math.min(t.paso, 1)]
+          : (almacen.leer().checkpoint?.anio ?? 1650);
+      })(),
+    ),
     camara: 0,
     caminando: false,
     atras: false,
@@ -267,7 +285,9 @@ export function iniciar(datos: Datos) {
     vista.caminando = false;
     vista.atras = false;
     vista.destello = 0;
-    if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
+    const t = almacen.leer().travesia;
+    if (t) vista.mango = vista.camara = xDeAnio(t.anios[Math.min(t.paso, 1)]);
+    else if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
     $("saltear").hidden = true;
     sucio = true;
     // El resumen espera a que Mango llegue
@@ -324,6 +344,8 @@ export function iniciar(datos: Datos) {
       : "No pude traer la cotización. Probá de nuevo en un rato.";
     $<HTMLSelectElement>("casa").value = estado.casa;
     if (anio === null) return;
+    // De viaje, la cotización y el punto guardado quedan congelados
+    if (estado.travesia) return pintarEstado();
 
     if (anio !== antes) {
       const desde = antes ?? estado.checkpoint?.anio ?? anio;
@@ -367,6 +389,7 @@ export function iniciar(datos: Datos) {
     // Con un evento abierto no se corre el turno: se pisaría lo que elegís
     if ($<HTMLDialogElement>("evento").open) return;
     const estado = almacen.leer();
+    if (estado.travesia) return;
     const pasado = Date.now() - estado.ultimo;
     if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;
     const avance = almacen.cambiar((e) =>
@@ -424,16 +447,39 @@ export function iniciar(datos: Datos) {
     return evento && pool([evento], anio, zona).length ? evento : null;
   }
 
-  function mostrarEvento() {
+  /** Qué sigue cuando se cierra el evento de un viaje */
+  let despuesDelEvento: (() => void) | null = null;
+  $<HTMLDialogElement>("evento").addEventListener("close", () => {
+    const sigue = despuesDelEvento;
+    despuesDelEvento = null;
+    if (sigue) setTimeout(sigue);
+  });
+
+  /** El evento que toca: el del viaje en curso o el del turno */
+  function eventoActual() {
+    const t = almacen.leer().travesia;
+    if (t) {
+      const evento = t.paso < 2 ? eventoDe(t.eventos[t.paso]) : undefined;
+      return evento
+        ? { evento, viaje: { anio: t.anios[t.paso], pieza: t.piezas[t.paso] } }
+        : null;
+    }
     const evento = pendiente();
-    if (!evento) return;
+    return evento ? { evento, viaje: undefined } : null;
+  }
+
+  function mostrarEvento() {
+    const actual = eventoActual();
+    if (!actual) return;
+    const { evento, viaje: enViaje } = actual;
+    $("evento-cerrar").textContent = "Seguir";
     $("evento-titulo").textContent = evento.titulo;
     $("evento-intro").textContent = evento.intro;
     globoEn("evento-globo", evento.sensible ? "" : frase("evento"));
     globoEn("evento-extra", "");
     $("evento-premio").textContent = "";
     $("evento-cerrar").hidden = true;
-    $("evento-despues").hidden = false;
+    $("evento-despues").hidden = !!enViaje;
     $("evento-desenlace").textContent = "";
     $("evento-suerte").textContent = "";
     $("evento-logro").textContent = "";
@@ -449,7 +495,26 @@ export function iniciar(datos: Datos) {
           const antes = almacen.leer().monedas;
           let logrados: Datos["logros"] = [];
           const jugada = almacen.cambiar((e) => {
-            const hecha = jugar(e, evento, datos.accesorios);
+            // En un viaje, que sea justo el evento que toca (otra pestaña)
+            const sigue =
+              !enViaje || e.travesia?.eventos[e.travesia.paso] === evento.id;
+            const hecha = sigue
+              ? jugar(
+                  e,
+                  evento,
+                  datos.accesorios,
+                  Math.random,
+                  Date.now(),
+                  enViaje,
+                )
+              : null;
+            if (hecha && enViaje && e.travesia) {
+              e.travesia.paso += 1;
+              e.travesia.ganado += Object.values(hecha.monedas).reduce(
+                (a, b) => a + b,
+                0,
+              );
+            }
             if (hecha && !evento.sinAzar)
               logrados = revisarLogros(e, datos.logros, Date.now(), contexto);
             return hecha;
@@ -503,6 +568,11 @@ export function iniciar(datos: Datos) {
           );
           vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
+          if (enViaje) {
+            const paso = almacen.leer().travesia?.paso ?? 2;
+            $("evento-cerrar").textContent = paso < 2 ? "Seguir" : "Volver";
+            despuesDelEvento = paso < 2 ? mostrarEvento : volverDelViaje;
+          }
           $("evento-cerrar").focus();
           pintarEstado();
         };
@@ -742,7 +812,12 @@ export function iniciar(datos: Datos) {
     sucio = true;
     const centro = Math.floor(vista.camara / PX_ANIO);
     const mirando = Math.abs(vista.camara - vista.mango) > PX_ANIO;
-    const visible = mirando ? centro : anio;
+    const viaje = estado.travesia;
+    const visible = mirando
+      ? centro
+      : viaje
+        ? viaje.anios[Math.min(viaje.paso, 1)]
+        : anio;
     $("volver").hidden = !mirando || viaje !== null;
     const extremo =
       visible === null
@@ -756,7 +831,11 @@ export function iniciar(datos: Datos) {
       revisar((e) => anotar(e, extremo));
     poner(
       "anio-titulo",
-      mirando ? "Estás mirando el año" : "Mango está en el año",
+      mirando
+        ? "Estás mirando el año"
+        : viaje
+          ? "De viaje en el año"
+          : "Mango está en el año",
     );
     poner("anio", visible === null ? "…" : String(visible));
 
@@ -771,7 +850,7 @@ export function iniciar(datos: Datos) {
           : "Zona en desarrollo",
     );
 
-    const fuera = anio !== null && !enZona(anio, zona);
+    const fuera = !viaje && anio !== null && !enZona(anio, zona);
     $("desarrollo").hidden = !fuera;
     if (fuera) {
       $("desarrollo-texto").textContent =
@@ -789,16 +868,34 @@ export function iniciar(datos: Datos) {
     }
     const borde = $("borde");
     borde.hidden = !(
+      !viaje &&
       activo &&
       (visible! < zona[0] + 20 || visible! > zona[1] - 20)
     );
 
-    const evento = pendiente();
-    $("ver-evento").hidden = !evento || !estado.tutorial;
+    const evento = eventoActual();
+    $("ver-evento").hidden = !evento || !estado.tutorial || salto !== null;
     const sinHistorias =
-      anio !== null && !fuera && !pool(datos.eventos, anio, zona).length;
+      !viaje &&
+      anio !== null &&
+      !fuera &&
+      !pool(datos.eventos, anio, zona).length;
     $("sin-historias").hidden = !sinHistorias;
-    $("proximo").hidden = fuera || sinHistorias || !estado.tutorial;
+    $("proximo").hidden = !!viaje || fuera || sinHistorias || !estado.tutorial;
+    // Viaje en el tiempo: entrada, estado del viaje y cotización congelada
+    $("viajar").hidden = !!viaje || !estado.tutorial || salto !== null;
+    $("viajando").hidden = !viaje || salto !== null;
+    $<HTMLSelectElement>("casa").disabled = !!viaje;
+    if (viaje) {
+      const terminado = viaje.paso >= 2;
+      poner(
+        "viajando-texto",
+        terminado
+          ? "Terminaste el viaje."
+          : `Evento ${viaje.paso + 1} de 2 del viaje.`,
+      );
+      poner("viajando-boton", terminado ? "Volver" : "Volver antes");
+    }
     if ($("proximo").hidden) $("agotado").hidden = true;
     contar();
     ubicarCarteles();
@@ -813,6 +910,7 @@ export function iniciar(datos: Datos) {
   function contar() {
     if (anio === null) return;
     const estado = almacen.leer();
+    if (estado.travesia) return;
     const ahora = Date.now();
     // Reloj atrasado: no se promete una cuenta que no va a correr
     if (estado.ultimo - ahora > 60_000) {
@@ -1051,6 +1149,168 @@ export function iniciar(datos: Datos) {
     },
   });
 
+  // --- Viaje en el tiempo ---
+  const travesiaUi = crearTravesia({
+    almacen,
+    datos,
+    monto,
+    abrir: () => abrir("travesia"),
+    ahora: () => Date.now() + desfase,
+    alConfirmar: (destino) => void viajarA(destino),
+    alVolverAntes: () => volverDelViaje(),
+  });
+
+  /** El haz de luz de la ida y la vuelta; saltearlo hace el cambio y termina */
+  let salto: {
+    inicio: number;
+    reducido: boolean;
+    cambiado: boolean;
+    alCambiar: () => void;
+    alTerminar: () => void;
+  } | null = null;
+
+  function iniciarSalto(alCambiar: () => void, alTerminar: () => void) {
+    const reducido = calmo.matches;
+    salto = {
+      inicio: performance.now(),
+      reducido,
+      cambiado: false,
+      alCambiar,
+      alTerminar,
+    };
+    $("saltear").hidden = false;
+    vista.sinMango = !reducido;
+    vista.sobre = (g, x, y, ancho, alto) => {
+      if (!salto) return;
+      dibujarSalto(
+        g,
+        {
+          cargar: escena.cargar,
+          ropa: vista.ropa,
+          accesorios: datos.accesorios,
+        },
+        performance.now() - salto.inicio,
+        salto.reducido,
+        x,
+        y,
+        ancho,
+        alto,
+      );
+    };
+    sucio = true;
+    pintarEstado();
+  }
+
+  function terminarSalto() {
+    const actual = salto;
+    if (!actual) return;
+    if (!actual.cambiado) {
+      actual.cambiado = true;
+      actual.alCambiar();
+    }
+    salto = null;
+    vista.sobre = undefined;
+    vista.sinMango = false;
+    $("saltear").hidden = true;
+    sucio = true;
+    actual.alTerminar();
+    pintarEstado();
+  }
+
+  function moverSalto(ahora: number) {
+    if (!salto) return;
+    const t = ahora - salto.inicio;
+    if (!salto.cambiado && t >= cambiaEn(salto.reducido)) {
+      salto.cambiado = true;
+      salto.alCambiar();
+    }
+    if (t >= duracionSalto(salto.reducido)) terminarSalto();
+    else sucio = true;
+  }
+
+  const AVISOS: Partial<Record<Motivo, string>> = {
+    activo: "Ya estás de viaje.",
+    monedas: "Ya no te alcanzan las monedas.",
+    hoy: "Ya viajaste hoy. Probá mañana.",
+    semana: "Ya hiciste los dos viajes de esta semana.",
+    "sin-piezas": "Ya no quedan piezas de época en ese destino.",
+    "sin-historias": "Todavía no hay historias para ese destino.",
+  };
+
+  async function viajarA(destino: number) {
+    // Con la hora del equipo alcanzaría con adelantarla para viajar de nuevo
+    const real = await horaDelServidor();
+    if (real === null)
+      return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
+    const motivo = almacen.cambiar((e) => pagar(e, destino, real, datos));
+    if (motivo !== "ok")
+      return abrirElegir(AVISOS[motivo] ?? "No se pudo viajar.");
+    revisar();
+    medir("viaje_pago", { destino: DESTINOS[destino], precio: PRECIO });
+    iniciarSalto(
+      () => {
+        const t = almacen.leer().travesia;
+        if (t) vista.mango = vista.camara = xDeAnio(t.anios[0]);
+      },
+      () => mostrarEvento(),
+    );
+  }
+  const abrirElegir = (aviso = "") => travesiaUi.elegir(aviso);
+
+  /** Vuelve a casa; antes de jugar los dos eventos, es volver antes */
+  function volverDelViaje() {
+    const t = almacen.leer().travesia;
+    if (!t) return;
+    const fin = almacen.cambiar((e) => terminar(e));
+    if (!fin) return;
+    const estado = almacen.leer();
+    medir("viaje", {
+      destino: DESTINOS[t.destino],
+      saldo: t.saldo,
+      piezas: fin.piezas.length,
+      red: t.red,
+      antes: fin.antes,
+      sinNada: estado.viajesSinNada,
+      monedas: t.ganado,
+    });
+    revisar();
+    iniciarSalto(
+      () => {
+        if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
+      },
+      () => {
+        actualizar();
+        travesiaUi.resultado(fin);
+      },
+    );
+  }
+
+  /** Pasaron más de 24 horas: se cierra como un abandono, sin avisos */
+  function cerrarViajeVencido() {
+    const t = almacen.leer().travesia;
+    if (!t || !caducada(t, Date.now() + desfase)) return;
+    const fin = almacen.cambiar((e) => terminar(e));
+    if (!fin) return;
+    medir("viaje", {
+      destino: DESTINOS[t.destino],
+      saldo: t.saldo,
+      piezas: fin.piezas.length,
+      red: t.red,
+      antes: true,
+      vencido: true,
+      sinNada: almacen.leer().viajesSinNada,
+      monedas: t.ganado,
+    });
+    if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
+    actualizar();
+  }
+
+  $("viajar").onclick = () => abrirElegir();
+  $("viajando-boton").onclick = () =>
+    (almacen.leer().travesia?.paso ?? 0) >= 2
+      ? volverDelViaje()
+      : travesiaUi.volverAntes();
+
   // --- Cotización principal ---
   let confirmando = false;
   function pintarPrincipal() {
@@ -1218,7 +1478,7 @@ export function iniciar(datos: Datos) {
   };
   $("ropero").onclick = () => ropero.abrir(() => abrir("vestidor"));
   $("ver-evento").onclick = mostrarEvento;
-  $("saltear").onclick = llegar;
+  $("saltear").onclick = () => (salto ? terminarSalto() : llegar());
   $("volver").onclick = () => {
     vista.camara = vista.mango;
     pintarEstado();
@@ -1253,6 +1513,7 @@ export function iniciar(datos: Datos) {
   };
   let apoyo = 0;
   lienzo.onpointerdown = (e) => {
+    if (salto) return terminarSalto();
     if (viaje) return llegar();
     apoyo = e.clientX;
     lienzo.setPointerCapture(e.pointerId);
@@ -1313,6 +1574,7 @@ export function iniciar(datos: Datos) {
     requestAnimationFrame(cuadro);
     if (!aLaVista) return;
     moverViaje(ahora);
+    moverSalto(ahora);
     if (!arrastre && Math.abs(inercia) > 0.5) {
       mover(inercia);
       inercia *= 0.92;
@@ -1329,6 +1591,7 @@ export function iniciar(datos: Datos) {
 
   setInterval(() => {
     if (anio === null || document.visibilityState === "hidden") return;
+    cerrarViajeVencido();
     turnos(anio);
     contar();
     medirDia();
@@ -1362,6 +1625,7 @@ export function iniciar(datos: Datos) {
   });
   saludar();
   medirDia();
+  cerrarViajeVencido();
   $("sin-guardado").hidden = almacen.persiste();
   if (!almacen.leer().tutorial) abrirTutorial();
 }

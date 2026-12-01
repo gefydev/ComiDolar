@@ -161,10 +161,12 @@ export function jugar(
   accesorios: Datos["accesorios"],
   azar: () => number = Math.random,
   ahora = Date.now(),
+  /** Evento de un viaje en el tiempo: año y pieza ya sorteados al pagar */
+  viaje?: { anio: number; pieza: string | null },
 ): Jugada | null {
-  if (estado.pendiente?.id !== evento.id) return null;
-  const { anio } = estado.pendiente;
-  estado.pendiente = null;
+  if (!viaje && estado.pendiente?.id !== evento.id) return null;
+  const anio = viaje ? viaje.anio : estado.pendiente!.anio;
+  if (!viaje) estado.pendiente = null;
   const monedas = { evento: 0, bono: 0, racha: 0 };
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
@@ -211,12 +213,15 @@ export function jugar(
 
   if (evento.sensible) return { suerte, accesorio: null, monedas };
   // Una pieza por vez: la de esta historia o, la primera, el chambergo
-  const nuevo =
-    piezaDeHistoria(estado, evento.id, anio, accesorios) ??
-    accesorios.find(
-      (a) =>
-        a.vias.includes("primer-evento") && !estado.accesorios.includes(a.id),
-    );
+  const nuevo = viaje
+    ? accesorios.find(
+        (a) => a.id === viaje.pieza && !estado.accesorios.includes(a.id),
+      )
+    : (piezaDeHistoria(estado, evento.id, anio, accesorios) ??
+      accesorios.find(
+        (a) =>
+          a.vias.includes("primer-evento") && !estado.accesorios.includes(a.id),
+      ));
   if (nuevo) sumar(estado, nuevo);
   return { suerte, accesorio: nuevo?.id ?? null, monedas };
 }

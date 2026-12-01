@@ -2,6 +2,7 @@
 import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
+import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
 
 export const CLAVE = "mango.v1";
@@ -88,6 +89,18 @@ export interface Estado {
   leidas: Record<string, number>;
   sinSuerte: number;
   toques: number;
+  // --- Viaje en el tiempo ---
+  /** El viaje en curso; no viaja en la copia */
+  travesia: Travesia | null;
+  /** Viajes pagados */
+  viajes: number;
+  /** Viajes jugados completos sin ninguna pieza, en total y seguidos */
+  viajesSinNada: number;
+  sinNadaSeguidos: number;
+  /** Destinos a los que viajó (índices) */
+  destinosViajados: number[];
+  /** Días (de Buenos Aires) en que pagó un viaje, solo los últimos */
+  diasDeViaje: number[];
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -140,6 +153,12 @@ export const nuevo = (): Estado => ({
   leidas: {},
   sinSuerte: 0,
   toques: 0,
+  travesia: null,
+  viajes: 0,
+  viajesSinNada: 0,
+  sinNadaSeguidos: 0,
+  destinosViajados: [],
+  diasDeViaje: [],
   dichas: {},
   respaldo: {
     codigo: null,
@@ -197,6 +216,37 @@ const numeros = (v: unknown): Record<string, number> =>
         typeof par[1] === "number" && Number.isInteger(par[1]) && par[1] >= 0,
     ),
   );
+
+/** El viaje en curso, solo si está entero y es coherente */
+function travesia(v: unknown): Travesia | null {
+  const t = objeto(v);
+  const lista = (x: unknown) => (Array.isArray(x) ? x : []);
+  const eventos = lista(t.eventos);
+  const anios = lista(t.anios);
+  const piezas = lista(t.piezas);
+  if (
+    ![0, 1, 2, 3].includes(t.destino as number) ||
+    eventos.length !== 2 ||
+    anios.length !== 2 ||
+    piezas.length !== 2 ||
+    !eventos.every((x) => typeof x === "string") ||
+    !anios.every((x) => Number.isInteger(x)) ||
+    !piezas.every((x) => x === null || typeof x === "string") ||
+    typeof t.inicio !== "number"
+  )
+    return null;
+  return {
+    destino: t.destino as number,
+    anios: anios as number[],
+    eventos: eventos as string[],
+    piezas: piezas as (string | null)[],
+    paso: Math.min(2, numero(t.paso, 0)),
+    red: t.red === true,
+    inicio: t.inicio,
+    saldo: numero(t.saldo, 0),
+    ganado: numero(t.ganado, 0),
+  };
+}
 
 /** Lee campo por campo: una copia rota o vieja no rompe el juego. */
 export function interpretar(crudo: string | null): Estado {
@@ -295,6 +345,20 @@ export function interpretar(crudo: string | null): Estado {
     leidas: numeros(d.leidas),
     sinSuerte: numero(d.sinSuerte, 0),
     toques: numero(d.toques, 0),
+    travesia: travesia(d.travesia),
+    viajes: numero(d.viajes, 0),
+    viajesSinNada: numero(d.viajesSinNada, 0),
+    sinNadaSeguidos: numero(d.sinNadaSeguidos, 0),
+    destinosViajados: Array.isArray(d.destinosViajados)
+      ? [...new Set(d.destinosViajados)].filter((t): t is number =>
+          [0, 1, 2, 3].includes(t as number),
+        )
+      : [],
+    diasDeViaje: Array.isArray(d.diasDeViaje)
+      ? d.diasDeViaje
+          .filter((n): n is number => Number.isInteger(n) && n >= 0)
+          .slice(-10)
+      : [],
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

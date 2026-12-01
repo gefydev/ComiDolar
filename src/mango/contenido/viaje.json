@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "capa": "sobre-todo",
+  "unidades": "p\u00edxeles l\u00f3gicos del lienzo; t en ms desde el inicio de su fase",
+  "relativo": {
+    "haz": "mango (x de Mango, suelo/pies)",
+    "aro": "mango",
+    "chispas": "mango",
+    "mango": "mango",
+    "trama": "pantalla: cubre toda la vista (centrada)"
+  },
+  "hojas": {
+    "haz": { "png": "haz.png", "cuadro": [64, 32], "cuadros": 8, "ms": 60 },
+    "haz-punta": {
+      "png": "haz-punta.png",
+      "cuadro": [64, 24],
+      "cuadros": 8,
+      "ms": 60
+    },
+    "aro": { "png": "aro.png", "cuadro": [96, 28], "cuadros": 8, "ms": 60 },
+    "chispas": {
+      "png": "chispas.png",
+      "cuadro": [96, 112],
+      "cuadros": 8,
+      "ms": 60
+    },
+    "trama": { "png": "trama.png", "cuadro": [4, 4], "cuadros": 16, "ms": 60 }
+  },
+  "fases": [
+    {
+      "id": "salida",
+      "ms": 900,
+      "claves": [
+        {
+          "t": 0,
+          "haz": { "abajo": -460, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 50,
+          "haz": { "abajo": -367, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 100,
+          "haz": { "abajo": -274, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 150,
+          "haz": { "abajo": -180, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 200,
+          "haz": { "abajo": -87, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 250,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 300,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 350,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 400,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 450,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -6,
+            "escalaX": 0.9,
+            "escalaY": 1.09,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 500,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -23,
+            "escalaX": 0.8,
+            "escalaY": 1.18,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 550,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -51,
+            "escalaX": 0.71,
+            "escalaY": 1.27,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 600,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -91,
+            "escalaX": 0.61,
+            "escalaY": 1.36,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 650,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -142,
+            "escalaX": 0.51,
+            "escalaY": 1.44,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 700,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -204,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 750,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -278,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 800,
+          "haz": { "abajo": 6, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": -363,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 850,
+          "haz": { "abajo": 6, "ancho": 0.5, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 900,
+          "haz": { "abajo": 6, "ancho": 0, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transicion",
+      "ms": 450,
+      "cambiar": 225,
+      "claves": [
+        { "t": 0, "trama": 0 },
+        { "t": 25, "trama": 2 },
+        { "t": 50, "trama": 4 },
+        { "t": 75, "trama": 6 },
+        { "t": 100, "trama": 8 },
+        { "t": 125, "trama": 10 },
+        { "t": 150, "trama": 12 },
+        { "t": 175, "trama": 14 },
+        { "t": 200, "trama": 16 },
+        { "t": 225, "trama": 16 },
+        { "t": 250, "trama": 16 },
+        { "t": 275, "trama": 14 },
+        { "t": 300, "trama": 12 },
+        { "t": 325, "trama": 10 },
+        { "t": 350, "trama": 8 },
+        { "t": 375, "trama": 6 },
+        { "t": 400, "trama": 4 },
+        { "t": 425, "trama": 2 },
+        { "t": 450, "trama": 0 }
+      ]
+    },
+    {
+      "id": "llegada",
+      "ms": 900,
+      "claves": [
+        {
+          "t": 0,
+          "haz": { "abajo": -460, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 50,
+          "haz": { "abajo": -344, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 100,
+          "haz": { "abajo": -227, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 150,
+          "haz": { "abajo": -110, "ancho": 1, "aro": false },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 0,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 200,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -460,
+            "escalaX": 0.45,
+            "escalaY": 1.5,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 250,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -363,
+            "escalaX": 0.46,
+            "escalaY": 1.49,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 300,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -278,
+            "escalaX": 0.48,
+            "escalaY": 1.48,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 350,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -204,
+            "escalaX": 0.51,
+            "escalaY": 1.44,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 400,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -142,
+            "escalaX": 0.56,
+            "escalaY": 1.4,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 450,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -91,
+            "escalaX": 0.62,
+            "escalaY": 1.35,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 500,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -51,
+            "escalaX": 0.69,
+            "escalaY": 1.28,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 550,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -23,
+            "escalaX": 0.78,
+            "escalaY": 1.2,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 600,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": -6,
+            "escalaX": 0.88,
+            "escalaY": 1.1,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 650,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.25,
+            "escalaY": 0.78,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 700,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.25,
+            "escalaY": 0.78,
+            "alfa": 1,
+            "pose": "sorpresa"
+          }
+        },
+        {
+          "t": 750,
+          "haz": { "abajo": 6, "ancho": 1, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "alegria"
+          }
+        },
+        {
+          "t": 800,
+          "haz": { "abajo": 6, "ancho": 0.67, "aro": true },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "alegria"
+          }
+        },
+        {
+          "t": 850,
+          "haz": { "abajo": 6, "ancho": 0.33, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "alegria"
+          }
+        },
+        {
+          "t": 900,
+          "haz": { "abajo": 6, "ancho": 0, "aro": false },
+          "mango": {
+            "dy": 0,
+            "escalaX": 1.0,
+            "escalaY": 1.0,
+            "alfa": 1,
+            "pose": "alegria"
+          }
+        }
+      ]
+    }
+  ],
+  "reducido": {
+    "ms": 400,
+    "cambiar": 200,
+    "tipo": "fundido",
+    "color": "#10200f"
+  },
+  "total_ms": 2250
+}

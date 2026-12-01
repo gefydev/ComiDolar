@@ -98,6 +98,9 @@ export interface Logro {
     | "lista"
     | "destino"
     | "destinosPuestos"
+    | "viajes"
+    | "viajesSinNada"
+    | "destinosViajados"
     | "hito"
     /** Depende de algo que todavía no existe */
     | "pronto";

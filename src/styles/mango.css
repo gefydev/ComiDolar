@@ -455,6 +455,23 @@ dialog ul.ropero {
 #m-vestidor-solapas .chip {
   flex: none;
 }
+.destinos img {
+  width: 96px;
+  height: 80px;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+}
+.destinos .acciones .boton {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+@media (max-width: 400px) {
+  .destinos img {
+    width: 72px;
+    height: 60px;
+  }
+}
 #m-vestidor-retrato {
   display: block;
   width: 192px;

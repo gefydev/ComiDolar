@@ -50,6 +50,7 @@ import {
   type Regreso,
 } from "./misiones";
 import { crearMisiones } from "./misiones-ui";
+import { crearMinijuegos } from "./minijuegos-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
 import {
   DESTINOS,
@@ -1509,6 +1510,7 @@ export async function iniciar(datos: Datos) {
   function pintarMisiones() {
     const estado = almacen.leer();
     $("misiones-boton").hidden = !estado.tutorial;
+    $("minijuegos-boton").hidden = !estado.tutorial;
     poner("misiones-boton", misionesUi.etiqueta());
   }
 
@@ -1582,6 +1584,28 @@ export async function iniciar(datos: Datos) {
     pintarMisiones();
   }
   $("misiones-boton").onclick = () => misionesUi.abrir();
+
+  // --- Minijuegos ---
+  const minijuegosUi = crearMinijuegos({
+    almacen,
+    datos,
+    abrir: () => abrir("minijuegos"),
+    hora: () => (confirmada ? ahoraReal() : null),
+    calmo: () => calmo.matches,
+    monto,
+    exclusivo,
+    medir,
+    alTerminar: (_juego, r, practica) => {
+      revisar();
+      // Las medallas de las misiones son de partidas pagas; "jugá uno", de cualquiera
+      void registrarMision({
+        tipo: "minijuego",
+        paga: !practica && !r.anulada,
+        medalla: r.medalla,
+      });
+    },
+  });
+  $("minijuegos-boton").onclick = () => minijuegosUi.abrir();
 
   // --- Cotización principal ---
   let confirmando = false;

@@ -23,6 +23,12 @@ export type Cofre = "semanal" | "regreso";
 export type Hecho =
   | { tipo: "evento"; anio: number; voz: string }
   | {
+      tipo: "minijuego";
+      /** Partida paga: solo esas cuentan para las medallas */
+      paga: boolean;
+      medalla: "oro" | "plata" | "bronce" | "nada";
+    }
+  | {
       tipo:
         | "ropero"
         | "probar"
@@ -45,7 +51,7 @@ interface Plantilla {
 export const DIARIAS: Plantilla[] = [
   { id: "d01", texto: "Jugá un evento de hoy." },
   { id: "d02", texto: "Jugá dos eventos." },
-  { id: "d03", texto: "Jugá un minijuego.", pronto: true },
+  { id: "d03", texto: "Jugá un minijuego." },
   { id: "d04", texto: "Mirá la libreta de viaje.", pronto: true },
   { id: "d05", texto: "Probá otra personalidad por un evento." },
   { id: "d06", texto: "Cebale un mate a Mango.", pronto: true },
@@ -57,16 +63,8 @@ export const DIARIAS: Plantilla[] = [
   { id: "d12", texto: "Jugá un evento de los 1600." },
   { id: "d13", texto: "Jugá un evento de los 1700." },
   { id: "d14", texto: "Hacé tu pronóstico de ¿Sube o baja?", pronto: true },
-  {
-    id: "d15",
-    texto: "Sacá una medalla de bronce en un minijuego.",
-    pronto: true,
-  },
-  {
-    id: "d16",
-    texto: "Llegá a una medalla de plata en un minijuego.",
-    pronto: true,
-  },
+  { id: "d15", texto: "Sacá una medalla de bronce en un minijuego." },
+  { id: "d16", texto: "Llegá a una medalla de plata en un minijuego." },
   { id: "d17", texto: "Leé la frase de la personalidad de hoy." },
   { id: "d18", texto: "Tocá a Mango una vez." },
   { id: "d19", texto: "Compartí la imagen de tu Mango.", pronto: true },
@@ -77,7 +75,7 @@ export const DIARIAS: Plantilla[] = [
 export const SEMANALES: Plantilla[] = [
   { id: "s1", texto: "Jugá un evento en 5 de los 7 días." },
   { id: "s2", texto: "Completá tus misiones diarias tres días seguidos." },
-  { id: "s3", texto: "Sacá una medalla de oro en un minijuego.", pronto: true },
+  { id: "s3", texto: "Sacá una medalla de oro en un minijuego." },
   { id: "s4", texto: "Jugá un evento de cada destino." },
   { id: "s5", texto: "Leé una página nueva de la libreta.", pronto: true },
   { id: "s6", texto: "Canjeá una pieza del ropero." },
@@ -204,6 +202,20 @@ function cumpleDiaria(d: Diaria, hecho: Hecho) {
       return !!evento;
     case "d02":
       return !!evento && d.n >= 2;
+    case "d03":
+      return hecho.tipo === "minijuego";
+    case "d15":
+      return (
+        hecho.tipo === "minijuego" &&
+        hecho.paga &&
+        ["bronce", "plata", "oro"].includes(hecho.medalla)
+      );
+    case "d16":
+      return (
+        hecho.tipo === "minijuego" &&
+        hecho.paga &&
+        ["plata", "oro"].includes(hecho.medalla)
+      );
     case "d05":
       return !!evento && evento.voz !== d.base;
     case "d08":
@@ -242,6 +254,10 @@ function avanzaSemanal(
       if (completaronHoy) sumar(dia);
       return masSeguidos(s.marcas) >= DIAS_SEGUIDOS;
     }
+    case "s3":
+      return (
+        hecho.tipo === "minijuego" && hecho.paga && hecho.medalla === "oro"
+      );
     case "s4":
       if (hecho.tipo === "evento") {
         const tramo = tramoDeAnio(hecho.anio);

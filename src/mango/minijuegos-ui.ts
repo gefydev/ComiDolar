@@ -1,0 +1,245 @@
+/** Pantalla común de los minijuegos, partida y resultado (DOM). */
+import type { crearAlmacen } from "./guardado";
+import {
+  BARRO_POR_PARTIDA,
+  BONO_DEL_DIA,
+  JUEGOS,
+  MEDALLAS,
+  NOMBRES,
+  PARTIDAS_POR_DIA,
+  empezar,
+  hayMinijuegos,
+  juegoDelDia,
+  quedan,
+  terminar,
+  type Final,
+  type Juego,
+  type Resultado,
+} from "./minijuegos";
+import { escala } from "./minijuegos/comun";
+import { lluvia } from "./minijuegos/lluvia";
+import { memoria } from "./minijuegos/memoria";
+import type { Partida } from "./minijuegos/comun";
+import type { Datos } from "./tipos";
+
+const BASE = "/mango/minijuegos/";
+
+export function crearMinijuegos(o: {
+  almacen: ReturnType<typeof crearAlmacen>;
+  datos: Datos;
+  abrir: () => void;
+  /** Hora del servidor; null si todavía no se confirmó */
+  hora: () => number | null;
+  calmo: () => boolean;
+  monto: (valor: number | string) => Node;
+  /** Lee, cambia y guarda con el bloqueo entre pestañas */
+  exclusivo: <T>(accion: () => T) => Promise<T>;
+  medir: (evento: string, datos?: object) => void;
+  /** Terminó una partida: misiones y logros */
+  alTerminar: (juego: Juego, r: Resultado, practica: boolean) => void;
+}) {
+  const { almacen, datos } = o;
+  const dialogo = document.getElementById("m-minijuegos") as HTMLDialogElement;
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) =>
+    dialogo.querySelector<T>(sel)!;
+  const secciones = [...dialogo.querySelectorAll<HTMLElement>("[data-mj]")];
+  let partida: Partida | null = null;
+  let actual: Juego | null = null;
+  let jugando = false;
+
+  const ver = (nombre: string, foco?: string) => {
+    for (const s of secciones) s.hidden = s.dataset.mj !== nombre;
+    if (!dialogo.open) o.abrir();
+    dialogo.scrollTop = 0;
+    (foco ? $(foco) : $(`[data-mj=${nombre}] h2`)).focus();
+  };
+
+  const cortar = () => {
+    partida?.salir();
+    partida = null;
+    jugando = false;
+  };
+  dialogo.addEventListener("close", cortar);
+
+  function elegir() {
+    cortar();
+    const estado = almacen.leer();
+    const hora = o.hora();
+    const hay = hora === null || hayMinijuegos(estado, hora);
+    const quedaN = hora === null ? 0 : quedan(estado, hora);
+    $("#m-mj-cupo").textContent = `Te quedan ${quedaN} de ${PARTIDAS_POR_DIA}`;
+    $("#m-mj-pips").replaceChildren(
+      ...Array.from({ length: PARTIDAS_POR_DIA }, (_, i) => {
+        const p = document.createElement("i");
+        p.className = i < quedaN ? "on" : "";
+        return p;
+      }),
+    );
+    $("#m-mj-nota").textContent =
+      hora === null
+        ? "Para jugar por premios necesito la hora del servidor. Podés practicar."
+        : quedaN > 0
+          ? "Se descuenta al empezar."
+          : "Ya jugaste las 3 de hoy. Podés practicar, pero sin premio.";
+    $("#m-mj-sensible").hidden = hay;
+    $("#m-mj-lista").hidden = !hay;
+    const delDia = hora === null ? null : juegoDelDia(hora);
+    for (const j of JUEGOS) {
+      $(`#m-mj-dia-${j}`).hidden =
+        j !== delDia || estado.hoy?.bonoJuego === true;
+    }
+    ver("elegir");
+  }
+
+  async function jugar(juego: Juego) {
+    if (jugando) return;
+    jugando = true;
+    const hora = o.hora();
+    let paga = false;
+    if (hora !== null) {
+      const r = await o.exclusivo(() =>
+        almacen.cambiar((e) => empezar(e, hora)),
+      );
+      // Hoy ya no hay minijuegos (un evento sensible, en otra pestaña)
+      if (!r) {
+        jugando = false;
+        return elegir();
+      }
+      paga = r.paga;
+    }
+    actual = juego;
+    const semilla = (Date.now() + Math.floor(Math.random() * 1e6)) % 1e6;
+    const final = (f: Final) => void terminarPartida(juego, f, paga, hora);
+    const reducido = o.calmo();
+    if (juego === "lluvia") {
+      ajustar();
+      $("#m-mj-fin").hidden = true;
+      $("#m-mj-velo").hidden = false;
+      ver("lluvia", "#m-mj-empezar");
+      partida = await lluvia($("[data-mj=lluvia]"), {
+        reducido,
+        semilla,
+        alFin: final,
+      });
+      ver("lluvia", "#m-mj-empezar");
+      $("#m-mj-empezar").onclick = () => partida?.empezar?.();
+    } else {
+      ver("memoria");
+      partida = memoria($("[data-mj=memoria]"), {
+        reducido,
+        semilla,
+        alFin: final,
+      });
+    }
+  }
+
+  function ajustar() {
+    const s = escala(innerWidth - 56, innerHeight - 260);
+    const campo = $<HTMLElement>("#m-mj-campo");
+    campo.style.width = `${160 * s}px`;
+    campo.style.height = `${200 * s}px`;
+  }
+
+  async function terminarPartida(
+    juego: Juego,
+    f: Final,
+    paga: boolean,
+    hora: number | null,
+  ) {
+    partida = null;
+    jugando = false;
+    const r = await o.exclusivo(() =>
+      almacen.cambiar((e) =>
+        terminar(
+          e,
+          juego,
+          f,
+          paga && hora !== null,
+          hora ?? Date.now(),
+          datos.accesorios,
+        ),
+      ),
+    );
+    o.medir("minijuego", {
+      juego,
+      paga,
+      medalla: r.medalla,
+      duracion: Math.round(f.segundos),
+      monedas: r.monedas + r.bono,
+      anulada: r.anulada,
+    });
+    o.alTerminar(juego, r, !paga);
+    resultado(juego, f, r);
+  }
+
+  function resultado(juego: Juego, f: Final, r: Resultado) {
+    const img = $<HTMLImageElement>("#m-mj-medalla");
+    img.src = `${BASE}medalla-${r.medalla}.png`;
+    $("#m-mj-r-titulo").textContent = r.anulada
+      ? "Partida cortada"
+      : r.medalla === "nada"
+        ? "Sin medalla esta vez"
+        : r.medalla === "oro"
+          ? "¡Oro!"
+          : r.medalla === "plata"
+            ? "Plata"
+            : "Bronce";
+    $("#m-mj-r-sub").textContent =
+      juego === "lluvia"
+        ? `${f.puntaje} monedas atrapadas.`
+        : f.completo
+          ? `Las 6 parejas en ${f.puntaje} jugadas.`
+          : "No alcanzó el tiempo para las 6 parejas.";
+    const premios = $("#m-mj-premios");
+    premios.replaceChildren();
+    if (!r.paga) {
+      const p = document.createElement("p");
+      p.className = "suave";
+      p.textContent = r.anulada ? "Sin premio." : "Práctica: sin premio.";
+      premios.append(p);
+    } else {
+      const linea = (...hijos: (string | Node)[]) => {
+        const p = document.createElement("p");
+        p.append(...hijos);
+        premios.append(p);
+      };
+      if (r.monedas + r.bono > 0)
+        linea("Ganaste ", o.monto(`+${r.monedas + r.bono}`), ".");
+      else if (r.medalla !== "nada")
+        linea("Hoy ya juntaste el máximo de monedas de los minijuegos.");
+      if (r.bono) linea(`Incluye +${BONO_DEL_DIA} por el juego del día.`);
+      if (r.barro) linea(`+${BARRO_POR_PARTIDA} de barro.`);
+      if (r.pieza) {
+        const nombre = datos.accesorios.find((a) => a.id === r.pieza)?.nombre;
+        linea(`¡Cinco oros en días distintos! Nueva pieza: ${nombre}.`);
+      }
+    }
+    const n = quedan(almacen.leer(), o.hora() ?? Date.now());
+    $("#m-mj-r-cupo").textContent =
+      o.hora() === null
+        ? ""
+        : n > 0
+          ? n === 1
+            ? "Te queda 1 partida paga hoy."
+            : `Te quedan ${n} partidas pagas hoy.`
+          : "Ya no te quedan partidas pagas hoy.";
+    ver("resultado", "#m-mj-otra");
+  }
+
+  for (const b of dialogo.querySelectorAll<HTMLButtonElement>("[data-juego]"))
+    b.onclick = () => void jugar(b.dataset.juego as Juego);
+  for (const b of dialogo.querySelectorAll<HTMLButtonElement>("[data-salir]"))
+    b.onclick = () => elegir();
+  $("#m-mj-otra").onclick = () => actual && void jugar(actual);
+  $("#m-mj-volver").onclick = () => elegir();
+  addEventListener(
+    "resize",
+    () => dialogo.open && actual === "lluvia" && ajustar(),
+  );
+
+  return {
+    abrir: elegir,
+    NOMBRES,
+    MEDALLAS,
+  };
+}

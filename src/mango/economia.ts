@@ -7,7 +7,8 @@ import type { Estado } from "./guardado";
 
 export const ECONOMIA = reglas;
 
-export type Fuente = "evento" | "bono" | "racha" | "acumulado" | "logro";
+export type Fuente =
+  "evento" | "bono" | "racha" | "acumulado" | "logro" | "minijuego";
 
 /** Día calendario de Buenos Aires (UTC-3, sin horario de verano). */
 export const diaDe = (ms: number) =>
@@ -21,7 +22,16 @@ export function hoyDe(estado: Estado, ahora: number) {
   const dia = diaDe(ahora);
   if (!estado.hoy || dia > estado.hoy.dia) {
     estado.ayer = estado.hoy ?? estado.ayer;
-    estado.hoy = { dia, ganado: 0, jugados: 0, acumulados: 0, fuentes: {} };
+    estado.hoy = {
+      dia,
+      ganado: 0,
+      jugados: 0,
+      acumulados: 0,
+      partidas: 0,
+      minijuego: 0,
+      bonoJuego: false,
+      fuentes: {},
+    };
   }
   return estado.hoy;
 }

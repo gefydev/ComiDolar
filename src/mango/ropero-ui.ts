@@ -14,6 +14,12 @@ import {
   type Espacio,
   type Ropa,
 } from "./ropero";
+import {
+  NOMBRES,
+  OROS_PARA_PIEZA,
+  PIEZAS as PIEZAS_JUEGO,
+  type Juego,
+} from "./minijuegos";
 import type { Accesorio, Logro } from "./tipos";
 import { PIEZAS, dibujarFondo, dibujarMango, type Cargar } from "./vestir";
 
@@ -21,7 +27,6 @@ type Solapa = "vidriera" | "conjuntos" | Espacio;
 
 const OTRAS_VIAS: Record<string, string> = {
   colección: "Premio de colección (pronto)",
-  minijuego: "Se gana en un minijuego (pronto)",
   temporada: "Es de temporada (pronto)",
   "mala suerte": "Consuelo por la mala suerte (pronto)",
 };
@@ -158,6 +163,13 @@ export function crearRopero(opciones: {
     } else if (a.precio !== null) {
       el.append(monto(a.precio));
       if (a.vias.includes("viaje")) el.append(" · también en viajes (pronto)");
+    } else if (a.vias.includes("minijuego")) {
+      const juego = (Object.keys(PIEZAS_JUEGO) as Juego[]).find(
+        (j) => PIEZAS_JUEGO[j] === a.id,
+      );
+      el.textContent = juego
+        ? `Se gana con ${OROS_PARA_PIEZA} oros en días distintos en ${NOMBRES[juego]}`
+        : "Se gana en un minijuego (pronto)";
     } else if (a.vias.includes("logro") || a.vias.includes("regreso")) {
       const l = opciones.logros.find((x) => x.pieza === a.id);
       el.textContent =

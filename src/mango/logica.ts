@@ -5,6 +5,7 @@ import {
   ECONOMIA,
   cobrar,
   contarDia,
+  diaDe,
   hoyDe,
   pagarAcumulados,
 } from "./economia";
@@ -170,6 +171,8 @@ export function jugar(
   const monedas = { evento: 0, bono: 0, racha: 0 };
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
+  // Tras un evento sensible no se ofrece ningún minijuego ese día
+  if (evento.sensible || evento.sinAzar) estado.sensibleDia = diaDe(ahora);
   // Sin azar: no cuenta para monedas, bono, racha ni logros
   if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
 

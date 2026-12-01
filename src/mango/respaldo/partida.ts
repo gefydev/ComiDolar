@@ -119,6 +119,10 @@ export function huella(estado: Estado | Partida) {
     ],
     estado.oros,
     estado.sensibleDia,
+    // Los pronósticos y el último día jugado: si no, la copia pierde un cobro
+    estado.pronosticos,
+    estado.ultimoPronostico,
+    estado.aciertos,
     estado.sinAvisos,
     estado.racha,
   ]);

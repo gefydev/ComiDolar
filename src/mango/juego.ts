@@ -1618,6 +1618,11 @@ export async function iniciar(datos: Datos) {
         medalla: r.medalla,
       });
     },
+    alPronosticar: () => {
+      revisar();
+      void registrarMision({ tipo: "pronostico" });
+    },
+    alResolver: () => revisar(),
   });
   $("minijuegos-boton").onclick = () => minijuegosUi.abrir();
 

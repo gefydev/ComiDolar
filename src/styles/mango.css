@@ -1293,3 +1293,153 @@ ul.mj-juegos {
   height: 120px;
   image-rendering: pixelated;
 }
+
+/* ¿Sube o baja? */
+.mj-sb-tarjeta {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.mj-sb-tarjeta img {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}
+.mj-sb-mango {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  background: url(/mango/sprites/idle.png) 0 0 / 720px 120px no-repeat;
+}
+.mj-sb-mango[data-cara="0"] {
+  background: url(/mango/sprites/expresiones.png) 0 0 / 600px 120px no-repeat;
+}
+.mj-sb-mango[data-cara="3"] {
+  background: url(/mango/sprites/expresiones.png) -360px 0 / 600px 120px
+    no-repeat;
+}
+.mj-aviso {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #ffe9a8;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.mj-sb-casas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.mj-sb-casas button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 2px solid var(--tinta);
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mj-sb-casas button[aria-pressed="true"] {
+  background: #10200f;
+  color: #7ee58f;
+}
+.mj-sb-precio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.mj-sb-precio strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+}
+.mj-sb-precio canvas {
+  width: 112px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+.mj-sb-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mj-sb-dos .boton {
+  min-height: 72px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.mj-sb-dos svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mj-sb-dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 900;
+}
+.mj-sb-dia small {
+  display: block;
+  font-weight: 600;
+}
+.mj-sb-resu {
+  text-align: center;
+}
+@media (max-height: 400px) {
+  /* Apaisado: dos columnas, para que Sube y Baja se vean sin desplazar */
+  .mj-sb-mango {
+    display: none;
+  }
+  #m-sb-cuerpo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense;
+    gap: 8px 12px;
+    align-items: start;
+  }
+  #m-sb-cuerpo > * {
+    margin-top: 0 !important;
+  }
+  #m-sb-cuerpo > p,
+  #m-sb-cuerpo > .mj-sb-casas {
+    grid-column: 1;
+  }
+  #m-sb-cuerpo > .mj-sb-precio,
+  #m-sb-cuerpo > .mj-sb-dos,
+  #m-sb-cuerpo > .mj-hud {
+    grid-column: 2;
+  }
+  .mj-sb-casas {
+    justify-content: flex-start;
+    grid-row: span 3;
+  }
+  .mj-sb-casas button {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+  .mj-sb-dos .boton {
+    min-height: 52px;
+  }
+  .mj-sb-precio strong {
+    font-size: 1.5rem;
+  }
+}

@@ -322,8 +322,8 @@
     "descripcion": "Cinco aciertos en ¿Sube o baja? Mango te cree adivino.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "aciertos",
+    "meta": 5
   },
   {
     "id": "nido-propio",

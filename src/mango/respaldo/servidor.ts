@@ -6,6 +6,7 @@ import type { Configurado } from "./almacen";
 import { generarCodigo, normalizarCodigo } from "./codigo";
 import { ipDe } from "./ip";
 import { MAXIMO_BYTES, limpiar } from "./partida";
+import { esCasaMango, obtenerSerie } from "../serie";
 
 export const ACCIONES = ["crear", "guardar", "cargar", "borrar"] as const;
 export type Accion = (typeof ACCIONES)[number];
@@ -86,6 +87,7 @@ export async function atender(
 ): Promise<Response> {
   if (accion === "estado")
     return respuesta(200, { disponible: config !== null });
+  if (accion === "serie") return atenderSerie(pedido, config !== null, ahora);
   if (!ACCIONES.includes(accion as Accion))
     return respuesta(404, { error: "no-existe" });
   if (pedido.method !== "POST") return respuesta(405, { error: "metodo" });
@@ -202,4 +204,23 @@ export async function atender(
     console.error("Respaldo de Mango:", (error as Error).message);
     return respuesta(503, { error: "sin-respaldo" });
   }
+}
+
+/**
+ * Serie de una cotización para ¿Sube o baja?: solo lectura y pública, pero con
+ * el mismo permiso que el juego (antes del lanzamiento no responde).
+ */
+async function atenderSerie(
+  pedido: Request,
+  habilitado: boolean,
+  ahora: number,
+  pedir?: typeof fetch,
+) {
+  if (pedido.method !== "GET") return respuesta(405, { error: "metodo" });
+  if (!habilitado) return respuesta(503, { error: "sin-respaldo" });
+  const casa = new URL(pedido.url).searchParams.get("casa");
+  if (!esCasaMango(casa)) return respuesta(400, { error: "casa" });
+  const dias = await obtenerSerie(casa, pedir, ahora);
+  if (!dias) return respuesta(502, { error: "fuente" });
+  return respuesta(200, { casa, dias });
 }

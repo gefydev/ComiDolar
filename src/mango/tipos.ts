@@ -100,6 +100,7 @@ export interface Logro {
     | "destinosPuestos"
     | "oros"
     | "orosLluvia"
+    | "aciertos"
     | "misiones"
     | "semanales"
     | "viajes"

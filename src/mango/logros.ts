@@ -102,6 +102,8 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
         return estado.oroTotal;
       case "orosLluvia":
         return estado.oros.lluvia?.length ?? 0;
+      case "aciertos":
+        return estado.aciertos;
       case "misiones":
         return estado.misionesHechas;
       case "semanales":

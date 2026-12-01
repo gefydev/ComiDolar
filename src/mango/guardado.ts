@@ -3,6 +3,7 @@ import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
 import { JUEGOS, type Juego } from "./minijuegos";
+import { MAXIMO_PENDIENTES, esFecha, type Pronostico } from "./subebaja";
 import { sinMisiones, type Cofre, type Misiones } from "./misiones";
 import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
@@ -129,6 +130,12 @@ export interface Estado {
   oroTotal: number;
   /** Último día en que jugó un evento sensible: ese día no hay minijuegos */
   sensibleDia: number;
+  // --- ¿Sube o baja? ---
+  /** Pronósticos esperando su resultado */
+  pronosticos: Pronostico[];
+  /** Fecha del valor sobre el que se hizo el último pronóstico (una por día válido) */
+  ultimoPronostico: string;
+  aciertos: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -201,6 +208,9 @@ export const nuevo = (): Estado => ({
   oros: {},
   oroTotal: 0,
   sensibleDia: -1,
+  pronosticos: [],
+  ultimoPronostico: "",
+  aciertos: 0,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -469,6 +479,26 @@ export function interpretar(crudo: string | null): Estado {
     ),
     oroTotal: numero(d.oroTotal, 0),
     sensibleDia: typeof d.sensibleDia === "number" ? d.sensibleDia : -1,
+    pronosticos: (Array.isArray(d.pronosticos) ? d.pronosticos : [])
+      .map((p) => Object(p) as Record<string, unknown>)
+      .filter(
+        (p): p is Record<string, unknown> & Pronostico =>
+          (CASAS_MANGO as readonly string[]).includes(String(p.casa)) &&
+          esFecha(p.fecha) &&
+          typeof p.venta === "number" &&
+          Number.isFinite(p.venta) &&
+          p.venta > 0 &&
+          (p.eleccion === "sube" || p.eleccion === "baja"),
+      )
+      .map(({ casa, fecha, venta, eleccion }) => ({
+        casa,
+        fecha,
+        venta,
+        eleccion,
+      }))
+      .slice(-MAXIMO_PENDIENTES),
+    ultimoPronostico: esFecha(d.ultimoPronostico) ? d.ultimoPronostico : "",
+    aciertos: numero(d.aciertos, 0),
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

@@ -20,6 +20,7 @@ import { escala } from "./minijuegos/comun";
 import { lluvia } from "./minijuegos/lluvia";
 import { memoria } from "./minijuegos/memoria";
 import type { Partida } from "./minijuegos/comun";
+import { crearSubeBaja } from "./subebaja-ui";
 import type { Datos } from "./tipos";
 
 const BASE = "/mango/minijuegos/";
@@ -37,6 +38,9 @@ export function crearMinijuegos(o: {
   medir: (evento: string, datos?: object) => void;
   /** Terminó una partida: misiones y logros */
   alTerminar: (juego: Juego, r: Resultado, practica: boolean) => void;
+  /** ¿Sube o baja?: hizo un pronóstico, o se resolvió alguno */
+  alPronosticar: () => void;
+  alResolver: () => void;
 }) {
   const { almacen, datos } = o;
   const dialogo = document.getElementById("m-minijuegos") as HTMLDialogElement;
@@ -58,7 +62,29 @@ export function crearMinijuegos(o: {
     objetivo.scrollIntoView({ block: "nearest" });
   };
 
+  const subeBaja = crearSubeBaja({
+    dialogo,
+    almacen,
+    hora: o.hora,
+    calmo: o.calmo,
+    monto: o.monto,
+    exclusivo: o.exclusivo,
+    medir: o.medir,
+    ver,
+    sesion: () => sesion,
+    nueva: () => {
+      partida?.salir();
+      partida = null;
+      jugando = false;
+      return ++sesion;
+    },
+    alPronosticar: o.alPronosticar,
+    alResolver: o.alResolver,
+    casaInicial: () => almacen.leer().casa,
+  });
+
   const cortar = () => {
+    subeBaja.detener();
     sesion++;
     partida?.salir();
     partida = null;
@@ -87,6 +113,14 @@ export function crearMinijuegos(o: {
         : quedaN > 0
           ? "Se descuenta al empezar."
           : "Ya jugaste las 3 de hoy. Podés practicar, pero sin premio.";
+    const esperan = subeBaja.pendientes();
+    const nota = $("#m-sb-pendientes");
+    nota.hidden = esperan === 0;
+    nota.textContent =
+      esperan === 1
+        ? "Tenés 1 pronóstico esperando su resultado."
+        : `Tenés ${esperan} pronósticos esperando su resultado.`;
+    $("#m-sb-abrir").hidden = !hay;
     $("#m-mj-sensible").hidden = hay;
     $("#m-mj-lista").hidden = !hay;
     const delDia = hora === null ? null : juegoDelDia(hora);
@@ -250,6 +284,7 @@ export function crearMinijuegos(o: {
     b.onclick = () => void jugar(b.dataset.juego as Juego);
   for (const b of dialogo.querySelectorAll<HTMLButtonElement>("[data-salir]"))
     b.onclick = () => elegir();
+  $("#m-sb-abrir").onclick = () => void subeBaja.abrir();
   $("#m-mj-otra").onclick = () => actual && void jugar(actual);
   $("#m-mj-volver").onclick = () => elegir();
   addEventListener(

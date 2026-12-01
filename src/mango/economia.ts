@@ -93,18 +93,18 @@ export function pagarAcumulados(
   return cobrar(estado, pagables * monedas, ahora, "acumulado");
 }
 
-/** Paso del ciclo de 7 días; cada día salteado baja 2 (3 o más: vuelve a 1). */
+/**
+ * Paso del ciclo de 7 días. Faltar la deja en pausa: al volver sigue en el
+ * mismo escalón, sin perder nada (faltar no quita; volver rinde).
+ */
 export function contarDia(racha: Estado["racha"], ahora: number) {
   const dia = diaDe(ahora);
   if (racha && dia <= racha.dia) return racha;
-  const salteados = racha ? dia - racha.dia - 1 : Infinity;
-  const baja = (n: number) =>
-    salteados >= 3 ? 0 : Math.max(0, n - 2 * salteados);
-  const dias = baja(racha?.dias ?? 0) + 1;
+  const dias = (racha?.dias ?? 0) + 1;
   return {
     dia,
     dias,
-    paso: (baja(racha?.paso ?? 0) % reglas.racha.length) + 1,
+    paso: ((racha?.paso ?? 0) % reglas.racha.length) + 1,
     mejor: Math.max(racha?.mejor ?? 0, dias),
   };
 }

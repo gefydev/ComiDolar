@@ -67,6 +67,10 @@ export function crearRopero(opciones: {
   calmo: () => boolean;
   monto: (valor: number | string) => Node;
   medir: (evento: string, datos?: object) => void;
+  /** Misiones: probar o usar una pieza, canjear, guardar un conjunto */
+  alProbar: () => void;
+  alCanjear: () => void;
+  alConjunto: () => void;
   /** Cambió la ropa, lo que se prueba o el saldo */
   alCambiar: (probando: Accesorio | null) => void;
 }) {
@@ -190,6 +194,7 @@ export function crearRopero(opciones: {
         boton(estado.ropa[a.espacio] === a.id ? "Sacar" : "Usar", a, () => {
           probando = null;
           almacen.cambiar((e) => usar(e, a));
+          opciones.alProbar();
           pintar(`Usar-${a.id}`, `Sacar-${a.id}`);
         }),
       );
@@ -197,6 +202,7 @@ export function crearRopero(opciones: {
       const probandola = probando?.id === a.id;
       const probar = boton("Probar", a, () => {
         probando = probandola ? null : a;
+        opciones.alProbar();
         pintar(`Probar-${a.id}`);
       });
       probar.setAttribute("aria-pressed", String(probandola));
@@ -256,9 +262,9 @@ export function crearRopero(opciones: {
       probando = null;
       almacen.cambiar((e) => usarConjunto(e, i));
     });
-    poner("Guardar", Object.keys(estado.ropa).length > 0, () =>
-      almacen.cambiar((e) => guardarConjunto(e, i)),
-    );
+    poner("Guardar", Object.keys(estado.ropa).length > 0, () => {
+      if (almacen.cambiar((e) => guardarConjunto(e, i))) opciones.alConjunto();
+    });
     li.append(icono, texto, acciones);
     return li;
   }
@@ -356,6 +362,7 @@ export function crearRopero(opciones: {
     const resultado = almacen.cambiar((e) => canjear(e, a));
     if (resultado === "ok") {
       probando = null;
+      opciones.alCanjear();
       medir("canje", {
         accesorio: a.id,
         precio: a.precio,

@@ -166,14 +166,19 @@ const url = "https://comidolar.com.ar/mango";
           <button id="m-ver-evento" class="boton verde" type="button" hidden>
             ¡Pasó algo! Ver
           </button>
-          <button id="m-viajar" class="boton" type="button" hidden>
-            Viajar en el tiempo
-          </button>
           <button id="m-saltear" class="boton" type="button" hidden>
             Saltear viaje
           </button>
           <button id="m-volver" class="boton" type="button" hidden>
             Volver con Mango
+          </button>
+        </div>
+        <div class="barra2">
+          <button id="m-viajar" class="boton" type="button" hidden>
+            Viajar en el tiempo
+          </button>
+          <button id="m-misiones-boton" class="boton" type="button" hidden>
+            Misiones
           </button>
         </div>
         <div class="barra">
@@ -299,6 +304,24 @@ const url = "https://comidolar.com.ar/mango";
         class="premio-lienzo"
         aria-hidden="true"
       ></canvas>
+    </dialog>
+
+    <dialog id="m-otra" aria-labelledby="m-otra-titulo">
+      <h2 id="m-otra-titulo" tabindex="-1">
+        Mango ya está abierto en otra pestaña
+      </h2>
+      <p>
+        Para que tu partida no se pise, Mango se juega en una sola pestaña a la
+        vez. Podés seguir en esa, o pasar el juego a esta.
+      </p>
+      <button id="m-otra-usar" class="boton verde ancho" type="button">
+        Jugar en esta pestaña
+      </button>
+    </dialog>
+
+    <dialog id="m-misiones" aria-labelledby="m-misiones-titulo">
+      <h2 id="m-misiones-titulo" tabindex="-1"></h2>
+      <div id="m-misiones-cuerpo"></div>
     </dialog>
 
     <dialog id="m-travesia" aria-labelledby="m-travesia-titulo">

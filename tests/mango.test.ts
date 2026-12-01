@@ -300,14 +300,20 @@ describe("guardado", () => {
 describe("logros", () => {
   const DIA = 86_400_000;
 
-  test("racha amable: baja 2 por día salteado y vuelve a empezar al 3.º", () => {
+  test("racha en pausa: faltar no baja nada, al volver sigue en el mismo escalón", () => {
     let r = contarDia(null, T0);
     for (let i = 1; i < 6; i++) r = contarDia(r, T0 + i * DIA);
     expect(r.dias).toBe(6);
     expect(contarDia(r, T0 + 5 * DIA)).toBe(r);
     expect(contarDia(r, T0)).toBe(r); // reloj atrasado
-    expect(contarDia(r, T0 + 7 * DIA).dias).toBe(5);
-    expect(contarDia(r, T0 + 9 * DIA)).toMatchObject({ dias: 1, mejor: 6 });
+    expect(r.paso).toBe(6);
+    expect(contarDia(r, T0 + 7 * DIA)).toMatchObject({ dias: 7, paso: 7 });
+    // Faltar un mes no la baja ni la reinicia
+    expect(contarDia(r, T0 + 40 * DIA)).toMatchObject({
+      dias: 7,
+      paso: 7,
+      mejor: 7,
+    });
   });
 
   test("se consiguen jugando, una sola vez; lo sensible no cuenta", () => {
@@ -369,7 +375,7 @@ describe("monedas", () => {
     expect(jugarUno(e, 41, T0)).toMatchObject({ bono: 0, racha: 0 });
   });
 
-  test("la racha paga por un ciclo de 7 y baja 2 por día salteado", () => {
+  test("la racha paga por un ciclo de 7 y al faltar queda en pausa", () => {
     const e = jugando();
     const pagos = Array.from(
       { length: 8 },
@@ -377,7 +383,9 @@ describe("monedas", () => {
     );
     expect(pagos).toEqual([0, 5, 10, 10, 15, 15, 30, 0]);
     expect(e.racha).toMatchObject({ dias: 8, paso: 1, mejor: 8 });
-    expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(0); // no repite el 30
+    // Después de faltar un día sigue en el mismo escalón (el 2.º: 5), no baja
+    expect(jugarUno(e, 9, T0 + 9 * DIA).racha).toBe(5);
+    expect(e.racha).toMatchObject({ dias: 9, paso: 2 });
   });
 
   test("atrasar el reloj y volver no reabre el tope", () => {
@@ -511,5 +519,40 @@ describe("premios", () => {
         expect(
           existsSync(`public/mango/premios/insignias/${l.id}${sufijo}.png`),
         ).toBe(true);
+  });
+});
+
+describe("guardado entre pestañas", () => {
+  test("si otra pestaña guarda a mitad de un cambio, no se pisa", () => {
+    const mapa = new Map<string, string>();
+    const a = crearAlmacen(() => ({
+      getItem: (k) => mapa.get(k) ?? null,
+      setItem: (k, v) => void mapa.set(k, v),
+    }));
+    a.cambiar((e) => (e.monedas = 10));
+    let primera = true;
+    a.cambiar((e) => {
+      e.barro += 1;
+      // Otra pestaña guarda justo en medio, una sola vez
+      if (primera) {
+        primera = false;
+        const otra = JSON.parse(mapa.get(CLAVE)!);
+        otra.sellos = 7;
+        mapa.set(CLAVE, JSON.stringify(otra));
+      }
+    });
+    expect(a.leer()).toMatchObject({ monedas: 10, barro: 1, sellos: 7 });
+  });
+
+  test("entre comprobar y escribir no queda nada en el medio", () => {
+    const mapa = new Map<string, string>();
+    const orden: string[] = [];
+    const a = crearAlmacen(() => ({
+      getItem: (k) => (orden.push("leer"), mapa.get(k) ?? null),
+      setItem: (k, v) => (orden.push("escribir"), void mapa.set(k, v)),
+    }));
+    a.cambiar((e) => (e.monedas = 5));
+    // Lo último antes de escribir es la comprobación, sin lecturas ni trabajo
+    expect(orden.slice(-2)).toEqual(["leer", "escribir"]);
   });
 });

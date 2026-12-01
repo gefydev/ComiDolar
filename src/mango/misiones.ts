@@ -37,7 +37,8 @@ export type Hecho =
         | "monedas"
         | "canje"
         | "viaje"
-        | "conjunto";
+        | "conjunto"
+        | "pronostico";
     };
 
 interface Plantilla {
@@ -62,7 +63,7 @@ export const DIARIAS: Plantilla[] = [
   { id: "d11", texto: "Mirá cuántas monedas tenés." },
   { id: "d12", texto: "Jugá un evento de los 1600." },
   { id: "d13", texto: "Jugá un evento de los 1700." },
-  { id: "d14", texto: "Hacé tu pronóstico de ¿Sube o baja?", pronto: true },
+  { id: "d14", texto: "Hacé tu pronóstico de ¿Sube o baja?" },
   { id: "d15", texto: "Sacá una medalla de bronce en un minijuego." },
   { id: "d16", texto: "Llegá a una medalla de plata en un minijuego." },
   { id: "d17", texto: "Leé la frase de la personalidad de hoy." },
@@ -203,7 +204,9 @@ function cumpleDiaria(d: Diaria, hecho: Hecho) {
     case "d02":
       return !!evento && d.n >= 2;
     case "d03":
-      return hecho.tipo === "minijuego";
+      return hecho.tipo === "minijuego" || hecho.tipo === "pronostico";
+    case "d14":
+      return hecho.tipo === "pronostico";
     case "d15":
       return (
         hecho.tipo === "minijuego" &&

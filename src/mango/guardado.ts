@@ -3,6 +3,7 @@ import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
 import { JUEGOS, type Juego } from "./minijuegos";
+import { MAXIMO_PENDIENTES, esFecha, type Pronostico } from "./subebaja";
 import { sinMisiones, type Cofre, type Misiones } from "./misiones";
 import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
@@ -129,6 +130,12 @@ export interface Estado {
   oroTotal: number;
   /** Último día en que jugó un evento sensible: ese día no hay minijuegos */
   sensibleDia: number;
+  // --- ¿Sube o baja? ---
+  /** Pronósticos esperando su resultado */
+  pronosticos: Pronostico[];
+  /** Fecha del valor sobre el que se hizo el último pronóstico (una por día válido) */
+  ultimoPronostico: string;
+  aciertos: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -201,6 +208,9 @@ export const nuevo = (): Estado => ({
   oros: {},
   oroTotal: 0,
   sensibleDia: -1,
+  pronosticos: [],
+  ultimoPronostico: "",
+  aciertos: 0,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -216,6 +226,37 @@ const objeto = (v: unknown): Record<string, unknown> =>
   typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
 const numero = (v: unknown, si: number) =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : si;
+/**
+ * Pronósticos válidos y sin repetir: casa conocida, fecha de calendario,
+ * precio positivo, y un solo pronóstico por fecha publicada.
+ */
+export function sanearPronosticos(v: unknown): Pronostico[] {
+  const vistas = new Set<string>();
+  const lista: Pronostico[] = [];
+  for (const crudo of Array.isArray(v) ? v : []) {
+    const p = objeto(crudo);
+    if (
+      typeof p.casa !== "string" ||
+      !(CASAS_MANGO as readonly string[]).includes(p.casa) ||
+      !esFecha(p.fecha) ||
+      typeof p.venta !== "number" ||
+      !Number.isFinite(p.venta) ||
+      p.venta <= 0 ||
+      (p.eleccion !== "sube" && p.eleccion !== "baja") ||
+      vistas.has(p.fecha)
+    )
+      continue;
+    vistas.add(p.fecha);
+    lista.push({
+      casa: p.casa as CasaMango,
+      fecha: p.fecha,
+      venta: p.venta,
+      eleccion: p.eleccion,
+    });
+  }
+  return lista.slice(-MAXIMO_PENDIENTES);
+}
+
 const cadena = (v: unknown, si: string) => (typeof v === "string" ? v : si);
 const casa = (v: unknown): CasaMango =>
   CASAS_MANGO.find((c) => c === v) ?? "oficial";
@@ -469,6 +510,9 @@ export function interpretar(crudo: string | null): Estado {
     ),
     oroTotal: numero(d.oroTotal, 0),
     sensibleDia: typeof d.sensibleDia === "number" ? d.sensibleDia : -1,
+    pronosticos: sanearPronosticos(d.pronosticos),
+    ultimoPronostico: esFecha(d.ultimoPronostico) ? d.ultimoPronostico : "",
+    aciertos: Number.isInteger(d.aciertos) ? numero(d.aciertos, 0) : 0,
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

@@ -2,7 +2,8 @@
  * Qué viaja al respaldo. La misma limpieza corre en el servidor: solo ids,
  * números y fechas, sin texto libre, para que nadie pueda alojar contenido.
  */
-import { interpretar, type Estado } from "../guardado";
+import { interpretar, sanearPronosticos, type Estado } from "../guardado";
+import { esFecha } from "../subebaja";
 
 export type Partida = Omit<Estado, "dichas" | "respaldo">;
 
@@ -47,6 +48,12 @@ export function limpiar(entrada: unknown): Partida | null {
     oros: Object.fromEntries(
       Object.entries(completo.oros).map(([j, d]) => [j, d?.slice(-30)]),
     ),
+    // Sin repetidos ni basura: cada pronóstico paga una sola vez
+    pronosticos: sanearPronosticos(completo.pronosticos),
+    ultimoPronostico: esFecha(completo.ultimoPronostico)
+      ? completo.ultimoPronostico
+      : "",
+    aciertos: Number.isInteger(completo.aciertos) ? completo.aciertos : 0,
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
@@ -119,6 +126,10 @@ export function huella(estado: Estado | Partida) {
     ],
     estado.oros,
     estado.sensibleDia,
+    // Los pronósticos y el último día jugado: si no, la copia pierde un cobro
+    estado.pronosticos,
+    estado.ultimoPronostico,
+    estado.aciertos,
     estado.sinAvisos,
     estado.racha,
   ]);

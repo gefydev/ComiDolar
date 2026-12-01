@@ -6,6 +6,7 @@ import type { Configurado } from "./almacen";
 import { generarCodigo, normalizarCodigo } from "./codigo";
 import { ipDe } from "./ip";
 import { MAXIMO_BYTES, limpiar } from "./partida";
+import { esCasaMango, obtenerSerie } from "../serie";
 
 export const ACCIONES = ["crear", "guardar", "cargar", "borrar"] as const;
 export type Accion = (typeof ACCIONES)[number];
@@ -86,6 +87,7 @@ export async function atender(
 ): Promise<Response> {
   if (accion === "estado")
     return respuesta(200, { disponible: config !== null });
+  if (accion === "serie") return atenderSerie(pedido, config, ahora);
   if (!ACCIONES.includes(accion as Accion))
     return respuesta(404, { error: "no-existe" });
   if (pedido.method !== "POST") return respuesta(405, { error: "metodo" });
@@ -202,4 +204,47 @@ export async function atender(
     console.error("Respaldo de Mango:", (error as Error).message);
     return respuesta(503, { error: "sin-respaldo" });
   }
+}
+
+/** Confirmaciones frescas por IP: cada una consulta la fuente */
+const FRESCAS_POR_IP: [number, number] = [40, 600];
+
+/**
+ * Serie de una cotización para ¿Sube o baja?: solo lectura y pública, pero con
+ * el mismo permiso que el juego (antes del lanzamiento no responde). Con
+ * `fresca=1` (confirmar antes de registrar un pronóstico) siempre consulta la
+ * fuente y, si no puede, falla: nunca responde con una copia guardada.
+ */
+async function atenderSerie(
+  pedido: Request,
+  config: Configurado | null,
+  ahora: number,
+  pedir?: typeof fetch,
+) {
+  if (pedido.method !== "GET") return respuesta(405, { error: "metodo" });
+  if (!config) return respuesta(503, { error: "sin-respaldo" });
+  const url = new URL(pedido.url);
+  const casa = url.searchParams.get("casa");
+  if (!esCasaMango(casa)) return respuesta(400, { error: "casa" });
+  const fresca = url.searchParams.get("fresca") === "1";
+  if (fresca) {
+    try {
+      const quien = (
+        await resumir(`${config.sal}:${ipDe(pedido.headers)}`)
+      ).slice(0, 32);
+      const [tope, ventana] = FRESCAS_POR_IP;
+      const tramo = Math.floor(ahora / (ventana * 1000));
+      const n = await config.almacen.contar(
+        `${config.prefijo}:l:serie:${quien}:${tramo}`,
+        ventana,
+      );
+      if (n > tope)
+        return respuesta(429, { error: "limite" }, { "retry-after": "60" });
+    } catch {
+      return respuesta(503, { error: "sin-respaldo" });
+    }
+  }
+  const dias = await obtenerSerie(casa, pedir, ahora, fresca);
+  if (!dias) return respuesta(502, { error: "fuente" });
+  return respuesta(200, { casa, dias, fresca });
 }

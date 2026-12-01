@@ -378,9 +378,27 @@ const url = "https://comidolar.com.ar/mango";
             </div>
           </li>
         </ul>
+        <div class="mj-tarjeta mj-sb-tarjeta">
+          <img src="/mango/minijuegos/mini-sube.png" alt="" />
+          <div>
+            <strong>¿Sube o baja?</strong>
+            <p class="suave">
+              15 s. Adiviná si el dólar cierra mañana arriba o abajo. No gasta
+              partidas ni arriesga monedas: +5 si acertás.
+            </p>
+            <p id="m-sb-pendientes" class="suave" hidden></p>
+            <button
+              class="boton verde"
+              type="button"
+              id="m-sb-abrir"
+              aria-label="Jugar ¿Sube o baja?"
+            >
+              Jugar
+            </button>
+          </div>
+        </div>
         <p class="suave">
-          Pronto: ¿Sube o baja?, El nido del hornero, El vuelto y Vuelo del
-          hornero.
+          Pronto: El nido del hornero, El vuelto y Vuelo del hornero.
         </p>
         <form method="dialog" class="pie-dialogo">
           <button class="boton verde">Listo</button>
@@ -444,6 +462,25 @@ const url = "https://comidolar.com.ar/mango";
         </p>
         <button class="boton ancho" type="button" data-salir>
           Salir
+        </button>
+      </section>
+
+      <section data-mj="sb" hidden>
+        <h2 tabindex="-1" id="m-sb-titulo">
+          ¿Sube o baja?
+        </h2>
+        <span
+          id="m-sb-mango"
+          class="mj-sb-mango"
+          role="img"
+          aria-label="Mango"
+        ></span>
+        <div id="m-sb-cuerpo" aria-live="polite"></div>
+        <p class="mj-aviso" id="m-sb-aviso">
+          Es un juego, no es consejo financiero. No se arriesgan monedas.
+        </p>
+        <button class="boton ancho" type="button" data-salir>
+          Volver a los juegos
         </button>
       </section>
 

@@ -96,6 +96,11 @@ export function huella(estado: Estado | Partida) {
     estado.misionesHechas,
     estado.semanalesHechas,
     estado.cofres,
+    estado.cofresAbiertos,
+    // Para que la copia no quede vieja: la visita y las misiones de hoy
+    estado.visita,
+    estado.ultimoRegreso,
+    estado.misiones,
     estado.regresos,
     estado.sinAvisos,
     estado.racha,

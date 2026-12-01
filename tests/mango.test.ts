@@ -521,3 +521,26 @@ describe("premios", () => {
         ).toBe(true);
   });
 });
+
+describe("guardado entre pestañas", () => {
+  test("si otra pestaña guarda a mitad de un cambio, no se pisa", () => {
+    const mapa = new Map<string, string>();
+    const a = crearAlmacen(() => ({
+      getItem: (k) => mapa.get(k) ?? null,
+      setItem: (k, v) => void mapa.set(k, v),
+    }));
+    a.cambiar((e) => (e.monedas = 10));
+    let primera = true;
+    a.cambiar((e) => {
+      e.barro += 1;
+      // Otra pestaña guarda justo en medio, una sola vez
+      if (primera) {
+        primera = false;
+        const otra = JSON.parse(mapa.get(CLAVE)!);
+        otra.sellos = 7;
+        mapa.set(CLAVE, JSON.stringify(otra));
+      }
+    });
+    expect(a.leer()).toMatchObject({ monedas: 10, barro: 1, sellos: 7 });
+  });
+});

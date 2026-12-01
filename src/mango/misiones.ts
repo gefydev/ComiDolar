@@ -352,10 +352,14 @@ export function abrirCofre(
   azar: () => number = Math.random,
   /** El cofre que se mostró: si ya no está (otra pestaña), no se abre otro */
   tipo?: Cofre,
+  /** Cuántos cofres se habían abierto cuando se mostró; si cambió, ya es otro */
+  visto?: number,
 ): Apertura | null {
+  if (visto !== undefined && estado.cofresAbiertos !== visto) return null;
   const lugar = tipo ? estado.cofres.indexOf(tipo) : 0;
   const cofre = lugar < 0 ? undefined : estado.cofres.splice(lugar, 1)[0];
   if (!cofre) return null;
+  estado.cofresAbiertos += 1;
   const lista = posibles(estado, cofre, accesorios);
   if (!lista.length) {
     estado.barro += BARRO_SIN_PIEZAS;

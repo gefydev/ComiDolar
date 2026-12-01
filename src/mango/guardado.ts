@@ -109,8 +109,9 @@ export interface Estado {
   barro: number;
   misionesHechas: number;
   semanalesHechas: number;
-  /** Cofres ganados que todavía no abrió */
+  /** Cofres ganados que todavía no abrió, y cuántos abrió (para validar) */
   cofres: Cofre[];
+  cofresAbiertos: number;
   /** Último día (de Buenos Aires) en que vino, y de la última vuelta premiada */
   visita: number;
   ultimoRegreso: number;
@@ -181,6 +182,7 @@ export const nuevo = (): Estado => ({
   misionesHechas: 0,
   semanalesHechas: 0,
   cofres: [],
+  cofresAbiertos: 0,
   visita: 0,
   ultimoRegreso: 0,
   regresos: 0,
@@ -254,7 +256,6 @@ function misiones(v: unknown): Misiones {
   const s = objeto(m.semanal);
   return {
     dia,
-    cambio: m.cambio === true,
     diarias: (Array.isArray(m.diarias) ? m.diarias : [])
       .map(objeto)
       .filter((d) => typeof d.id === "string" && ID_CORTO.test(d.id))
@@ -268,6 +269,7 @@ function misiones(v: unknown): Misiones {
             ? d.base
             : "",
       })),
+    cambio: m.cambio === true,
     semana,
     semanal:
       typeof s.id === "string" && ID_CORTO.test(s.id)
@@ -432,6 +434,7 @@ export function interpretar(crudo: string | null): Estado {
     cofres: (Array.isArray(d.cofres) ? d.cofres : [])
       .filter((c): c is Cofre => c === "semanal" || c === "regreso")
       .slice(0, 100),
+    cofresAbiertos: numero(d.cofresAbiertos, 0),
     visita: numero(d.visita, 0),
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
@@ -471,15 +474,31 @@ export function crearAlmacen(
   };
   return {
     leer,
+    /**
+     * Lee, cambia y guarda. Si entre la lectura y la escritura otra pestaña
+     * guardó algo, se vuelve a empezar con lo nuevo: así dos pestañas que
+     * cambian cosas distintas a la vez no se pisan.
+     */
     cambiar<T>(cambio: (estado: Estado) => T): T {
-      const estado = leer();
-      const resultado = cambio(estado);
-      try {
-        almacen().setItem(CLAVE, JSON.stringify(estado));
-      } catch {
-        persiste = false;
+      for (let intento = 0; ; intento++) {
+        let antes: string | null = null;
+        try {
+          if (persiste) antes = almacen().getItem(CLAVE);
+        } catch {
+          persiste = false;
+        }
+        const estado = leer();
+        const resultado = cambio(estado);
+        try {
+          // Justo antes de escribir: ¿sigue igual?
+          if (persiste && intento < 4 && almacen().getItem(CLAVE) !== antes)
+            continue;
+          almacen().setItem(CLAVE, JSON.stringify(estado));
+        } catch {
+          persiste = false;
+        }
+        return resultado;
       }
-      return resultado;
     },
     persiste: () => persiste,
   };

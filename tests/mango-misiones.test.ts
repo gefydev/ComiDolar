@@ -251,6 +251,16 @@ describe("misión semanal y cofres", () => {
     expect(e.cofres).toEqual([]);
   });
 
+  test("una confirmación vieja no abre el cofre siguiente del mismo tipo", () => {
+    const e = con({ cofres: ["semanal", "semanal"] });
+    const visto = e.cofresAbiertos;
+    expect(abrirCofre(e, todas, semilla(1), "semanal", visto)).not.toBeNull();
+    // La misma confirmación otra vez (otra pestaña o doble clic): no
+    expect(abrirCofre(e, todas, semilla(2), "semanal", visto)).toBeNull();
+    expect(e.cofres).toEqual(["semanal"]);
+    expect(e.cofresAbiertos).toBe(1);
+  });
+
   test("hasta 100 cofres sin perder ninguno al releer", () => {
     const e = con({ cofres: Array(21).fill("semanal") });
     expect(interpretar(JSON.stringify(e)).cofres).toHaveLength(21);
@@ -393,15 +403,16 @@ describe("logros, guardado y respaldo", () => {
     });
     expect(copia.misiones.semana).toBe(e.misiones.semana);
     expect(copia.misiones.diarias).toHaveLength(3);
-    const cargada = { ...nuevo(), ...copia } as Estado;
+    const cargada = { ...nuevo(), ...structuredClone(copia) } as Estado;
     asegurar(cargada, LUNES + 2 * DIA, semilla(2));
     expect(cargada.misiones.semanal?.hecha).toBe(true);
     expect(huella(copia)).toBe(antes);
-    // Cambiar las misiones de hoy o la visita no obliga a subir la copia
+    // La visita y las misiones de hoy también hacen subir la copia: si no,
+    // quedaría vieja y al restaurarla daría un cofre de regreso sin ausencia
     e.misiones.diarias[0].hecha = true;
+    expect(huella(e)).not.toBe(antes);
+    e.misiones.diarias[0].hecha = false;
     e.visita = 20_001;
-    expect(huella(e)).toBe(antes);
-    e.barro += 1;
     expect(huella(e)).not.toBe(antes);
   });
 });

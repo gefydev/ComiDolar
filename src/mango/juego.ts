@@ -1410,10 +1410,10 @@ export function iniciar(datos: Datos) {
     datos,
     abrir: () => abrir("misiones"),
     ahora: ahoraReal,
-    abrirCofre: (tipo) =>
+    abrirCofre: (tipo, visto) =>
       exclusivo(() =>
         almacen.cambiar((e) =>
-          abrirCofre(e, datos.accesorios, Math.random, tipo),
+          abrirCofre(e, datos.accesorios, Math.random, tipo, visto),
         ),
       ),
     confirmada: () => confirmada,

@@ -19,7 +19,7 @@ export function crearMisiones(o: {
   abrir: () => void;
   ahora: () => number;
   /** Abre ese cofre, con el bloqueo entre pestañas; null si ya no está */
-  abrirCofre: (tipo: Cofre) => Promise<Apertura | null>;
+  abrirCofre: (tipo: Cofre, visto: number) => Promise<Apertura | null>;
   /** Hay hora del servidor: sin ella no se cambia ninguna misión */
   confirmada: () => boolean;
   /** Cambia una diaria bajo el bloqueo entre pestañas */
@@ -173,11 +173,12 @@ export function crearMisiones(o: {
       crear("summary", `Puede salir una de ${posibles_.length} piezas`),
       crear("p", posibles_.map((a) => a.nombre).join(", ") || "Ninguna"),
     );
-    const abrir = boton(
-      "Abrir",
-      "boton verde entero",
-      () => void abrirYMostrar(tipo),
-    );
+    // Este botón abre justo el cofre que se muestra; una sola vez
+    const visto = e.cofresAbiertos;
+    const abrir = boton("Abrir", "boton verde entero", () => {
+      abrir.disabled = true;
+      void abrirYMostrar(tipo, visto);
+    });
     const no = boton("Ahora no", "boton entero", () => lista());
     const menu = crear("div", "", "menu");
     menu.append(abrir, no);
@@ -197,8 +198,8 @@ export function crearMisiones(o: {
     );
   }
 
-  async function abrirYMostrar(tipo: Cofre) {
-    const r = await o.abrirCofre(tipo);
+  async function abrirYMostrar(tipo: Cofre, visto: number) {
+    const r = await o.abrirCofre(tipo, visto);
     // Otra pestaña ya lo abrió: se muestra lo que queda, no se abre otro
     if (!r) return lista();
     o.medir("cofre", { origen: tipo, pieza: r.pieza });

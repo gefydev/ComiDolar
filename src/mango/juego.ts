@@ -121,7 +121,60 @@ const medir = (evento: string, datos?: object) =>
 
 const pesos = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
 
-export function iniciar(datos: Datos) {
+/**
+ * Una sola pestaña juega a la vez: la partida vive en `localStorage` y dos
+ * pestañas que escriben juntas se pisan. Quien llega segundo ve un aviso y
+ * puede pasar el juego a su pestaña; la anterior queda con el aviso.
+ */
+const CERRADURA = "mango-pestana";
+const ROBAR = "mango.robar";
+
+function avisoOtraPestana() {
+  const dialogo = document.getElementById("m-otra") as HTMLDialogElement;
+  // No se cierra: sin esta pestaña activa no hay nada que hacer acá
+  dialogo.addEventListener("cancel", (e) => e.preventDefault());
+  (document.getElementById("m-otra-usar") as HTMLButtonElement).onclick =
+    () => {
+      try {
+        sessionStorage.setItem(ROBAR, "1");
+      } catch {
+        // Sin almacenamiento: igual se intenta
+      }
+      location.reload();
+    };
+  if (!dialogo.open) dialogo.showModal();
+  dialogo.querySelector<HTMLElement>("h2")?.focus();
+}
+
+/** true: esta pestaña es la que juega (o el navegador no puede avisar) */
+async function adquirirPestana() {
+  if (!navigator.locks) return true;
+  let robar = false;
+  try {
+    robar = sessionStorage.getItem(ROBAR) === "1";
+    sessionStorage.removeItem(ROBAR);
+  } catch {
+    // Sin almacenamiento: no se roba
+  }
+  return new Promise<boolean>((listo) => {
+    navigator.locks
+      .request(
+        CERRADURA,
+        robar ? { steal: true } : { ifAvailable: true },
+        (cerradura) => {
+          listo(!!cerradura);
+          // Mientras la pestaña viva, la cerradura es suya
+          return cerradura ? new Promise<void>(() => {}) : undefined;
+        },
+      )
+      // Otra pestaña pidió quedarse con el juego: esta se recarga y queda con el
+      // aviso, sin ningún temporizador que siga escribiendo la partida
+      .catch(() => location.reload());
+  });
+}
+
+export async function iniciar(datos: Datos) {
+  if (!(await adquirirPestana())) return avisoOtraPestana();
   const almacen = crearAlmacen();
   const { zona } = datos.manifiesto;
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
@@ -1830,8 +1883,6 @@ export function iniciar(datos: Datos) {
 
   window.addEventListener("storage", (e) => {
     if (e.key !== CLAVE) return;
-    // Si esa pestaña pisó algo mío, se rehace antes de leer
-    almacen.recuperar();
     actualizar(true);
     travesiaUi.revisar();
     // Otra pestaña ya jugó o terminó ese evento: el diálogo quedó viejo

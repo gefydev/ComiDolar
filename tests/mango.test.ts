@@ -544,38 +544,6 @@ describe("guardado entre pestañas", () => {
     expect(a.leer()).toMatchObject({ monedas: 10, barro: 1, sellos: 7 });
   });
 
-  test("un cambio pisado por otra pestaña se rehace y no se pierde ninguno", () => {
-    const mapa = new Map<string, string>();
-    const real = {
-      getItem: (k: string) => mapa.get(k) ?? null,
-      setItem: (k: string, v: string) => void mapa.set(k, v),
-    };
-    // A: justo antes de escribir, B guarda lo suyo (el caso que no se puede
-    // evitar con localStorage) y A lo pisa
-    let enMedio: (() => void) | null = null;
-    const A = crearAlmacen(() => ({
-      getItem: real.getItem,
-      setItem: (k, v) => {
-        enMedio?.();
-        enMedio = null;
-        real.setItem(k, v);
-      },
-    }));
-    const B = crearAlmacen(() => real);
-    A.cambiar((e) => (e.monedas = 10));
-    enMedio = () => B.cambiar((e) => (e.sellos += 1));
-    A.cambiar((e) => (e.barro += 1));
-    // El cambio de B quedó pisado
-    expect(A.leer()).toMatchObject({ barro: 1, sellos: 0 });
-    // B se entera de que otra pestaña guardó y rehace lo suyo
-    B.recuperar();
-    expect(B.leer()).toMatchObject({ monedas: 10, barro: 1, sellos: 1 });
-    // Sin nada que rehacer, no suma de más
-    A.recuperar();
-    B.recuperar();
-    expect(B.leer()).toMatchObject({ barro: 1, sellos: 1 });
-  });
-
   test("entre comprobar y escribir no queda nada en el medio", () => {
     const mapa = new Map<string, string>();
     const orden: string[] = [];

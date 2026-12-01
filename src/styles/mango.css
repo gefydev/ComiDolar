@@ -1076,7 +1076,7 @@ dialog ul.misiones {
 }
 @media (max-height: 400px) {
   .barra2 > * {
-    min-height: 36px;
+    min-height: 40px;
     font-size: 13px;
   }
 }
@@ -1084,4 +1084,212 @@ dialog ul.misiones {
   flex: none;
   width: 24px;
   height: 24px;
+}
+
+/* Minijuegos */
+#m-minijuegos section > * + * {
+  margin-top: 12px;
+}
+.mj-tarjeta {
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.mj-pips {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.mj-pips i {
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  border: 2px solid var(--tinta);
+  background: #fff;
+}
+.mj-pips i.on {
+  background: var(--marca);
+}
+ul.mj-premios,
+ul.mj-juegos {
+  padding: 0;
+  list-style: none;
+}
+.mj-premios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+.mj-premios li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.mj-premios img {
+  width: 24px;
+  height: 30px;
+  image-rendering: pixelated;
+}
+ul.mj-juegos {
+  display: grid;
+  gap: 10px;
+}
+.mj-juegos li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.mj-juegos img {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+.mj-juegos .boton {
+  margin-top: 6px;
+  min-height: 44px;
+}
+.mj-etiqueta {
+  display: inline-block;
+  background: var(--marca);
+  color: #10200f;
+  border-radius: 99px;
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-left: 6px;
+}
+.mj-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+}
+.mj-barra {
+  flex: 1;
+  height: 18px;
+  border: 2px solid var(--tinta);
+  border-radius: 99px;
+  background: #fff;
+  overflow: hidden;
+}
+.mj-barra i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--marca);
+  transform-origin: left;
+}
+.mj-puntos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+}
+.mj-puntos img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+.mj-campo {
+  position: relative;
+  margin: 0 auto;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: none;
+  background: #86c6e6;
+}
+.mj-campo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.mj-velo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  justify-items: center;
+  background: rgba(16, 32, 15, 0.55);
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  padding: 12px;
+}
+.mj-velo[hidden] {
+  display: none;
+}
+.mj-velo p {
+  font-size: 18px;
+  font-weight: 900;
+}
+.mj-tablero {
+  --s: 3;
+  display: grid;
+  grid-template-columns: repeat(4, calc(24px * var(--s)));
+  gap: 8px;
+  justify-content: center;
+}
+@media (max-width: 360px) {
+  .mj-tablero {
+    --s: 2;
+  }
+}
+.mj-carta {
+  width: calc(24px * var(--s));
+  height: calc(32px * var(--s));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: calc(3px * var(--s));
+}
+.mj-carta .cara {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url(/mango/minijuegos/carta-dorso.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.mj-carta.arriba .cara {
+  background-image: var(--img);
+}
+.mj-carta.gira .cara {
+  animation: mj-gira 0.24s steps(4);
+}
+.mj-carta.hecha {
+  opacity: 0.55;
+  cursor: default;
+}
+@keyframes mj-gira {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mj-carta.gira .cara {
+    animation: none;
+  }
+}
+.mj-medalla {
+  display: block;
+  margin: 0 auto;
+  width: 96px;
+  height: 120px;
+  image-rendering: pixelated;
 }

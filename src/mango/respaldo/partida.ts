@@ -43,6 +43,10 @@ export function limpiar(entrada: unknown): Partida | null {
     conjuntos: completo.conjuntos.map((c) => c && soloIds(c)),
     // Lo que es solo para medir no viaja (sus claves serían texto libre)
     hoy: completo.hoy && { ...completo.hoy, fuentes: {} },
+    // El día de un evento sensible va con la copia: no hay minijuegos ese día
+    oros: Object.fromEntries(
+      Object.entries(completo.oros).map(([j, d]) => [j, d?.slice(-30)]),
+    ),
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
@@ -102,6 +106,19 @@ export function huella(estado: Estado | Partida) {
     estado.ultimoRegreso,
     estado.misiones,
     estado.regresos,
+    estado.oroTotal,
+    // El cupo y los topes del día: si no, restaurar una copia vieja los reabre
+    estado.hoy && [
+      estado.hoy.dia,
+      estado.hoy.ganado,
+      estado.hoy.jugados,
+      estado.hoy.acumulados,
+      estado.hoy.partidas,
+      estado.hoy.minijuego,
+      estado.hoy.bonoJuego,
+    ],
+    estado.oros,
+    estado.sensibleDia,
     estado.sinAvisos,
     estado.racha,
   ]);

@@ -278,7 +278,7 @@
     "descripcion": "Tu primera medalla de oro. Mango aplaude con las alas.",
     "monedas": 20,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "oros",
     "meta": 1
   },
   {
@@ -289,19 +289,19 @@
     "descripcion": "Diez medallas de oro. Mango ya te guarda la silla.",
     "monedas": 60,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "oros",
+    "meta": 10
   },
   {
     "id": "lluvia-de-plata",
     "nombre": "Lluvia de plata",
     "categoria": "Minijuegos",
-    "condicion": "Oro 5 días en Lluvia de monedas.",
+    "condicion": "Oro en 5 días distintos en Lluvia de monedas.",
     "descripcion": "Cinco días con oro en Lluvia de monedas. No se le escapó ni una.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "orosLluvia",
+    "meta": 5
   },
   {
     "id": "memoria-de-elefante",
@@ -311,7 +311,7 @@
     "descripcion": "Memotest sin ningún error. Mango se acuerda de todo, hasta de vos.",
     "monedas": 20,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "hito",
     "meta": 1
   },
   {

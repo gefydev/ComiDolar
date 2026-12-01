@@ -5,6 +5,7 @@ import {
   ECONOMIA,
   cobrar,
   contarDia,
+  diaDe,
   hoyDe,
   pagarAcumulados,
 } from "./economia";
@@ -80,6 +81,8 @@ export function avanzar(
     hasta: number;
     azar?: () => number;
     cada?: number;
+    /** Hora para el día de los cobros (la del servidor); por defecto `ahora` */
+    cobro?: number;
   },
 ): Avance | null {
   const { eventos, zona, desde, hasta } = opciones;
@@ -134,7 +137,7 @@ export function avanzar(
     estado,
     acumulados.filter((a) => !eventos.find((e) => e.id === a.id)?.sinAzar)
       .length,
-    ahora,
+    opciones.cobro ?? ahora,
   );
   estado.vistos = estado.vistos.filter(
     (v) => estado.ultimo - v.t < SIN_REPETIR_MS,
@@ -170,6 +173,8 @@ export function jugar(
   const monedas = { evento: 0, bono: 0, racha: 0 };
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
+  // Tras un evento sensible no se ofrece ningún minijuego ese día
+  if (evento.sensible || evento.sinAzar) estado.sensibleDia = diaDe(ahora);
   // Sin azar: no cuenta para monedas, bono, racha ni logros
   if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
 

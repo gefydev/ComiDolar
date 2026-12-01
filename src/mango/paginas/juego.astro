@@ -180,6 +180,9 @@ const url = "https://comidolar.com.ar/mango";
           <button id="m-misiones-boton" class="boton" type="button" hidden>
             Misiones
           </button>
+          <button id="m-minijuegos-boton" class="boton" type="button" hidden>
+            Minijuegos
+          </button>
         </div>
         <div class="barra">
           <label class="tarjeta cotizacion">
@@ -304,6 +307,161 @@ const url = "https://comidolar.com.ar/mango";
         class="premio-lienzo"
         aria-hidden="true"
       ></canvas>
+    </dialog>
+
+    <dialog id="m-minijuegos" aria-label="Minijuegos">
+      <section data-mj="elegir">
+        <h2 tabindex="-1">Minijuegos</h2>
+        <div class="mj-tarjeta">
+          <p>
+            <strong>Partidas pagas de hoy:</strong> <span id="m-mj-cupo"></span>
+          </p>
+          <div id="m-mj-pips" class="mj-pips" aria-hidden="true"></div>
+          <p id="m-mj-nota" class="suave"></p>
+          <ul class="mj-premios" aria-label="Premios por medalla">
+            <li>
+              <img src="/mango/minijuegos/medalla-bronce.png" alt="" /> Bronce 4
+              monedas
+            </li>
+            <li>
+              <img src="/mango/minijuegos/medalla-plata.png" alt="" /> Plata 7
+              monedas
+            </li>
+            <li>
+              <img src="/mango/minijuegos/medalla-oro.png" alt="" /> Oro 10
+              monedas
+            </li>
+            <li>
+              <img src="/mango/minijuegos/barro.png" alt="" /> 1 de barro por
+              partida paga
+            </li>
+          </ul>
+        </div>
+        <p id="m-mj-sensible" class="mj-tarjeta" hidden>
+          <strong>Hoy no hay minijuegos.</strong> Volvé más tarde.
+        </p>
+        <ul id="m-mj-lista" class="mj-juegos">
+          <li class="mj-tarjeta">
+            <img src="/mango/minijuegos/mini-lluvia.png" alt="" />
+            <div>
+              <strong>Lluvia de monedas</strong>
+              <span id="m-mj-dia-lluvia" class="mj-etiqueta" hidden>
+                Juego del día · +5
+              </span>
+              <p class="suave">45 s. Atrapá monedas y esquivá los cascotes.</p>
+              <button
+                class="boton verde"
+                type="button"
+                data-juego="lluvia"
+                aria-label="Jugar Lluvia de monedas"
+              >
+                Jugar
+              </button>
+            </div>
+          </li>
+          <li class="mj-tarjeta">
+            <img src="/mango/minijuegos/mini-memoria.png" alt="" />
+            <div>
+              <strong>Memoria de billetes</strong>
+              <span id="m-mj-dia-memoria" class="mj-etiqueta" hidden>
+                Juego del día · +5
+              </span>
+              <p class="suave">Hasta 60 s. Encontrá las 6 parejas.</p>
+              <button
+                class="boton verde"
+                type="button"
+                data-juego="memoria"
+                aria-label="Jugar Memoria de billetes"
+              >
+                Jugar
+              </button>
+            </div>
+          </li>
+        </ul>
+        <p class="suave">
+          Pronto: ¿Sube o baja?, El nido del hornero, El vuelto y Vuelo del
+          hornero.
+        </p>
+        <form method="dialog" class="pie-dialogo">
+          <button class="boton verde">Listo</button>
+        </form>
+      </section>
+
+      <section data-mj="lluvia" hidden>
+        <h2 tabindex="-1">Lluvia de monedas</h2>
+        <div class="mj-hud">
+          <span class="mj-barra">
+            <i></i>
+          </span>
+          <b>
+            <span class="mj-seg">45</span> s
+          </b>
+          <b class="mj-puntos">
+            <img src="/mango/minijuegos/moneda.png" alt="Monedas" />
+            <span class="mj-pts">0</span>
+          </b>
+        </div>
+        <div id="m-mj-campo" class="mj-campo">
+          <canvas aria-label="Mango en el campo, atrapando monedas que caen"></canvas>
+          <div id="m-mj-velo" class="mj-velo">
+            <p>¡Atrapá las monedas!</p>
+            <span>
+              Arrastrá el dedo o usá ← →. Los cascotes te aturden un segundo, no
+              te quitan nada.
+            </span>
+            <button id="m-mj-empezar" class="boton verde" type="button">
+              Empezar
+            </button>
+          </div>
+          <div id="m-mj-fin" class="mj-velo mj-fin" hidden>
+            <p>¡Se acabó el tiempo!</p>
+          </div>
+        </div>
+        <p class="suave">Salir antes cuenta como partida jugada.</p>
+        <button class="boton ancho" type="button" data-salir>
+          Salir
+        </button>
+      </section>
+
+      <section data-mj="memoria" hidden>
+        <h2 tabindex="-1">Memoria de billetes</h2>
+        <div class="mj-hud">
+          <span class="mj-barra">
+            <i></i>
+          </span>
+          <b>
+            <span class="mj-seg">60</span> s
+          </b>
+        </div>
+        <p class="suave">
+          Jugadas: <b class="mj-jug">0</b> · Parejas:{" "}
+          <b class="mj-par">0 de 6</b>
+        </p>
+        <div class="mj-tablero" role="group" aria-label="Cartas"></div>
+        <p class="suave">
+          Los billetes y las monedas son dibujos propios, no reproducciones.
+          Salir antes cuenta como partida jugada.
+        </p>
+        <button class="boton ancho" type="button" data-salir>
+          Salir
+        </button>
+      </section>
+
+      <section data-mj="resultado" hidden>
+        <h2 tabindex="-1" id="m-mj-r-titulo"></h2>
+        <img id="m-mj-medalla" class="mj-medalla" alt="" />
+        <p id="m-mj-r-sub"></p>
+        <div id="m-mj-premios" aria-live="polite"></div>
+        <p id="m-mj-r-cupo" class="suave"></p>
+        <div class="menu">
+          <button id="m-mj-otra" class="boton verde entero" type="button">
+            Jugar otra vez
+          </button>
+          <button id="m-mj-volver" class="boton entero" type="button">
+            Volver a los juegos
+          </button>
+        </div>
+      </section>
     </dialog>
 
     <dialog id="m-otra" aria-labelledby="m-otra-titulo">

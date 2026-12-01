@@ -2,6 +2,7 @@
 import type { Casa } from "@/lib/cotizaciones";
 import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
+import { JUEGOS, type Juego } from "./minijuegos";
 import { sinMisiones, type Cofre, type Misiones } from "./misiones";
 import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
@@ -67,6 +68,10 @@ export interface Estado {
     ganado: number;
     jugados: number;
     acumulados: number;
+    /** Minijuegos de hoy: partidas pagas empezadas, monedas y bono del día */
+    partidas: number;
+    minijuego: number;
+    bonoJuego: boolean;
     /** Cuánto entró por cada fuente, solo para medir */
     fuentes: Partial<Record<Fuente, number>>;
   } | null;
@@ -118,6 +123,12 @@ export interface Estado {
   regresos: number;
   /** No mostrar avisos de misiones ni el saludo al volver */
   sinAvisos: boolean;
+  // --- Minijuegos ---
+  /** Días (de Buenos Aires) con oro en cada juego, y oros en total */
+  oros: Partial<Record<Juego, number[]>>;
+  oroTotal: number;
+  /** Último día en que jugó un evento sensible: ese día no hay minijuegos */
+  sensibleDia: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -187,6 +198,9 @@ export const nuevo = (): Estado => ({
   ultimoRegreso: 0,
   regresos: 0,
   sinAvisos: false,
+  oros: {},
+  oroTotal: 0,
+  sensibleDia: -1,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -229,6 +243,9 @@ const delDia = (v: unknown): Estado["hoy"] => {
     ganado: numero(h.ganado, 0),
     jugados: numero(h.jugados, 0),
     acumulados: numero(h.acumulados, 0),
+    partidas: numero(h.partidas, 0),
+    minijuego: numero(h.minijuego, 0),
+    bonoJuego: h.bonoJuego === true,
     fuentes: Object.fromEntries(
       Object.entries(objeto(h.fuentes)).filter(
         ([, n]) => typeof n === "number",
@@ -439,6 +456,19 @@ export function interpretar(crudo: string | null): Estado {
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
     sinAvisos: d.sinAvisos === true,
+    oros: Object.fromEntries(
+      JUEGOS.map((j) => [
+        j,
+        (Array.isArray(objeto(d.oros)[j])
+          ? (objeto(d.oros)[j] as unknown[])
+          : []
+        )
+          .filter((n): n is number => Number.isInteger(n) && (n as number) >= 0)
+          .slice(-30),
+      ]).filter(([, dias]) => (dias as number[]).length),
+    ),
+    oroTotal: numero(d.oroTotal, 0),
+    sensibleDia: typeof d.sensibleDia === "number" ? d.sensibleDia : -1,
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

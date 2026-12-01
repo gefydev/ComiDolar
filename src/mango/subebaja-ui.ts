@@ -265,7 +265,7 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
     const vigente = () => mia === o.sesion() && o.dialogo.open;
     const hora = o.hora();
     if (hora === null) return;
-    const serie = series.get(casa) ?? (await traer(casa));
+    const serie = await traer(casa);
     if (!vigente()) return;
     if (!serie) {
       poner("No pude traer las cotizaciones", "", [
@@ -331,8 +331,8 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
           "p",
           {},
           estado.ultimoPronostico >= ultimo.fecha
-            ? `Ya hiciste tu pronóstico de este día. El dólar ${nombre} no tiene valor nuevo todavía: los fines de semana y feriados no se mueve. Se juega con el próximo día hábil.`
-            : "Hoy no hay una cotización nueva para jugar. Se juega con el próximo día hábil.",
+            ? `Ya hiciste tu pronóstico de este día. El dólar ${nombre} no tiene valor nuevo todavía. Se juega cuando salga el próximo valor.`
+            : "Hoy no hay una cotización nueva para jugar. Se juega cuando salga el próximo valor.",
         ),
       );
       poner("¿Sube o baja?", "", nodos);
@@ -404,8 +404,32 @@ export function crearSubeBaja(o: OpcionesSubeBaja) {
     if (mia !== o.sesion() || !o.dialogo.open) return;
     const hora = o.hora();
     if (hora === null) return;
+    // La serie que se ve puede ser vieja: antes de registrar se confirma que
+    // el último cierre siga siendo el mismo
+    const vigente = await traer(casa);
+    if (mia !== o.sesion() || !o.dialogo.open) return;
+    if (!vigente) {
+      poner("No pude confirmar la cotización", "", [
+        el("p", {}, "No registré tu pronóstico. Probá de nuevo en un rato."),
+        volver("Reintentar", () => void jugar(casa, o.nueva()), true),
+      ]);
+      o.ver("sb", "#m-sb-titulo");
+      return;
+    }
+    if (ultimoDia(vigente)?.fecha !== ultimoDia(serie)?.fecha) {
+      poner("Salió un cierre nuevo", "", [
+        el(
+          "p",
+          {},
+          `El dólar ${NOMBRES_MANGO[casa].toLowerCase()} tiene un valor nuevo. Tu pronóstico no se registró: mirá el precio de ahora y decidí de nuevo.`,
+        ),
+        volver("Ver el valor nuevo", () => void jugar(casa, o.nueva()), true),
+      ]);
+      o.ver("sb", "#m-sb-titulo");
+      return;
+    }
     const p = await o.exclusivo(() =>
-      almacen.cambiar((e) => pronosticar(e, casa, serie, eleccion, hora)),
+      almacen.cambiar((e) => pronosticar(e, casa, vigente, eleccion, hora)),
     );
     if (mia !== o.sesion() || !o.dialogo.open) return;
     if (!p) {

@@ -1,10 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
+import {
+  interpretar,
+  nuevo,
+  sanearPronosticos,
+  type Estado,
+} from "../src/mango/guardado";
 import { SUBTOPE } from "../src/mango/minijuegos";
 import { asegurar, registrar } from "../src/mango/misiones";
 import { revisarLogros } from "../src/mango/logros";
 import { datosPublicos } from "../src/mango/datos";
-import { huella } from "../src/mango/respaldo/partida";
+import { huella, limpiar } from "../src/mango/respaldo/partida";
 import { atender } from "../src/mango/respaldo/servidor";
 import { obtenerSerie } from "../src/mango/serie";
 import {
@@ -152,7 +157,13 @@ describe("pronosticar", () => {
     const e = con();
     for (let i = 0; i < MAXIMO_PENDIENTES + 3; i++) {
       const fecha = `2027-01-${String(10 + i).padStart(2, "0")}`;
-      pronosticar(e, "blue", [dia(fecha, 100 + i)], "sube", MARTES);
+      pronosticar(
+        e,
+        "blue",
+        [dia(fecha, 100 + i)],
+        "sube",
+        Date.UTC(2027, 0, 10 + i, 15),
+      );
     }
     expect(e.pronosticos).toHaveLength(MAXIMO_PENDIENTES);
   });
@@ -310,5 +321,51 @@ describe("guardado, copia, misión y logro", () => {
     expect(revisarLogros(e, logros, MARTES, ctx).map((l) => l.id)).toContain(
       "buen-ojo",
     );
+  });
+
+  test("una copia con repetidos o datos raros no cobra dos veces", () => {
+    const uno = {
+      casa: "blue",
+      fecha: "2026-12-01",
+      venta: 1680,
+      eleccion: "sube",
+    };
+    expect(
+      sanearPronosticos([uno, { ...uno }, { ...uno, casa: "oficial" }]),
+    ).toEqual([uno]);
+    expect(
+      sanearPronosticos([
+        { ...uno, casa: ["blue"] },
+        { ...uno, fecha: "2026-02-31" },
+        { ...uno, venta: Infinity },
+      ]),
+    ).toEqual([]);
+    const e = con({ monedas: 0 });
+    e.pronosticos = [{ ...uno }, { ...uno }] as Estado["pronosticos"];
+    // aun si llegara repetido al juego, paga una sola vez
+    const manana = MARTES + 86_400_000;
+    const r = resolver(
+      e,
+      { blue: [...serie, dia("2026-12-02", 1700)] },
+      manana,
+    );
+    expect(r).toHaveLength(1);
+    expect(e.monedas).toBe(PREMIO);
+    expect(e.aciertos).toBe(1);
+    // el saneado de la copia y la carga también descartan repetidos
+    const bruto = JSON.parse(
+      JSON.stringify({ ...con(), pronosticos: [uno, uno], aciertos: 3.5 }),
+    );
+    expect(interpretar(JSON.stringify(bruto)).pronosticos).toHaveLength(1);
+    expect(interpretar(JSON.stringify(bruto)).aciertos).toBe(0);
+    expect(
+      limpiar({ ...con(), pronosticos: [uno, uno] } as Estado).pronosticos,
+    ).toHaveLength(1);
+  });
+  test("el cierre que habilita la jugada ya tiene que existir", () => {
+    const e = con();
+    const futuro = [...serie, dia("2026-12-05", 1)];
+    expect(pronosticar(e, "blue", futuro, "sube", MARTES)).toBeNull();
+    expect(e.pronosticos).toEqual([]);
   });
 });

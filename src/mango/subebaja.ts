@@ -38,10 +38,12 @@ export interface Pronostico {
   eleccion: Eleccion;
 }
 
-export const esFecha = (v: unknown): v is string =>
-  typeof v === "string" &&
-  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
-  !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
+/** AAAA-MM-DD que existe en el calendario (no el 31 de febrero) */
+export const esFecha = (v: unknown): v is string => {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const t = Date.parse(`${v}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === v;
+};
 
 /** Valida lo que llega del servidor: fechas crecientes y precios positivos */
 export function leerSerie(json: unknown): Dia[] {
@@ -137,8 +139,11 @@ export function pronosticar(
   ahora: number,
 ): Pronostico | null {
   if (!hayMinijuegos(estado, ahora)) return null;
-  if (!puedePronosticar(estado, casa, serie, fechaDe(ahora))) return null;
+  const hoy = fechaDe(ahora);
+  if (!puedePronosticar(estado, casa, serie, hoy)) return null;
   const base = ultimoDia(serie)!;
+  // El cierre que habilita la jugada ya tiene que poder existir
+  if (base.fecha > hoy) return null;
   const pronostico: Pronostico = {
     casa,
     fecha: base.fecha,
@@ -191,7 +196,12 @@ export function resolver(
   const hoy = hoyDe(estado, ahora);
   const resueltos: Resuelto[] = [];
   const quedan: Pronostico[] = [];
+  // Un pronóstico por fecha publicada: si hay repetidos (una copia mal
+  // armada), solo el primero cuenta
+  const vistas = new Set<string>();
   for (const p of estado.pronosticos) {
+    if (vistas.has(p.fecha)) continue;
+    vistas.add(p.fecha);
     const serie = series[p.casa];
     if (!serie?.length) {
       quedan.push(p);

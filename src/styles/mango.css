@@ -1405,6 +1405,19 @@ ul.mj-juegos {
   text-align: center;
 }
 @media (max-height: 400px) {
+  /* El aviso va justo debajo del título: se ve mientras corre el tiempo */
+  [data-mj="sb"]:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  [data-mj="sb"] h2 {
+    order: -2;
+  }
+  .mj-aviso {
+    order: -1;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
   /* Apaisado: dos columnas, para que Sube y Baja se vean sin desplazar */
   .mj-sb-mango {
     display: none;

@@ -120,7 +120,7 @@ export function crearMinijuegos(o: {
       esperan === 1
         ? "Tenés 1 pronóstico esperando su resultado."
         : `Tenés ${esperan} pronósticos esperando su resultado.`;
-    $("#m-sb-abrir").hidden = !hay;
+    $<HTMLElement>(".mj-sb-tarjeta").hidden = !hay;
     $("#m-mj-sensible").hidden = hay;
     $("#m-mj-lista").hidden = !hay;
     const delDia = hora === null ? null : juegoDelDia(hora);

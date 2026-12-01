@@ -226,6 +226,37 @@ const objeto = (v: unknown): Record<string, unknown> =>
   typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
 const numero = (v: unknown, si: number) =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : si;
+/**
+ * Pronósticos válidos y sin repetir: casa conocida, fecha de calendario,
+ * precio positivo, y un solo pronóstico por fecha publicada.
+ */
+export function sanearPronosticos(v: unknown): Pronostico[] {
+  const vistas = new Set<string>();
+  const lista: Pronostico[] = [];
+  for (const crudo of Array.isArray(v) ? v : []) {
+    const p = objeto(crudo);
+    if (
+      typeof p.casa !== "string" ||
+      !(CASAS_MANGO as readonly string[]).includes(p.casa) ||
+      !esFecha(p.fecha) ||
+      typeof p.venta !== "number" ||
+      !Number.isFinite(p.venta) ||
+      p.venta <= 0 ||
+      (p.eleccion !== "sube" && p.eleccion !== "baja") ||
+      vistas.has(p.fecha)
+    )
+      continue;
+    vistas.add(p.fecha);
+    lista.push({
+      casa: p.casa as CasaMango,
+      fecha: p.fecha,
+      venta: p.venta,
+      eleccion: p.eleccion,
+    });
+  }
+  return lista.slice(-MAXIMO_PENDIENTES);
+}
+
 const cadena = (v: unknown, si: string) => (typeof v === "string" ? v : si);
 const casa = (v: unknown): CasaMango =>
   CASAS_MANGO.find((c) => c === v) ?? "oficial";
@@ -479,26 +510,9 @@ export function interpretar(crudo: string | null): Estado {
     ),
     oroTotal: numero(d.oroTotal, 0),
     sensibleDia: typeof d.sensibleDia === "number" ? d.sensibleDia : -1,
-    pronosticos: (Array.isArray(d.pronosticos) ? d.pronosticos : [])
-      .map((p) => Object(p) as Record<string, unknown>)
-      .filter(
-        (p): p is Record<string, unknown> & Pronostico =>
-          (CASAS_MANGO as readonly string[]).includes(String(p.casa)) &&
-          esFecha(p.fecha) &&
-          typeof p.venta === "number" &&
-          Number.isFinite(p.venta) &&
-          p.venta > 0 &&
-          (p.eleccion === "sube" || p.eleccion === "baja"),
-      )
-      .map(({ casa, fecha, venta, eleccion }) => ({
-        casa,
-        fecha,
-        venta,
-        eleccion,
-      }))
-      .slice(-MAXIMO_PENDIENTES),
+    pronosticos: sanearPronosticos(d.pronosticos),
     ultimoPronostico: esFecha(d.ultimoPronostico) ? d.ultimoPronostico : "",
-    aciertos: numero(d.aciertos, 0),
+    aciertos: Number.isInteger(d.aciertos) ? numero(d.aciertos, 0) : 0,
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),

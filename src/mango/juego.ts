@@ -479,6 +479,8 @@ export function iniciar(datos: Datos) {
   function eventoActual() {
     const t = almacen.leer().travesia;
     if (t) {
+      // Un viaje retomado no avanza hasta comprobar con el servidor que sigue vigente
+      if (!confirmada) return null;
       const evento = t.paso < 2 ? eventoDe(t.eventos[t.paso]) : undefined;
       return evento
         ? { evento, viaje: { anio: t.anios[t.paso], pieza: t.piezas[t.paso] } }
@@ -512,38 +514,52 @@ export function iniciar(datos: Datos) {
       ...evento.opciones.map((opcion, i) => {
         const boton = crear("button", opcion.texto, "opcion");
         boton.type = "button";
-        boton.onclick = () => {
-          const antes = almacen.leer().monedas;
+        boton.onclick = async () => {
+          // Una sola respuesta por evento, también entre pestañas
+          for (const b of opciones.querySelectorAll("button"))
+            b.disabled = true;
+          eventoAbierto = null;
+          let antes = 0;
           let logrados: Datos["logros"] = [];
-          const jugada = almacen.cambiar((e) => {
-            // En un viaje, que sea justo el evento que toca (otra pestaña)
-            const sigue =
-              !enViaje || e.travesia?.eventos[e.travesia.paso] === evento.id;
-            const hecha = sigue
-              ? jugar(
-                  e,
-                  evento,
-                  datos.accesorios,
-                  Math.random,
-                  Date.now(),
-                  enViaje && {
-                    anio: enViaje.anio,
-                    // Si ya la canjeaste, otra del destino o nada
-                    pieza: resolverPieza(e, e.travesia!.paso, datos.accesorios),
-                  },
-                )
-              : null;
-            if (hecha && enViaje && e.travesia) {
-              e.travesia.paso += 1;
-              e.travesia.ganado += Object.values(hecha.monedas).reduce(
-                (a, b) => a + b,
-                0,
-              );
-            }
-            if (hecha && !evento.sinAzar)
-              logrados = revisarLogros(e, datos.logros, Date.now(), contexto);
-            return hecha;
-          });
+          const jugada = await exclusivo(() =>
+            almacen.cambiar((e) => {
+              antes = e.monedas;
+              // En un viaje, que sea justo el evento que toca y que siga vigente
+              const sigue =
+                !enViaje ||
+                (e.travesia?.eventos[e.travesia.paso] === evento.id &&
+                  confirmada &&
+                  !caducada(e.travesia, ahoraReal()));
+              const hecha = sigue
+                ? jugar(
+                    e,
+                    evento,
+                    datos.accesorios,
+                    Math.random,
+                    Date.now(),
+                    enViaje && {
+                      anio: enViaje.anio,
+                      // Si ya la canjeaste, otra del destino o nada
+                      pieza: resolverPieza(
+                        e,
+                        e.travesia!.paso,
+                        datos.accesorios,
+                      ),
+                    },
+                  )
+                : null;
+              if (hecha && enViaje && e.travesia) {
+                e.travesia.paso += 1;
+                e.travesia.ganado += Object.values(hecha.monedas).reduce(
+                  (a, b) => a + b,
+                  0,
+                );
+              }
+              if (hecha && !evento.sinAzar)
+                logrados = revisarLogros(e, datos.logros, Date.now(), contexto);
+              return hecha;
+            }),
+          );
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
@@ -1182,7 +1198,7 @@ export function iniciar(datos: Datos) {
     abrir: () => abrir("travesia"),
     ahora: ahoraReal,
     alConfirmar: (destino) => void viajarA(destino),
-    alVolverAntes: () => volverDelViaje(),
+    alVolverAntes: (inicio) => void volverDelViaje(inicio),
   });
 
   /** El haz de luz de la ida y la vuelta; saltearlo hace el cambio y termina */
@@ -1271,6 +1287,8 @@ export function iniciar(datos: Datos) {
       ? navigator.locks.request("mango-viaje", () => accion())
       : Promise.resolve(accion());
 
+  let consultando = false;
+
   async function viajarA(destino: number) {
     // Con la hora del equipo alcanzaría con adelantarla para viajar de nuevo
     const real = await horaDelServidor();
@@ -1294,20 +1312,27 @@ export function iniciar(datos: Datos) {
   const abrirElegir = (aviso = "") => travesiaUi.elegir(aviso);
 
   /** Vuelve a casa; antes de jugar los dos eventos, es volver antes */
-  async function volverDelViaje() {
-    const t = almacen.leer().travesia;
-    if (!t) return;
-    const fin = await exclusivo(() => almacen.cambiar((e) => terminar(e)));
-    if (!fin) return;
+  async function volverDelViaje(inicio?: number) {
+    let t: NonNullable<Estado["travesia"]> | null = null;
+    // Que siga siendo el viaje que se confirmó: otra pestaña pudo cerrarlo
+    const fin = await exclusivo(() =>
+      almacen.cambiar((e) => {
+        if (inicio !== undefined && e.travesia?.inicio !== inicio) return null;
+        t = e.travesia;
+        return terminar(e);
+      }),
+    );
+    if (!fin || !t) return;
+    const viaje = t as NonNullable<Estado["travesia"]>;
     const estado = almacen.leer();
     medir("viaje", {
-      destino: DESTINOS[t.destino],
-      saldo: t.saldo,
+      destino: DESTINOS[viaje.destino],
+      saldo: viaje.saldo,
       piezas: fin.piezas.length,
-      red: t.red,
+      red: viaje.red,
       antes: fin.antes,
       sinNada: estado.viajesSinNada,
-      monedas: t.ganado,
+      monedas: viaje.ganado,
     });
     revisar();
     iniciarSalto(
@@ -1629,6 +1654,17 @@ export function iniciar(datos: Datos) {
 
   setInterval(() => {
     if (anio === null || document.visibilityState === "hidden") return;
+    // Un viaje retomado espera la hora del servidor: se reintenta
+    if (almacen.leer().travesia && !confirmada && !consultando) {
+      consultando = true;
+      void horaDelServidor()
+        .then((real) => {
+          if (real === null) return;
+          cerrarViajeVencido();
+          pintarEstado();
+        })
+        .finally(() => setTimeout(() => (consultando = false), 4000));
+    }
     cerrarViajeVencido();
     turnos(anio);
     contar();
@@ -1645,6 +1681,7 @@ export function iniciar(datos: Datos) {
   window.addEventListener("storage", (e) => {
     if (e.key !== CLAVE) return;
     actualizar(true);
+    travesiaUi.revisar();
     // Otra pestaña ya jugó o terminó ese evento: el diálogo quedó viejo
     const abierto = $<HTMLDialogElement>("evento");
     if (

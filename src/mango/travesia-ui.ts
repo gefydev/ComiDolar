@@ -28,7 +28,8 @@ export function crearTravesia(o: {
   /** Hora en la que se calculan los límites; el servidor manda al pagar */
   ahora: () => number;
   alConfirmar: (destino: number) => void;
-  alVolverAntes: () => void;
+  /** `inicio`: el viaje que se confirmó, para no cancelar otro */
+  alVolverAntes: (inicio?: number) => void;
 }) {
   const { almacen, datos, monto } = o;
   const dialogo = document.getElementById("m-travesia") as HTMLDialogElement;
@@ -191,11 +192,15 @@ export function crearTravesia(o: {
     ver("Confirmá el viaje", [aviso, menu], no);
   }
 
+  /** Viaje al que se refiere la pantalla de "volver antes" que está abierta */
+  let antesDe: number | null = null;
+
   function volverAntes() {
+    antesDe = almacen.leer().travesia?.inicio ?? null;
     const seguir = boton("Seguir viajando", "boton verde entero", cerrar);
     const volver = boton("Volver ahora", "boton entero", () => {
       cerrar();
-      o.alVolverAntes();
+      o.alVolverAntes(antesDe ?? undefined);
     });
     const menu = crear("div", "", "menu");
     menu.append(seguir, volver);
@@ -240,8 +245,19 @@ export function crearTravesia(o: {
   }
 
   dialogo.addEventListener("close", () => {
+    antesDe = null;
     cuerpo.replaceChildren();
   });
 
-  return { elegir, volverAntes, resultado };
+  /** Otra pestaña terminó o cambió el viaje: la confirmación quedó vieja */
+  function revisar() {
+    if (
+      dialogo.open &&
+      antesDe !== null &&
+      almacen.leer().travesia?.inicio !== antesDe
+    )
+      cerrar();
+  }
+
+  return { elegir, volverAntes, resultado, revisar };
 }

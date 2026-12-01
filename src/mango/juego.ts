@@ -146,7 +146,14 @@ function avisoOtraPestana() {
   dialogo.querySelector<HTMLElement>("h2")?.focus();
 }
 
-/** true: esta pestaña es la que juega (o el navegador no puede avisar) */
+/**
+ * true: esta pestaña es la que juega (o el navegador no puede avisar).
+ *
+ * El relevo es de común acuerdo: quien la pide avisa por un canal, la que juega
+ * se recarga (entre una tarea y otra, nunca a mitad de un guardado) y su
+ * cerradura se libera sola al descargar la página; recién entonces la toma la
+ * otra. Así nunca hay dos pestañas escribiendo a la vez.
+ */
 async function adquirirPestana() {
   if (!navigator.locks) return true;
   let robar = false;
@@ -154,23 +161,40 @@ async function adquirirPestana() {
     robar = sessionStorage.getItem(ROBAR) === "1";
     sessionStorage.removeItem(ROBAR);
   } catch {
-    // Sin almacenamiento: no se roba
+    // Sin almacenamiento: no se pide el relevo
   }
-  return new Promise<boolean>((listo) => {
-    navigator.locks
-      .request(
-        CERRADURA,
-        robar ? { steal: true } : { ifAvailable: true },
-        (cerradura) => {
-          listo(!!cerradura);
+  const canal =
+    typeof BroadcastChannel === "undefined"
+      ? null
+      : new BroadcastChannel(CERRADURA);
+  let juega = false;
+  if (canal)
+    canal.onmessage = (e) => {
+      if (e.data === "pedir" && juega) location.reload();
+    };
+  // Recargar o cerrar una pestaña libera la cerradura un instante después:
+  // antes de decir que hay otra, se reintenta unas veces
+  for (let intento = 0; ; intento++) {
+    const tomada = await new Promise<boolean>((listo) => {
+      // Sin canal no hay relevo de común acuerdo: la pestaña nueva espera
+      const opciones: LockOptions =
+        robar && canal
+          ? { signal: AbortSignal.timeout(5000) }
+          : { ifAvailable: true };
+      if (robar && canal) canal.postMessage("pedir");
+      navigator.locks
+        .request(CERRADURA, opciones, (cerradura) => {
+          juega = !!cerradura;
+          listo(juega);
           // Mientras la pestaña viva, la cerradura es suya
           return cerradura ? new Promise<void>(() => {}) : undefined;
-        },
-      )
-      // Otra pestaña pidió quedarse con el juego: esta se recarga y queda con el
-      // aviso, sin ningún temporizador que siga escribiendo la partida
-      .catch(() => location.reload());
-  });
+        })
+        // Sin relevo a tiempo (la otra pestaña no contestó)
+        .catch(() => listo(false));
+    });
+    if (tomada || robar || intento >= 3) return tomada;
+    await new Promise((r) => setTimeout(r, 500));
+  }
 }
 
 export async function iniciar(datos: Datos) {

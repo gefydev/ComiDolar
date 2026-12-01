@@ -46,6 +46,7 @@ export function limpiar(entrada: unknown): Partida | null {
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
+    ops: [],
     destinosViajados: completo.destinosViajados.slice(0, 4),
     diasDeViaje: completo.diasDeViaje.slice(-10),
     historias: ids(completo.historias, 300),

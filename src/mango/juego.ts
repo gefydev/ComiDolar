@@ -1830,6 +1830,8 @@ export function iniciar(datos: Datos) {
 
   window.addEventListener("storage", (e) => {
     if (e.key !== CLAVE) return;
+    // Si esa pestaña pisó algo mío, se rehace antes de leer
+    almacen.recuperar();
     actualizar(true);
     travesiaUi.revisar();
     // Otra pestaña ya jugó o terminó ese evento: el diálogo quedó viejo

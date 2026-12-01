@@ -7,6 +7,10 @@ import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
 
 export const CLAVE = "mango.v1";
+/** Cuántos cambios recientes se recuerdan para detectar uno pisado */
+const OPS_MAXIMAS = 40;
+/** Un cambio que no aparece en lo guardado se rehace durante este tiempo */
+const VIGENCIA_OP_MS = 10_000;
 
 export const CASAS_MANGO = [
   "oficial",
@@ -118,6 +122,8 @@ export interface Estado {
   regresos: number;
   /** No mostrar avisos de misiones ni el saludo al volver */
   sinAvisos: boolean;
+  /** Últimos cambios guardados (ids), para detectar los que otra pestaña pisó */
+  ops: string[];
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -187,6 +193,7 @@ export const nuevo = (): Estado => ({
   ultimoRegreso: 0,
   regresos: 0,
   sinAvisos: false,
+  ops: [],
   dichas: {},
   respaldo: {
     codigo: null,
@@ -439,6 +446,9 @@ export function interpretar(crudo: string | null): Estado {
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
     sinAvisos: d.sinAvisos === true,
+    ops: textos(d.ops)
+      .filter((o) => /^[a-z0-9]{1,12}$/.test(o))
+      .slice(-OPS_MAXIMAS),
     respaldo: {
       codigo: normalizarCodigo(copia.codigo),
       rev: numero(copia.rev, 0),
@@ -464,6 +474,11 @@ export function crearAlmacen(
 ) {
   let memoria = nuevo();
   let persiste = true;
+  /** Cambios propios recientes, por si otra pestaña los pisa al escribir */
+  const recientes = new Map<
+    string,
+    { cambio: (estado: Estado) => unknown; t: number }
+  >();
   const leer = (): Estado => {
     try {
       if (persiste) memoria = interpretar(almacen().getItem(CLAVE));
@@ -472,35 +487,56 @@ export function crearAlmacen(
     }
     return memoria;
   };
+  const cambiar = <T>(cambio: (estado: Estado) => T): T => {
+    for (let intento = 0; ; intento++) {
+      let antes: string | null = null;
+      try {
+        if (persiste) antes = almacen().getItem(CLAVE);
+      } catch {
+        persiste = false;
+      }
+      const estado = leer();
+      const resultado = cambio(estado);
+      const op = Math.random().toString(36).slice(2, 10);
+      estado.ops = [...estado.ops, op].slice(-OPS_MAXIMAS);
+      try {
+        // Todo lo lento (armar el texto) va antes: entre comprobar y escribir
+        // quedan dos llamadas seguidas, sin nada en el medio
+        const texto = JSON.stringify(estado);
+        const guardado = almacen();
+        // Si otra pestaña guardó mientras tanto, se rehace con lo nuevo
+        if (persiste && intento < 4 && guardado.getItem(CLAVE) !== antes)
+          continue;
+        guardado.setItem(CLAVE, texto);
+        if (persiste) recientes.set(op, { cambio, t: Date.now() });
+      } catch {
+        persiste = false;
+      }
+      return resultado;
+    }
+  };
   return {
     leer,
     /**
      * Lee, cambia y guarda. Si entre la lectura y la escritura otra pestaña
-     * guardó algo, se vuelve a empezar con lo nuevo: así dos pestañas que
-     * cambian cosas distintas a la vez no se pisan.
+     * guardó algo, se vuelve a empezar con lo nuevo.
      */
-    cambiar<T>(cambio: (estado: Estado) => T): T {
-      for (let intento = 0; ; intento++) {
-        let antes: string | null = null;
-        try {
-          if (persiste) antes = almacen().getItem(CLAVE);
-        } catch {
-          persiste = false;
-        }
-        const estado = leer();
-        const resultado = cambio(estado);
-        try {
-          // Todo lo lento (armar el texto) va antes: entre comprobar y escribir
-          // quedan dos llamadas seguidas, sin nada en el medio
-          const texto = JSON.stringify(estado);
-          const guardado = almacen();
-          if (persiste && intento < 4 && guardado.getItem(CLAVE) !== antes)
-            continue;
-          guardado.setItem(CLAVE, texto);
-        } catch {
-          persiste = false;
-        }
-        return resultado;
+    cambiar,
+    /**
+     * Con localStorage no hay una escritura atómica entre pestañas: dos que
+     * escriben a la vez pueden pisarse. Cada cambio deja su id en lo guardado;
+     * cuando otra pestaña guarda (evento `storage`), los cambios propios
+     * recientes que ya no figuran se rehacen sobre lo nuevo, y no se pierde
+     * ninguno.
+     */
+    recuperar() {
+      if (!persiste) return;
+      const ahora = Date.now();
+      const guardadas = new Set(leer().ops);
+      for (const [op, { cambio, t }] of [...recientes]) {
+        recientes.delete(op);
+        if (ahora - t > VIGENCIA_OP_MS || guardadas.has(op)) continue;
+        cambiar(cambio);
       }
     },
     persiste: () => persiste,

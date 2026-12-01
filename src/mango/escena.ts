@@ -30,6 +30,16 @@ export interface Vista {
   destello: number;
   /** Movimiento reducido: sin animación, vaivén ni apariciones */
   quieta: boolean;
+  /** Mango no se dibuja: lo trae el haz del viaje */
+  sinMango?: boolean;
+  /** Se dibuja encima de todo; x, y: los pies de Mango */
+  sobre?: (
+    g: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    ancho: number,
+    alto: number,
+  ) => void;
 }
 
 export function crearEscena(
@@ -248,6 +258,10 @@ export function crearEscena(
       ctx.fillStyle = `rgba(255,248,220,${v.destello})`;
       ctx.fillRect(0, 0, ancho, alto);
     }
+    if (v.sobre) {
+      const piso = y0 + (escenaDe(v.mango)?.suelo ?? base.suelo);
+      v.sobre(ctx, Math.round(v.mango - izquierda), piso, ancho, alto);
+    }
   }
 
   /** Mango, lo que lo rodea y, por último, lo que le pasa por delante */
@@ -275,11 +289,16 @@ export function crearEscena(
       }
     };
 
-    ctx.fillStyle = "rgba(40,30,10,.28)";
-    ctx.fillRect(x - 14, piso - 2, 28, 3);
+    if (!v.sinMango) {
+      ctx.fillStyle = "rgba(40,30,10,.28)";
+      ctx.fillRect(x - 14, piso - 2, 28, 3);
+    }
     dibujar(false);
     // Un objeto puede traer a Mango dibujado (vaquería con lazo)
-    if (!suyos.some((o) => o.reemplazaMango && imagen(`escenas/${o.png}`)))
+    if (
+      !v.sinMango &&
+      !suyos.some((o) => o.reemplazaMango && imagen(`escenas/${o.png}`))
+    )
       mango(v, v.quieta ? 0 : t, x, piso);
     dibujar(true);
     encima();
@@ -315,6 +334,8 @@ export function crearEscena(
   return {
     medir,
     pintar,
+    /** Cargador de imágenes de `/mango`, compartido con el haz */
+    cargar: imagen,
     /** Dónde queda la cabeza de Mango, en px CSS dentro del tablero */
     cabeza(v: Vista) {
       const base = datos.escenas[0];

@@ -98,6 +98,12 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
         return new Set(
           puestas().flatMap((a) => (a?.destino ? [a.destino[0]] : [])),
         ).size;
+      case "viajes":
+        return estado.viajes;
+      case "viajesSinNada":
+        return estado.viajesSinNada;
+      case "destinosViajados":
+        return estado.destinosViajados.length;
       case "hito":
         return estado.hitos.includes(logro.id) ? 1 : 0;
       case "pronto":

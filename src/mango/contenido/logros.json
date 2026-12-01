@@ -344,7 +344,7 @@
     "descripcion": "Tu primer viaje en el tiempo. Mango todavía sacude las alas.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "viajes",
     "meta": 1
   },
   {
@@ -355,7 +355,7 @@
     "descripcion": "Un viaje con dos piezas. Mango no sabe si fue suerte o talento.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "hito",
     "meta": 1
   },
   {
@@ -366,8 +366,8 @@
     "descripcion": "Viajaste a los cuatro destinos. Mango ya conoce todas las épocas.",
     "monedas": 40,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "destinosViajados",
+    "meta": 4
   },
   {
     "id": "viajero-frecuente",
@@ -377,8 +377,8 @@
     "descripcion": "Diez viajes en el tiempo. Mango ya tiene mapa propio.",
     "monedas": 40,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "viajes",
+    "meta": 10
   },
   {
     "id": "destino-completo",
@@ -503,7 +503,7 @@
     "descripcion": "Primer viaje que vuelve con las manos vacías. Mango igual te saluda.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "viajesSinNada",
     "meta": 1
   },
   {
@@ -514,7 +514,7 @@
     "descripcion": "Dos viajes seguidos sin nada. Entra la red de seguridad.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "hito",
     "meta": 1
   },
   {
@@ -525,8 +525,8 @@
     "descripcion": "Cinco viajes sin nada, acumulados. Mango te da un accesorio de consolación.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1,
+    "tipo": "viajesSinNada",
+    "meta": 5,
     "pieza": "a098"
   },
   {
@@ -537,8 +537,8 @@
     "descripcion": "Diez viajes sin nada, acumulados. Mango te regala un fondo de tormenta: nadie se rinde.",
     "monedas": 0,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1,
+    "tipo": "viajesSinNada",
+    "meta": 10,
     "pieza": "a099"
   },
   {

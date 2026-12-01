@@ -44,6 +44,10 @@ export function limpiar(entrada: unknown): Partida | null {
     // Lo que es solo para medir no viaja (sus claves serían texto libre)
     hoy: completo.hoy && { ...completo.hoy, fuentes: {} },
     ayer: null,
+    // El viaje en curso es de este dispositivo: no viaja
+    travesia: null,
+    destinosViajados: completo.destinosViajados.slice(0, 4),
+    diasDeViaje: completo.diasDeViaje.slice(-10),
     historias: ids(completo.historias, 300),
     siglos: [...new Set(completo.siglos)].slice(-30),
     logros: ids(completo.logros, 100),
@@ -82,6 +86,11 @@ export function huella(estado: Estado | Partida) {
     estado.dias,
     estado.voces,
     estado.leidas,
+    estado.viajes,
+    estado.viajesSinNada,
+    estado.sinNadaSeguidos,
+    estado.destinosViajados,
+    estado.diasDeViaje,
     estado.racha,
   ]);
   // FNV-1a: alcanza para comparar, no es de seguridad

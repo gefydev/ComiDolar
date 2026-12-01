@@ -89,9 +89,9 @@ export function chances(
         ? [(1 - p) ** 2, 1 - (1 - p) ** 2, 0]
         : [(1 - p) ** 2, 2 * p * (1 - p), p * p];
   if (!red || n === 0) return base;
-  // La red no deja volver con nada: se reparte lo que quedaba
-  const resto = 1 - base[0];
-  return [0, base[1] / resto, base[2] / resto];
+  // Como en `sortear`: sin ninguna, la red fuerza una pieza, así que el cero
+  // pasa a ser "una" y lo de dos piezas queda igual
+  return [0, base[0] + base[1], base[2]];
 }
 
 /**
@@ -202,6 +202,30 @@ export function pagar(
     ganado: 0,
   };
   return "ok";
+}
+
+/**
+ * Entre el pago y el evento pudo cambiar lo que tenés (un canje). La pieza
+ * sorteada que ya es tuya se cambia por otra del destino que no esté
+ * reservada; si no queda, ese evento no da nada. Devuelve lo que se entrega
+ * y lo deja guardado, así el resultado y la red cuentan lo entregado.
+ */
+export function resolverPieza(
+  estado: Estado,
+  indice: number,
+  accesorios: Accesorio[],
+): string | null {
+  const t = estado.travesia;
+  if (!t) return null;
+  const sorteada = t.piezas[indice];
+  if (sorteada && !estado.accesorios.includes(sorteada)) return sorteada;
+  const otra = t.piezas[1 - indice];
+  const reemplazo = sorteada
+    ? (disponibles(estado, t.destino, accesorios).find((a) => a.id !== otra)
+        ?.id ?? null)
+    : null;
+  t.piezas[indice] = reemplazo;
+  return reemplazo;
 }
 
 export const caducada = (t: Travesia, ahora: number) =>

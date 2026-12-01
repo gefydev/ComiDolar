@@ -19,6 +19,7 @@ import {
   pagar,
   puedeViajar,
   redActiva,
+  resolverPieza,
   sortear,
   terminar,
   tramo,
@@ -87,7 +88,7 @@ describe("probabilidades y red de seguridad", () => {
     cerca(chances(10, false), [0.25, 0.5, 0.25]);
     cerca(chances(1, false), [0.25, 0.75, 0]);
     cerca(chances(0, false), [1, 0, 0]);
-    cerca(chances(10, true), [0, 2 / 3, 1 / 3]);
+    cerca(chances(10, true), [0, 0.75, 0.25]);
     cerca(chances(1, true), [0, 1, 0]);
     expect(CHANCE).toBe(0.5);
   });
@@ -121,6 +122,29 @@ describe("probabilidades y red de seguridad", () => {
     // La red actúa en poco más del 1 % de los viajes
     expect((100 * red) / N).toBeGreaterThan(0.8);
     expect((100 * red) / N).toBeLessThan(1.7);
+  });
+
+  test("lo que se anuncia con la red es lo que sale", () => {
+    const azar = semilla(11);
+    const piezas = Array.from({ length: 10 }, (_, i) => `p${i}`);
+    const N = 100_000;
+    for (const [cuantas, red] of [
+      [10, true],
+      [10, false],
+      [1, true],
+      [1, false],
+    ] as const) {
+      const cuenta = [0, 0, 0];
+      for (let i = 0; i < N; i++)
+        cuenta[
+          sortear(piezas.slice(0, cuantas), red, azar).dan.filter(
+            Boolean,
+          ).length
+        ] += 1;
+      chances(cuantas, red).forEach((p, i) =>
+        expect(Math.abs(cuenta[i] / N - p)).toBeLessThan(0.01),
+      );
+    }
   });
 
   test("sin red, 25 / 50 / 25 y la red nunca da más de lo que hay", () => {
@@ -230,6 +254,33 @@ describe("pagar, límites y terminar", () => {
     expect(e.sinNadaSeguidos).toBe(0);
     expect(e.hitos).toContain("doble-suerte");
     expect(terminar(e)).toBeNull();
+  });
+
+  test("un canje durante el viaje: se entrega otra pieza o nada, y el resultado coincide", () => {
+    const e = con();
+    viajar(e, 1, LUNES, () => 0.99);
+    const disp = disponibles(e, 1, datos.accesorios).map((a) => a.id);
+    e.travesia!.piezas = [disp[0], disp[1]];
+    // Se canjea la primera sorteada antes de jugar el evento
+    e.accesorios.push(disp[0]);
+    const entrega = resolverPieza(e, 0, datos.accesorios);
+    expect(entrega).not.toBe(disp[0]);
+    expect(entrega).not.toBe(disp[1]);
+    expect(e.accesorios).not.toContain(entrega!);
+    expect(e.travesia!.piezas[0]).toBe(entrega);
+    // Sin otra disponible, ese evento no da nada
+    const f = con();
+    viajar(f, 1, LUNES, () => 0.99);
+    f.accesorios = disp.slice(1);
+    f.travesia!.piezas = [disp[1], null];
+    expect(resolverPieza(f, 0, datos.accesorios)).toBe(disp[0]);
+    f.accesorios = [...disp];
+    f.travesia!.piezas = [disp[0], null];
+    expect(resolverPieza(f, 0, datos.accesorios)).toBeNull();
+    expect(f.travesia!.piezas).toEqual([null, null]);
+    f.travesia!.paso = 2;
+    expect(terminar(f)).toMatchObject({ piezas: [], antes: false });
+    expect(f.sinNadaSeguidos).toBe(1);
   });
 
   test("el viaje se retoma 24 horas", () => {

@@ -45,6 +45,7 @@ import {
   PRECIO,
   caducada,
   pagar,
+  resolverPieza,
   terminar,
   type Motivo,
 } from "./travesia";
@@ -170,12 +171,20 @@ export function iniciar(datos: Datos) {
     });
 
   /** Cuánto se aparta el reloj del equipo del servidor */
-  let desfase = 0;
-  /** Hora del servidor, una vez confirmada */
+  /** Última hora confirmada por el servidor y el momento en que llegó */
+  let servidor0 = 0;
+  let t0 = 0;
   let confirmada = false;
+  /**
+   * La hora del servidor, corrida con el tiempo que pasó desde la consulta:
+   * cambiar el reloj del equipo con la página abierta no la mueve. Sin
+   * confirmar, la del equipo.
+   */
+  const ahoraReal = () =>
+    confirmada ? servidor0 + (performance.now() - t0) : Date.now();
   const contexto: Contexto = {
     get real() {
-      return confirmada ? Date.now() + desfase : null;
+      return confirmada ? ahoraReal() : null;
     },
     accesorios: datos.accesorios,
     frases: Object.fromEntries(
@@ -333,6 +342,16 @@ export function iniciar(datos: Datos) {
     venta = anioPrueba ?? dato?.venta ?? null;
     const antes = anio;
     anio = venta === null ? null : anioDe(venta);
+    // De viaje, lo que se ve de la cotización y el punto guardado no cambian
+    if (estado.travesia) {
+      const punto = estado.checkpoint;
+      if (punto) {
+        $("venta").textContent = `$${pesos.format(punto.venta)}`;
+        $("fuente").textContent =
+          `Dólar ${NOMBRES_MANGO[punto.casa].toLowerCase()} · venta`;
+      }
+      return pintarEstado();
+    }
     const nombre = NOMBRES_MANGO[estado.casa];
     $("venta").textContent =
       venta === null ? "Sin cotización" : `$${pesos.format(venta)}`;
@@ -344,8 +363,6 @@ export function iniciar(datos: Datos) {
       : "No pude traer la cotización. Probá de nuevo en un rato.";
     $<HTMLSelectElement>("casa").value = estado.casa;
     if (anio === null) return;
-    // De viaje, la cotización y el punto guardado quedan congelados
-    if (estado.travesia) return pintarEstado();
 
     if (anio !== antes) {
       const desde = antes ?? estado.checkpoint?.anio ?? anio;
@@ -447,9 +464,12 @@ export function iniciar(datos: Datos) {
     return evento && pool([evento], anio, zona).length ? evento : null;
   }
 
+  /** El evento que muestra el diálogo, para cerrarlo si otra pestaña lo resolvió */
+  let eventoAbierto: string | null = null;
   /** Qué sigue cuando se cierra el evento de un viaje */
   let despuesDelEvento: (() => void) | null = null;
   $<HTMLDialogElement>("evento").addEventListener("close", () => {
+    eventoAbierto = null;
     const sigue = despuesDelEvento;
     despuesDelEvento = null;
     if (sigue) setTimeout(sigue);
@@ -472,6 +492,7 @@ export function iniciar(datos: Datos) {
     const actual = eventoActual();
     if (!actual) return;
     const { evento, viaje: enViaje } = actual;
+    eventoAbierto = evento.id;
     $("evento-cerrar").textContent = "Seguir";
     $("evento-titulo").textContent = evento.titulo;
     $("evento-intro").textContent = evento.intro;
@@ -505,7 +526,11 @@ export function iniciar(datos: Datos) {
                   datos.accesorios,
                   Math.random,
                   Date.now(),
-                  enViaje,
+                  enViaje && {
+                    anio: enViaje.anio,
+                    // Si ya la canjeaste, otra del destino o nada
+                    pieza: resolverPieza(e, e.travesia!.paso, datos.accesorios),
+                  },
                 )
               : null;
             if (hecha && enViaje && e.travesia) {
@@ -1108,7 +1133,7 @@ export function iniciar(datos: Datos) {
     almacen.cambiar((e) => {
       e.tutorial = true;
       e.ultimo = Date.now() - cada;
-      cambiarPrincipal(e, e.casa, Date.now() + desfase);
+      cambiarPrincipal(e, e.casa, ahoraReal());
     });
     saludar();
     revisar();
@@ -1155,7 +1180,7 @@ export function iniciar(datos: Datos) {
     datos,
     monto,
     abrir: () => abrir("travesia"),
-    ahora: () => Date.now() + desfase,
+    ahora: ahoraReal,
     alConfirmar: (destino) => void viajarA(destino),
     alVolverAntes: () => volverDelViaje(),
   });
@@ -1237,12 +1262,23 @@ export function iniciar(datos: Datos) {
     "sin-historias": "Todavía no hay historias para ese destino.",
   };
 
+  /**
+   * Una sola pestaña a la vez: leer y escribir `localStorage` son dos pasos,
+   * y dos pestañas pagando juntas se pisarían.
+   */
+  const exclusivo = <T>(accion: () => T): Promise<T> =>
+    navigator.locks
+      ? navigator.locks.request("mango-viaje", () => accion())
+      : Promise.resolve(accion());
+
   async function viajarA(destino: number) {
     // Con la hora del equipo alcanzaría con adelantarla para viajar de nuevo
     const real = await horaDelServidor();
     if (real === null)
       return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
-    const motivo = almacen.cambiar((e) => pagar(e, destino, real, datos));
+    const motivo = await exclusivo(() =>
+      almacen.cambiar((e) => pagar(e, destino, real, datos)),
+    );
     if (motivo !== "ok")
       return abrirElegir(AVISOS[motivo] ?? "No se pudo viajar.");
     revisar();
@@ -1258,10 +1294,10 @@ export function iniciar(datos: Datos) {
   const abrirElegir = (aviso = "") => travesiaUi.elegir(aviso);
 
   /** Vuelve a casa; antes de jugar los dos eventos, es volver antes */
-  function volverDelViaje() {
+  async function volverDelViaje() {
     const t = almacen.leer().travesia;
     if (!t) return;
-    const fin = almacen.cambiar((e) => terminar(e));
+    const fin = await exclusivo(() => almacen.cambiar((e) => terminar(e)));
     if (!fin) return;
     const estado = almacen.leer();
     medir("viaje", {
@@ -1288,7 +1324,8 @@ export function iniciar(datos: Datos) {
   /** Pasaron más de 24 horas: se cierra como un abandono, sin avisos */
   function cerrarViajeVencido() {
     const t = almacen.leer().travesia;
-    if (!t || !caducada(t, Date.now() + desfase)) return;
+    // Sin la hora del servidor no se vence nada: el reloj del equipo miente
+    if (!t || !confirmada || !caducada(t, ahoraReal())) return;
     const fin = almacen.cambiar((e) => terminar(e));
     if (!fin) return;
     medir("viaje", {
@@ -1321,7 +1358,7 @@ export function iniciar(datos: Datos) {
     if (!otra) return void (confirmando = false);
     const suya = NOMBRES_MANGO[principal.casa].toLowerCase();
     const nueva = NOMBRES_MANGO[estado.casa].toLowerCase();
-    const espera = esperaPrincipal(estado, Date.now() + desfase);
+    const espera = esperaPrincipal(estado, ahoraReal());
     poner(
       "principal-texto",
       confirmando
@@ -1344,10 +1381,11 @@ export function iniciar(datos: Datos) {
       .then((r) => {
         const real = Date.parse(r.headers.get("date") ?? "");
         if (!Number.isFinite(real)) return null;
-        desfase = real - Date.now();
+        servidor0 = real;
+        t0 = performance.now();
         confirmada = true;
         // Para borrar fechas del futuro, solo si el equipo ya está en hora
-        if (Math.abs(desfase) < 12 * 3_600_000)
+        if (Math.abs(real - Date.now()) < 12 * 3_600_000)
           almacen.cambiar((e) => corregirFechas(e, real));
         return real;
       })
@@ -1599,12 +1637,23 @@ export function iniciar(datos: Datos) {
 
   void horaDelServidor().then((real) => {
     if (real === null) return;
+    cerrarViajeVencido();
     revisar();
     pintarEstado();
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === CLAVE) actualizar(true);
+    if (e.key !== CLAVE) return;
+    actualizar(true);
+    // Otra pestaña ya jugó o terminó ese evento: el diálogo quedó viejo
+    const abierto = $<HTMLDialogElement>("evento");
+    if (
+      abierto.open &&
+      eventoAbierto &&
+      eventoAbierto !== (eventoActual()?.evento.id ?? null) &&
+      !despuesDelEvento
+    )
+      abierto.close();
   });
 
   // Antes de que se pise el punto guardado: ¿cuánto hace que no venías?

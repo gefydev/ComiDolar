@@ -84,6 +84,18 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
       body: JSON.stringify(cuerpo),
     });
 
+  /**
+   * Los pedidos que cambian algo en el servidor (alta, cambios, baja) salen de
+   * a uno y en orden: una baja nunca se adelanta a un alta que ya salió, ni
+   * un alta pendiente sale después de apagar.
+   */
+  let cola: Promise<unknown> = Promise.resolve();
+  const enSerie = <T>(hacer: () => Promise<T>): Promise<T> => {
+    const p = cola.then(hacer, hacer);
+    cola = p.catch(() => {});
+    return p;
+  };
+
   async function suscripcion() {
     if (!soporta()) return null;
     // Sin service worker registrado todavía no hay suscripción
@@ -116,7 +128,7 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
     }
     if (!endpoint) return true;
     try {
-      const r = await post("baja", { endpoint });
+      const r = await enSerie(() => post("baja", { endpoint }));
       // 400: el endpoint no sirve, no hay nada que borrar
       if (!r.ok && r.status !== 400) return false;
     } catch {
@@ -150,11 +162,16 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
         esperando: esperando(),
         racha: estado().racha?.dias ?? 0,
       });
-      const r = await post("suscribir", cuerpo());
-      // El servidor no la tiene (venció): si sigue prendido acá, se da de alta;
-      // si se apagó mientras tanto, no se recrea nada
-      if (r.status === 404 && estado().avisos.length)
-        await post("suscribir", { ...cuerpo(), alta: true });
+      await enSerie(async () => {
+        // Si se apagó mientras esperaba el turno, ya no hay nada que contar
+        if (!estado().avisos.length) return;
+        const r = await post("suscribir", cuerpo());
+        // El servidor no la tiene (venció): si sigue prendido acá, se da de
+        // alta; si se apagó mientras tanto, no se recrea nada. La baja espera
+        // su turno detrás de este pedido.
+        if (r.status === 404 && estado().avisos.length)
+          await post("suscribir", { ...cuerpo(), alta: true });
+      });
     } catch {
       /* sin conexión: se intenta de nuevo la próxima vez */
     }
@@ -185,14 +202,16 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
         ));
       cambiar((x) => (x.avisos = elegidos));
       guardarSub(sub.endpoint);
-      const r = await post("suscribir", {
-        alta: true,
-        sub: sub.toJSON(),
-        tipos: elegidos,
-        visita: hoy(),
-        esperando: esperando(),
-        racha: estado().racha?.dias ?? 0,
-      });
+      const r = await enSerie(() =>
+        post("suscribir", {
+          alta: true,
+          sub: sub.toJSON(),
+          tipos: elegidos,
+          visita: hoy(),
+          esperando: esperando(),
+          racha: estado().racha?.dias ?? 0,
+        }),
+      );
       if (!r.ok) throw new Error("servidor");
       medir("avisos", { activos: elegidos.length });
       return true;

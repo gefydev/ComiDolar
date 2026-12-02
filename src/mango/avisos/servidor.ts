@@ -129,6 +129,27 @@ export async function atenderAvisos(
   const claveDe = async (endpoint: string) =>
     (await firmar(`aviso:${endpoint}`, secreto)).slice(0, 40);
 
+  /**
+   * Un registro se lee y se escribe de a uno: la baja, «abrí», el alta y el
+   * cierre del envío diario se turnan, así ninguno pisa lo del otro.
+   * Null si no se consiguió el turno (ocupado).
+   */
+  const conTurno = async <T>(id: string, hacer: () => Promise<T>) => {
+    const llave = `${prefijo}:av:b:${id}`;
+    for (let i = 0; i < 60; i++) {
+      if ((await almacen.contar(llave, 5)) === 1) {
+        try {
+          return await hacer();
+        } finally {
+          await almacen.borrar(llave);
+        }
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    return null;
+  };
+  const ocupado = () => respuesta(503, { error: "ocupado" });
+
   try {
     if (accion === "enviar") {
       // Lo llama el cron de Vercel con la clave del proyecto
@@ -180,8 +201,11 @@ export async function atenderAvisos(
             const r = await enviar(s, aviso, claves);
             if (r === "vencida") {
               cuenta.vencidas += 1;
-              await almacen.borrar(clave);
-              return almacen.quitarDelConjunto(todos, id);
+              await conTurno(id, async () => {
+                await almacen.borrar(clave);
+                await almacen.quitarDelConjunto(todos, id);
+              });
+              return;
             }
             if (r === "error") {
               cuenta.errores += 1;
@@ -190,12 +214,14 @@ export async function atenderAvisos(
             cuenta.enviadas += 1;
             // Mientras esperaba al proveedor pudo haber una baja o un cambio:
             // se vuelve a leer y solo se tocan estos dos campos
-            const actual = await almacen.leer(clave);
-            if (!actual) return;
-            const fresca = JSON.parse(actual) as Suscripcion;
-            fresca.ultimoEnvio = hoy;
-            fresca.sinAbrir += 1;
-            await almacen.poner(clave, JSON.stringify(fresca), VIGENCIA);
+            await conTurno(id, async () => {
+              const actual = await almacen.leer(clave);
+              if (!actual) return;
+              const fresca = JSON.parse(actual) as Suscripcion;
+              fresca.ultimoEnvio = hoy;
+              fresca.sinAbrir += 1;
+              await almacen.poner(clave, JSON.stringify(fresca), VIGENCIA);
+            });
           }),
         );
       }
@@ -247,18 +273,20 @@ export async function atenderAvisos(
         return respuesta(400, { error: "suscripcion" });
       const id = await claveDe(cuerpo.endpoint);
       const clave = `${prefijo}:av:${id}`;
-      if (accion === "baja") {
-        await almacen.borrar(clave);
-        await almacen.quitarDelConjunto(todos, id);
-        return respuesta(200, { ok: true });
-      }
-      const crudo = await almacen.leer(clave);
-      if (crudo) {
-        const s = JSON.parse(crudo) as Suscripcion;
-        s.sinAbrir = 0;
-        await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
-      }
-      return respuesta(200, { ok: true });
+      const hecho = await conTurno(id, async () => {
+        if (accion === "baja") {
+          await almacen.borrar(clave);
+          await almacen.quitarDelConjunto(todos, id);
+          return;
+        }
+        const crudo = await almacen.leer(clave);
+        if (crudo) {
+          const s = JSON.parse(crudo) as Suscripcion;
+          s.sinAbrir = 0;
+          await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
+        }
+      });
+      return hecho === null ? ocupado() : respuesta(200, { ok: true });
     }
 
     const limpia = sanearSuscripcion(cuerpo);
@@ -287,29 +315,36 @@ export async function atenderAvisos(
         },
         claves,
       );
-      if (r === "vencida") {
-        await almacen.borrar(clave);
-        await almacen.quitarDelConjunto(todos, id);
-      }
+      if (r === "vencida")
+        await conTurno(id, async () => {
+          await almacen.borrar(clave);
+          await almacen.quitarDelConjunto(todos, id);
+        });
       return respuesta(r === "ok" ? 200 : 502, { resultado: r });
     }
 
     // suscribir: sin ningún aviso pedido es lo mismo que darse de baja
-    if (!limpia.tipos.length) {
-      await almacen.borrar(clave);
-      await almacen.quitarDelConjunto(todos, id);
-      return respuesta(200, { ok: true });
-    }
-    const nueva: Suscripcion = {
-      ...limpia,
-      ultimoEnvio: antes?.ultimoEnvio ?? -1,
-      // Venir al juego cuenta como haber abierto el aviso
-      sinAbrir: 0,
-      pruebas: antes?.pruebas ?? { dia: -1, n: 0 },
-    };
-    await almacen.poner(clave, JSON.stringify(nueva), VIGENCIA);
-    await almacen.agregarAlConjunto(todos, id);
-    return respuesta(200, { ok: true });
+    const hecho = await conTurno(id, async () => {
+      if (!limpia.tipos.length) {
+        await almacen.borrar(clave);
+        await almacen.quitarDelConjunto(todos, id);
+        return;
+      }
+      const previaTurno = await almacen.leer(clave);
+      const anterior = previaTurno
+        ? (JSON.parse(previaTurno) as Suscripcion)
+        : null;
+      const nueva: Suscripcion = {
+        ...limpia,
+        ultimoEnvio: anterior?.ultimoEnvio ?? -1,
+        // Venir al juego cuenta como haber abierto el aviso
+        sinAbrir: 0,
+        pruebas: anterior?.pruebas ?? { dia: -1, n: 0 },
+      };
+      await almacen.poner(clave, JSON.stringify(nueva), VIGENCIA);
+      await almacen.agregarAlConjunto(todos, id);
+    });
+    return hecho === null ? ocupado() : respuesta(200, { ok: true });
   } catch {
     return respuesta(503, { error: "sin-avisos" });
   }

@@ -473,4 +473,26 @@ describe("correcciones de la revisión", () => {
     expect([a.status, b.status].sort()).toEqual([200, 429]);
     expect(m.mandados.length).toBe(3);
   });
+
+  test("«abri» cruzado con la baja nunca recrea el registro", async () => {
+    for (let i = 0; i < 30; i++) {
+      const m = montaje();
+      const leer = m.config.almacen.leer;
+      // Cada lectura cede el turno, para que los pedidos se crucen
+      m.config.almacen.leer = async (c) => {
+        const v = await leer(c);
+        await new Promise((r) => setTimeout(r, i % 3));
+        return v;
+      };
+      await m.pedir("suscribir", cuerpoSub());
+      await Promise.all([
+        m.pedir("abri", { endpoint: ENDPOINT }),
+        m.pedir("baja", { endpoint: ENDPOINT }),
+        m.pedir("abri", { endpoint: ENDPOINT }),
+      ]);
+      expect(await m.config.almacen.miembros("mango:av:todos")).toEqual([]);
+      const todos = await m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+      expect((await todos.json()).enviadas).toBe(0);
+    }
+  });
 });

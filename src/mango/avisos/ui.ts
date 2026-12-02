@@ -186,7 +186,7 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
         "Bloqueaste los avisos en el navegador. Para activarlos, permitilos en la configuración del sitio.";
     else if (hay.length)
       nota.textContent =
-        "Como mucho uno por día y nunca de 22 a 9. Si no abrís 3 seguidos, Mango deja de avisar. Se guarda tu navegador, qué avisos querés y cuándo viniste por última vez; nada más.";
+        "Como mucho uno por día y nunca de 22 a 9. Si no abrís 3 seguidos, Mango deja de avisar. Guardamos lo necesario para mandarlos. El detalle está en Privacidad.";
     else
       nota.textContent =
         "Están apagados. Si los prendés, el navegador te va a pedir permiso.";

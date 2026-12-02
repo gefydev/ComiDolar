@@ -213,6 +213,7 @@ function montaje() {
   };
 }
 const cuerpoSub = (extra: object = {}) => ({
+  alta: true,
   sub: { endpoint: ENDPOINT, keys: { p256dh: "pp", auth: "aa" } },
   tipos: ["vivio"],
   visita: diaDe(ba(2026, 7, 20)) - 4,
@@ -473,6 +474,107 @@ describe("correcciones de la revisión", () => {
     ]);
     expect([a.status, b.status].sort()).toEqual([200, 429]);
     expect(m.mandados.length).toBe(3);
+  });
+
+  test("«abri» cruzado con la baja nunca recrea el registro", async () => {
+    for (let i = 0; i < 30; i++) {
+      const m = montaje();
+      const leer = m.config.almacen.leer;
+      // Cada lectura cede el turno, para que los pedidos se crucen
+      m.config.almacen.leer = async (c) => {
+        const v = await leer(c);
+        await new Promise((r) => setTimeout(r, i % 3));
+        return v;
+      };
+      await m.pedir("suscribir", cuerpoSub());
+      await Promise.all([
+        m.pedir("abri", { endpoint: ENDPOINT }),
+        m.pedir("baja", { endpoint: ENDPOINT }),
+        m.pedir("abri", { endpoint: ENDPOINT }),
+      ]);
+      expect(await m.config.almacen.miembros("mango:av:todos")).toEqual([]);
+      const todos = await m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+      expect((await todos.json()).enviadas).toBe(0);
+    }
+  });
+
+  test("una baja entre la lectura y la escritura del cierre del envío no se deshace", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    const real = m.config.almacen.leer;
+    let lecturas = 0;
+    let soltar!: () => void;
+    const pausa = new Promise<void>((r) => (soltar = r));
+    // La relectura del cierre (la segunda del registro) devuelve lo viejo y espera
+    m.config.almacen.leer = async (c) => {
+      const v = await real(c);
+      if (c.includes(":av:") && !c.includes(":av:todos") && ++lecturas === 2)
+        await pausa;
+      return v;
+    };
+    const cronP = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 30));
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    soltar();
+    await cronP;
+    m.config.almacen.leer = real;
+    expect(await m.config.almacen.miembros("mango:av:todos")).toEqual([]);
+    const ids = await m.config.almacen.miembros("mango:av:todos");
+    expect(ids.length).toBe(0);
+    const otra = await m.pedir("enviar", undefined, ba(2026, 7, 21), cron);
+    expect((await otra.json()).revisadas).toBe(0);
+  });
+
+  test("una sincronización de un dispositivo dado de baja no lo recrea", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    const r = await m.pedir("suscribir", cuerpoSub({ alta: false }));
+    expect(r.status).toBe(404);
+    expect(await m.config.almacen.miembros("mango:av:todos")).toEqual([]);
+    // Una alta pedida por la persona sí lo crea
+    expect((await m.pedir("suscribir", cuerpoSub())).status).toBe(200);
+    expect((await m.config.almacen.miembros("mango:av:todos")).length).toBe(1);
+  });
+
+  test("cada alta tiene su revisión: un cierre viejo no pisa el alta nueva", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    const real = m.config.almacen.leer;
+    let lecturas = 0;
+    let soltar!: () => void;
+    const pausa = new Promise<void>((r) => (soltar = r));
+    m.config.almacen.leer = async (c) => {
+      const v = await real(c);
+      if (c.includes(":av:") && !c.includes(":av:todos") && ++lecturas === 2)
+        await pausa;
+      return v;
+    };
+    const cronP = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 30));
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    await m.pedir("suscribir", cuerpoSub({ tipos: ["efemeride"], visita: 77 }));
+    soltar();
+    await cronP;
+    m.config.almacen.leer = real;
+    const [id] = await m.config.almacen.miembros("mango:av:todos");
+    const s = JSON.parse((await m.config.almacen.leer(`mango:av:${id}`))!);
+    expect(s.tipos).toEqual(["efemeride"]);
+    expect(s.visita).toBe(77);
+  });
+
+  test("el índice no pierde un alta que llega junto con la limpieza", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    const a = m.config.almacen;
+    // Un registro vencido sigue en el índice; la limpieza y el alta se cruzan
+    const [id] = await a.miembros("mango:av:todos");
+    await a.borrar(`mango:av:${id}`);
+    await Promise.all([
+      m.pedir("enviar", undefined, ba(2026, 7, 20), cron),
+      m.pedir("suscribir", cuerpoSub()),
+    ]);
+    expect((await a.miembros("mango:av:todos")).length).toBe(1);
   });
 
   test("«abri» cruzado con la baja nunca recrea el registro", async () => {

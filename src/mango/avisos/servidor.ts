@@ -142,14 +142,11 @@ export async function atenderAvisos(
       const crudo = await almacen.leer(clave);
       if (!crudo) return "no-existe";
       const s = JSON.parse(crudo) as Suscripcion;
-      const rev = typeof s.rev === "number" ? s.rev : null;
+      // Sin revisión no se puede escribir con condición: no se toca
+      if (typeof s.rev !== "number") return "no-existe";
+      const rev = s.rev;
       cambiar(s);
-      s.rev = (rev ?? 0) + 1;
-      // Un registro anterior a las revisiones se reescribe una vez, sin condición
-      if (rev === null) {
-        await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
-        return "ok";
-      }
+      s.rev = rev + 1;
       const r = await almacen.reemplazar(
         clave,
         rev,
@@ -192,10 +189,8 @@ export async function atenderAvisos(
             const clave = `${prefijo}:av:${id}`;
             const crudo = await almacen.leer(clave);
             if (!crudo) {
-              // Una alta puede estar llegando: se mira otra vez antes de sacarlo
-              // (si igual se pierde, la próxima visita lo vuelve a anotar)
-              if (!(await almacen.leer(clave)))
-                await almacen.quitarDelConjunto(todos, id);
+              // Se saca del índice solo si el registro sigue ausente, en un paso
+              await almacen.quitarSiAusente(todos, id, clave);
               return;
             }
             const s = JSON.parse(crudo) as Suscripcion;
@@ -219,7 +214,7 @@ export async function atenderAvisos(
             if (r === "vencida") {
               cuenta.vencidas += 1;
               await almacen.borrar(clave);
-              await almacen.quitarDelConjunto(todos, id);
+              await almacen.quitarSiAusente(todos, id, clave);
               return;
             }
             if (r === "error") {
@@ -286,7 +281,7 @@ export async function atenderAvisos(
       const clave = `${prefijo}:av:${id}`;
       if (accion === "baja") {
         await almacen.borrar(clave);
-        await almacen.quitarDelConjunto(todos, id);
+        await almacen.quitarSiAusente(todos, id, clave);
         return respuesta(200, { ok: true });
       }
       await actualizar(clave, (x) => {
@@ -323,7 +318,7 @@ export async function atenderAvisos(
       );
       if (r === "vencida") {
         await almacen.borrar(clave);
-        await almacen.quitarDelConjunto(todos, id);
+        await almacen.quitarSiAusente(todos, id, clave);
       }
       return respuesta(r === "ok" ? 200 : 502, { resultado: r });
     }
@@ -331,10 +326,13 @@ export async function atenderAvisos(
     // suscribir: sin ningún aviso pedido es lo mismo que darse de baja
     if (!limpia.tipos.length) {
       await almacen.borrar(clave);
-      await almacen.quitarDelConjunto(todos, id);
+      await almacen.quitarSiAusente(todos, id, clave);
       return respuesta(200, { ok: true });
     }
     let listo = false;
+    // Solo la persona activando (alta) crea el registro; una sincronización
+    // de un dispositivo que ya se dio de baja no lo recrea
+    const alta = cuerpo.alta === true;
     for (let i = 0; i < 8 && !listo; i++) {
       const r = await actualizar(clave, (x) => {
         // Se conserva lo del servidor (último envío, pruebas); venir al juego
@@ -343,18 +341,26 @@ export async function atenderAvisos(
       });
       if (r === "ok") listo = true;
       else if (r === "ocupado") break;
-      else
+      else if (!alta) return respuesta(404, { error: "sin-suscripcion" });
+      else {
+        // Un registro anterior a las revisiones se reemplaza por el alta nueva
+        const viejo = await almacen.leer(clave);
+        if (viejo && typeof (JSON.parse(viejo) as Suscripcion).rev !== "number")
+          await almacen.borrar(clave);
         listo = await almacen.crear(
           clave,
           JSON.stringify({
             ...limpia,
-            rev: 1,
+            // Cada alta empieza en una revisión propia: una escritura que
+            // venía de un registro anterior del mismo endpoint nunca coincide
+            rev: Math.floor(Math.random() * 1e12) + 1,
             ultimoEnvio: -1,
             sinAbrir: 0,
             pruebas: { dia: -1, n: 0 },
           } satisfies Suscripcion),
           VIGENCIA,
         );
+      }
     }
     if (!listo) return respuesta(503, { error: "ocupado" });
     // Siempre se anota en el índice: así una pérdida del índice se corrige sola

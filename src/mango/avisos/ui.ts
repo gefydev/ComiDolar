@@ -143,13 +143,18 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
         return pintar();
       }
       guardarSub(sub.endpoint);
-      await post("suscribir", {
+      const cuerpo = () => ({
         sub: sub.toJSON(),
-        tipos: e.avisos,
+        tipos: estado().avisos,
         visita: hoy(),
         esperando: esperando(),
-        racha: e.racha?.dias ?? 0,
+        racha: estado().racha?.dias ?? 0,
       });
+      const r = await post("suscribir", cuerpo());
+      // El servidor no la tiene (venció): si sigue prendido acá, se da de alta;
+      // si se apagó mientras tanto, no se recrea nada
+      if (r.status === 404 && estado().avisos.length)
+        await post("suscribir", { ...cuerpo(), alta: true });
     } catch {
       /* sin conexión: se intenta de nuevo la próxima vez */
     }
@@ -181,6 +186,7 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
       cambiar((x) => (x.avisos = elegidos));
       guardarSub(sub.endpoint);
       const r = await post("suscribir", {
+        alta: true,
         sub: sub.toJSON(),
         tipos: elegidos,
         visita: hoy(),

@@ -31,6 +31,24 @@ const conTiempo = <T>(promesa: Promise<T>, ms: number) =>
     ),
   ]);
 
+/** Endpoint del dispositivo mientras la baja del servidor no esté confirmada */
+const CLAVE_SUB = "mango.avisos-sub";
+const leerSub = () => {
+  try {
+    return localStorage.getItem(CLAVE_SUB);
+  } catch {
+    return null;
+  }
+};
+const guardarSub = (v: string | null) => {
+  try {
+    if (v) localStorage.setItem(CLAVE_SUB, v);
+    else localStorage.removeItem(CLAVE_SUB);
+  } catch {
+    /* sin almacenamiento: no hay reintento */
+  }
+};
+
 const soporta = () =>
   "serviceWorker" in navigator &&
   "PushManager" in window &&
@@ -73,22 +91,63 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
     return reg ? reg.pushManager.getSubscription() : null;
   }
 
+  /** Los pronósticos que esperan resultado: el servidor mira si ya hay valor nuevo */
+  const esperando = () =>
+    estado().pronosticos.map((p) => ({ casa: p.casa, fecha: p.fecha }));
+
+  /**
+   * Da de baja este dispositivo: primero en el navegador (así ningún aviso
+   * llega) y después en el servidor. Si el servidor no confirma, el endpoint
+   * queda guardado y se reintenta la próxima vez.
+   */
+  async function darDeBaja(): Promise<boolean> {
+    let sub: PushSubscription | null = null;
+    try {
+      sub = await suscripcion();
+    } catch {
+      /* igual se intenta con el endpoint guardado */
+    }
+    const endpoint = leerSub() ?? sub?.endpoint ?? null;
+    if (sub) guardarSub(sub.endpoint);
+    try {
+      await sub?.unsubscribe();
+    } catch {
+      /* el servidor la borra solo al ver que ya no existe */
+    }
+    if (!endpoint) return true;
+    try {
+      const r = await post("baja", { endpoint });
+      // 400: el endpoint no sirve, no hay nada que borrar
+      if (!r.ok && r.status !== 400) return false;
+    } catch {
+      return false;
+    }
+    guardarSub(null);
+    return true;
+  }
+
   /** Cuenta al servidor qué avisos quiere, cuándo vino y qué espera */
   async function sincronizar() {
     const e = estado();
-    if (!e.avisos.length) return;
+    if (!e.avisos.length) {
+      // Una baja que no llegó al servidor se reintenta
+      if (leerSub() && (await darDeBaja())) await pintar();
+      return;
+    }
     try {
       const sub = await suscripcion();
       if (!sub || Notification.permission !== "granted") {
-        // El navegador ya no deja avisar: queda apagado
+        // El navegador ya no deja avisar: queda apagado y se avisa al servidor
         cambiar((x) => (x.avisos = []));
+        await darDeBaja();
         return pintar();
       }
+      guardarSub(sub.endpoint);
       await post("suscribir", {
         sub: sub.toJSON(),
         tipos: e.avisos,
         visita: hoy(),
-        pronostico: e.pronosticos.length ? hoy() : null,
+        esperando: esperando(),
         racha: e.racha?.dias ?? 0,
       });
     } catch {
@@ -120,11 +179,12 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
           20_000,
         ));
       cambiar((x) => (x.avisos = elegidos));
+      guardarSub(sub.endpoint);
       const r = await post("suscribir", {
         sub: sub.toJSON(),
         tipos: elegidos,
         visita: hoy(),
-        pronostico: estado().pronosticos.length ? hoy() : null,
+        esperando: esperando(),
         racha: estado().racha?.dias ?? 0,
       });
       if (!r.ok) throw new Error("servidor");
@@ -137,16 +197,8 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
   }
 
   async function apagar() {
-    try {
-      const sub = await suscripcion();
-      if (sub) {
-        await post("baja", { endpoint: sub.endpoint }).catch(() => {});
-        await sub.unsubscribe();
-      }
-    } catch {
-      /* igual queda apagado acá */
-    }
     cambiar((x) => (x.avisos = []));
+    await darDeBaja();
     medir("avisos", { activos: 0 });
   }
 
@@ -155,8 +207,10 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
     const publica = await claveDelServidor();
     const posible = soporta() && !!publica;
     // Si el navegador revocó el permiso, queda apagado
-    if (e.avisos.length && soporta() && Notification.permission !== "granted")
+    if (e.avisos.length && soporta() && Notification.permission !== "granted") {
       cambiar((x) => (x.avisos = []));
+      void darDeBaja();
+    }
     const hay = estado().avisos;
     activo.disabled = !posible;
     activo.checked = posible && hay.length > 0;
@@ -187,6 +241,9 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
     else if (hay.length)
       nota.textContent =
         "Como mucho uno por día y nunca de 22 a 9. Si no abrís 3 seguidos, Mango deja de avisar. Guardamos lo necesario para mandarlos. El detalle está en Privacidad.";
+    else if (leerSub())
+      nota.textContent =
+        "Quedaron apagados en este celular. Falta confirmar la baja en el servidor: se reintenta sola al volver al juego.";
     else
       nota.textContent =
         "Están apagados. Si los prendés, el navegador te va a pedir permiso.";
@@ -238,7 +295,9 @@ export function crearAvisos({ estado, cambiar, hoy, abrir, medir }: Opciones) {
         ? "Listo: en unos segundos te llega un aviso."
         : r.status === 429
           ? "Ya mandaste varias pruebas hoy. Probá mañana."
-          : "No se pudo mandar el aviso de prueba.";
+          : r.status === 409
+            ? "Hoy no mandamos avisos (fecha de memoria o entre las 22 y las 9). Probá en otro momento."
+            : "No se pudo mandar el aviso de prueba.";
     } catch {
       nota.textContent = "No se pudo mandar el aviso de prueba.";
     } finally {

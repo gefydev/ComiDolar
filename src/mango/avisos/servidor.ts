@@ -4,10 +4,16 @@
  * vino por última vez, si espera un pronóstico y su racha. Solo servidor.
  */
 import { diaDe } from "../economia";
+import { sensibleDeHoy } from "../efemerides";
+import type { CasaMango } from "../guardado";
+import { obtenerSerie } from "../serie";
+import type { Dia } from "../subebaja";
 import type { Configurado } from "../respaldo/almacen";
 import { ipDe } from "../respaldo/ip";
 import { deLaPagina, firmar, respuesta } from "../respaldo/servidor";
 import {
+  HORA_DESDE,
+  HORA_HASTA,
   PRUEBAS_POR_DIA,
   elegirAviso,
   sanearSuscripcion,
@@ -43,8 +49,9 @@ export type Enviar = (
 
 /** Con la librería `web-push`: cifra y firma el pedido al servicio del navegador */
 export const enviarPush: Enviar = async (sub, aviso, claves) => {
-  const webpush = (await import("web-push")).default;
   try {
+    // web-push 4 exporta por nombre (no hay exportación por defecto)
+    const webpush = await import("web-push");
     await webpush.sendNotification(
       { endpoint: sub.endpoint, keys: sub.keys },
       JSON.stringify(aviso),
@@ -101,6 +108,8 @@ export async function atenderAvisos(
   env: Record<string, string | undefined>,
   ahora = Date.now(),
   enviar: Enviar = enviarPush,
+  serie: (casa: CasaMango) => Promise<Dia[] | null> = (casa) =>
+    obtenerSerie(casa),
 ): Promise<Response> {
   if (!(ACCIONES_AVISOS as readonly string[]).includes(accion))
     return respuesta(404, { error: "no-existe" });
@@ -135,6 +144,16 @@ export async function atenderAvisos(
         errores: 0,
       };
       const hoy = diaDe(ahora);
+      // Una consulta por cotización y por ejecución
+      const series = new Map<CasaMango, Promise<Dia[] | null>>();
+      const dePronostico = (casa: CasaMango) => {
+        if (!series.has(casa))
+          series.set(
+            casa,
+            serie(casa).catch(() => null),
+          );
+        return series.get(casa)!;
+      };
       for (let i = 0; i < ids.length; i += 25) {
         await Promise.all(
           ids.slice(i, i + 25).map(async (id) => {
@@ -142,8 +161,22 @@ export async function atenderAvisos(
             const crudo = await almacen.leer(clave);
             if (!crudo) return almacen.quitarDelConjunto(todos, id);
             const s = JSON.parse(crudo) as Suscripcion;
-            const aviso = elegirAviso(s, ahora);
+            // «Ya se sabe si el dólar subió»: solo si hay un valor publicado
+            // después del de cada pronóstico que espera
+            let dolarListo = false;
+            if (s.tipos.includes("dolar"))
+              for (const e of s.esperando ?? []) {
+                const dias = await dePronostico(e.casa);
+                if (dias?.some((d) => d.fecha > e.fecha)) dolarListo = true;
+              }
+            const aviso = elegirAviso(s, ahora, dolarListo);
             if (!aviso) return;
+            // Reserva atómica del día: dos ejecuciones a la vez no mandan dos
+            const turno = await almacen.contar(
+              `${prefijo}:av:e:${id}:${hoy}`,
+              90_000,
+            );
+            if (turno > 1) return;
             const r = await enviar(s, aviso, claves);
             if (r === "vencida") {
               cuenta.vencidas += 1;
@@ -232,6 +265,10 @@ export async function atenderAvisos(
 
     if (accion === "probar") {
       if (!antes) return respuesta(404, { error: "sin-suscripcion" });
+      // Tampoco la prueba va en fechas de memoria ni de 22 a 9
+      const hora = new Date(ahora - 3 * 3_600_000).getUTCHours();
+      if (sensibleDeHoy(ahora) || hora < HORA_DESDE || hora >= HORA_HASTA)
+        return respuesta(409, { error: "no-hoy" });
       const dia = antes.pruebas.dia === hoy ? antes.pruebas.n : 0;
       if (dia >= PRUEBAS_POR_DIA)
         return respuesta(429, { error: "limite-diario" });
@@ -259,14 +296,8 @@ export async function atenderAvisos(
       await almacen.quitarDelConjunto(todos, id);
       return respuesta(200, { ok: true });
     }
-    // Lo que espera desde antes cuenta desde el primer día en que se vio
-    const espera =
-      limpia.pronostico !== null && antes?.pronostico != null
-        ? Math.min(limpia.pronostico, antes.pronostico)
-        : limpia.pronostico;
     const nueva: Suscripcion = {
       ...limpia,
-      pronostico: espera,
       ultimoEnvio: antes?.ultimoEnvio ?? -1,
       // Venir al juego cuenta como haber abierto el aviso
       sinAbrir: 0,

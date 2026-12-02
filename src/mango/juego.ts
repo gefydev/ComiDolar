@@ -1941,6 +1941,8 @@ export async function iniciar(datos: Datos) {
     if (almacen.leer().dias < DIAS_OFERTA) return;
     void avisosUi.puedeOfrecer().then((ok) => {
       ofertaPorMostrar = ok;
+      // Con red lenta puede responder después de cerrar el desenlace
+      avisarOferta();
     });
   }
 
@@ -1965,9 +1967,13 @@ export async function iniciar(datos: Datos) {
     },
     alPronosticar: () => {
       revisar();
+      void avisosUi.sincronizar();
       void registrarMision({ tipo: "pronostico" });
     },
-    alResolver: () => revisar(),
+    alResolver: () => {
+      revisar();
+      void avisosUi.sincronizar();
+    },
   });
   $("minijuegos-boton").onclick = () => minijuegosUi.abrir();
 

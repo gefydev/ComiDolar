@@ -6,6 +6,8 @@
  */
 import { diaDe } from "../economia";
 import { fiestasActivas, sensibleDeHoy } from "../efemerides";
+import { CASAS_MANGO, type CasaMango } from "../guardado";
+import { esFecha } from "../subebaja";
 
 export const TIPOS = ["efemeride", "dolar", "vivio", "racha"] as const;
 export type TipoAviso = (typeof TIPOS)[number];
@@ -33,6 +35,12 @@ export const PRUEBAS_POR_DIA = 3;
 export const sonTipos = (v: unknown): TipoAviso[] =>
   TIPOS.filter((t) => Array.isArray(v) && v.includes(t));
 
+export interface Esperando {
+  casa: CasaMango;
+  /** AAAA-MM-DD del último valor publicado cuando se hizo el pronóstico */
+  fecha: string;
+}
+
 /** Lo que el servidor guarda de cada dispositivo: nada que identifique a nadie */
 export interface Suscripcion {
   endpoint: string;
@@ -40,8 +48,8 @@ export interface Suscripcion {
   tipos: TipoAviso[];
   /** Último día (de Buenos Aires) en que vino */
   visita: number;
-  /** Primer día en que se vio un pronóstico esperando resultado; null si no hay */
-  pronostico: number | null;
+  /** Pronósticos esperando resultado (cotización y fecha del último valor); el servidor mira si ya hay uno nuevo */
+  esperando: Esperando[];
   /** Días de racha al venir */
   racha: number;
   /** Día del último aviso mandado, y cuántos van sin abrirse */
@@ -60,7 +68,12 @@ export const horaBA = (ahora: number) =>
   new Date(ahora - 3 * 3_600_000).getUTCHours();
 
 /** Qué aviso toca hoy para este dispositivo, o null */
-export function elegirAviso(s: Suscripcion, ahora: number): Aviso | null {
+export function elegirAviso(
+  s: Suscripcion,
+  ahora: number,
+  /** ¿Ya se publicó el valor que resuelve un pronóstico de este dispositivo? */
+  dolarListo = false,
+): Aviso | null {
   const hoy = diaDe(ahora);
   const hora = horaBA(ahora);
   if (hora < HORA_DESDE || hora >= HORA_HASTA) return null;
@@ -78,9 +91,9 @@ export function elegirAviso(s: Suscripcion, ahora: number): Aviso | null {
       titulo: "Mango",
       cuerpo: `Hoy: ${fiesta.fiesta.nombre}.`,
     };
-  // Los valores nuevos salen en días hábiles: sábado y domingo no hay nada
-  const habil = new Date(ahora - 3 * 3_600_000).getUTCDay() % 6 !== 0;
-  if (quiere("dolar") && habil && s.pronostico !== null && s.pronostico < hoy)
+  // Lo decide el valor publicado (el servidor lo mira), no el calendario:
+  // feriados y fines de semana no traen valor nuevo
+  if (quiere("dolar") && dolarListo)
     return {
       tipo: "dolar",
       titulo: "Mango",
@@ -137,6 +150,24 @@ const entero = (v: unknown, minimo: number, maximo: number, otro: number) =>
     ? v
     : otro;
 
+const MAX_ESPERANDO = 6;
+function sanearEsperando(v: unknown): Esperando[] {
+  if (!Array.isArray(v)) return [];
+  const vistos = new Set<string>();
+  const lista: Esperando[] = [];
+  for (const x of v.slice(0, 50)) {
+    const o = Object(x) as Record<string, unknown>;
+    if (!(CASAS_MANGO as readonly unknown[]).includes(o.casa)) continue;
+    if (!esFecha(o.fecha)) continue;
+    const casa = o.casa as CasaMango;
+    if (vistos.has(`${casa}${o.fecha}`)) continue;
+    vistos.add(`${casa}${o.fecha}`);
+    lista.push({ casa, fecha: o.fecha });
+    if (lista.length === MAX_ESPERANDO) break;
+  }
+  return lista;
+}
+
 /** Lo que llega del navegador, saneado; null si no sirve */
 export function sanearSuscripcion(cuerpo: Record<string, unknown>) {
   const sub = Object(cuerpo.sub) as Record<string, unknown>;
@@ -148,12 +179,7 @@ export function sanearSuscripcion(cuerpo: Record<string, unknown>) {
     keys: { p256dh: keys.p256dh, auth: keys.auth },
     tipos: sonTipos(cuerpo.tipos),
     visita: entero(cuerpo.visita, 0, 100_000, 0),
-    pronostico:
-      cuerpo.pronostico === null
-        ? null
-        : entero(cuerpo.pronostico, 0, 100_000, -1) < 0
-          ? null
-          : entero(cuerpo.pronostico, 0, 100_000, 0),
+    esperando: sanearEsperando(cuerpo.esperando),
     racha: entero(cuerpo.racha, 0, 10_000, 0),
   };
 }

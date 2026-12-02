@@ -14,6 +14,7 @@ import {
 import {
   atenderAvisos,
   clavesDe,
+  enviarPush,
   type Enviar,
 } from "../src/mango/avisos/servidor";
 
@@ -34,7 +35,7 @@ const sub = (cambios: Partial<Suscripcion> = {}): Suscripcion => ({
   keys: { p256dh: "pp", auth: "aa" },
   tipos: ["efemeride", "dolar", "vivio", "racha"],
   visita: 0,
-  pronostico: null,
+  esperando: [],
   racha: 0,
   ultimoEnvio: -1,
   sinAbrir: 0,
@@ -73,21 +74,26 @@ describe("reglas de los avisos", () => {
       elegirAviso(sub({ visita: hoy - 5, tipos: ["dolar"] }), ahora),
     ).toBeNull();
     expect(
-      elegirAviso(
-        sub({ visita: hoy - 5, pronostico: hoy - 1, tipos: ["dolar"] }),
-        ahora,
-      )?.cuerpo,
+      elegirAviso(sub({ visita: hoy - 5, tipos: ["dolar"] }), ahora, true)
+        ?.cuerpo,
     ).toBe("Ya se sabe si el dólar subió.");
   });
 
-  test("el aviso del dólar solo sale en días hábiles", () => {
-    // 20/7/2026 es lunes; 18/7 sábado; 19/7 domingo
-    const lunes = ba(2026, 7, 20);
+  test("el aviso del dólar lo decide el valor publicado, no el calendario", () => {
+    // Lunes feriado sin valor nuevo: no hay nada que avisar
+    const lunes = ba(2026, 5, 25);
+    const s = sub({ tipos: ["dolar"], visita: diaDe(lunes) - 3 });
+    expect(elegirAviso(s, lunes, false)).toBeNull();
+    expect(elegirAviso(s, lunes, true)?.tipo).toBe("dolar");
+    // Un sábado con valor ya publicado sí avisa
     const sabado = ba(2026, 7, 18);
-    const s = (hoy: number) =>
-      sub({ tipos: ["dolar"], visita: hoy - 3, pronostico: hoy - 2 });
-    expect(elegirAviso(s(diaDe(lunes)), lunes)?.tipo).toBe("dolar");
-    expect(elegirAviso(s(diaDe(sabado)), sabado)).toBeNull();
+    expect(
+      elegirAviso(
+        sub({ tipos: ["dolar"], visita: diaDe(sabado) - 3 }),
+        sabado,
+        true,
+      )?.tipo,
+    ).toBe("dolar");
   });
 
   test("efeméride el día 0; la racha solo si vino ayer y es a pedido", () => {
@@ -140,12 +146,17 @@ describe("reglas de los avisos", () => {
       sub: { endpoint: ENDPOINT, keys: { p256dh: "a_b-c", auth: "xy" } },
       tipos: ["dolar", "otro", "dolar"],
       visita: -4,
-      pronostico: 20000,
+      esperando: [
+        { casa: "blue", fecha: "2026-07-17" },
+        { casa: "blue", fecha: "2026-07-17" },
+        { casa: "otra", fecha: "2026-07-17" },
+        { casa: "blue", fecha: "2026-02-31" },
+      ],
       racha: "9",
     })!;
     expect(ok.tipos).toEqual(["dolar"]);
     expect(ok.visita).toBe(0);
-    expect(ok.pronostico).toBe(20000);
+    expect(ok.esperando).toEqual([{ casa: "blue", fecha: "2026-07-17" }]);
     expect(ok.racha).toBe(0);
   });
 });
@@ -159,8 +170,11 @@ function montaje() {
   };
   const mandados: { endpoint: string; cuerpo: string }[] = [];
   let resultado: "ok" | "vencida" | "error" = "ok";
+  let serie: { fecha: string; venta: number }[] | null = null;
+  let demora: Promise<void> | null = null;
   const enviar: Enviar = async (s, aviso) => {
     mandados.push({ endpoint: s.endpoint, cuerpo: aviso.cuerpo });
+    await demora;
     return resultado;
   };
   const pedir = (
@@ -186,8 +200,11 @@ function montaje() {
       env,
       ahora,
       enviar,
+      async () => serie,
     );
   return {
+    serie: (v: { fecha: string; venta: number }[] | null) => (serie = v),
+    demorar: (p: Promise<void>) => (demora = p),
     config,
     mandados,
     pedir,
@@ -198,7 +215,7 @@ const cuerpoSub = (extra: object = {}) => ({
   sub: { endpoint: ENDPOINT, keys: { p256dh: "pp", auth: "aa" } },
   tipos: ["vivio"],
   visita: diaDe(ba(2026, 7, 20)) - 4,
-  pronostico: null,
+  esperando: [],
   racha: 0,
   ...extra,
 });
@@ -338,5 +355,75 @@ describe("API de avisos", () => {
       ).status,
     ).toBe(400);
     expect((await m.pedir("inventada", {})).status).toBe(404);
+  });
+});
+
+describe("correcciones de la revisión", () => {
+  const cron = { authorization: "Bearer cron-secreto" };
+
+  test("el adaptador real de web-push existe y llega a mandar", async () => {
+    const webpush = await import("web-push");
+    expect(typeof webpush.sendNotification).toBe("function");
+    // Sin red ni claves válidas falla, pero adentro de la librería (no antes)
+    const r = await enviarPush(
+      { endpoint: ENDPOINT, keys: { p256dh: "pp", auth: "aa" } },
+      { tipo: "prueba", titulo: "Mango", cuerpo: "x" },
+      { publica: "pub", privada: "priv", contacto: "mailto:a@example.com" },
+    );
+    expect(r).toBe("error");
+  });
+
+  test("el dólar avisa solo con un valor publicado después del pronóstico", async () => {
+    const m = montaje();
+    // Lunes común (un feriado no trae valor nuevo en la serie)
+    const comun = ba(2026, 7, 20);
+    await m.pedir(
+      "suscribir",
+      cuerpoSub({
+        tipos: ["dolar"],
+        visita: diaDe(comun) - 1,
+        esperando: [{ casa: "blue", fecha: "2026-07-17" }],
+      }),
+    );
+    m.serie([{ fecha: "2026-07-17", venta: 1500 }]);
+    const sin = await (await m.pedir("enviar", undefined, comun, cron)).json();
+    expect(sin.enviadas).toBe(0);
+    m.serie([
+      { fecha: "2026-07-17", venta: 1500 },
+      { fecha: "2026-07-20", venta: 1510 },
+    ]);
+    const con = await (await m.pedir("enviar", undefined, comun, cron)).json();
+    expect(con.enviadas).toBe(1);
+    expect(m.mandados[0].cuerpo).toBe("Ya se sabe si el dólar subió.");
+  });
+
+  test("dos ejecuciones a la vez mandan un solo aviso", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    let soltar!: () => void;
+    m.demorar(new Promise<void>((r) => (soltar = r)));
+    const a = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    const b = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 20));
+    soltar();
+    const total =
+      (await (await a).json()).enviadas + (await (await b).json()).enviadas;
+    expect(total).toBe(1);
+    expect(m.mandados.length).toBe(1);
+  });
+
+  test("la prueba no sale en fechas sensibles ni de 22 a 9", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    expect((await m.pedir("probar", cuerpoSub(), ba(2026, 3, 24))).status).toBe(
+      409,
+    );
+    expect(
+      (await m.pedir("probar", cuerpoSub(), ba(2026, 7, 20, 2))).status,
+    ).toBe(409);
+    expect(m.mandados.length).toBe(0);
+    expect(
+      (await m.pedir("probar", cuerpoSub(), ba(2026, 7, 20, 12))).status,
+    ).toBe(200);
   });
 });

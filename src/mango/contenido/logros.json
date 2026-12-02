@@ -333,8 +333,8 @@
     "descripcion": "Nido de nivel 3. Mango ya tiene techo y todo.",
     "monedas": 60,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "nido",
+    "meta": 3
   },
   {
     "id": "al-otro-tiempo",
@@ -685,7 +685,7 @@
     "monedas": 0,
     "secreto": true,
     "pista": "El nido crece hasta arriba.",
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "nido",
+    "meta": 6
   }
 ]

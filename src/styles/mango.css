@@ -1557,3 +1557,26 @@ ul.mj-juegos {
     background-position-x: -640px;
   }
 }
+
+/* El nido */
+#m-nido .nido-saldo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#m-nido .nido-lienzo {
+  display: block;
+  margin: 8px auto;
+  max-width: 100%;
+  border: 2px solid #141414;
+  border-radius: 14px;
+  background: linear-gradient(#86c6e6, #bfe6f6 70%, #e6f6fb);
+  image-rendering: pixelated;
+}
+#m-nido h3,
+#m-nido .nido-costo,
+#m-nido #m-nido-nota {
+  text-align: center;
+}

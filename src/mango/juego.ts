@@ -51,6 +51,8 @@ import {
   type Regreso,
 } from "./misiones";
 import { crearLibreta } from "./libreta-ui";
+import { mejorar as mejorarNido } from "./nido";
+import { crearNido } from "./nido-ui";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
@@ -1528,6 +1530,7 @@ export async function iniciar(datos: Datos) {
     $("misiones-boton").hidden = !estado.tutorial;
     $("minijuegos-boton").hidden = !estado.tutorial;
     $("libreta-boton").hidden = !estado.tutorial;
+    $("nido-boton").hidden = !estado.tutorial;
     poner("misiones-boton", misionesUi.etiqueta());
   }
 
@@ -1629,6 +1632,26 @@ export async function iniciar(datos: Datos) {
       ),
   });
   $("libreta-boton").onclick = libreta;
+
+  // --- Nido ---
+  $("nido-boton").onclick = crearNido({
+    estado: almacen.leer,
+    accesorios: datos.accesorios,
+    icono: (id) => PIEZAS[id]?.icono,
+    abrir: () => abrir("nido"),
+    mejorar: async () => {
+      // Gastar y guardar bajo el bloqueo entre pestañas, sin repetir el cobro
+      const resultado = await exclusivo(() =>
+        almacen.cambiar((e) => mejorarNido(e)),
+      );
+      if (resultado === "ok") {
+        medir("nido", { nivel: almacen.leer().nido });
+        revisar();
+        pintarMisiones();
+      }
+      return resultado;
+    },
+  });
 
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({

@@ -57,6 +57,8 @@ import {
 } from "./nido";
 import { paginasJugadas } from "./libreta";
 import { crearNido } from "./nido-ui";
+import { crearColecciones } from "./colecciones-ui";
+import { COLECCIONES, type Coleccion } from "./colecciones";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
@@ -878,6 +880,18 @@ export async function iniciar(datos: Datos) {
   /** Logros cuyo premio quedó sin cobrar, por el tope o el saldo */
   let pendientes = new Set<string>();
 
+  function cartelColeccion(c: Coleccion) {
+    const arte = PIEZAS[c.legendario]?.icono;
+    return cartel(
+      "accesorio",
+      arte
+        ? `/mango/accesorios/${arte}`
+        : "/mango/premios/insignias/una-coleccion.png",
+      `Colección ${c.nombre} completa`,
+      `Ganaste: ${datos.accesorios.find((a) => a.id === c.legendario)?.nombre ?? ""}`,
+    );
+  }
+
   function cartelLogro(l: Datos["logros"][number]) {
     const pendiente = pendientes.has(l.id);
     const regalo = datos.accesorios.find((a) => a.id === l.pieza);
@@ -956,41 +970,61 @@ export async function iniciar(datos: Datos) {
 
   /** Anota lo que pasó, cobra los logros que se cumplan y avisa */
   function revisar(cambio?: (estado: Estado) => void) {
+    const antes = new Set(almacen.leer().accesorios);
     const nuevos = almacen.cambiar((e) => {
       cambio?.(e);
       return revisarLogros(e, datos.logros, ahoraReal(), contexto);
     });
     medirLogros(nuevos);
+    // Colecciones que se completaron ahora: su legendario acaba de entrar
+    const hechas = COLECCIONES.filter(
+      (c) =>
+        !antes.has(c.legendario) &&
+        almacen.leer().accesorios.includes(c.legendario),
+    );
+    for (const c of hechas) medir("coleccion", { id: c.id });
+    porColecciones.push(...hechas);
     porAvisar.push(...nuevos);
     avisarLogros();
+    coleccionesAbrir.refrescar();
   }
 
   /** Con un diálogo abierto los carteles esperan: quedarían tapados */
   let porAvisar: Datos["logros"] = [];
+  let porColecciones: Coleccion[] = [];
   /** Los que no entraron en pantalla: se cuentan en un solo renglón */
   let demas = 0;
   let renglon: HTMLElement | null = null;
   let apagarRenglon = 0;
   function avisarLogros() {
-    if (!porAvisar.length || document.querySelector("dialog[open]")) return;
+    if (
+      (!porAvisar.length && !porColecciones.length) ||
+      document.querySelector("dialog[open]")
+    )
+      return;
     const caja = $("carteles");
     // En pantallas bajas, uno por vez: no se tapa a Mango
     const lugar = innerHeight < 500 ? 1 : 2;
-    for (const l of porAvisar) {
+    const avisos = [
+      ...porColecciones.map((c) => () => cartelColeccion(c)),
+      ...porAvisar.map((l) => () => cartelLogro(l)),
+    ];
+    for (const hacer of avisos) {
       if (caja.querySelectorAll(".premio").length >= lugar) {
         demas += 1;
         continue;
       }
-      const aviso = cartelLogro(l);
+      const aviso = hacer();
       const sacar = () => aviso.remove();
       aviso.onclick = sacar;
       caja.append(aviso);
       setTimeout(sacar, 5000);
     }
     porAvisar = [];
+    porColecciones = [];
     if (demas) {
       renglon ??= crear("p", "", "tarjeta nota");
-      renglon.textContent = `Y ${demas} ${demas === 1 ? "logro" : "logros"} más: miralos en ★.`;
+      renglon.textContent = `Y ${demas} ${demas === 1 ? "aviso" : "avisos"} más: miralos en ★ y en Más › Colecciones.`;
       caja.append(renglon);
       clearTimeout(apagarRenglon);
       apagarRenglon = window.setTimeout(() => {
@@ -1750,6 +1784,15 @@ export async function iniciar(datos: Datos) {
     },
   });
 
+  // --- Colecciones y cofres ---
+  const coleccionesAbrir = crearColecciones({
+    estado: almacen.leer,
+    accesorios: datos.accesorios,
+    icono: (id) => PIEZAS[id]?.icono,
+    abrir: () => abrir("colecciones"),
+    abrirCofres: () => misionesUi.abrir(),
+  });
+
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({
     almacen,
@@ -2010,6 +2053,7 @@ export async function iniciar(datos: Datos) {
   const libretaAbrir = libreta;
   desdeMas("libreta-boton", () => libretaAbrir());
   desdeMas("nido-boton", () => nidoAbrir());
+  desdeMas("colecciones-boton", () => coleccionesAbrir());
   desdeMas("mas-logros", () => $("ver-logros").click());
   desdeMas("mas-ajustes", () => $("ajustes").click());
   $("ropero").onclick = () => {

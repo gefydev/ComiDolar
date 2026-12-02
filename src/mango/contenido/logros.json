@@ -199,7 +199,7 @@
     "descripcion": "Completaste una colección. Mango la exhibe con orgullo.",
     "monedas": 60,
     "secreto": false,
-    "tipo": "pronto",
+    "tipo": "colecciones",
     "meta": 1
   },
   {
@@ -210,8 +210,8 @@
     "descripcion": "Las cuatro colecciones completas. Mango ya no entra por la puerta del nido.",
     "monedas": 100,
     "secreto": false,
-    "tipo": "pronto",
-    "meta": 1
+    "tipo": "colecciones",
+    "meta": 4
   },
   {
     "id": "un-mes-con-mango",

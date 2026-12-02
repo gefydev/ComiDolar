@@ -1725,3 +1725,35 @@ ul.mj-juegos {
 #m-nido #m-nido-nota {
   text-align: center;
 }
+
+/* Colecciones y cofres */
+#m-colecciones .coleccion {
+  margin-block: 12px;
+}
+#m-colecciones .coleccion h3 {
+  margin: 0 0 4px;
+}
+#m-colecciones .avance {
+  font-weight: 700;
+}
+#m-colecciones .piezas-coleccion {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px 12px;
+}
+#m-colecciones .piezas-coleccion li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+#m-colecciones .piezas-coleccion li > span {
+  flex: 1;
+}
+#m-colecciones .piezas-coleccion img {
+  image-rendering: pixelated;
+  flex: none;
+}

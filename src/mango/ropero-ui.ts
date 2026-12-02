@@ -26,7 +26,7 @@ import { PIEZAS, dibujarFondo, dibujarMango, type Cargar } from "./vestir";
 type Solapa = "vidriera" | "conjuntos" | Espacio;
 
 const OTRAS_VIAS: Record<string, string> = {
-  colección: "Premio de colección (pronto)",
+  colección: "Premio de una colección (mirala en Más › Colecciones)",
   temporada: "Es de temporada (pronto)",
   "mala suerte": "Consuelo por la mala suerte (pronto)",
 };

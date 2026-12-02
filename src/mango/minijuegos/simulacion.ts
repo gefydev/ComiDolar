@@ -4,8 +4,8 @@
  * números salen de supuestos y hay que cotejarlos con PostHog cuando haya
  * partidas reales (`mango_minijuego`).
  */
-import { rng, W } from "./comun";
-import { DURACION, nucleoLluvia } from "./lluvia-nucleo";
+import { rng } from "./comun";
+import { DURACION, limitarMango, nucleoLluvia } from "./lluvia-nucleo";
 
 export interface Perfil {
   nombre: "principiante" | "promedio" | "bueno";
@@ -90,7 +90,7 @@ export function jugarLluvia(perfil: Perfil, semilla: number, reducido = false) {
         if (r.y > 40 && r.y < 135 && Math.abs(r.x - destino) < 17)
           if (R() < perfil.evita)
             destino = r.x + (r.x >= destino ? -1 : 1) * (19 + R() * 4);
-      s.meta = Math.max(14, Math.min(W - 14, destino));
+      s.meta = limitarMango(destino);
     }
     paso(dt);
   }

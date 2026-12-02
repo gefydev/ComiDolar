@@ -50,7 +50,7 @@ export function memoria(
   });
   const mostrar = (i: number, arriba: boolean) => {
     const b = btns[i];
-    b.classList.toggle("arriba", arriba);
+    b.classList.toggle("mj-volteada", arriba);
     b.classList.remove("gira");
     void b.offsetWidth;
     if (!reducido) b.classList.add("gira");
@@ -79,7 +79,7 @@ export function memoria(
     });
   }
   function voltear(i: number) {
-    if (st.fin || st.bloq || btns[i].classList.contains("arriba")) return;
+    if (st.fin || st.bloq || btns[i].classList.contains("mj-volteada")) return;
     if (!st.t0) {
       st.t0 = performance.now();
       st.tim = window.setInterval(tic, 250);

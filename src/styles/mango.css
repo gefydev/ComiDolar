@@ -102,6 +102,12 @@ select {
 .barra > * {
   pointer-events: auto;
 }
+/* Entre los botones el gesto no llega al tablero: no mueve la cámara */
+.barra,
+.barra2 {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
 
 .tarjeta,
 .boton,
@@ -1000,7 +1006,7 @@ dialog h2:focus-visible {
   .carteles {
     left: auto;
     right: 4px;
-    width: 160px;
+    width: 240px;
     justify-items: end;
   }
   .carteles .premio {

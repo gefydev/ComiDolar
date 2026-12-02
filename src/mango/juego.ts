@@ -896,9 +896,19 @@ export async function iniciar(datos: Datos) {
     return aviso;
   }
 
+  addEventListener("resize", () => ubicarCarteles());
   function ubicarCarteles() {
     const arriba = document.querySelector<HTMLElement>(".arriba")!;
-    $("carteles").style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
+    const carteles = $("carteles");
+    carteles.style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
+    // Los avisos no pasan sobre los accesos: el que no entra espera
+    const limite =
+      document.querySelector(".abajo")!.getBoundingClientRect().top - 4;
+    for (const aviso of carteles.children as Iterable<HTMLElement>) {
+      aviso.style.visibility = "";
+      if (aviso.getBoundingClientRect().bottom > limite)
+        aviso.style.visibility = "hidden";
+    }
   }
 
   const medirLogros = (nuevos: Datos["logros"]) => {
@@ -1532,6 +1542,8 @@ export async function iniciar(datos: Datos) {
     $("libreta-boton").hidden = !estado.tutorial;
     $("nido-boton").hidden = !estado.tutorial;
     poner("misiones-boton", misionesUi.etiqueta());
+    // La barra puede cambiar de alto: los avisos se acomodan de nuevo
+    ubicarCarteles();
   }
 
   /** Avisos de misiones cumplidas; con un diálogo abierto esperan */
@@ -1549,7 +1561,7 @@ export async function iniciar(datos: Datos) {
     const lista = misionesPorAvisar.slice(0, 2);
     misionesPorAvisar = [];
     if (estado.sinAvisos) return;
-    for (const c of lista) {
+    for (const [i, c] of lista.entries()) {
       const aviso = crear(
         "p",
         c.tipo === "semanal"
@@ -1557,10 +1569,15 @@ export async function iniciar(datos: Datos) {
           : `Misión cumplida: ${c.texto} +1 barro, +1 sello.`,
         "tarjeta nota",
       );
-      const sacar = () => aviso.remove();
+      const sacar = () => {
+        aviso.remove();
+        // El que no entraba (pantalla baja) aparece al irse el anterior
+        ubicarCarteles();
+      };
       aviso.onclick = sacar;
       $("carteles").append(aviso);
-      setTimeout(sacar, 5000);
+      // Uno después del otro: si el segundo espera, no se pierde
+      setTimeout(sacar, 5000 * (i + 1));
     }
     ubicarCarteles();
   }

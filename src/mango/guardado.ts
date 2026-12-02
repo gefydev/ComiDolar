@@ -142,6 +142,8 @@ export interface Estado {
   /** Leídas sin hora confirmada: siguen valiendo como nuevas para la misión */
   paginasSinCobrar: string[];
   sinMate: boolean;
+  /** Nivel del nido, de 0 (sin nido) a 6 */
+  nido: number;
   mateDia: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
@@ -222,6 +224,7 @@ export const nuevo = (): Estado => ({
   paginasLeidas: [],
   paginasSinCobrar: [],
   sinMate: false,
+  nido: 0,
   mateDia: -1,
   dichas: {},
   respaldo: {
@@ -513,6 +516,10 @@ export function interpretar(crudo: string | null): Estado {
     paginasLeidas: [...new Set(textos(d.paginasLeidas))].slice(-300),
     paginasSinCobrar: [...new Set(textos(d.paginasSinCobrar))].slice(-300),
     sinMate: d.sinMate === true,
+    nido:
+      typeof d.nido === "number" && Number.isInteger(d.nido)
+        ? Math.min(6, Math.max(0, d.nido))
+        : 0,
     mateDia:
       typeof d.mateDia === "number" &&
       Number.isSafeInteger(d.mateDia) &&

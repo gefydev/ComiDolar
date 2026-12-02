@@ -101,6 +101,7 @@ export interface Logro {
     | "destino"
     | "destinosPuestos"
     | "oros"
+    | "nido"
     | "orosLluvia"
     | "aciertos"
     | "misiones"

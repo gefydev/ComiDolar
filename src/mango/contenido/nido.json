@@ -1,0 +1,66 @@
+{
+  "tamano": [120, 150],
+  "suelo": [60, 142],
+  "niveles": [
+    {
+      "nivel": 1,
+      "nombre": "Cimiento",
+      "archivo": "nido-1.png",
+      "monedas": 200,
+      "barro": 5
+    },
+    {
+      "nivel": 2,
+      "nombre": "Paredes",
+      "archivo": "nido-2.png",
+      "monedas": 350,
+      "barro": 10
+    },
+    {
+      "nivel": 3,
+      "nombre": "Cúpula",
+      "archivo": "nido-3.png",
+      "monedas": 550,
+      "barro": 15
+    },
+    {
+      "nivel": 4,
+      "nombre": "Puerta y perchero",
+      "archivo": "nido-4.png",
+      "monedas": 800,
+      "barro": 20
+    },
+    {
+      "nivel": 5,
+      "nombre": "Adornos de época",
+      "archivo": "nido-5.png",
+      "monedas": 1100,
+      "barro": 25
+    },
+    {
+      "nivel": 6,
+      "nombre": "Nido de dos pisos",
+      "archivo": "nido-6.png",
+      "monedas": 1500,
+      "barro": 30
+    }
+  ],
+  "perchero": {
+    "desde": 4,
+    "colgadores": [
+      [17, 126],
+      [30, 126],
+      [44, 126]
+    ],
+    "maximo": [14, 14],
+    "nota": "cada accesorio cuelga con su borde superior centrado en el punto, reducido para entrar en 14x14 (separación entre colgadores: 14 px)"
+  },
+  "puerta": {
+    "desde": 3,
+    "centro": [80, 100]
+  },
+  "barro": {
+    "archivo": "barro.png",
+    "tamano": [12, 12]
+  }
+}

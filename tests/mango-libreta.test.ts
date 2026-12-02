@@ -141,4 +141,14 @@ describe("libreta de viaje", () => {
     expect(quitarMate(e)).toBe(false);
     expect(e.misiones.diarias[1].id).toBe("d06");
   });
+
+  test("la lectura sin hora queda pendiente y sobrevive a la recarga y al respaldo", () => {
+    const e = nuevo();
+    e.paginasLeidas = ["1580"];
+    e.paginasSinCobrar = ["1580"];
+    const recargada = interpretar(JSON.stringify(e));
+    expect(recargada.paginasSinCobrar).toEqual(["1580"]);
+    expect(limpiar(e)?.paginasSinCobrar).toEqual(["1580"]);
+    expect(huella(e)).not.toBe(huella(nuevo()));
+  });
 });

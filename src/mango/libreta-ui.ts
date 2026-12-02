@@ -37,7 +37,6 @@ export function crearLibreta({
   let indice = 0;
   let sesion = 0;
   let cebando = false;
-  const sinCobrar = new Set<string>();
 
   function jugadas(e: Estado) {
     return new Set([...paginasJugadas(e)].map((id) => datos.alias[id] ?? id));
@@ -92,15 +91,16 @@ export function crearLibreta({
     }
     if (leer && pagina)
       void anotarPagina(pagina.id)
-        .then((esNueva) => {
-          // Una página leída sin hora sigue valiendo como nueva para la misión
-          // hasta que se pueda cobrar
-          const nueva = esNueva || sinCobrar.has(pagina.id);
-          if (nueva && hora() === null) sinCobrar.add(pagina.id);
-          return registrar({ tipo: "pagina", nueva }).then((cobrada) => {
-            if (cobrada) sinCobrar.delete(pagina.id);
-          });
-        })
+        .then(() =>
+          // Con la hora confirmada, la lectura pendiente cuenta como nueva
+          registrar((e) => {
+            const nueva = e.paginasSinCobrar.includes(pagina.id);
+            e.paginasSinCobrar = e.paginasSinCobrar.filter(
+              (id) => id !== pagina.id,
+            );
+            return { tipo: "pagina", nueva };
+          }),
+        )
         .then(() => {
           $("sellos").textContent = String(estado().sellos);
           if (!$("panel-animo").hidden) pintarAnimo();

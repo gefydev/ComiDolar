@@ -1622,6 +1622,8 @@ export async function iniciar(datos: Datos) {
         almacen.cambiar((e) => {
           if (e.paginasLeidas.includes(id)) return false;
           e.paginasLeidas.push(id);
+          // Queda pendiente hasta que se cobre con la hora confirmada
+          e.paginasSinCobrar.push(id);
           return true;
         }),
       ),

@@ -2,6 +2,14 @@
   "duracion": 7,
   "fiestas": [
     {
+      "id": "carnaval",
+      "movil": "carnaval",
+      "nombre": "Carnaval",
+      "texto": "Llegó el carnaval. Mango se pone la guirnalda y sale a mirar la fiesta. Hoy se baila, se canta y se juega.",
+      "pieza": "a093",
+      "nota": "Carnaval: lunes y martes, según el año. Mango se pone la guirnalda."
+    },
+    {
       "id": "bandera",
       "mes": 2,
       "dia": 27,

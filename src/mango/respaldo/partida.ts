@@ -139,6 +139,8 @@ export function huella(estado: Estado | Partida) {
     estado.paginasSinCobrar,
     estado.sinMate,
     estado.nido,
+    estado.efemerideVista,
+    estado.efemerideSensible,
     estado.mateDia,
     estado.sinAvisos,
     estado.racha,

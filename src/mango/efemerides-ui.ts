@@ -126,10 +126,13 @@ export function crearEfemerides({
       );
     }
     const lista = elemento("ul", "", "piezas-coleccion");
-    for (const { fiesta: f, falta } of proximas(real, 4)) {
+    for (const { fiesta: f, falta, fecha } of proximas(real, 4)) {
       const li = elemento("li");
       li.append(
-        elemento("span", `${f.dia} de ${MESES[f.mes - 1]} · ${f.nombre}`),
+        elemento(
+          "span",
+          `${fecha.dia} de ${MESES[fecha.mes - 1]} · ${f.nombre}`,
+        ),
         elemento("small", cuando(falta)),
       );
       lista.append(li);

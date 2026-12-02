@@ -1387,6 +1387,8 @@ export async function iniciar(datos: Datos) {
     });
     saludar();
     revisar();
+    efemerideDeHoy();
+    avisarEfemeride();
     if (enlace === null && !almacen.leer().respaldo.apagado)
       void respaldo.codigo();
     if (anio !== null) turnos(anio);
@@ -1851,6 +1853,11 @@ export async function iniciar(datos: Datos) {
     if (!efemeridePorMostrar || document.querySelector("dialog[open]")) return;
     const p = efemeridePorMostrar;
     efemeridePorMostrar = null;
+    // Recién ahora se da por vista: si se recarga antes, vuelve a salir
+    almacen.cambiar((x) => {
+      if ("sensible" in p) x.efemerideSensible = diaDe(ahoraReal());
+      else x.efemerideVista = claveDe(p.fiesta, ahoraReal());
+    });
     // Con los avisos apagados la pieza ya se entregó; el cartel no sale
     if (almacen.leer().sinAvisos) return;
     if ("sensible" in p) efemeridesUi.sensible(p.sensible);
@@ -1858,29 +1865,25 @@ export async function iniciar(datos: Datos) {
   }
   /** Una vez por día con la hora del servidor: fiesta de estos días o fecha sensible */
   function efemerideDeHoy() {
+    if (!confirmada || efemeridePorMostrar) return;
     const real = ahoraReal();
     const e = almacen.leer();
+    // Durante el tutorial no: al terminarlo se vuelve a mirar
     if (!e.tutorial) return;
     const sensible = sensibleDeHoy(real);
     if (sensible) {
       if (e.efemerideSensible === diaDe(real)) return;
-      almacen.cambiar((x) => {
-        x.efemerideSensible = diaDe(real);
-        // Como con un evento sensible: ese día no hay minijuegos
-        x.sensibleDia = diaDe(real);
-      });
+      // El bloqueo de minijuegos rige desde que se sabe la fecha
+      if (e.sensibleDia !== diaDe(real))
+        almacen.cambiar((x) => (x.sensibleDia = diaDe(real)));
       medir("efemeride", { id: sensible.id, sensible: true });
       efemeridePorMostrar = { sensible };
       return;
     }
     const activa = fiestaActiva(real);
     if (!activa) return;
-    const clave = claveDe(activa.fiesta, real);
-    if (e.efemerideVista === clave) return;
-    const nueva = almacen.cambiar((x) => {
-      x.efemerideVista = clave;
-      return entregar(x, activa.fiesta);
-    });
+    if (e.efemerideVista === claveDe(activa.fiesta, real)) return;
+    const nueva = almacen.cambiar((x) => entregar(x, activa.fiesta));
     medir("efemeride", { id: activa.fiesta.id, pieza: nueva });
     efemeridePorMostrar = { fiesta: activa.fiesta, dia: activa.dia, nueva };
     revisar();

@@ -9,8 +9,12 @@ import type { Estado } from "./guardado";
 
 export interface Fiesta {
   id: string;
-  mes: number;
-  dia: number;
+  /** Fecha fija; las móviles («carnaval») se calculan cada año */
+  mes?: number;
+  dia?: number;
+  movil?: string;
+  /** Línea para el calendario cuando la fecha cambia cada año */
+  nota?: string;
   nombre: string;
   texto: string;
   pieza: string;
@@ -40,6 +44,42 @@ export function fechaBA(ahora: number) {
 const diaNumero = (anio: number, mes: number, dia: number) =>
   Math.floor(Date.UTC(anio, mes - 1, dia) / 86_400_000);
 
+/** Domingo de Pascua por el cómputo gregoriano (Meeus/Jones/Butcher) */
+export function pascua(anio: number) {
+  const a = anio % 19;
+  const b = Math.floor(anio / 100);
+  const c = anio % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mes = Math.floor((h + l - 7 * m + 114) / 31);
+  const dia = ((h + l - 7 * m + 114) % 31) + 1;
+  return { mes, dia };
+}
+
+/** Lunes de carnaval: 48 días antes de Pascua (el martes es el 47) */
+export function carnaval(anio: number) {
+  const { mes, dia } = pascua(anio);
+  const f = new Date((diaNumero(anio, mes, dia) - 48) * 86_400_000);
+  return { mes: f.getUTCMonth() + 1, dia: f.getUTCDate() };
+}
+
+/** Mes y día de una fiesta en un año */
+export function fechaDe(fiesta: Fiesta, anio: number) {
+  if (fiesta.movil === "carnaval") return carnaval(anio);
+  return { mes: fiesta.mes!, dia: fiesta.dia! };
+}
+const numeroDe = (fiesta: Fiesta, anio: number) => {
+  const { mes, dia } = fechaDe(fiesta, anio);
+  return diaNumero(anio, mes, dia);
+};
+
 /** Mensaje sobrio de hoy, si hoy es una fecha sensible */
 export function sensibleDeHoy(ahora: number) {
   const { mes, dia } = fechaBA(ahora);
@@ -54,7 +94,7 @@ export function fiestaActiva(ahora: number) {
   if (sensibleDeHoy(ahora)) return null;
   let elegida: { fiesta: Fiesta; dia: number } | null = null;
   for (const fiesta of FIESTAS) {
-    const pasaron = hoy - diaNumero(anio, fiesta.mes, fiesta.dia);
+    const pasaron = hoy - numeroDe(fiesta, anio);
     // La más reciente gana si dos se pisan
     if (
       pasaron >= 0 &&
@@ -75,9 +115,13 @@ export function proximas(ahora: number, cuantas = 3) {
   const { anio, mes, dia } = fechaBA(ahora);
   const hoy = diaNumero(anio, mes, dia);
   return FIESTAS.map((fiesta) => {
-    let falta = diaNumero(anio, fiesta.mes, fiesta.dia) - hoy;
-    if (falta < 0) falta = diaNumero(anio + 1, fiesta.mes, fiesta.dia) - hoy;
-    return { fiesta, falta };
+    let año = anio;
+    let falta = numeroDe(fiesta, año) - hoy;
+    if (falta < 0) {
+      año += 1;
+      falta = numeroDe(fiesta, año) - hoy;
+    }
+    return { fiesta, falta, fecha: fechaDe(fiesta, año) };
   })
     .sort((a, b) => a.falta - b.falta)
     .slice(0, cuantas);

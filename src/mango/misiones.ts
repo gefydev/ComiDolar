@@ -178,6 +178,22 @@ export function asegurar(
   return m;
 }
 
+/** Al apagar el mate, reemplaza la diaria del mate pendiente sin gastar el cambio del día */
+export function quitarMate(estado: Estado, azar: () => number = Math.random) {
+  const m = estado.misiones;
+  let cambio = false;
+  m.diarias.forEach((d, i) => {
+    if (d.id !== "d06" || d.hecha) return;
+    m.diarias[i] = nuevaDiaria(
+      estado,
+      m.diarias.map((x) => x.id),
+      azar,
+    );
+    cambio = true;
+  });
+  return cambio;
+}
+
 /** Cambia una diaria pendiente por otra; una vez por día */
 export function cambiar(
   estado: Estado,

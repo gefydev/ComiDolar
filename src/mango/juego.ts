@@ -43,6 +43,7 @@ import {
   abrirCofre,
   asegurar,
   cambiar as cambiarMision,
+  quitarMate,
   registrar as registrarEnMisiones,
   visitar,
   type Cumplida,
@@ -1610,13 +1611,22 @@ export async function iniciar(datos: Datos) {
   $("misiones-boton").onclick = () => misionesUi.abrir();
 
   // --- Libreta y ánimo ---
-  $("libreta-boton").onclick = crearLibreta({
+  const libreta = crearLibreta({
     datos: datos.libreta,
     estado: almacen.leer,
     hora: () => (confirmada ? ahoraReal() : null),
     abrir: () => abrir("libreta"),
     registrar: registrarMision,
+    anotarPagina: (id) =>
+      exclusivo(() =>
+        almacen.cambiar((e) => {
+          if (e.paginasLeidas.includes(id)) return false;
+          e.paginasLeidas.push(id);
+          return true;
+        }),
+      ),
   });
+  $("libreta-boton").onclick = libreta;
 
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({
@@ -1681,6 +1691,7 @@ export async function iniciar(datos: Datos) {
         servidor0 = real;
         t0 = performance.now();
         confirmada = true;
+        libreta.refrescar();
         // Para borrar fechas del futuro, solo si el equipo ya está en hora
         if (Math.abs(real - Date.now()) < 12 * 3_600_000)
           almacen.cambiar((e) => corregirFechas(e, real));
@@ -1806,8 +1817,11 @@ export async function iniciar(datos: Datos) {
   const gestoMate = $<HTMLInputElement>("gesto-mate");
   gestoMate.onchange = () => {
     void exclusivo(() =>
-      almacen.cambiar((e) => (e.sinMate = !gestoMate.checked)),
-    );
+      almacen.cambiar((e) => {
+        e.sinMate = !gestoMate.checked;
+        if (e.sinMate) quitarMate(e);
+      }),
+    ).then(() => pintarMisiones());
   };
   $("ajustes").onclick = () => {
     gestoMate.checked = !almacen.leer().sinMate;

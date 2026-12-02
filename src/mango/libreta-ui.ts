@@ -11,6 +11,8 @@ interface Opciones {
   estado: () => Estado;
   hora: () => number | null;
   abrir: () => void;
+  /** Guarda la lectura sin depender de la hora; dice si la página era nueva */
+  anotarPagina: (id: string) => Promise<boolean>;
   registrar: (
     hecho: Hecho | ((estado: Estado, ahora: number) => Hecho | null),
   ) => Promise<boolean>;
@@ -21,6 +23,7 @@ export function crearLibreta({
   estado,
   hora,
   abrir,
+  anotarPagina,
   registrar,
 }: Opciones) {
   const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
@@ -87,13 +90,12 @@ export function crearLibreta({
       hoja.classList.add(mover > 0 ? "pagina-siguiente" : "pagina-anterior");
     }
     if (leer && pagina)
-      void registrar((actual) => {
-        const nueva = !actual.paginasLeidas.includes(pagina.id);
-        if (nueva) actual.paginasLeidas.push(pagina.id);
-        return { tipo: "pagina", nueva };
-      }).then(() => {
-        $("sellos").textContent = String(estado().sellos);
-      });
+      void anotarPagina(pagina.id)
+        .then((nueva) => registrar({ tipo: "pagina", nueva }))
+        .then(() => {
+          $("sellos").textContent = String(estado().sellos);
+          if (!$("panel-animo").hidden) pintarAnimo();
+        });
   }
 
   function pintarAnimo() {
@@ -167,7 +169,7 @@ export function crearLibreta({
     }
   };
 
-  return () => {
+  const abrirLibreta = () => {
     if (dialogo.open) return;
     sesion += 1;
     $("gesto").hidden = true;
@@ -178,4 +180,10 @@ export function crearLibreta({
       $("sellos").textContent = String(estado().sellos);
     });
   };
+  return Object.assign(abrirLibreta, {
+    /** Repinta el panel abierto, por ejemplo al confirmarse la hora */
+    refrescar() {
+      if (dialogo.open && !$("panel-animo").hidden) pintarAnimo();
+    },
+  });
 }

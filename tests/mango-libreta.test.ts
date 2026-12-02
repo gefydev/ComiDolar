@@ -5,7 +5,7 @@ import { diaDe } from "../src/mango/economia";
 import { interpretar, nuevo } from "../src/mango/guardado";
 import { animoDe, cebarMate, paginasJugadas } from "../src/mango/libreta";
 import { jugar } from "../src/mango/logica";
-import { registrar } from "../src/mango/misiones";
+import { asegurar, quitarMate, registrar } from "../src/mango/misiones";
 import { huella, limpiar } from "../src/mango/respaldo/partida";
 import { semanaDe } from "../src/mango/ropero";
 
@@ -106,5 +106,39 @@ describe("libreta de viaje", () => {
     expect(animoDe(e, 0, false)).toBe("curioso");
     expect(animoDe(e, 1, false)).toBe("inspirado");
     expect(animoDe(e, 1, true)).toBe("orgulloso");
+  });
+
+  test("apagar el mate reemplaza la diaria pendiente sin gastar el cambio", () => {
+    const e = nuevo();
+    e.tutorial = true;
+    asegurar(e, ahora);
+    e.misiones.diarias[0] = {
+      id: "d06",
+      hecha: false,
+      n: 0,
+      base: e.personalidad,
+    };
+    e.misiones.cambio = true;
+    e.sinMate = true;
+    expect(quitarMate(e)).toBe(true);
+    expect(e.misiones.diarias.some((d) => d.id === "d06")).toBe(false);
+    expect(e.misiones.diarias).toHaveLength(3);
+    expect(e.misiones.cambio).toBe(true);
+    expect(quitarMate(e)).toBe(false);
+  });
+
+  test("una diaria de mate ya hecha no se toca al apagarlo", () => {
+    const e = nuevo();
+    e.tutorial = true;
+    asegurar(e, ahora);
+    e.misiones.diarias[1] = {
+      id: "d06",
+      hecha: true,
+      n: 0,
+      base: e.personalidad,
+    };
+    e.sinMate = true;
+    expect(quitarMate(e)).toBe(false);
+    expect(e.misiones.diarias[1].id).toBe("d06");
   });
 });

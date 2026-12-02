@@ -131,6 +131,10 @@ describe("libreta de viaje", () => {
     const e = nuevo();
     e.tutorial = true;
     asegurar(e, ahora);
+    // La otra diaria no puede ser el mate (sale al azar)
+    e.misiones.diarias = e.misiones.diarias.map((d) =>
+      d.id === "d06" ? { ...d, id: "d01" } : d,
+    );
     e.misiones.diarias[1] = {
       id: "d06",
       hecha: true,

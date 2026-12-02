@@ -1166,7 +1166,8 @@ dialog ul.misiones {
 #m-mas > * + * {
   margin-top: 0;
 }
-#m-mas .vent-cab {
+#m-mas .vent-cab,
+#m-colecciones .vent-cab {
   flex: none;
   display: flex;
   align-items: center;
@@ -1174,13 +1175,15 @@ dialog ul.misiones {
   padding: 10px 8px 10px 16px;
   border-bottom: 2px solid var(--tinta);
 }
-#m-mas .vent-titulo {
+#m-mas .vent-titulo,
+#m-colecciones .vent-titulo {
   flex: 1;
   min-width: 0;
   margin: 0;
   font-size: 20px;
 }
-#m-mas .vent-x {
+#m-mas .vent-x,
+#m-colecciones .vent-x {
   flex: none;
   width: 44px;
   height: 44px;
@@ -1210,6 +1213,7 @@ dialog ul.misiones {
   min-height: 72px;
   font-size: 15px;
 }
+#m-colecciones .vent-x:focus-visible,
 #m-mas .vent-x:focus-visible,
 #m-mas .acc:focus-visible {
   outline: 3px solid #3f86c4;
@@ -1756,4 +1760,27 @@ ul.mj-juegos {
 #m-colecciones .piezas-coleccion img {
   image-rendering: pixelated;
   flex: none;
+}
+
+#m-colecciones {
+  padding: 0;
+  overflow: hidden;
+}
+#m-colecciones[open] {
+  display: flex;
+  flex-direction: column;
+}
+#m-colecciones > * + * {
+  margin-top: 0;
+}
+#m-colecciones #m-col-cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 16px;
+}
+#m-colecciones .pie-dialogo {
+  flex: none;
+  padding: 8px 16px 16px;
 }

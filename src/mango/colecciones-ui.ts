@@ -25,6 +25,11 @@ const elemento = <K extends keyof HTMLElementTagNameMap>(
   return el;
 };
 
+const cuantas = (n: number, tipo: string) =>
+  n
+    ? `una de ${n} ${n === 1 ? "pieza" : "piezas"} ${tipo} que te ${n === 1 ? "falta" : "faltan"}`
+    : `ya no queda ninguna pieza ${tipo} para sacar`;
+
 export function crearColecciones({
   estado,
   accesorios,
@@ -123,7 +128,7 @@ export function crearColecciones({
       elemento("summary", "Qué puede salir"),
       elemento(
         "p",
-        `Cofre de regreso: una de ${comunes.length} piezas comunes que te faltan. Cofre de la semana: una de ${deEpoca.length} piezas comunes o de época que te faltan. Nunca repite; si ya no queda ninguna, Mango te deja 10 de barro.`,
+        `Cofre de regreso: ${cuantas(comunes.length, "comunes")}. Cofre de la semana: ${cuantas(deEpoca.length, "comunes o de época")}. Nunca repite; si ya no queda ninguna, Mango te deja 10 de barro.`,
       ),
     );
     cofres.append(detalle);

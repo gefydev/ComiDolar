@@ -805,8 +805,11 @@ const url = "https://comidolar.com.ar/mango";
       </div>
     </dialog>
 
-    <dialog id="m-colecciones" aria-labelledby="m-col-titulo">
-      <h2 id="m-col-titulo" tabindex="-1" autofocus>Colecciones y cofres</h2>
+    <dialog id="m-colecciones" class="hoja" aria-labelledby="m-col-titulo">
+      <header class="vent-cab">
+        <h2 id="m-col-titulo" class="vent-titulo" tabindex="-1" autofocus>Colecciones y cofres</h2>
+        <button id="m-col-x" class="vent-x" type="button" aria-label="Cerrar">✕</button>
+      </header>
       <div id="m-col-cuerpo"></div>
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>

@@ -679,6 +679,7 @@ export async function iniciar(datos: Datos) {
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
+          detectarColecciones();
           if (!evento.sinAzar)
             registrarMision({
               tipo: "evento",
@@ -970,23 +971,36 @@ export async function iniciar(datos: Datos) {
 
   /** Anota lo que pasó, cobra los logros que se cumplan y avisa */
   function revisar(cambio?: (estado: Estado) => void) {
-    const antes = new Set(almacen.leer().accesorios);
     const nuevos = almacen.cambiar((e) => {
       cambio?.(e);
       return revisarLogros(e, datos.logros, ahoraReal(), contexto);
     });
     medirLogros(nuevos);
-    // Colecciones que se completaron ahora: su legendario acaba de entrar
-    const hechas = COLECCIONES.filter(
-      (c) =>
-        !antes.has(c.legendario) &&
-        almacen.leer().accesorios.includes(c.legendario),
-    );
-    for (const c of hechas) medir("coleccion", { id: c.id });
-    porColecciones.push(...hechas);
+    detectarColecciones();
     porAvisar.push(...nuevos);
     avisarLogros();
     coleccionesAbrir.refrescar();
+  }
+
+  /**
+   * Colecciones cuyo legendario ya se avisó. Se arranca con las que ya estaban
+   * completas: cualquier camino que las complete (evento, viaje, canje, cofre)
+   * pasa por `detectarColecciones` y avisa una sola vez.
+   */
+  const coleccionesVistas = new Set(
+    COLECCIONES.filter((c) =>
+      almacen.leer().accesorios.includes(c.legendario),
+    ).map((c) => c.id),
+  );
+  function detectarColecciones() {
+    const tiene = almacen.leer().accesorios;
+    for (const c of COLECCIONES) {
+      if (coleccionesVistas.has(c.id) || !tiene.includes(c.legendario))
+        continue;
+      coleccionesVistas.add(c.id);
+      medir("coleccion", { id: c.id });
+      porColecciones.push(c);
+    }
   }
 
   /** Con un diálogo abierto los carteles esperan: quedarían tapados */
@@ -1015,10 +1029,16 @@ export async function iniciar(datos: Datos) {
         continue;
       }
       const aviso = hacer();
-      const sacar = () => aviso.remove();
+      const sacar = () => {
+        clearTimeout(vidas.get(aviso)?.id);
+        aviso.remove();
+        // El que no entraba (pantalla baja) aparece al irse el anterior
+        ubicarCarteles();
+      };
       aviso.onclick = sacar;
       caja.append(aviso);
-      setTimeout(sacar, 5000);
+      // Sus 5 s corren desde que se ve, no desde que se agrega
+      vidas.set(aviso, { restante: 5000, desde: null, id: undefined, sacar });
     }
     porAvisar = [];
     porColecciones = [];
@@ -2024,25 +2044,31 @@ export async function iniciar(datos: Datos) {
   // Tocar afuera cierra solo si el toque empezó y terminó en el fondo
   // (el toque se mide por dónde empieza y dónde termina: con el dedo, el
   // evento de soltar llega al elemento donde empezó)
-  let empezoAfuera = false;
-  let terminoAfuera = false;
-  const esFondo = (e: PointerEvent) =>
-    document.elementFromPoint(e.clientX, e.clientY) === hoja;
-  hoja.addEventListener("pointerdown", (e) => {
-    empezoAfuera = esFondo(e);
-    terminoAfuera = false;
-  });
-  hoja.addEventListener("pointerup", (e) => {
-    terminoAfuera = esFondo(e);
-  });
-  hoja.addEventListener("pointercancel", () => {
-    empezoAfuera = false;
-  });
-  hoja.addEventListener("click", (e) => {
-    if (empezoAfuera && terminoAfuera && e.target === hoja) hoja.close();
-    empezoAfuera = false;
-    terminoAfuera = false;
-  });
+  function cerrarAfuera(d: HTMLDialogElement) {
+    let empezoAfuera = false;
+    let terminoAfuera = false;
+    const esFondo = (e: PointerEvent) =>
+      document.elementFromPoint(e.clientX, e.clientY) === d;
+    d.addEventListener("pointerdown", (e) => {
+      empezoAfuera = esFondo(e);
+      terminoAfuera = false;
+    });
+    d.addEventListener("pointerup", (e) => {
+      terminoAfuera = esFondo(e);
+    });
+    d.addEventListener("pointercancel", () => {
+      empezoAfuera = false;
+    });
+    d.addEventListener("click", (e) => {
+      if (empezoAfuera && terminoAfuera && e.target === d) d.close();
+      empezoAfuera = false;
+      terminoAfuera = false;
+    });
+  }
+  cerrarAfuera(hoja);
+  // «Colecciones»: ✕ y tocar afuera, como «Más»
+  cerrarAfuera($<HTMLDialogElement>("colecciones"));
+  $("col-x").onclick = () => $<HTMLDialogElement>("colecciones").close();
   // Cada acceso de adentro cierra la hoja y abre lo suyo
   const desdeMas = (id: string, accion: () => void) => {
     $(id).onclick = () => {

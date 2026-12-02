@@ -56,6 +56,8 @@ export interface Suscripcion {
   ultimoEnvio: number;
   sinAbrir: number;
   pruebas: { dia: number; n: number };
+  /** Revisión del registro: cada escritura la sube y ninguna pisa a otra */
+  rev: number;
 }
 
 export interface Aviso {

@@ -40,6 +40,7 @@ const sub = (cambios: Partial<Suscripcion> = {}): Suscripcion => ({
   ultimoEnvio: -1,
   sinAbrir: 0,
   pruebas: { dia: -1, n: 0 },
+  rev: 1,
   ...cambios,
 });
 
@@ -494,5 +495,43 @@ describe("correcciones de la revisión", () => {
       const todos = await m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
       expect((await todos.json()).enviadas).toBe(0);
     }
+  });
+
+  test("una baja entre la lectura y la escritura del cierre del envío no se deshace", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    const real = m.config.almacen.leer;
+    let lecturas = 0;
+    let soltar!: () => void;
+    const pausa = new Promise<void>((r) => (soltar = r));
+    // La relectura del cierre (la segunda del registro) devuelve lo viejo y espera
+    m.config.almacen.leer = async (c) => {
+      const v = await real(c);
+      if (c.includes(":av:") && !c.includes(":av:todos") && ++lecturas === 2)
+        await pausa;
+      return v;
+    };
+    const cronP = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 30));
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    soltar();
+    await cronP;
+    m.config.almacen.leer = real;
+    expect(await m.config.almacen.miembros("mango:av:todos")).toEqual([]);
+    const ids = await m.config.almacen.miembros("mango:av:todos");
+    expect(ids.length).toBe(0);
+    const otra = await m.pedir("enviar", undefined, ba(2026, 7, 21), cron);
+    expect((await otra.json()).revisadas).toBe(0);
+  });
+
+  test("un alta que llega mientras el cron limpia un índice sin registro no se pierde", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    // Índice con un id viejo sin registro; el alta lo vuelve a anotar
+    await m.config.almacen.agregarAlConjunto("mango:av:todos", "fantasma");
+    await m.pedir("suscribir", cuerpoSub());
+    await m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    expect((await m.config.almacen.miembros("mango:av:todos")).length).toBe(1);
   });
 });

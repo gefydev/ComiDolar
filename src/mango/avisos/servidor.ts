@@ -130,25 +130,36 @@ export async function atenderAvisos(
     (await firmar(`aviso:${endpoint}`, secreto)).slice(0, 40);
 
   /**
-   * Un registro se lee y se escribe de a uno: la baja, «abrí», el alta y el
-   * cierre del envío diario se turnan, así ninguno pisa lo del otro.
-   * Null si no se consiguió el turno (ocupado).
+   * Cambia un registro sin pisar a nadie: escribe solo si nadie lo tocó desde
+   * que se leyó (revisión), si no, vuelve a leer y a aplicar el cambio. Si el
+   * registro ya no existe (una baja), no lo recrea.
    */
-  const conTurno = async <T>(id: string, hacer: () => Promise<T>) => {
-    const llave = `${prefijo}:av:b:${id}`;
-    for (let i = 0; i < 60; i++) {
-      if ((await almacen.contar(llave, 5)) === 1) {
-        try {
-          return await hacer();
-        } finally {
-          await almacen.borrar(llave);
-        }
+  const actualizar = async (
+    clave: string,
+    cambiar: (s: Suscripcion) => void,
+  ): Promise<"ok" | "no-existe" | "ocupado"> => {
+    for (let i = 0; i < 8; i++) {
+      const crudo = await almacen.leer(clave);
+      if (!crudo) return "no-existe";
+      const s = JSON.parse(crudo) as Suscripcion;
+      const rev = typeof s.rev === "number" ? s.rev : null;
+      cambiar(s);
+      s.rev = (rev ?? 0) + 1;
+      // Un registro anterior a las revisiones se reescribe una vez, sin condición
+      if (rev === null) {
+        await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
+        return "ok";
       }
-      await new Promise((r) => setTimeout(r, 25));
+      const r = await almacen.reemplazar(
+        clave,
+        rev,
+        JSON.stringify(s),
+        VIGENCIA,
+      );
+      if (r !== "conflicto") return r === "ok" ? "ok" : "no-existe";
     }
-    return null;
+    return "ocupado";
   };
-  const ocupado = () => respuesta(503, { error: "ocupado" });
 
   try {
     if (accion === "enviar") {
@@ -180,7 +191,13 @@ export async function atenderAvisos(
           ids.slice(i, i + 25).map(async (id) => {
             const clave = `${prefijo}:av:${id}`;
             const crudo = await almacen.leer(clave);
-            if (!crudo) return almacen.quitarDelConjunto(todos, id);
+            if (!crudo) {
+              // Una alta puede estar llegando: se mira otra vez antes de sacarlo
+              // (si igual se pierde, la próxima visita lo vuelve a anotar)
+              if (!(await almacen.leer(clave)))
+                await almacen.quitarDelConjunto(todos, id);
+              return;
+            }
             const s = JSON.parse(crudo) as Suscripcion;
             // «Ya se sabe si el dólar subió»: solo si hay un valor publicado
             // después del de cada pronóstico que espera
@@ -201,10 +218,8 @@ export async function atenderAvisos(
             const r = await enviar(s, aviso, claves);
             if (r === "vencida") {
               cuenta.vencidas += 1;
-              await conTurno(id, async () => {
-                await almacen.borrar(clave);
-                await almacen.quitarDelConjunto(todos, id);
-              });
+              await almacen.borrar(clave);
+              await almacen.quitarDelConjunto(todos, id);
               return;
             }
             if (r === "error") {
@@ -214,13 +229,9 @@ export async function atenderAvisos(
             cuenta.enviadas += 1;
             // Mientras esperaba al proveedor pudo haber una baja o un cambio:
             // se vuelve a leer y solo se tocan estos dos campos
-            await conTurno(id, async () => {
-              const actual = await almacen.leer(clave);
-              if (!actual) return;
-              const fresca = JSON.parse(actual) as Suscripcion;
+            await actualizar(clave, (fresca) => {
               fresca.ultimoEnvio = hoy;
               fresca.sinAbrir += 1;
-              await almacen.poner(clave, JSON.stringify(fresca), VIGENCIA);
             });
           }),
         );
@@ -273,20 +284,15 @@ export async function atenderAvisos(
         return respuesta(400, { error: "suscripcion" });
       const id = await claveDe(cuerpo.endpoint);
       const clave = `${prefijo}:av:${id}`;
-      const hecho = await conTurno(id, async () => {
-        if (accion === "baja") {
-          await almacen.borrar(clave);
-          await almacen.quitarDelConjunto(todos, id);
-          return;
-        }
-        const crudo = await almacen.leer(clave);
-        if (crudo) {
-          const s = JSON.parse(crudo) as Suscripcion;
-          s.sinAbrir = 0;
-          await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
-        }
+      if (accion === "baja") {
+        await almacen.borrar(clave);
+        await almacen.quitarDelConjunto(todos, id);
+        return respuesta(200, { ok: true });
+      }
+      await actualizar(clave, (x) => {
+        x.sinAbrir = 0;
       });
-      return hecho === null ? ocupado() : respuesta(200, { ok: true });
+      return respuesta(200, { ok: true });
     }
 
     const limpia = sanearSuscripcion(cuerpo);
@@ -315,36 +321,45 @@ export async function atenderAvisos(
         },
         claves,
       );
-      if (r === "vencida")
-        await conTurno(id, async () => {
-          await almacen.borrar(clave);
-          await almacen.quitarDelConjunto(todos, id);
-        });
+      if (r === "vencida") {
+        await almacen.borrar(clave);
+        await almacen.quitarDelConjunto(todos, id);
+      }
       return respuesta(r === "ok" ? 200 : 502, { resultado: r });
     }
 
     // suscribir: sin ningún aviso pedido es lo mismo que darse de baja
-    const hecho = await conTurno(id, async () => {
-      if (!limpia.tipos.length) {
-        await almacen.borrar(clave);
-        await almacen.quitarDelConjunto(todos, id);
-        return;
-      }
-      const previaTurno = await almacen.leer(clave);
-      const anterior = previaTurno
-        ? (JSON.parse(previaTurno) as Suscripcion)
-        : null;
-      const nueva: Suscripcion = {
-        ...limpia,
-        ultimoEnvio: anterior?.ultimoEnvio ?? -1,
-        // Venir al juego cuenta como haber abierto el aviso
-        sinAbrir: 0,
-        pruebas: anterior?.pruebas ?? { dia: -1, n: 0 },
-      };
-      await almacen.poner(clave, JSON.stringify(nueva), VIGENCIA);
-      await almacen.agregarAlConjunto(todos, id);
-    });
-    return hecho === null ? ocupado() : respuesta(200, { ok: true });
+    if (!limpia.tipos.length) {
+      await almacen.borrar(clave);
+      await almacen.quitarDelConjunto(todos, id);
+      return respuesta(200, { ok: true });
+    }
+    let listo = false;
+    for (let i = 0; i < 8 && !listo; i++) {
+      const r = await actualizar(clave, (x) => {
+        // Se conserva lo del servidor (último envío, pruebas); venir al juego
+        // cuenta como haber abierto el aviso
+        Object.assign(x, limpia, { sinAbrir: 0 });
+      });
+      if (r === "ok") listo = true;
+      else if (r === "ocupado") break;
+      else
+        listo = await almacen.crear(
+          clave,
+          JSON.stringify({
+            ...limpia,
+            rev: 1,
+            ultimoEnvio: -1,
+            sinAbrir: 0,
+            pruebas: { dia: -1, n: 0 },
+          } satisfies Suscripcion),
+          VIGENCIA,
+        );
+    }
+    if (!listo) return respuesta(503, { error: "ocupado" });
+    // Siempre se anota en el índice: así una pérdida del índice se corrige sola
+    await almacen.agregarAlConjunto(todos, id);
+    return respuesta(200, { ok: true });
   } catch {
     return respuesta(503, { error: "sin-avisos" });
   }

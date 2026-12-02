@@ -163,6 +163,9 @@ export function crearMinijuegos(o: {
     }
     const seccion = $(`[data-mj=${juego}]`);
     const boton = juego === "lluvia" ? "#m-mj-empezar" : `#m-${juego}-empezar`;
+    // Si toca «Empezar» antes de que carguen las imágenes, arranca al estar lista
+    let quiere = false;
+    $(boton).onclick = () => (partida ? partida.empezar?.() : (quiere = true));
     if (juego === "vuelto") {
       // Es de botones y no necesita el lienzo
       ver("vuelto", boton);
@@ -183,8 +186,8 @@ export function crearMinijuegos(o: {
       if (mia !== sesion) return nueva.salir();
       partida = nueva;
       ver(juego, boton);
+      if (quiere) partida.empezar?.();
     }
-    $(boton).onclick = () => partida?.empezar?.();
   }
 
   /** El lienzo se agranda de a enteros según la pantalla */

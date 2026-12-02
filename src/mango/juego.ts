@@ -59,6 +59,8 @@ import { paginasJugadas } from "./libreta";
 import { crearNido } from "./nido-ui";
 import { crearColecciones } from "./colecciones-ui";
 import { crearEfemerides } from "./efemerides-ui";
+import { crearAvisos } from "./avisos/ui";
+import { DIAS_OFERTA } from "./avisos/reglas";
 import {
   claveDe,
   entregar,
@@ -689,6 +691,7 @@ export async function iniciar(datos: Datos) {
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
           detectarColecciones();
+          if (!evento.sinAzar && !evento.sensible) pensarOferta();
           if (!evento.sinAzar)
             registrarMision({
               tipo: "evento",
@@ -1236,6 +1239,7 @@ export async function iniciar(datos: Datos) {
         avisarLogros();
         avisarMisiones();
         avisarEfemeride();
+        avisarOferta();
       });
     });
 
@@ -1779,6 +1783,7 @@ export async function iniciar(datos: Datos) {
     }
     efemerideDeHoy();
     avisarEfemeride();
+    void avisosUi.sincronizar();
     pintarMisiones();
   }
   $("misiones-boton").onclick = () => misionesUi.abrir();
@@ -1915,6 +1920,28 @@ export async function iniciar(datos: Datos) {
       nuevas = true;
     }
     if (nuevas) revisar();
+  }
+
+  // --- Avisos al celular ---
+  const avisosUi = crearAvisos({
+    estado: almacen.leer,
+    cambiar: (cambio) => almacen.cambiar(cambio),
+    hoy: () => diaDe(confirmada ? ahoraReal() : Date.now()),
+    abrir: (nombre) => abrir(nombre),
+    medir,
+  });
+  /** La oferta sale después de jugar, nunca al entrar, y una sola vez */
+  let ofertaPorMostrar = false;
+  function avisarOferta() {
+    if (!ofertaPorMostrar || document.querySelector("dialog[open]")) return;
+    ofertaPorMostrar = false;
+    avisosUi.ofrecer();
+  }
+  function pensarOferta() {
+    if (almacen.leer().dias < DIAS_OFERTA) return;
+    void avisosUi.puedeOfrecer().then((ok) => {
+      ofertaPorMostrar = ok;
+    });
   }
 
   // --- Minijuegos ---
@@ -2121,6 +2148,7 @@ export async function iniciar(datos: Datos) {
     ).then(() => pintarMisiones());
   };
   $("ajustes").onclick = () => {
+    void avisosUi.pintar();
     gestoMate.checked = !almacen.leer().sinMate;
     verAvisos.checked = !almacen.leer().sinAvisos;
     globoEn("opciones-globo", "");

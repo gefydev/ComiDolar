@@ -1,0 +1,281 @@
+/**
+ * API de los avisos al celular (Web Push). La suscripción se guarda sin ningún
+ * dato personal ni código de partida: el navegador, qué avisos quiere, cuándo
+ * vino por última vez, si espera un pronóstico y su racha. Solo servidor.
+ */
+import { diaDe } from "../economia";
+import type { Configurado } from "../respaldo/almacen";
+import { ipDe } from "../respaldo/ip";
+import { deLaPagina, firmar, respuesta } from "../respaldo/servidor";
+import {
+  PRUEBAS_POR_DIA,
+  elegirAviso,
+  sanearSuscripcion,
+  endpointValido,
+  type Aviso,
+  type Suscripcion,
+} from "./reglas";
+
+export interface Claves {
+  publica: string;
+  privada: string;
+  contacto: string;
+}
+
+/** Sin las tres variables no hay avisos: la pantalla dice «no disponible» */
+export function clavesDe(
+  env: Record<string, string | undefined>,
+): Claves | null {
+  const publica = env.MANGO_VAPID_PUBLICA;
+  const privada = env.MANGO_VAPID_PRIVADA;
+  const contacto = env.MANGO_VAPID_CONTACTO;
+  if (!publica || !privada || !contacto) return null;
+  if (!/^(mailto:|https:\/\/)/.test(contacto)) return null;
+  return { publica, privada, contacto };
+}
+
+export type Resultado = "ok" | "vencida" | "error";
+export type Enviar = (
+  sub: Pick<Suscripcion, "endpoint" | "keys">,
+  aviso: Aviso,
+  claves: Claves,
+) => Promise<Resultado>;
+
+/** Con la librería `web-push`: cifra y firma el pedido al servicio del navegador */
+export const enviarPush: Enviar = async (sub, aviso, claves) => {
+  const webpush = (await import("web-push")).default;
+  try {
+    await webpush.sendNotification(
+      { endpoint: sub.endpoint, keys: sub.keys },
+      JSON.stringify(aviso),
+      {
+        TTL: 6 * 3600,
+        urgency: "low",
+        timeout: 5000,
+        vapidDetails: {
+          subject: claves.contacto,
+          publicKey: claves.publica,
+          privateKey: claves.privada,
+        },
+      },
+    );
+    return "ok";
+  } catch (e) {
+    const codigo = (e as { statusCode?: number }).statusCode;
+    return codigo === 404 || codigo === 410 ? "vencida" : "error";
+  }
+};
+
+/** Sin uso durante 120 días, se borra */
+const VIGENCIA = 120 * 86_400;
+const MAXIMO_BYTES = 4 * 1024;
+/** Como mucho por ejecución del envío diario */
+const MAXIMO_ENVIOS = 5000;
+
+export const ACCIONES_AVISOS = [
+  "clave",
+  "suscribir",
+  "baja",
+  "abri",
+  "probar",
+  "enviar",
+] as const;
+
+const hex = (b: ArrayBuffer) =>
+  [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const resumir = async (texto: string) =>
+  hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)));
+
+/** Comparación sin pistas por el tiempo que tarda */
+function iguales(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+export async function atenderAvisos(
+  accion: string,
+  pedido: Request,
+  config: Configurado | null,
+  env: Record<string, string | undefined>,
+  ahora = Date.now(),
+  enviar: Enviar = enviarPush,
+): Promise<Response> {
+  if (!(ACCIONES_AVISOS as readonly string[]).includes(accion))
+    return respuesta(404, { error: "no-existe" });
+  const claves = clavesDe(env);
+  if (accion === "clave") {
+    if (pedido.method !== "GET") return respuesta(405, { error: "metodo" });
+    return respuesta(
+      200,
+      config && claves
+        ? { disponible: true, publica: claves.publica }
+        : { disponible: false },
+    );
+  }
+  if (!config || !claves) return respuesta(503, { error: "sin-avisos" });
+  const { almacen, sal, secreto, prefijo } = config;
+  const todos = `${prefijo}:av:todos`;
+  const claveDe = async (endpoint: string) =>
+    (await firmar(`aviso:${endpoint}`, secreto)).slice(0, 40);
+
+  try {
+    if (accion === "enviar") {
+      // Lo llama el cron de Vercel con la clave del proyecto
+      const esperado = env.CRON_SECRET;
+      const dado = pedido.headers.get("authorization") ?? "";
+      if (!esperado || !iguales(dado, `Bearer ${esperado}`))
+        return respuesta(401, { error: "no-autorizado" });
+      const ids = (await almacen.miembros(todos)).slice(0, MAXIMO_ENVIOS);
+      const cuenta = {
+        revisadas: ids.length,
+        enviadas: 0,
+        vencidas: 0,
+        errores: 0,
+      };
+      const hoy = diaDe(ahora);
+      for (let i = 0; i < ids.length; i += 25) {
+        await Promise.all(
+          ids.slice(i, i + 25).map(async (id) => {
+            const clave = `${prefijo}:av:${id}`;
+            const crudo = await almacen.leer(clave);
+            if (!crudo) return almacen.quitarDelConjunto(todos, id);
+            const s = JSON.parse(crudo) as Suscripcion;
+            const aviso = elegirAviso(s, ahora);
+            if (!aviso) return;
+            const r = await enviar(s, aviso, claves);
+            if (r === "vencida") {
+              cuenta.vencidas += 1;
+              await almacen.borrar(clave);
+              return almacen.quitarDelConjunto(todos, id);
+            }
+            if (r === "error") {
+              cuenta.errores += 1;
+              return;
+            }
+            cuenta.enviadas += 1;
+            s.ultimoEnvio = hoy;
+            s.sinAbrir += 1;
+            await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
+          }),
+        );
+      }
+      return respuesta(200, cuenta);
+    }
+
+    if (pedido.method !== "POST") return respuesta(405, { error: "metodo" });
+    if (!deLaPagina(pedido)) return respuesta(403, { error: "origen" });
+    if (Number(pedido.headers.get("content-length") ?? 0) > MAXIMO_BYTES)
+      return respuesta(413, { error: "tamano" });
+    const texto = await pedido.text();
+    if (new TextEncoder().encode(texto).length > MAXIMO_BYTES)
+      return respuesta(413, { error: "tamano" });
+    let cuerpo: Record<string, unknown>;
+    try {
+      cuerpo = Object(JSON.parse(texto));
+    } catch {
+      return respuesta(400, { error: "formato" });
+    }
+
+    // Límites por IP (sin guardarla) y por día
+    const quien = (await resumir(`${sal}:${ipDe(pedido.headers)}`)).slice(
+      0,
+      32,
+    );
+    const [tope, ventana] = (
+      {
+        suscribir: [30, 3600],
+        baja: [30, 3600],
+        abri: [60, 3600],
+        probar: [6, 3600],
+      } as Record<string, [number, number]>
+    )[accion];
+    const tramo = Math.floor(ahora / (ventana * 1000));
+    const n = await almacen.contar(
+      `${prefijo}:l:av:${accion}:${quien}:${tramo}`,
+      ventana,
+    );
+    if (n > tope)
+      return respuesta(
+        429,
+        { error: "limite" },
+        { "retry-after": String(ventana) },
+      );
+
+    const hoy = diaDe(ahora);
+    if (accion === "baja" || accion === "abri") {
+      if (!endpointValido(cuerpo.endpoint))
+        return respuesta(400, { error: "suscripcion" });
+      const id = await claveDe(cuerpo.endpoint);
+      const clave = `${prefijo}:av:${id}`;
+      if (accion === "baja") {
+        await almacen.borrar(clave);
+        await almacen.quitarDelConjunto(todos, id);
+        return respuesta(200, { ok: true });
+      }
+      const crudo = await almacen.leer(clave);
+      if (crudo) {
+        const s = JSON.parse(crudo) as Suscripcion;
+        s.sinAbrir = 0;
+        await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
+      }
+      return respuesta(200, { ok: true });
+    }
+
+    const limpia = sanearSuscripcion(cuerpo);
+    if (!limpia) return respuesta(400, { error: "suscripcion" });
+    const id = await claveDe(limpia.endpoint);
+    const clave = `${prefijo}:av:${id}`;
+    const previa = await almacen.leer(clave);
+    const antes = previa ? (JSON.parse(previa) as Suscripcion) : null;
+
+    if (accion === "probar") {
+      if (!antes) return respuesta(404, { error: "sin-suscripcion" });
+      const dia = antes.pruebas.dia === hoy ? antes.pruebas.n : 0;
+      if (dia >= PRUEBAS_POR_DIA)
+        return respuesta(429, { error: "limite-diario" });
+      antes.pruebas = { dia: hoy, n: dia + 1 };
+      await almacen.poner(clave, JSON.stringify(antes), VIGENCIA);
+      const r = await enviar(
+        antes,
+        {
+          tipo: "prueba",
+          titulo: "Mango",
+          cuerpo: "Así van a llegar los avisos de Mango.",
+        },
+        claves,
+      );
+      if (r === "vencida") {
+        await almacen.borrar(clave);
+        await almacen.quitarDelConjunto(todos, id);
+      }
+      return respuesta(r === "ok" ? 200 : 502, { resultado: r });
+    }
+
+    // suscribir: sin ningún aviso pedido es lo mismo que darse de baja
+    if (!limpia.tipos.length) {
+      await almacen.borrar(clave);
+      await almacen.quitarDelConjunto(todos, id);
+      return respuesta(200, { ok: true });
+    }
+    // Lo que espera desde antes cuenta desde el primer día en que se vio
+    const espera =
+      limpia.pronostico !== null && antes?.pronostico != null
+        ? Math.min(limpia.pronostico, antes.pronostico)
+        : limpia.pronostico;
+    const nueva: Suscripcion = {
+      ...limpia,
+      pronostico: espera,
+      ultimoEnvio: antes?.ultimoEnvio ?? -1,
+      // Venir al juego cuenta como haber abierto el aviso
+      sinAbrir: 0,
+      pruebas: antes?.pruebas ?? { dia: -1, n: 0 },
+    };
+    await almacen.poner(clave, JSON.stringify(nueva), VIGENCIA);
+    await almacen.agregarAlConjunto(todos, id);
+    return respuesta(200, { ok: true });
+  } catch {
+    return respuesta(503, { error: "sin-avisos" });
+  }
+}

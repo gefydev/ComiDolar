@@ -69,6 +69,8 @@ export function limpiar(entrada: unknown): Partida | null {
     marcas: ids(completo.marcas, 20),
     hitos: ids(completo.hitos, 40),
     efemerideVista: ids(completo.efemerideVista, 16),
+    // La suscripción es de este dispositivo: no viaja en la copia
+    avisos: [],
     voces: porVoz(completo.voces),
     leidas: porVoz(completo.leidas),
   };
@@ -141,6 +143,7 @@ export function huella(estado: Estado | Partida) {
     estado.sinMate,
     estado.nido,
     estado.efemerideVista,
+    estado.avisosOfrecidos,
     estado.efemerideSensible,
     estado.mateDia,
     estado.sinAvisos,

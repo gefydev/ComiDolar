@@ -877,6 +877,18 @@ const url = "https://comidolar.com.ar/mango";
         <span>Mostrar avisos de misiones y saludos</span>
         <input id="m-ver-avisos" type="checkbox" checked />
       </label>
+      <fieldset id="m-avisos" class="avisos-grupo">
+        <legend>Avisos al celular</legend>
+        <label class="campo libreta-ajuste">
+          <span>Recibir avisos de Mango</span>
+          <input id="m-avisos-activo" type="checkbox" disabled />
+        </label>
+        <div id="m-avisos-tipos" hidden></div>
+        <button id="m-avisos-prueba" class="boton ancho" type="button" hidden>
+          Mandarme un aviso de prueba
+        </button>
+        <p id="m-avisos-nota" class="suave" role="status"></p>
+      </fieldset>
       <p id="m-guardado-nota" class="suave">
         Tu progreso se guarda solo en este navegador.
       </p>
@@ -886,6 +898,23 @@ const url = "https://comidolar.com.ar/mango";
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
       </form>
+    </dialog>
+
+    <dialog id="m-avisos-oferta" aria-labelledby="m-avisos-oferta-titulo">
+      <h2 id="m-avisos-oferta-titulo" tabindex="-1">¿Querés que Mango te avise?</h2>
+      <p>
+        Mango puede mandarte un aviso al celular de vez en cuando: si hay una
+        efeméride, si pasó algo mientras no estabas o si ya se sabe el
+        resultado de tu pronóstico.
+      </p>
+      <p class="suave">
+        Como mucho uno por día y nunca de noche. Los apagás cuando quieras desde
+        Ajustes. Si preferís que no, no pasa nada.
+      </p>
+      <div class="menu">
+        <button id="m-avisos-si" class="boton verde entero" type="button">Sí, avisame</button>
+        <button id="m-avisos-no" class="boton entero" type="button">Ahora no</button>
+      </div>
     </dialog>
 
     <AdSlot ubicacion="mango" />

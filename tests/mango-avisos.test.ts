@@ -1,0 +1,342 @@
+import { describe, expect, test } from "bun:test";
+import { diaDe } from "../src/mango/economia";
+import {
+  almacenEnMemoria,
+  type Configurado,
+} from "../src/mango/respaldo/almacen";
+import {
+  MAX_SIN_ABRIR,
+  elegirAviso,
+  endpointValido,
+  sanearSuscripcion,
+  type Suscripcion,
+} from "../src/mango/avisos/reglas";
+import {
+  atenderAvisos,
+  clavesDe,
+  type Enviar,
+} from "../src/mango/avisos/servidor";
+
+const SITIO = "https://comidolar.com.ar";
+const ENDPOINT = "https://fcm.googleapis.com/fcm/send/abc123";
+const ENV = {
+  MANGO_VAPID_PUBLICA: "pub",
+  MANGO_VAPID_PRIVADA: "priv",
+  MANGO_VAPID_CONTACTO: "mailto:avisos@example.com",
+  CRON_SECRET: "cron-secreto",
+};
+// Hora de Buenos Aires (UTC-3) de un día
+const ba = (anio: number, mes: number, dia: number, hora = 12) =>
+  Date.UTC(anio, mes - 1, dia, hora + 3);
+
+const sub = (cambios: Partial<Suscripcion> = {}): Suscripcion => ({
+  endpoint: ENDPOINT,
+  keys: { p256dh: "pp", auth: "aa" },
+  tipos: ["efemeride", "dolar", "vivio", "racha"],
+  visita: 0,
+  pronostico: null,
+  racha: 0,
+  ultimoEnvio: -1,
+  sinAbrir: 0,
+  pruebas: { dia: -1, n: 0 },
+  ...cambios,
+});
+
+describe("reglas de los avisos", () => {
+  test("nunca de 22 a 9", () => {
+    const s = sub({ visita: diaDe(ba(2026, 7, 20)) - 5 });
+    expect(elegirAviso(s, ba(2026, 7, 20, 8))).toBeNull();
+    expect(elegirAviso(s, ba(2026, 7, 20, 9))?.tipo).toBe("vivio");
+    expect(elegirAviso(s, ba(2026, 7, 20, 21))?.tipo).toBe("vivio");
+    expect(elegirAviso(s, ba(2026, 7, 20, 22))).toBeNull();
+  });
+
+  test("uno por día, y ninguno si ya jugó hoy o se cortó tras 3 sin abrir", () => {
+    const ahora = ba(2026, 7, 20);
+    const hoy = diaDe(ahora);
+    expect(
+      elegirAviso(sub({ visita: hoy - 5, ultimoEnvio: hoy }), ahora),
+    ).toBeNull();
+    expect(elegirAviso(sub({ visita: hoy }), ahora)).toBeNull();
+    expect(
+      elegirAviso(sub({ visita: hoy - 5, sinAbrir: MAX_SIN_ABRIR }), ahora),
+    ).toBeNull();
+    expect(
+      elegirAviso(sub({ visita: hoy - 5, sinAbrir: MAX_SIN_ABRIR - 1 }), ahora),
+    ).not.toBeNull();
+  });
+
+  test("cada tipo solo si lo pidió", () => {
+    const ahora = ba(2026, 7, 20);
+    const hoy = diaDe(ahora);
+    expect(
+      elegirAviso(sub({ visita: hoy - 5, tipos: ["dolar"] }), ahora),
+    ).toBeNull();
+    expect(
+      elegirAviso(
+        sub({ visita: hoy - 5, pronostico: hoy - 1, tipos: ["dolar"] }),
+        ahora,
+      )?.cuerpo,
+    ).toBe("Ya se sabe si el dólar subió.");
+  });
+
+  test("el aviso del dólar solo sale en días hábiles", () => {
+    // 20/7/2026 es lunes; 18/7 sábado; 19/7 domingo
+    const lunes = ba(2026, 7, 20);
+    const sabado = ba(2026, 7, 18);
+    const s = (hoy: number) =>
+      sub({ tipos: ["dolar"], visita: hoy - 3, pronostico: hoy - 2 });
+    expect(elegirAviso(s(diaDe(lunes)), lunes)?.tipo).toBe("dolar");
+    expect(elegirAviso(s(diaDe(sabado)), sabado)).toBeNull();
+  });
+
+  test("efeméride el día 0; la racha solo si vino ayer y es a pedido", () => {
+    // 25 de mayo de 2026 es el día 0 de la Primera Junta
+    const mayo = ba(2026, 5, 25);
+    expect(elegirAviso(sub({ visita: diaDe(mayo) - 1 }), mayo)?.cuerpo).toBe(
+      "Hoy: Primera Junta.",
+    );
+    // Al día siguiente ya no es el día 0
+    const dia1 = ba(2026, 5, 26);
+    expect(
+      elegirAviso(sub({ visita: diaDe(dia1) - 1, tipos: ["efemeride"] }), dia1),
+    ).toBeNull();
+    const ahora = ba(2026, 7, 20);
+    const hoy = diaDe(ahora);
+    expect(
+      elegirAviso(sub({ visita: hoy - 1, racha: 5, tipos: ["racha"] }), ahora)
+        ?.cuerpo,
+    ).toBe("Tu racha sigue ahí. ¿Pasás hoy?");
+    expect(
+      elegirAviso(sub({ visita: hoy - 2, racha: 5, tipos: ["racha"] }), ahora),
+    ).toBeNull();
+    expect(
+      elegirAviso(sub({ visita: hoy - 1, racha: 2, tipos: ["racha"] }), ahora),
+    ).toBeNull();
+  });
+
+  test("en fechas sensibles no hay ningún aviso", () => {
+    const ahora = ba(2026, 3, 24);
+    expect(elegirAviso(sub({ visita: diaDe(ahora) - 9 }), ahora)).toBeNull();
+  });
+
+  test("solo servicios de push conocidos y datos saneados", () => {
+    expect(endpointValido(ENDPOINT)).toBe(true);
+    expect(
+      endpointValido("https://updates.push.services.mozilla.com/wpush/v2/x"),
+    ).toBe(true);
+    expect(endpointValido("https://web.push.apple.com/abc")).toBe(true);
+    expect(endpointValido("http://fcm.googleapis.com/x")).toBe(false);
+    expect(endpointValido("https://169.254.169.254/latest")).toBe(false);
+    expect(endpointValido("https://fcm.googleapis.com.evil.com/x")).toBe(false);
+    expect(endpointValido("https://user:pw@fcm.googleapis.com/x")).toBe(false);
+    expect(endpointValido("https://fcm.googleapis.com:8443/x")).toBe(false);
+    expect(
+      sanearSuscripcion({
+        sub: { endpoint: ENDPOINT, keys: { p256dh: "a_b-c", auth: "x y" } },
+      }),
+    ).toBeNull();
+    const ok = sanearSuscripcion({
+      sub: { endpoint: ENDPOINT, keys: { p256dh: "a_b-c", auth: "xy" } },
+      tipos: ["dolar", "otro", "dolar"],
+      visita: -4,
+      pronostico: 20000,
+      racha: "9",
+    })!;
+    expect(ok.tipos).toEqual(["dolar"]);
+    expect(ok.visita).toBe(0);
+    expect(ok.pronostico).toBe(20000);
+    expect(ok.racha).toBe(0);
+  });
+});
+
+function montaje() {
+  const config: Configurado = {
+    almacen: almacenEnMemoria(),
+    sal: "x",
+    secreto: "y",
+    prefijo: "mango",
+  };
+  const mandados: { endpoint: string; cuerpo: string }[] = [];
+  let resultado: "ok" | "vencida" | "error" = "ok";
+  const enviar: Enviar = async (s, aviso) => {
+    mandados.push({ endpoint: s.endpoint, cuerpo: aviso.cuerpo });
+    return resultado;
+  };
+  const pedir = (
+    accion: string,
+    cuerpo?: object,
+    ahora = ba(2026, 7, 20),
+    extra: Record<string, string> = {},
+    env = ENV,
+  ) =>
+    atenderAvisos(
+      accion,
+      new Request(`${SITIO}/api/mango/avisos/${accion}`, {
+        method: cuerpo ? "POST" : "GET",
+        headers: {
+          "content-type": "application/json",
+          origin: SITIO,
+          host: "comidolar.com.ar",
+          ...extra,
+        },
+        body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+      }),
+      config,
+      env,
+      ahora,
+      enviar,
+    );
+  return {
+    config,
+    mandados,
+    pedir,
+    falla: (r: "ok" | "vencida" | "error") => (resultado = r),
+  };
+}
+const cuerpoSub = (extra: object = {}) => ({
+  sub: { endpoint: ENDPOINT, keys: { p256dh: "pp", auth: "aa" } },
+  tipos: ["vivio"],
+  visita: diaDe(ba(2026, 7, 20)) - 4,
+  pronostico: null,
+  racha: 0,
+  ...extra,
+});
+
+describe("API de avisos", () => {
+  test("sin las variables de VAPID no hay avisos", async () => {
+    const m = montaje();
+    expect(clavesDe({})).toBeNull();
+    expect(clavesDe({ ...ENV, MANGO_VAPID_CONTACTO: "pepe" })).toBeNull();
+    const r = await m.pedir(
+      "clave",
+      undefined,
+      undefined,
+      {},
+      {} as typeof ENV,
+    );
+    expect((await r.json()).disponible).toBe(false);
+    const s = await m.pedir(
+      "suscribir",
+      cuerpoSub(),
+      undefined,
+      {},
+      {} as typeof ENV,
+    );
+    expect(s.status).toBe(503);
+    expect((await (await m.pedir("clave")).json()).publica).toBe("pub");
+  });
+
+  test("suscribir, mandar un solo aviso por día y contar los que no se abren", async () => {
+    const m = montaje();
+    expect((await m.pedir("suscribir", cuerpoSub())).status).toBe(200);
+    const cron = { authorization: "Bearer cron-secreto" };
+    const uno = await (
+      await m.pedir("enviar", undefined, ba(2026, 7, 20), cron)
+    ).json();
+    expect(uno.enviadas).toBe(1);
+    expect(m.mandados[0].cuerpo).toBe("Mango vivió algo mientras no estabas.");
+    // El mismo día no se repite
+    const dos = await (
+      await m.pedir("enviar", undefined, ba(2026, 7, 20), cron)
+    ).json();
+    expect(dos.enviadas).toBe(0);
+    // Tres seguidos sin abrir: se cortan
+    await m.pedir("enviar", undefined, ba(2026, 7, 21), cron);
+    await m.pedir("enviar", undefined, ba(2026, 7, 22), cron);
+    expect(m.mandados.length).toBe(3);
+    await m.pedir("enviar", undefined, ba(2026, 7, 23), cron);
+    expect(m.mandados.length).toBe(3);
+    // Abrir uno (o volver a jugar) lo reactiva
+    await m.pedir("abri", { endpoint: ENDPOINT });
+    await m.pedir("enviar", undefined, ba(2026, 7, 24), cron);
+    expect(m.mandados.length).toBe(4);
+  });
+
+  test("el envío diario pide la clave del proyecto", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    expect((await m.pedir("enviar")).status).toBe(401);
+    expect(
+      (
+        await m.pedir("enviar", undefined, undefined, {
+          authorization: "Bearer mala",
+        })
+      ).status,
+    ).toBe(401);
+    expect(m.mandados.length).toBe(0);
+  });
+
+  test("apagar todos los tipos o darse de baja borra la suscripción", async () => {
+    const m = montaje();
+    const cron = { authorization: "Bearer cron-secreto" };
+    await m.pedir("suscribir", cuerpoSub());
+    await m.pedir("suscribir", cuerpoSub({ tipos: [] }));
+    expect(
+      (await (await m.pedir("enviar", undefined, undefined, cron)).json())
+        .revisadas,
+    ).toBe(0);
+    await m.pedir("suscribir", cuerpoSub());
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    expect(
+      (await (await m.pedir("enviar", undefined, undefined, cron)).json())
+        .revisadas,
+    ).toBe(0);
+  });
+
+  test("una suscripción vencida se borra sola", async () => {
+    const m = montaje();
+    const cron = { authorization: "Bearer cron-secreto" };
+    await m.pedir("suscribir", cuerpoSub());
+    m.falla("vencida");
+    const r = await (
+      await m.pedir("enviar", undefined, undefined, cron)
+    ).json();
+    expect(r.vencidas).toBe(1);
+    m.falla("ok");
+    expect(
+      (await (await m.pedir("enviar", undefined, undefined, cron)).json())
+        .revisadas,
+    ).toBe(0);
+  });
+
+  test("la prueba manda un aviso, pide estar suscripto y tiene tope diario", async () => {
+    const m = montaje();
+    expect((await m.pedir("probar", cuerpoSub())).status).toBe(404);
+    await m.pedir("suscribir", cuerpoSub());
+    for (let i = 0; i < 3; i++)
+      expect((await m.pedir("probar", cuerpoSub())).status).toBe(200);
+    expect((await m.pedir("probar", cuerpoSub())).status).toBe(429);
+    expect(m.mandados.length).toBe(3);
+  });
+
+  test("rechaza pedidos de otros sitios, datos malos y endpoints raros", async () => {
+    const m = montaje();
+    const ajeno = await atenderAvisos(
+      "suscribir",
+      new Request(`${SITIO}/x`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "https://malo.com",
+          host: "comidolar.com.ar",
+        },
+        body: JSON.stringify(cuerpoSub()),
+      }),
+      m.config,
+      ENV,
+    );
+    expect(ajeno.status).toBe(403);
+    expect(
+      (
+        await m.pedir("suscribir", {
+          sub: {
+            endpoint: "https://169.254.169.254/",
+            keys: { p256dh: "a", auth: "b" },
+          },
+        })
+      ).status,
+    ).toBe(400);
+    expect((await m.pedir("inventada", {})).status).toBe(404);
+  });
+});

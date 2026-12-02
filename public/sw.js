@@ -1,4 +1,4 @@
-/* global self, caches, fetch, URL */
+/* global self, caches, fetch, URL, clients */
 // Service worker de ComiDólar. No guarda ninguna página: las cotizaciones del
 // HTML quedarían viejas sin avisar. Si no puede mostrar una página (sin
 // internet, o el servidor caído) muestra /offline.html, que lee la última
@@ -115,4 +115,55 @@ self.addEventListener("fetch", (e) => {
     (url.pathname !== "/offline.html" && FIJOS.includes(url.pathname))
   )
     e.respondWith(copiaPrimero(request));
+});
+
+// Avisos de Mango (Web Push). Llegan solo si la persona los pidió desde Ajustes.
+// El texto viene del servidor y se recorta: nunca se muestra más que eso.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch {
+    d = {};
+  }
+  const titulo = typeof d.titulo === "string" ? d.titulo.slice(0, 60) : "Mango";
+  const cuerpo = typeof d.cuerpo === "string" ? d.cuerpo.slice(0, 160) : "";
+  e.waitUntil(
+    self.registration.showNotification(titulo, {
+      body: cuerpo,
+      icon: "/assets/img/appicon_192.png",
+      tag: "mango",
+      data: { url: "/mango/" },
+    }),
+  );
+});
+
+// Tocar el aviso abre el juego y le cuenta al servidor que se abrió
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      try {
+        const sub = await self.registration.pushManager.getSubscription();
+        if (sub)
+          await fetch("/api/mango/avisos/abri", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ endpoint: sub.endpoint }),
+            keepalive: true,
+          });
+      } catch {
+        /* igual se abre el juego */
+      }
+      const abiertas = await clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+      const juego = abiertas.find((c) =>
+        new URL(c.url).pathname.startsWith("/mango"),
+      );
+      if (juego) return juego.focus();
+      return clients.openWindow("/mango/");
+    })(),
+  );
 });

@@ -86,25 +86,26 @@ export function sensibleDeHoy(ahora: number) {
   return SENSIBLES.find((s) => s.mes === mes && s.dia === dia) ?? null;
 }
 
-/** La fiesta que está en sus 7 días (el día 0 es la fecha), si hay alguna */
-export function fiestaActiva(ahora: number) {
+/**
+ * Las fiestas que están en sus 7 días (el día 0 es la fecha). Pueden ser dos si
+ * se pisan, como carnaval con la Bandera: cada una vale por sí misma. La más
+ * reciente va primero.
+ */
+export function fiestasActivas(ahora: number) {
   const { anio, mes, dia } = fechaBA(ahora);
   const hoy = diaNumero(anio, mes, dia);
   // Si hoy es una fecha sensible no hay fiesta, aunque una venga corriendo
-  if (sensibleDeHoy(ahora)) return null;
-  let elegida: { fiesta: Fiesta; dia: number } | null = null;
-  for (const fiesta of FIESTAS) {
-    const pasaron = hoy - numeroDe(fiesta, anio);
-    // La más reciente gana si dos se pisan
-    if (
-      pasaron >= 0 &&
-      pasaron < DURACION &&
-      (!elegida || pasaron < elegida.dia)
-    )
-      elegida = { fiesta, dia: pasaron };
-  }
-  return elegida;
+  if (sensibleDeHoy(ahora)) return [];
+  return FIESTAS.map((fiesta) => ({
+    fiesta,
+    dia: hoy - numeroDe(fiesta, anio),
+  }))
+    .filter((f) => f.dia >= 0 && f.dia < DURACION)
+    .sort((a, b) => a.dia - b.dia);
 }
+
+/** La más reciente de las activas, si hay alguna */
+export const fiestaActiva = (ahora: number) => fiestasActivas(ahora)[0] ?? null;
 
 /** Clave de «ya la vi este año»: id y año */
 export const claveDe = (fiesta: Fiesta, ahora: number) =>

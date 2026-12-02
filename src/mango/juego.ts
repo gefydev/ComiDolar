@@ -62,7 +62,7 @@ import { crearEfemerides } from "./efemerides-ui";
 import {
   claveDe,
   entregar,
-  fiestaActiva,
+  fiestasActivas,
   sensibleDeHoy,
   type Fiesta,
   type Sensible,
@@ -1847,46 +1847,74 @@ export async function iniciar(datos: Datos) {
   });
   type PorMostrar =
     | { fiesta: Fiesta; dia: number; nueva: string | null }
-    | { sensible: Sensible };
-  let efemeridePorMostrar: PorMostrar | null = null;
+    | { sensible: Sensible; fecha: number };
+  /** En cola: pueden ser dos fiestas a la vez; se muestran de a una */
+  let efemeridesPorMostrar: PorMostrar[] = [];
   function avisarEfemeride() {
-    if (!efemeridePorMostrar || document.querySelector("dialog[open]")) return;
-    const p = efemeridePorMostrar;
-    efemeridePorMostrar = null;
+    if (!efemeridesPorMostrar.length || document.querySelector("dialog[open]"))
+      return;
+    const p = efemeridesPorMostrar.shift()!;
+    const real = ahoraReal();
+    // Un mensaje sensible de ayer no se muestra hoy: se evalúa el día nuevo
+    if ("sensible" in p && p.fecha !== diaDe(real)) {
+      efemerideDeHoy();
+      return avisarEfemeride();
+    }
     // Recién ahora se da por vista: si se recarga antes, vuelve a salir
     almacen.cambiar((x) => {
-      if ("sensible" in p) x.efemerideSensible = diaDe(ahoraReal());
-      else x.efemerideVista = claveDe(p.fiesta, ahoraReal());
+      if ("sensible" in p) x.efemerideSensible = p.fecha;
+      else
+        x.efemerideVista = [
+          ...new Set([...x.efemerideVista, claveDe(p.fiesta, real)]),
+        ].slice(-16);
     });
     // Con los avisos apagados la pieza ya se entregó; el cartel no sale
-    if (almacen.leer().sinAvisos) return;
+    if (almacen.leer().sinAvisos) return avisarEfemeride();
     if ("sensible" in p) efemeridesUi.sensible(p.sensible);
     else efemeridesUi.fiesta(p.fiesta, p.dia, p.nueva);
   }
-  /** Una vez por día con la hora del servidor: fiesta de estos días o fecha sensible */
+  /** Una vez por día con la hora del servidor: fiestas de estos días o fecha sensible */
   function efemerideDeHoy() {
-    if (!confirmada || efemeridePorMostrar) return;
+    if (!confirmada) return;
     const real = ahoraReal();
     const e = almacen.leer();
     // Durante el tutorial no: al terminarlo se vuelve a mirar
     if (!e.tutorial) return;
+    // Lo que quedó de otro día sin mostrar se descarta
+    efemeridesPorMostrar = efemeridesPorMostrar.filter(
+      (p) => !("sensible" in p) || p.fecha === diaDe(real),
+    );
     const sensible = sensibleDeHoy(real);
     if (sensible) {
       if (e.efemerideSensible === diaDe(real)) return;
+      if (efemeridesPorMostrar.some((p) => "sensible" in p)) return;
       // El bloqueo de minijuegos rige desde que se sabe la fecha
       if (e.sensibleDia !== diaDe(real))
         almacen.cambiar((x) => (x.sensibleDia = diaDe(real)));
       medir("efemeride", { id: sensible.id, sensible: true });
-      efemeridePorMostrar = { sensible };
+      efemeridesPorMostrar.push({ sensible, fecha: diaDe(real) });
       return;
     }
-    const activa = fiestaActiva(real);
-    if (!activa) return;
-    if (e.efemerideVista === claveDe(activa.fiesta, real)) return;
-    const nueva = almacen.cambiar((x) => entregar(x, activa.fiesta));
-    medir("efemeride", { id: activa.fiesta.id, pieza: nueva });
-    efemeridePorMostrar = { fiesta: activa.fiesta, dia: activa.dia, nueva };
-    revisar();
+    let nuevas = false;
+    for (const activa of fiestasActivas(real)) {
+      const clave = claveDe(activa.fiesta, real);
+      if (
+        e.efemerideVista.includes(clave) ||
+        efemeridesPorMostrar.some(
+          (p) => "fiesta" in p && p.fiesta.id === activa.fiesta.id,
+        )
+      )
+        continue;
+      const nueva = almacen.cambiar((x) => entregar(x, activa.fiesta));
+      medir("efemeride", { id: activa.fiesta.id, pieza: nueva });
+      efemeridesPorMostrar.push({
+        fiesta: activa.fiesta,
+        dia: activa.dia,
+        nueva,
+      });
+      nuevas = true;
+    }
+    if (nuevas) revisar();
   }
 
   // --- Minijuegos ---

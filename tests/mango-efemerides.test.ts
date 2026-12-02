@@ -9,6 +9,7 @@ import {
   claveDe,
   entregar,
   fiestaActiva,
+  fiestasActivas,
   proximas,
   sensibleDeHoy,
 } from "../src/mango/efemerides";
@@ -70,6 +71,30 @@ describe("carnaval (fecha móvil)", () => {
   });
 });
 
+describe("fiestas que se pisan", () => {
+  test("2028: carnaval (28/2) y Bandera (27/2) valen las dos, una vez cada una", () => {
+    expect(fiestasActivas(ba(2028, 2, 27)).map((f) => f.fiesta.id)).toEqual([
+      "bandera",
+    ]);
+    // Del 28/2 al 4/3 están las dos; la más reciente (carnaval) va primero
+    for (const [mes, dia] of [
+      [2, 28],
+      [2, 29],
+      [3, 1],
+      [3, 4],
+    ]) {
+      expect(
+        fiestasActivas(ba(2028, mes, dia)).map((f) => f.fiesta.id),
+      ).toEqual(["carnaval", "bandera"]);
+    }
+    // El 5/3 la Bandera ya cerró; el carnaval sigue hasta el 5/3 (7 días desde el 28/2)
+    expect(fiestasActivas(ba(2028, 3, 5)).map((f) => f.fiesta.id)).toEqual([
+      "carnaval",
+    ]);
+    expect(fiestasActivas(ba(2028, 3, 6))).toEqual([]);
+  });
+});
+
 describe("efemérides", () => {
   test("las piezas de temporada existen y las fechas sensibles no dan nada", () => {
     for (const f of FIESTAS) {
@@ -84,7 +109,7 @@ describe("efemérides", () => {
 
   test("huella: las marcas nuevas cuentan para saber si hay algo que subir", () => {
     const a = nuevo();
-    const b = { ...nuevo(), efemerideVista: "primera-junta-2027" };
+    const b = { ...nuevo(), efemerideVista: ["primera-junta-2027"] };
     const c = { ...nuevo(), efemerideSensible: 20536 };
     expect(huella(a)).not.toBe(huella(b));
     expect(huella(a)).not.toBe(huella(c));
@@ -133,20 +158,20 @@ describe("efemérides", () => {
 
   test("lo guardado se sanea y viaja en el respaldo", () => {
     const e = nuevo();
-    e.efemerideVista = "primera-junta-2026";
+    e.efemerideVista = ["primera-junta-2026"];
     e.efemerideSensible = 20000;
     const r = interpretar(JSON.stringify(e));
-    expect(r.efemerideVista).toBe("primera-junta-2026");
+    expect(r.efemerideVista).toEqual(["primera-junta-2026"]);
     expect(r.efemerideSensible).toBe(20000);
     const malo = interpretar(
       JSON.stringify({
         ...e,
-        efemerideVista: "<script>",
+        efemerideVista: ["<script>", 5, "bandera-2026", "bandera-2026"],
         efemerideSensible: -5,
       }),
     );
-    expect(malo.efemerideVista).toBe("");
+    expect(malo.efemerideVista).toEqual(["bandera-2026"]);
     expect(malo.efemerideSensible).toBe(-1);
-    expect(limpiar(e)?.efemerideVista).toBe("primera-junta-2026");
+    expect(limpiar(e)?.efemerideVista).toEqual(["primera-junta-2026"]);
   });
 });

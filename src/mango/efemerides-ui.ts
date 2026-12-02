@@ -1,7 +1,8 @@
 /** Efemérides: el aviso del día, la pieza de temporada y el calendario (DOM). */
 import {
   DURACION,
-  fiestaActiva,
+  FIESTAS,
+  fiestasActivas,
   proximas,
   type Fiesta,
   type Sensible,
@@ -112,8 +113,7 @@ export function crearEfemerides({
       );
     }
     const hijos: Node[] = [];
-    const activa = fiestaActiva(real);
-    if (activa) {
+    for (const activa of fiestasActivas(real)) {
       const resto = DURACION - activa.dia - 1;
       hijos.push(
         elemento("h3", `Ahora: ${activa.fiesta.nombre}`),
@@ -140,6 +140,10 @@ export function crearEfemerides({
     hijos.push(
       elemento("h3", "Las próximas"),
       lista,
+      // Las fiestas que se mueven cada año explican cuándo caen
+      ...FIESTAS.filter((f) => f.nota).map((f) =>
+        elemento("p", f.nota!, "suave"),
+      ),
       elemento(
         "p",
         `Cada fiesta dura ${DURACION} días, vuelve todos los años y deja una pieza de temporada. Perderse una no quita nada: vuelve el año que viene.`,

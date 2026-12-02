@@ -188,9 +188,14 @@ export async function atenderAvisos(
               return;
             }
             cuenta.enviadas += 1;
-            s.ultimoEnvio = hoy;
-            s.sinAbrir += 1;
-            await almacen.poner(clave, JSON.stringify(s), VIGENCIA);
+            // Mientras esperaba al proveedor pudo haber una baja o un cambio:
+            // se vuelve a leer y solo se tocan estos dos campos
+            const actual = await almacen.leer(clave);
+            if (!actual) return;
+            const fresca = JSON.parse(actual) as Suscripcion;
+            fresca.ultimoEnvio = hoy;
+            fresca.sinAbrir += 1;
+            await almacen.poner(clave, JSON.stringify(fresca), VIGENCIA);
           }),
         );
       }
@@ -269,11 +274,10 @@ export async function atenderAvisos(
       const hora = new Date(ahora - 3 * 3_600_000).getUTCHours();
       if (sensibleDeHoy(ahora) || hora < HORA_DESDE || hora >= HORA_HASTA)
         return respuesta(409, { error: "no-hoy" });
-      const dia = antes.pruebas.dia === hoy ? antes.pruebas.n : 0;
-      if (dia >= PRUEBAS_POR_DIA)
+      // Cuenta y compara en un solo paso: dos pruebas a la vez no superan el tope
+      const n = await almacen.contar(`${prefijo}:av:p:${id}:${hoy}`, 90_000);
+      if (n > PRUEBAS_POR_DIA)
         return respuesta(429, { error: "limite-diario" });
-      antes.pruebas = { dia: hoy, n: dia + 1 };
-      await almacen.poner(clave, JSON.stringify(antes), VIGENCIA);
       const r = await enviar(
         antes,
         {

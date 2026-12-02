@@ -426,4 +426,51 @@ describe("correcciones de la revisión", () => {
       (await m.pedir("probar", cuerpoSub(), ba(2026, 7, 20, 12))).status,
     ).toBe(200);
   });
+
+  test("una baja mientras el cron espera al proveedor no se deshace", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    let soltar!: () => void;
+    m.demorar(new Promise<void>((r) => (soltar = r)));
+    const cronP = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 20));
+    await m.pedir("baja", { endpoint: ENDPOINT });
+    soltar();
+    await cronP;
+    const otra = await (
+      await m.pedir("enviar", undefined, ba(2026, 7, 21), cron)
+    ).json();
+    expect(otra.revisadas).toBe(0);
+  });
+
+  test("un cambio de preferencias mientras el cron espera se conserva", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    let soltar!: () => void;
+    m.demorar(new Promise<void>((r) => (soltar = r)));
+    const cronP = m.pedir("enviar", undefined, ba(2026, 7, 20), cron);
+    await new Promise((r) => setTimeout(r, 20));
+    await m.pedir("suscribir", cuerpoSub({ tipos: ["efemeride"], visita: 99 }));
+    soltar();
+    await cronP;
+    const crudo = await m.config.almacen.miembros("mango:av:todos");
+    const s = JSON.parse(
+      (await m.config.almacen.leer(`mango:av:${crudo[0]}`))!,
+    );
+    expect(s.tipos).toEqual(["efemeride"]);
+    expect(s.visita).toBe(99);
+    expect(s.sinAbrir).toBe(1);
+  });
+
+  test("dos pruebas a la vez no pasan del tope de tres", async () => {
+    const m = montaje();
+    await m.pedir("suscribir", cuerpoSub());
+    for (let i = 0; i < 2; i++) await m.pedir("probar", cuerpoSub());
+    const [a, b] = await Promise.all([
+      m.pedir("probar", cuerpoSub()),
+      m.pedir("probar", cuerpoSub()),
+    ]);
+    expect([a.status, b.status].sort()).toEqual([200, 429]);
+    expect(m.mandados.length).toBe(3);
+  });
 });

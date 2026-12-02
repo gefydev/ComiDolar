@@ -1,0 +1,99 @@
+{
+  "duracion": 7,
+  "fiestas": [
+    {
+      "id": "bandera",
+      "mes": 2,
+      "dia": 27,
+      "nombre": "Día de la Bandera",
+      "texto": "El 27 de febrero de 1812, Belgrano izó por primera vez la bandera en Rosario. Mango la mira con las alas bien arriba.",
+      "pieza": "a094"
+    },
+    {
+      "id": "primera-junta",
+      "mes": 5,
+      "dia": 25,
+      "nombre": "Primera Junta",
+      "texto": "En 1810 se formó la Primera Junta. Mango se pone contento cuando hay gente hablando en la plaza.",
+      "pieza": "a094"
+    },
+    {
+      "id": "fundacion",
+      "mes": 6,
+      "dia": 11,
+      "nombre": "Fundación de Buenos Aires",
+      "texto": "Hoy se cumplen años de la fundación de Buenos Aires, en 1580. Mango te invita a volver a la barranca.",
+      "pieza": "a095"
+    },
+    {
+      "id": "belgrano",
+      "mes": 6,
+      "dia": 20,
+      "nombre": "Paso a la Inmortalidad de Belgrano",
+      "texto": "Hoy se recuerda a Manuel Belgrano, que murió en 1820. La bandera que él izó en Rosario en 1812 es de todos.",
+      "pieza": "a095"
+    },
+    {
+      "id": "independencia",
+      "mes": 7,
+      "dia": 9,
+      "nombre": "Independencia",
+      "texto": "En 1816, en Tucumán, se declaró la Independencia. Mango se acuerda de la fiesta.",
+      "pieza": "a094"
+    },
+    {
+      "id": "san-martin",
+      "mes": 8,
+      "dia": 17,
+      "nombre": "San Martín",
+      "texto": "Hoy se recuerda al Libertador José de San Martín. Mango lo recuerda con respeto y un poquito de orgullo.",
+      "pieza": "a094"
+    },
+    {
+      "id": "encuentro",
+      "mes": 10,
+      "dia": 12,
+      "nombre": "Encuentro entre dos mundos",
+      "texto": "Se recuerda el encuentro entre dos mundos. En 1516, Solís llegó a estas costas, a comienzos de año, y esta tierra ya tenía gente que la habitaba desde mucho antes. Mango mira la costa con respeto.",
+      "pieza": "a096"
+    },
+    {
+      "id": "san-martin-de-tours",
+      "mes": 11,
+      "dia": 11,
+      "nombre": "San Martín de Tours",
+      "texto": "Hoy se celebra San Martín de Tours, patrono de la Ciudad de Buenos Aires. Mango se viste de fiesta.",
+      "pieza": "a097"
+    }
+  ],
+  "sensibles": [
+    {
+      "id": "memoria",
+      "mes": 3,
+      "dia": 24,
+      "nombre": "Día de la Memoria por la Verdad y la Justicia",
+      "texto": "Hoy es el Día Nacional de la Memoria por la Verdad y la Justicia. El 24 de marzo de 1976 empezó la última dictadura. Mango recuerda a los 30.000 desaparecidos. Las Madres y las Abuelas de Plaza de Mayo siguen buscando. Nunca Más."
+    },
+    {
+      "id": "malvinas",
+      "mes": 4,
+      "dia": 2,
+      "nombre": "Día del Veterano y de los Caídos en Malvinas",
+      "texto": "Hoy recordamos a los que murieron en la guerra de Malvinas y a los que volvieron con heridas que no se ven. Mango te deja un momento de silencio."
+    },
+    {
+      "id": "desaparecidos",
+      "mes": 8,
+      "dia": 30,
+      "nombre": "Día Internacional de las Víctimas de Desapariciones Forzadas",
+      "texto": "Hoy se recuerda a las personas que se llevaron sin dar ninguna noticia. Mango no olvida a ninguna de ellas."
+    },
+    {
+      "id": "lapices",
+      "mes": 9,
+      "dia": 16,
+      "nombre": "Noche de los Lápices",
+      "texto": "En 1976, en La Plata, secuestraron a estudiantes secundarios que reclamaban el boleto estudiantil. Mango recuerda a los que no volvieron. Memoria, verdad y justicia."
+    }
+  ]
+}

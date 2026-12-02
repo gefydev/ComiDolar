@@ -1167,7 +1167,8 @@ dialog ul.misiones {
   margin-top: 0;
 }
 #m-mas .vent-cab,
-#m-colecciones .vent-cab {
+#m-colecciones .vent-cab,
+#m-efemeride .vent-cab {
   flex: none;
   display: flex;
   align-items: center;
@@ -1176,14 +1177,16 @@ dialog ul.misiones {
   border-bottom: 2px solid var(--tinta);
 }
 #m-mas .vent-titulo,
-#m-colecciones .vent-titulo {
+#m-colecciones .vent-titulo,
+#m-efemeride .vent-titulo {
   flex: 1;
   min-width: 0;
   margin: 0;
   font-size: 20px;
 }
 #m-mas .vent-x,
-#m-colecciones .vent-x {
+#m-colecciones .vent-x,
+#m-efemeride .vent-x {
   flex: none;
   width: 44px;
   height: 44px;
@@ -1213,6 +1216,7 @@ dialog ul.misiones {
   min-height: 72px;
   font-size: 15px;
 }
+#m-efemeride .vent-x:focus-visible,
 #m-colecciones .vent-x:focus-visible,
 #m-mas .vent-x:focus-visible,
 #m-mas .acc:focus-visible {
@@ -1737,9 +1741,11 @@ ul.mj-juegos {
 #m-colecciones .coleccion h3 {
   margin: 0 0 4px;
 }
-#m-colecciones .avance {
+#m-colecciones .avance,
+#m-efemeride .avance {
   font-weight: 700;
 }
+#m-efemeride .piezas-coleccion,
 #m-colecciones .piezas-coleccion {
   list-style: none;
   margin: 8px 0;
@@ -1748,12 +1754,14 @@ ul.mj-juegos {
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 4px 12px;
 }
+#m-efemeride .piezas-coleccion li,
 #m-colecciones .piezas-coleccion li {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 36px;
 }
+#m-efemeride .piezas-coleccion li > span,
 #m-colecciones .piezas-coleccion li > span {
   flex: 1;
 }
@@ -1762,17 +1770,21 @@ ul.mj-juegos {
   flex: none;
 }
 
+#m-efemeride,
 #m-colecciones {
   padding: 0;
   overflow: hidden;
 }
+#m-efemeride[open],
 #m-colecciones[open] {
   display: flex;
   flex-direction: column;
 }
+#m-efemeride > * + *,
 #m-colecciones > * + * {
   margin-top: 0;
 }
+#m-efemeride #m-efe-cuerpo,
 #m-colecciones #m-col-cuerpo {
   flex: 1 1 auto;
   min-height: 0;
@@ -1780,6 +1792,7 @@ ul.mj-juegos {
   overscroll-behavior: contain;
   padding: 8px 16px;
 }
+#m-efemeride .pie-dialogo,
 #m-colecciones .pie-dialogo {
   flex: none;
   padding: 8px 16px 16px;

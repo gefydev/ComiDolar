@@ -14,6 +14,12 @@ for (const [juego, reducido] of [
   ["lluvia", false],
   ["lluvia", true],
   ["memoria", false],
+  ["nido", false],
+  ["nido", true],
+  ["vuelto", false],
+  ["vuelto", true],
+  ["vuelo", false],
+  ["vuelo", true],
 ] as const) {
   console.info(`== ${juego}${reducido ? " (movimiento reducido)" : ""} ==`);
   for (const perfil of PERFILES) {

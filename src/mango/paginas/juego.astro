@@ -382,6 +382,67 @@ const url = "https://comidolar.com.ar/mango";
               </button>
             </div>
           </li>
+          <li class="mj-tarjeta">
+            <img src="/mango/minijuegos/mini-nido.png" alt="" />
+            <div>
+              <strong>El nido del hornero</strong>
+              <span id="m-mj-dia-nido" class="mj-etiqueta" hidden>
+                Juego del día · +5
+              </span>
+              <p class="suave">
+                60 s. Soltá las bolitas de barro justo sobre el nido.
+              </p>
+              <button
+                class="boton verde"
+                type="button"
+                data-juego="nido"
+                aria-label="Jugar El nido del hornero"
+              >
+                Jugar
+              </button>
+            </div>
+          </li>
+          <li class="mj-tarjeta">
+            <img src="/mango/minijuegos/mini-vuelto.png" alt="" />
+            <div>
+              <strong>El vuelto</strong>
+              <span id="m-mj-dia-vuelto" class="mj-etiqueta" hidden>
+                Juego del día · +5
+              </span>
+              <p class="suave">
+                60 s. Dale a cada cliente el vuelto justo. Es de cuentas, no de
+                reflejos.
+              </p>
+              <button
+                class="boton verde"
+                type="button"
+                data-juego="vuelto"
+                aria-label="Jugar El vuelto"
+              >
+                Jugar
+              </button>
+            </div>
+          </li>
+          <li class="mj-tarjeta">
+            <img src="/mango/minijuegos/mini-vuelo.png" alt="" />
+            <div>
+              <strong>Vuelo del hornero</strong>
+              <span id="m-mj-dia-vuelo" class="mj-etiqueta" hidden>
+                Juego del día · +5
+              </span>
+              <p class="suave">
+                Hasta 90 s. Tocá para aletear y pasá entre las ramas.
+              </p>
+              <button
+                class="boton verde"
+                type="button"
+                data-juego="vuelo"
+                aria-label="Jugar Vuelo del hornero"
+              >
+                Jugar
+              </button>
+            </div>
+          </li>
         </ul>
         <div class="mj-tarjeta mj-sb-tarjeta">
           <img src="/mango/minijuegos/mini-sube.png" alt="" />
@@ -402,9 +463,6 @@ const url = "https://comidolar.com.ar/mango";
             </button>
           </div>
         </div>
-        <p class="suave">
-          Pronto: El nido del hornero, El vuelto y Vuelo del hornero.
-        </p>
         <form method="dialog" class="pie-dialogo">
           <button class="boton verde">Listo</button>
         </form>
@@ -465,6 +523,150 @@ const url = "https://comidolar.com.ar/mango";
           Los billetes y las monedas son dibujos propios, no reproducciones.
           Salir antes cuenta como partida jugada.
         </p>
+        <button class="boton ancho" type="button" data-salir>
+          Salir
+        </button>
+      </section>
+
+      <section data-mj="nido" hidden>
+        <h2 tabindex="-1">El nido del hornero</h2>
+        <div class="mj-hud">
+          <span class="mj-barra">
+            <i></i>
+          </span>
+          <b>
+            <span class="mj-seg">60</span> s
+          </b>
+          <b class="mj-puntos">
+            <img src="/mango/minijuegos/barro.png" alt="Capas de barro" />
+            <span class="mj-pts">0</span>
+          </b>
+        </div>
+        <div class="mj-campo">
+          <canvas aria-label="El nido sobre su palo y una bolita de barro que va de lado a lado"></canvas>
+          <div class="mj-velo">
+            <p>¡Levantá el nido!</p>
+            <span>
+              Tocá el campo, o usá la barra espaciadora, para soltar la bolita
+              cuando esté justo arriba del nido, entre las dos marcas.
+            </span>
+            <button id="m-nido-empezar" class="boton verde" type="button">
+              Empezar
+            </button>
+          </div>
+          <div class="mj-velo mj-fin" hidden>
+            <p>¡Se acabó el tiempo!</p>
+          </div>
+        </div>
+        <p class="suave">Salir antes cuenta como partida jugada.</p>
+        <button class="boton ancho" type="button" data-salir>
+          Salir
+        </button>
+      </section>
+
+      <section data-mj="vuelto" hidden>
+        <h2 tabindex="-1">El vuelto</h2>
+        <div class="mj-hud">
+          <span class="mj-barra">
+            <i></i>
+          </span>
+          <b>
+            <span class="mj-seg">60</span> s
+          </b>
+          <b class="mj-puntos">
+            <img src="/mango/minijuegos/carta-m5.png" alt="Vueltos justos" />
+            <span class="mj-pts">0</span>
+          </b>
+        </div>
+        <div class="mj-vt">
+          <p class="mj-vt-cuenta" aria-live="polite"></p>
+          <span class="mj-vt-espera" aria-hidden="true">
+            <i></i>
+          </span>
+          <p class="mj-vt-dado"></p>
+          <p class="mj-vt-estado" aria-live="polite"></p>
+          <div class="mj-vt-monedas" role="group" aria-label="Monedas">
+            <button
+              type="button"
+              data-moneda="1"
+              aria-label="Dar una moneda de 1"
+            >
+              <img src="/mango/minijuegos/carta-m1.png" alt="" />
+            </button>
+            <button
+              type="button"
+              data-moneda="5"
+              aria-label="Dar una moneda de 5"
+            >
+              <img src="/mango/minijuegos/carta-m5.png" alt="" />
+            </button>
+            <button
+              type="button"
+              data-moneda="10"
+              aria-label="Dar una moneda de 10"
+            >
+              <img src="/mango/minijuegos/carta-m10.png" alt="" />
+            </button>
+          </div>
+          <button class="boton mj-vt-sacar" type="button">
+            Sacar lo que puse
+          </button>
+          <div class="mj-velo">
+            <p>¡Dale el vuelto justo!</p>
+            <span>
+              Restá lo que cuesta a lo que paga el cliente y dale ese vuelto
+              con monedas de 1, 5 y 10. Si te pasás, o se cansa de esperar, se
+              va sin que pierdas nada. Con teclado: 1, 5 y 0.
+            </span>
+            <button id="m-vuelto-empezar" class="boton verde" type="button">
+              Empezar
+            </button>
+          </div>
+        </div>
+        <p class="suave">
+          Las monedas son dibujos propios. Salir antes cuenta como partida
+          jugada.
+        </p>
+        <button class="boton ancho" type="button" data-salir>
+          Salir
+        </button>
+      </section>
+
+      <section data-mj="vuelo" hidden>
+        <h2 tabindex="-1">Vuelo del hornero</h2>
+        <div class="mj-hud">
+          <span class="mj-barra">
+            <i></i>
+          </span>
+          <b>
+            <span class="mj-seg">90</span> s
+          </b>
+          <span class="mj-plumas" role="img" aria-label="Plumas: 3 de 3">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <b class="mj-puntos">
+            <span class="mj-pts">0</span>
+          </b>
+        </div>
+        <div class="mj-campo">
+          <canvas aria-label="Mango vuela entre ramas"></canvas>
+          <div class="mj-velo">
+            <p>¡Pasá entre las ramas!</p>
+            <span>
+              Tocá el campo, o usá la barra espaciadora o la flecha ↑, para
+              aletear. Si chocás perdés una pluma; con tres, se acaba.
+            </span>
+            <button id="m-vuelo-empezar" class="boton verde" type="button">
+              Empezar
+            </button>
+          </div>
+          <div class="mj-velo mj-fin" hidden>
+            <p>¡Se acabó el tiempo!</p>
+          </div>
+        </div>
+        <p class="suave">Salir antes cuenta como partida jugada.</p>
         <button class="boton ancho" type="button" data-salir>
           Salir
         </button>

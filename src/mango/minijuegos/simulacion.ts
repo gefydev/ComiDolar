@@ -6,6 +6,9 @@
  */
 import { rng } from "./comun";
 import { DURACION, limitarMango, nucleoLluvia } from "./lluvia-nucleo";
+import { CENTRO, nucleoNido } from "./nido-nucleo";
+import { ANCHO_RAMA, X_MANGO, nucleoVuelo } from "./vuelo-nucleo";
+import { MONEDAS, monedasMinimas, nucleoVuelto } from "./vuelto-nucleo";
 
 export interface Perfil {
   nombre: "principiante" | "promedio" | "bueno";
@@ -21,6 +24,20 @@ export interface Perfil {
   recuerda: number;
   /** Memoria: segundos por carta que da vuelta */
   segPorCarta: number;
+  /** Nido: desvío del momento del toque (ms, desvío) */
+  toqueMs: number;
+  /** Nido: chance de dejar pasar el centro sin tocar */
+  distrae: number;
+  /** Vuelo: cada cuánto decide si aletear (ms) */
+  vueloMs: number;
+  /** Vuelo: error al apuntar al hueco (px, desvío) */
+  vueloPx: number;
+  /** Vuelto: lo que tarda en leer y pensar la cuenta (ms) */
+  pensarMs: number;
+  /** Vuelto: ms por moneda que toca */
+  msPorToque: number;
+  /** Vuelto: chance de pasarse con una cuenta */
+  errorCuenta: number;
 }
 
 export const PERFILES: Perfil[] = [
@@ -32,6 +49,13 @@ export const PERFILES: Perfil[] = [
     planea: 0,
     recuerda: 0.35,
     segPorCarta: 1.1,
+    toqueMs: 85,
+    distrae: 0.25,
+    vueloMs: 230,
+    vueloPx: 17,
+    pensarMs: 2200,
+    msPorToque: 650,
+    errorCuenta: 0.12,
   },
   {
     nombre: "promedio",
@@ -41,6 +65,13 @@ export const PERFILES: Perfil[] = [
     planea: 0.4,
     recuerda: 0.65,
     segPorCarta: 0.8,
+    toqueMs: 52,
+    distrae: 0.1,
+    vueloMs: 150,
+    vueloPx: 11,
+    pensarMs: 1300,
+    msPorToque: 430,
+    errorCuenta: 0.05,
   },
   {
     nombre: "bueno",
@@ -50,6 +81,13 @@ export const PERFILES: Perfil[] = [
     planea: 1,
     recuerda: 0.9,
     segPorCarta: 0.55,
+    toqueMs: 26,
+    distrae: 0.02,
+    vueloMs: 100,
+    vueloPx: 8,
+    pensarMs: 650,
+    msPorToque: 290,
+    errorCuenta: 0.01,
   },
 ];
 
@@ -152,6 +190,87 @@ export function jugarMemoria(perfil: Perfil, semilla: number) {
   return { jugadas, completo: hechas.size === 12 };
 }
 
+/** Una partida del Nido: devuelve los aciertos */
+export function jugarNido(perfil: Perfil, semilla: number, reducido = false) {
+  const { s, paso, soltar, rapidez } = nucleoNido(reducido, semilla);
+  const R = rng(semilla * 17 + 3);
+  const dt = 8;
+  let toqueEn: number | null = null;
+  while (!s.fin) {
+    if (s.estado === "espera" && toqueEn === null) {
+      const v = rapidez();
+      const hacia = (CENTRO - s.x) * s.dir;
+      // Va hacia el centro: calcula cuándo llegará y decide si lo agarra
+      if (hacia > 0 && R() >= perfil.distrae)
+        toqueEn = s.t + (hacia / v) * 1000 + normal(R) * perfil.toqueMs;
+      else if (hacia > 0) toqueEn = Infinity;
+    }
+    if (toqueEn !== null && s.t >= toqueEn) {
+      soltar();
+      toqueEn = null;
+    }
+    // Si rebotó antes de llegar, vuelve a decidir
+    if (toqueEn === Infinity && (CENTRO - s.x) * s.dir <= 0) toqueEn = null;
+    paso(dt);
+  }
+  return s.pts;
+}
+
+/** Una partida del Vuelo: devuelve las ramas pasadas */
+export function jugarVuelo(perfil: Perfil, semilla: number, reducido = false) {
+  const { s, paso, aletear } = nucleoVuelo(reducido, semilla);
+  const R = rng(semilla * 23 + 9);
+  const dt = 8;
+  let espera = 0;
+  while (!s.fin) {
+    espera -= dt;
+    if (espera <= 0) {
+      espera = perfil.vueloMs * (0.7 + R() * 0.6);
+      const error = normal(R) * perfil.vueloPx;
+      const rama = s.ramas.find((r) => r.x + ANCHO_RAMA > X_MANGO - 6);
+      // Aletea cuando está un poco por debajo del centro: cada aleteo sube ~20 px
+      const meta = (rama ? rama.y : 100) + 10 + error;
+      if (s.y > meta && s.vy > -40) aletear();
+    }
+    paso(dt);
+  }
+  return s.pts;
+}
+
+/** Una partida del Vuelto: devuelve los vueltos justos */
+export function jugarVuelto(perfil: Perfil, semilla: number, reducido = false) {
+  const { s, paso, dar } = nucleoVuelto(reducido, semilla);
+  const R = rng(semilla * 29 + 1);
+  const dt = 10;
+  let listoEn = -1;
+  let cliente = s.cliente;
+  while (!s.fin) {
+    if (
+      s.fase === "atiende" &&
+      s.cliente &&
+      (cliente !== s.cliente || listoEn < 0)
+    ) {
+      cliente = s.cliente;
+      const toques = monedasMinimas(s.cliente.vuelto);
+      const piensa = perfil.pensarMs * (0.75 + R() * 0.5);
+      listoEn = s.t + piensa + toques * perfil.msPorToque * (0.85 + R() * 0.3);
+    }
+    if (s.fase === "atiende" && listoEn >= 0 && s.t >= listoEn) {
+      let falta = s.cliente!.vuelto;
+      // Se pasa con una moneda de más: pierde ese cliente
+      if (R() < perfil.errorCuenta) falta += 1 + Math.floor(R() * 4);
+      for (const m of [...MONEDAS].reverse())
+        while (falta >= m && s.fase === "atiende") {
+          dar(m);
+          falta -= m;
+        }
+      listoEn = -1;
+    }
+    paso(dt);
+  }
+  return s.aciertos;
+}
+
 export interface Distribucion {
   /** Valores ordenados */
   valores: number[];
@@ -160,7 +279,7 @@ export interface Distribucion {
 
 export function medir(
   perfil: Perfil,
-  juego: "lluvia" | "memoria",
+  juego: "lluvia" | "memoria" | "nido" | "vuelto" | "vuelo",
   partidas: number,
   reducido = false,
 ): Distribucion {
@@ -168,6 +287,9 @@ export function medir(
   let incompletas = 0;
   for (let i = 1; i <= partidas; i++) {
     if (juego === "lluvia") valores.push(jugarLluvia(perfil, i, reducido));
+    else if (juego === "nido") valores.push(jugarNido(perfil, i, reducido));
+    else if (juego === "vuelo") valores.push(jugarVuelo(perfil, i, reducido));
+    else if (juego === "vuelto") valores.push(jugarVuelto(perfil, i, reducido));
     else {
       const r = jugarMemoria(perfil, i);
       if (r.completo) valores.push(r.jugadas);

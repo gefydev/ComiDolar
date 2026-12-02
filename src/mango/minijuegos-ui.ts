@@ -19,6 +19,9 @@ import {
 import { escala } from "./minijuegos/comun";
 import { lluvia } from "./minijuegos/lluvia";
 import { memoria } from "./minijuegos/memoria";
+import { nido } from "./minijuegos/nido";
+import { vuelo } from "./minijuegos/vuelo";
+import { vuelto } from "./minijuegos/vuelto";
 import type { Partida } from "./minijuegos/comun";
 import { crearSubeBaja } from "./subebaja-ui";
 import type { Datos } from "./tipos";
@@ -152,35 +155,42 @@ export function crearMinijuegos(o: {
     const semilla = (Date.now() + Math.floor(Math.random() * 1e6)) % 1e6;
     const final = (f: Final) => void terminarPartida(juego, f, paga, hora, mia);
     const reducido = o.calmo();
-    if (juego === "lluvia") {
-      ajustar();
-      $("#m-mj-fin").hidden = true;
-      $("#m-mj-velo").hidden = false;
-      ver("lluvia", "#m-mj-empezar");
+    const opciones = { reducido, semilla, alFin: final };
+    if (juego === "memoria") {
+      ver("memoria");
+      partida = memoria($("[data-mj=memoria]"), opciones);
+      return;
+    }
+    const seccion = $(`[data-mj=${juego}]`);
+    const boton = juego === "lluvia" ? "#m-mj-empezar" : `#m-${juego}-empezar`;
+    if (juego === "vuelto") {
+      // Es de botones y no necesita el lienzo
+      ver("vuelto", boton);
+      $(`[data-mj=vuelto] .mj-velo`).hidden = false;
+      partida = vuelto(seccion, opciones);
+    } else {
+      ajustar(juego);
+      $(`[data-mj=${juego}] .mj-fin`).hidden = true;
+      $(`[data-mj=${juego}] .mj-velo`).hidden = false;
+      ver(juego, boton);
       const { ropa } = almacen.leer();
-      const nueva = await lluvia(
-        $("[data-mj=lluvia]"),
-        { reducido, semilla, alFin: final },
-        { ropa, accesorios: datos.accesorios },
-      );
+      const nueva = await (juego === "lluvia"
+        ? lluvia(seccion, opciones, { ropa, accesorios: datos.accesorios })
+        : juego === "nido"
+          ? nido(seccion, opciones)
+          : vuelo(seccion, opciones));
       // Salió o cerró mientras cargaba: no se vuelve a abrir
       if (mia !== sesion) return nueva.salir();
       partida = nueva;
-      ver("lluvia", "#m-mj-empezar");
-      $("#m-mj-empezar").onclick = () => partida?.empezar?.();
-    } else {
-      ver("memoria");
-      partida = memoria($("[data-mj=memoria]"), {
-        reducido,
-        semilla,
-        alFin: final,
-      });
+      ver(juego, boton);
     }
+    $(boton).onclick = () => partida?.empezar?.();
   }
 
-  function ajustar() {
+  /** El lienzo se agranda de a enteros según la pantalla */
+  function ajustar(juego: Juego) {
     const s = escala(innerWidth - 56, innerHeight - 260);
-    const campo = $<HTMLElement>("#m-mj-campo");
+    const campo = $<HTMLElement>(`[data-mj=${juego}] .mj-campo`);
     campo.style.width = `${160 * s}px`;
     campo.style.height = `${200 * s}px`;
   }
@@ -241,9 +251,15 @@ export function crearMinijuegos(o: {
     $("#m-mj-r-sub").textContent =
       juego === "lluvia"
         ? `${f.puntaje} monedas atrapadas.`
-        : f.completo
-          ? `Las 6 parejas en ${f.puntaje} jugadas.`
-          : "No alcanzó el tiempo para las 6 parejas.";
+        : juego === "nido"
+          ? `${f.puntaje} ${f.puntaje === 1 ? "capa" : "capas"} de barro en el nido.`
+          : juego === "vuelto"
+            ? `${f.puntaje} ${f.puntaje === 1 ? "vuelto justo" : "vueltos justos"}.`
+            : juego === "vuelo"
+              ? `${f.puntaje} ${f.puntaje === 1 ? "rama pasada" : "ramas pasadas"}.`
+              : f.completo
+                ? `Las 6 parejas en ${f.puntaje} jugadas.`
+                : "No alcanzó el tiempo para las 6 parejas.";
     const premios = $("#m-mj-premios");
     premios.replaceChildren();
     if (!r.paga) {
@@ -289,7 +305,12 @@ export function crearMinijuegos(o: {
   $("#m-mj-volver").onclick = () => elegir();
   addEventListener(
     "resize",
-    () => dialogo.open && actual === "lluvia" && ajustar(),
+    () =>
+      dialogo.open &&
+      actual &&
+      actual !== "memoria" &&
+      actual !== "vuelto" &&
+      ajustar(actual),
   );
 
   return {

@@ -69,6 +69,8 @@ export function vuelto(
       // Solo se avisa el resultado del cliente que se fue
       estado.textContent =
         s.fase === "pausa" && s.ultimo ? mensajes[s.ultimo] : "";
+      // Contento si acertó; molesto si se pasó o se fue
+      if (s.fase === "pausa" && s.ultimo) ave(s.ultimo === "ok" ? 1 : 2);
     }
   }
   function termina(oculta: boolean) {

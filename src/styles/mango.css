@@ -1941,7 +1941,8 @@ ul.mj-juegos {
   z-index: 1;
 }
 .mj-vt-mostrador {
-  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
   height: calc(16px * var(--e));
   margin: calc(-6px * var(--e)) -14px 0;
   background: url(/mango/minijuegos/vuelto-mostrador.png) repeat-x;
@@ -1955,7 +1956,8 @@ ul.mj-juegos {
   width: calc(64px * var(--e));
   max-width: 100%;
   height: calc(16px * var(--e));
-  margin-top: calc(-8px * var(--e));
+  margin-top: 0;
+  color: #fff;
   background: url(/mango/minijuegos/vuelto-bandeja.png) no-repeat center / 100%
     100%;
   image-rendering: pixelated;
@@ -1982,5 +1984,105 @@ ul.mj-juegos {
     height: auto;
     background: none;
     justify-content: flex-start;
+  }
+}
+
+/* El cliente no tapa el velo de inicio */
+.mj-vt .mj-velo {
+  z-index: 3;
+}
+@media (max-height: 480px) {
+  .mj-vt {
+    grid-template-columns: auto 1fr auto;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  .mj-vt-cuenta,
+  .mj-vt-espera,
+  .mj-vt-dado,
+  .mj-vt-estado {
+    grid-column: 2;
+  }
+  .mj-vt-monedas {
+    grid-column: 3;
+  }
+  .mj-vt-sacar {
+    grid-column: 3;
+  }
+  .mj-vt-dado {
+    color: inherit;
+  }
+}
+
+/* Pantalla baja: tres columnas (ave, cuenta, monedas) para que «Salir» quede a la vista */
+@media (max-height: 480px) {
+  .mj-vt {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 8px 12px;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .mj-vt-estado {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    font-size: 13px;
+    text-align: center;
+  }
+  .mj-vt-cuenta {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .mj-vt-espera {
+    grid-column: 2;
+    grid-row: 2;
+    height: 8px;
+  }
+  .mj-vt-dado {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .mj-vt-monedas {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .mj-vt-sacar {
+    grid-column: 3;
+    grid-row: 3 / span 2;
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+}
+
+/* El velo de inicio del Vuelto: más opaco y compacto para que no se lea lo de atrás */
+.mj-vt .mj-velo {
+  background: rgba(16, 32, 15, 0.92);
+}
+@media (max-height: 480px) {
+  .mj-vt .mj-velo {
+    gap: 4px;
+    padding: 4px 10px;
+  }
+  .mj-vt .mj-velo p {
+    font-size: 14px;
+  }
+  .mj-vt .mj-velo span {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .mj-vt .mj-velo .boton {
+    min-height: 36px;
+    padding: 2px 18px;
   }
 }

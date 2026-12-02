@@ -897,6 +897,16 @@ export async function iniciar(datos: Datos) {
   }
 
   addEventListener("resize", () => ubicarCarteles());
+  // Cuando aparece o se va «¡Pasó algo! Ver», la barra cambia de alto
+  new ResizeObserver(() => ubicarCarteles()).observe(
+    document.querySelector(".abajo")!,
+  );
+  // Cuando un cartel se va, el que esperaba ocupa su lugar
+  new MutationObserver(() => ubicarCarteles()).observe($("carteles"), {
+    childList: true,
+  });
+  /** Avisos que cuentan su tiempo recién cuando se ven */
+  const alMostrar = new WeakMap<HTMLElement, () => void>();
   function ubicarCarteles() {
     const arriba = document.querySelector<HTMLElement>(".arriba")!;
     const carteles = $("carteles");
@@ -905,9 +915,13 @@ export async function iniciar(datos: Datos) {
     const limite =
       document.querySelector(".abajo")!.getBoundingClientRect().top - 4;
     for (const aviso of carteles.children as Iterable<HTMLElement>) {
-      aviso.style.visibility = "";
-      if (aviso.getBoundingClientRect().bottom > limite)
-        aviso.style.visibility = "hidden";
+      const entra = aviso.getBoundingClientRect().bottom <= limite;
+      aviso.style.visibility = entra ? "" : "hidden";
+      const empezar = entra ? alMostrar.get(aviso) : undefined;
+      if (empezar) {
+        alMostrar.delete(aviso);
+        empezar();
+      }
     }
   }
 
@@ -1561,7 +1575,7 @@ export async function iniciar(datos: Datos) {
     const lista = misionesPorAvisar.slice(0, 2);
     misionesPorAvisar = [];
     if (estado.sinAvisos) return;
-    for (const [i, c] of lista.entries()) {
+    for (const c of lista) {
       const aviso = crear(
         "p",
         c.tipo === "semanal"
@@ -1576,8 +1590,8 @@ export async function iniciar(datos: Datos) {
       };
       aviso.onclick = sacar;
       $("carteles").append(aviso);
-      // Uno después del otro: si el segundo espera, no se pierde
-      setTimeout(sacar, 5000 * (i + 1));
+      // Si no entra (pantalla baja), espera: sus 5 s corren desde que se ve
+      alMostrar.set(aviso, () => setTimeout(sacar, 5000));
     }
     ubicarCarteles();
   }

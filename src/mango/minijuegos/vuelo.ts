@@ -1,25 +1,27 @@
 /** Vuelo del hornero: tocar para aletear y pasar entre las ramas. */
 import { SUELO, del, type Opciones, type Partida } from "./comun";
 import { bucleDePartida, prepararLienzo } from "./campo";
-import {
-  ANCHO_RAMA,
-  DURACION_VUELO,
-  PLUMAS,
-  X_MANGO,
-  nucleoVuelo,
-} from "./vuelo-nucleo";
+import { DURACION_VUELO, PLUMAS, X_MANGO, nucleoVuelo } from "./vuelo-nucleo";
 
 export async function vuelo(
   el: HTMLElement,
   { reducido, semilla, alFin }: Opciones,
 ): Promise<Partida> {
-  const fondo = await del("fondo-lluvia");
+  const [fondo, tronco, puntaArriba, puntaAbajo, mango] = await Promise.all([
+    del("fondo-vuelo"),
+    del("vuelo-rama-tronco"),
+    del("vuelo-rama-punta-arriba"),
+    del("vuelo-rama-punta-abajo"),
+    del("vuelo-mango"),
+  ]);
   const { g, campo, velo, fin } = prepararLienzo(el);
   const { s, V, paso, aletear } = nucleoVuelo(reducido, semilla);
   const barra = el.querySelector<HTMLElement>(".mj-barra i")!;
   const pts = el.querySelector(".mj-pts")!;
   const seg = el.querySelector(".mj-seg")!;
-  const plumas = [...el.querySelectorAll<HTMLElement>(".mj-plumas i")];
+  const plumas = [...el.querySelectorAll<HTMLImageElement>(".mj-plumas img")];
+  const ruta = (gastada: boolean) =>
+    `/mango/minijuegos/${gastada ? "pluma-gastada" : "pluma"}.png`;
   const estado = el.querySelector(".mj-plumas")!;
   let vistas = PLUMAS;
 
@@ -27,44 +29,36 @@ export async function vuelo(
   function rama(x: number, y: number) {
     const arriba = y - V.hueco / 2;
     const abajo = y + V.hueco / 2;
-    for (const [desde, hasta] of [
-      [0, arriba],
-      [abajo, SUELO],
-    ]) {
-      g.fillStyle = "#4a2e15";
-      g.fillRect(x - 1, desde, ANCHO_RAMA + 2, hasta - desde);
-      g.fillStyle = "#8a5a2b";
-      g.fillRect(x, desde, ANCHO_RAMA, hasta - desde);
-      g.fillStyle = "#a06a35";
-      g.fillRect(x + 2, desde, 3, hasta - desde);
+    // El tronco se repite en vertical y se corta el último tramo
+    for (let yy = 0; yy < arriba - 9; yy += 8) {
+      const h = Math.min(8, arriba - 9 - yy);
+      g.drawImage(tronco, 0, 0, 16, h, x - 1, yy, 16, h);
+    }
+    for (let yy = abajo + 9; yy < SUELO; yy += 8) {
+      const h = Math.min(8, SUELO - yy);
+      g.drawImage(tronco, 0, 0, 16, h, x - 1, yy, 16, h);
     }
     // Hojas en la punta de cada rama, para que se vea dónde está el hueco
-    g.fillStyle = "#3f9a4a";
-    g.fillRect(x - 3, arriba - 3, ANCHO_RAMA + 6, 4);
-    g.fillRect(x - 3, abajo - 1, ANCHO_RAMA + 6, 4);
+    g.drawImage(puntaArriba, x - 3, arriba - 9);
+    g.drawImage(puntaAbajo, x - 3, abajo - 1);
   }
 
   function hornero() {
-    const y = Math.round(s.y);
     // Parpadea mientras está protegido
     if (s.protegido > 0 && Math.floor(s.t / 90) % 2 === 0) return;
-    const sube = s.vy < -20;
-    const ala = reducido ? 0 : sube ? -3 : 2;
-    // Cuerpo, panza clara, copete, pico y ojo
-    g.fillStyle = "#a0643a";
-    g.fillRect(X_MANGO - 7, y - 4, 13, 9);
-    g.fillStyle = "#f1e3c4";
-    g.fillRect(X_MANGO - 5, y + 1, 9, 4);
-    g.fillStyle = "#7a4a26";
-    g.fillRect(X_MANGO - 8, y - 6, 3, 3);
-    g.fillRect(X_MANGO - 4, y - 7, 3, 3);
-    g.fillStyle = "#e0a63c";
-    g.fillRect(X_MANGO + 6, y - 1, 4, 2);
-    g.fillStyle = "#10200f";
-    g.fillRect(X_MANGO + 2, y - 2, 2, 2);
-    // Ala
-    g.fillStyle = "#7a4a26";
-    g.fillRect(X_MANGO - 6, y - 1 + ala, 8, 3);
+    // Ala arriba al subir, abajo al caer; quieta (cuadro medio) con movimiento reducido
+    const cuadro = reducido ? 1 : s.vy < -20 ? 0 : 2;
+    g.drawImage(
+      mango,
+      cuadro * 28,
+      0,
+      28,
+      24,
+      X_MANGO - 14,
+      Math.round(s.y) - 12,
+      28,
+      24,
+    );
   }
 
   function pinta() {
@@ -78,11 +72,11 @@ export async function vuelo(
     pts.textContent = String(s.pts);
     if (s.plumas !== vistas) {
       vistas = s.plumas;
-      plumas.forEach((p, i) => p.classList.toggle("gastada", i >= s.plumas));
+      plumas.forEach((p, i) => (p.src = ruta(i >= s.plumas)));
       estado.setAttribute("aria-label", `Plumas: ${s.plumas} de ${PLUMAS}`);
     }
   }
-  plumas.forEach((p) => p.classList.remove("gastada"));
+  plumas.forEach((p) => (p.src = ruta(false)));
   estado.setAttribute("aria-label", `Plumas: ${PLUMAS} de ${PLUMAS}`);
 
   return bucleDePartida({

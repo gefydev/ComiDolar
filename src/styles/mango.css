@@ -1867,18 +1867,6 @@ ul.mj-juegos {
   display: inline-flex;
   gap: 4px;
 }
-.mj-plumas i {
-  width: 10px;
-  height: 18px;
-  background: #a0643a;
-  border: 2px solid var(--tinta);
-  border-radius: 8px 8px 8px 0;
-  transform: skewX(-12deg);
-}
-.mj-plumas i.gastada {
-  background: transparent;
-  opacity: 0.35;
-}
 
 /* Pantallas chicas: el texto de inicio y El vuelto tienen que entrar sin scroll */
 .mj-campo .mj-velo {
@@ -1931,5 +1919,68 @@ ul.mj-juegos {
   }
   .mj-vt .mj-velo {
     padding: 6px;
+  }
+}
+
+/* Arte definitivo del bloque 12 */
+.mj-vt {
+  --e: 4;
+}
+.mj-vt-cli {
+  --a: 0;
+  --c: 0;
+  display: block;
+  width: calc(32px * var(--e));
+  height: calc(32px * var(--e));
+  background: url(/mango/minijuegos/vuelto-clientes.png) no-repeat;
+  background-size: calc(96px * var(--e)) calc(96px * var(--e));
+  background-position: calc(var(--c) * -32px * var(--e))
+    calc(var(--a) * -32px * var(--e));
+  image-rendering: pixelated;
+  position: relative;
+  z-index: 1;
+}
+.mj-vt-mostrador {
+  align-self: stretch;
+  height: calc(16px * var(--e));
+  margin: calc(-6px * var(--e)) -14px 0;
+  background: url(/mango/minijuegos/vuelto-mostrador.png) repeat-x;
+  background-size: calc(16px * var(--e)) calc(16px * var(--e));
+  image-rendering: pixelated;
+}
+.mj-vt-dado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(64px * var(--e));
+  max-width: 100%;
+  height: calc(16px * var(--e));
+  margin-top: calc(-8px * var(--e));
+  background: url(/mango/minijuegos/vuelto-bandeja.png) no-repeat center / 100%
+    100%;
+  image-rendering: pixelated;
+  position: relative;
+}
+.mj-plumas img {
+  width: 24px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+@media (max-height: 480px) {
+  .mj-vt {
+    --e: 2;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+  }
+  .mj-vt-mostrador {
+    display: none;
+  }
+  .mj-vt-dado {
+    margin-top: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    justify-content: flex-start;
   }
 }

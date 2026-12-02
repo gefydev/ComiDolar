@@ -25,6 +25,7 @@ export function vuelto(
   const aciertos = q(".mj-pts");
   const velo = q(".mj-velo");
   const cuenta = q(".mj-vt-cuenta");
+  const cli = q(".mj-vt-cli");
   const dado = q(".mj-vt-dado");
   const estado = q(".mj-vt-estado");
   const espera = q(".mj-vt-espera i");
@@ -35,6 +36,12 @@ export function vuelto(
   let reloj = 0;
   let ult = 0;
   let cliente = s.cliente;
+  /** Cuántos clientes pasaron: cada tres, la misma ave */
+  let numero = 0;
+  const ave = (cara: number) => {
+    cli.style.setProperty("--a", String(numero % 3));
+    cli.style.setProperty("--c", String(cara));
+  };
   let fase = s.fase;
   let ultimo = s.ultimo;
 
@@ -51,6 +58,8 @@ export function vuelto(
     sacar.setAttribute("aria-disabled", String(!hay() || s.suma === 0));
     if (s.cliente !== cliente) {
       cliente = s.cliente;
+      numero++;
+      ave(0);
       if (s.cliente)
         cuenta.textContent = `La cuenta es $${s.cliente.cuenta}. Paga con $${s.cliente.pago}.`;
     }
@@ -113,6 +122,7 @@ export function vuelto(
     ? `La cuenta es $${s.cliente.cuenta}. Paga con $${s.cliente.pago}.`
     : "";
   estado.textContent = "";
+  ave(0);
   pinta();
   return {
     empezar() {

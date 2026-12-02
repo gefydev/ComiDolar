@@ -1023,9 +1023,12 @@ export async function iniciar(datos: Datos) {
       ...porColecciones.map((c) => () => cartelColeccion(c)),
       ...porAvisar.map((l) => () => cartelLogro(l)),
     ];
-    for (const hacer of avisos) {
+    // Las colecciones no se resumen: si no entran, esperan su lugar
+    const esperan: Coleccion[] = [];
+    for (const [i, hacer] of avisos.entries()) {
       if (caja.querySelectorAll(".premio").length >= lugar) {
-        demas += 1;
+        if (i < porColecciones.length) esperan.push(porColecciones[i]);
+        else demas += 1;
         continue;
       }
       const aviso = hacer();
@@ -1034,6 +1037,7 @@ export async function iniciar(datos: Datos) {
         aviso.remove();
         // El que no entraba (pantalla baja) aparece al irse el anterior
         ubicarCarteles();
+        avisarLogros();
       };
       aviso.onclick = sacar;
       caja.append(aviso);
@@ -1041,7 +1045,7 @@ export async function iniciar(datos: Datos) {
       vidas.set(aviso, { restante: 5000, desde: null, id: undefined, sacar });
     }
     porAvisar = [];
-    porColecciones = [];
+    porColecciones = esperan;
     if (demas) {
       renglon ??= crear("p", "", "tarjeta nota");
       renglon.textContent = `Y ${demas} ${demas === 1 ? "aviso" : "avisos"} más: miralos en ★ y en Más › Colecciones.`;
@@ -1809,7 +1813,11 @@ export async function iniciar(datos: Datos) {
     estado: almacen.leer,
     accesorios: datos.accesorios,
     icono: (id) => PIEZAS[id]?.icono,
-    abrir: () => abrir("colecciones"),
+    abrir: () => {
+      abrir("colecciones");
+      // El fondo no se desplaza mientras el panel está abierto
+      document.documentElement.style.overflow = "hidden";
+    },
     abrirCofres: () => misionesUi.abrir(),
   });
 
@@ -2038,7 +2046,9 @@ export async function iniciar(datos: Datos) {
     document.documentElement.style.overflow = "hidden";
   };
   hoja.addEventListener("close", () => {
-    document.documentElement.style.overflow = "";
+    // Si de la hoja se pasó a «Colecciones», el fondo sigue quieto
+    if (!$<HTMLDialogElement>("colecciones").open)
+      document.documentElement.style.overflow = "";
   });
   $("mas-x").onclick = () => hoja.close();
   // Tocar afuera cierra solo si el toque empezó y terminó en el fondo
@@ -2066,6 +2076,9 @@ export async function iniciar(datos: Datos) {
     });
   }
   cerrarAfuera(hoja);
+  $<HTMLDialogElement>("colecciones").addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+  });
   // «Colecciones»: ✕ y tocar afuera, como «Más»
   cerrarAfuera($<HTMLDialogElement>("colecciones"));
   $("col-x").onclick = () => $<HTMLDialogElement>("colecciones").close();

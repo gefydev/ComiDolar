@@ -1,5 +1,7 @@
 /** Esquema de datos de Mango. El contenido vive en `contenido/*.json`. */
 import type { Espacio } from "./ropero";
+import type disenoLibreta from "./contenido/libreta.json";
+import type { PaginaLibreta } from "./libreta";
 export interface Opcion {
   texto: string;
   /** Desenlace con suerte; en los eventos sin azar, el único */
@@ -203,4 +205,8 @@ export interface Datos {
   tutorial: PasoTutorial[];
   logros: Logro[];
   marcas: Marca[];
+  libreta: Pick<typeof disenoLibreta, "destinos" | "animos" | "gesto"> & {
+    paginas: PaginaLibreta[];
+    alias: Record<string, string>;
+  };
 }

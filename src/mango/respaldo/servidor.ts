@@ -215,7 +215,7 @@ const FRESCAS_POR_IP: [number, number] = [40, 600];
  * `fresca=1` (confirmar antes de registrar un pronóstico) siempre consulta la
  * fuente y, si no puede, falla: nunca responde con una copia guardada.
  */
-async function atenderSerie(
+export async function atenderSerie(
   pedido: Request,
   config: Configurado | null,
   ahora: number,
@@ -239,7 +239,16 @@ async function atenderSerie(
         ventana,
       );
       if (n > tope)
-        return respuesta(429, { error: "limite" }, { "retry-after": "60" });
+        // Cuánto falta de verdad para que se abra la ventana siguiente
+        return respuesta(
+          429,
+          { error: "limite" },
+          {
+            "retry-after": String(
+              Math.max(1, Math.ceil((tramo + 1) * ventana - ahora / 1000)),
+            ),
+          },
+        );
     } catch {
       return respuesta(503, { error: "sin-respaldo" });
     }

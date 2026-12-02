@@ -38,7 +38,13 @@ export type Hecho =
         | "canje"
         | "viaje"
         | "conjunto"
-        | "pronostico";
+        | "pronostico"
+        | "libreta"
+        | "mate";
+    }
+  | {
+      tipo: "pagina";
+      nueva: boolean;
     };
 
 interface Plantilla {
@@ -53,13 +59,13 @@ export const DIARIAS: Plantilla[] = [
   { id: "d01", texto: "Jugá un evento de hoy." },
   { id: "d02", texto: "Jugá dos eventos." },
   { id: "d03", texto: "Jugá un minijuego." },
-  { id: "d04", texto: "Mirá la libreta de viaje.", pronto: true },
+  { id: "d04", texto: "Mirá la libreta de viaje." },
   { id: "d05", texto: "Probá otra personalidad por un evento." },
-  { id: "d06", texto: "Cebale un mate a Mango.", pronto: true },
+  { id: "d06", texto: "Cebale un mate a Mango." },
   { id: "d07", texto: "Mirá el mapa de épocas.", pronto: true },
   { id: "d08", texto: "Revisá tu ropero." },
   { id: "d09", texto: "Probá un accesorio distinto." },
-  { id: "d10", texto: "Leé una entrada de la libreta.", pronto: true },
+  { id: "d10", texto: "Leé una entrada de la libreta." },
   { id: "d11", texto: "Mirá cuántas monedas tenés." },
   { id: "d12", texto: "Jugá un evento de los 1600." },
   { id: "d13", texto: "Jugá un evento de los 1700." },
@@ -78,7 +84,7 @@ export const SEMANALES: Plantilla[] = [
   { id: "s2", texto: "Completá tus misiones diarias tres días seguidos." },
   { id: "s3", texto: "Sacá una medalla de oro en un minijuego." },
   { id: "s4", texto: "Jugá un evento de cada destino." },
-  { id: "s5", texto: "Leé una página nueva de la libreta.", pronto: true },
+  { id: "s5", texto: "Leé una página nueva de la libreta." },
   { id: "s6", texto: "Canjeá una pieza del ropero." },
   { id: "s7", texto: "Viajá en el tiempo una vez." },
   { id: "s8", texto: "Armá un conjunto guardado." },
@@ -128,7 +134,9 @@ function nuevaDiaria(
   evitar: string[],
   azar: () => number,
 ): Diaria {
-  const libres = ofrecibles(DIARIAS).filter((p) => !evitar.includes(p.id));
+  const libres = ofrecibles(DIARIAS).filter(
+    (p) => !evitar.includes(p.id) && (!estado.sinMate || p.id !== "d06"),
+  );
   return {
     id: elegir(libres, azar).id,
     hecha: false,
@@ -168,6 +176,22 @@ export function asegurar(
     };
   }
   return m;
+}
+
+/** Al apagar el mate, reemplaza la diaria del mate pendiente sin gastar el cambio del día */
+export function quitarMate(estado: Estado, azar: () => number = Math.random) {
+  const m = estado.misiones;
+  let cambio = false;
+  m.diarias.forEach((d, i) => {
+    if (d.id !== "d06" || d.hecha) return;
+    m.diarias[i] = nuevaDiaria(
+      estado,
+      m.diarias.map((x) => x.id),
+      azar,
+    );
+    cambio = true;
+  });
+  return cambio;
 }
 
 /** Cambia una diaria pendiente por otra; una vez por día */
@@ -219,6 +243,12 @@ function cumpleDiaria(d: Diaria, hecho: Hecho) {
         hecho.paga &&
         ["plata", "oro"].includes(hecho.medalla)
       );
+    case "d04":
+      return hecho.tipo === "libreta";
+    case "d06":
+      return hecho.tipo === "mate";
+    case "d10":
+      return hecho.tipo === "pagina";
     case "d05":
       return !!evento && evento.voz !== d.base;
     case "d08":
@@ -267,6 +297,8 @@ function avanzaSemanal(
         if (tramo !== null) sumar(tramo);
       }
       return s.marcas.length >= 4;
+    case "s5":
+      return hecho.tipo === "pagina" && hecho.nueva;
     case "s6":
       return hecho.tipo === "canje";
     case "s7":

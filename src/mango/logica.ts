@@ -175,6 +175,9 @@ export function jugar(
     estado.marcas.push(evento.marca);
   // Tras un evento sensible no se ofrece ningún minijuego ese día
   if (evento.sensible || evento.sinAzar) estado.sensibleDia = diaDe(ahora);
+  // Las historias con azar ya se guardan en `historias`.
+  if (evento.sinAzar && !estado.paginasJugadas.includes(evento.id))
+    estado.paginasJugadas.push(evento.id);
   // Sin azar: no cuenta para monedas, bono, racha ni logros
   if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
 

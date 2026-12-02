@@ -183,6 +183,9 @@ const url = "https://comidolar.com.ar/mango";
           <button id="m-minijuegos-boton" class="boton" type="button" hidden>
             Minijuegos
           </button>
+          <button id="m-libreta-boton" class="boton" type="button" hidden>
+            Libreta
+          </button>
         </div>
         <div class="barra">
           <label class="tarjeta cotizacion">
@@ -708,6 +711,72 @@ const url = "https://comidolar.com.ar/mango";
       </section>
     </dialog>
 
+    <dialog id="m-libreta" aria-labelledby="m-libreta-titulo">
+      <h2 id="m-libreta-titulo" tabindex="-1" autofocus>Libreta de viaje</h2>
+      <div class="libreta-nav" role="group" aria-label="Libreta y ánimo">
+        <button id="m-lib-pestana-libro" class="boton" type="button" aria-pressed="true">
+          Libreta
+        </button>
+        <button id="m-lib-pestana-animo" class="boton" type="button" aria-pressed="false">
+          Ánimo de Mango
+        </button>
+      </div>
+      <section id="m-lib-panel-libro">
+        <div class="libreta-portada">
+          <p>
+            <img src="/mango/libreta/sello.png" width="32" height="32" alt="" />
+            <strong>Sellos: <span id="m-lib-sellos">0</span></strong>
+          </p>
+          <label class="campo">
+            Destino
+            <select id="m-lib-destino">
+              {datos.libreta.destinos.map((d) => (
+                <option value={d}>{d.replace("-", "–")}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <p id="m-lib-completa" class="libreta-insignia" hidden>✓ Destino completo</p>
+        <article id="m-lib-hoja" class="libreta-hoja" aria-labelledby="m-lib-titulo">
+          <p id="m-lib-fecha"></p>
+          <h3 id="m-lib-titulo"></h3>
+          <img
+            id="m-lib-dibujo"
+            src="/mango/libreta/dibujos/en-blanco.png"
+            width="128"
+            height="80"
+            alt=""
+          />
+          <p id="m-lib-nota"></p>
+          <img id="m-lib-sello" src="/mango/libreta/sello.png" width="32" height="32" alt="" hidden />
+          <details id="m-lib-fuentes-bloque" hidden>
+            <summary>Fuentes históricas</summary>
+            <ul id="m-lib-fuentes"></ul>
+          </details>
+        </article>
+        <nav class="libreta-nav libreta-paginas" aria-label="Páginas de la libreta">
+          <button id="m-lib-anterior" class="boton" type="button" aria-label="Página anterior">←</button>
+          <span id="m-lib-pos" aria-hidden="true"></span>
+          <button id="m-lib-siguiente" class="boton" type="button" aria-label="Página siguiente">→</button>
+        </nav>
+        <p id="m-lib-lectura" class="oculto" role="status"></p>
+      </section>
+      <section id="m-lib-panel-animo" class="libreta-animo" hidden>
+        <h3 id="m-lib-animo-nombre"></h3>
+        <img id="m-lib-retrato" src="/mango/libreta/animo-tranquilo.png" width="160" height="160" alt="" />
+        <p id="m-lib-frase"></p>
+        <button id="m-lib-mate" class="boton verde" type="button">Cebarle un mate</button>
+        <p id="m-lib-mate-nota" class="suave"></p>
+        <div id="m-lib-gesto" tabindex="-1" hidden>
+          <div class="libreta-mate" aria-hidden="true"></div>
+          <p id="m-lib-gesto-texto" role="status"></p>
+        </div>
+      </section>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
     <dialog id="m-opciones" aria-labelledby="m-opciones-titulo">
       <h2 id="m-opciones-titulo">Ajustes</h2>
       <label class="campo">
@@ -724,6 +793,10 @@ const url = "https://comidolar.com.ar/mango";
           <p id="m-opciones-globo-texto"></p>
         </div>
       </div>
+      <label class="campo libreta-ajuste">
+        <span>Mostrar el gesto del mate</span>
+        <input id="m-gesto-mate" type="checkbox" checked />
+      </label>
       <p id="m-guardado-nota" class="suave">
         Tu progreso se guarda solo en este navegador.
       </p>

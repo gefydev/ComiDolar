@@ -1050,7 +1050,8 @@ dialog ul.misiones {
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
-#m-misiones label.campo {
+#m-misiones label.campo,
+#m-opciones .libreta-ajuste {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -1080,10 +1081,12 @@ dialog ul.misiones {
     font-size: 13px;
   }
 }
-#m-misiones input[type="checkbox"] {
+#m-misiones input[type="checkbox"],
+#m-gesto-mate {
   flex: none;
   width: 24px;
   height: 24px;
+  min-height: 24px;
 }
 
 /* Minijuegos */
@@ -1454,5 +1457,103 @@ ul.mj-juegos {
   }
   .mj-sb-precio strong {
     font-size: 1.5rem;
+  }
+}
+
+/* Libreta de viaje y ánimo */
+.libreta-nav,
+.libreta-portada,
+.libreta-portada p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.libreta-portada,
+.libreta-paginas {
+  justify-content: space-between;
+}
+.libreta-nav [aria-pressed="true"] {
+  box-shadow: inset 0 -3px currentColor;
+}
+.libreta-nav [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+.libreta-hoja {
+  position: relative;
+  border: 2px solid #a46e3d;
+  border-radius: 12px;
+  padding: 12px;
+  background: #ffedcf;
+  color: #432616;
+}
+.libreta-hoja h3 {
+  margin: 4px 44px 8px 0;
+  font-size: 1.15rem;
+}
+.libreta-hoja #m-lib-nota {
+  margin: 8px 0 0;
+  font-style: italic;
+}
+.libreta-hoja details {
+  margin-top: 8px;
+}
+.libreta-hoja a {
+  color: inherit;
+  text-decoration: underline;
+}
+.libreta-hoja img,
+.libreta-animo img,
+.libreta-portada img,
+.libreta-mate {
+  image-rendering: pixelated;
+}
+#m-lib-sello {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  transform: rotate(-12deg);
+}
+.libreta-insignia {
+  font-weight: 700;
+}
+.libreta-animo {
+  text-align: center;
+}
+.libreta-animo img {
+  margin: auto;
+}
+.libreta-mate {
+  width: 160px;
+  height: 160px;
+  margin: auto;
+  background: url("/mango/libreta/gesto-mate.png") -480px 0 / 640px 160px
+    no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pagina-anterior {
+    --origen-libro: -12px;
+    animation: pasar-pagina 160ms ease-out;
+  }
+  .pagina-siguiente {
+    --origen-libro: 12px;
+    animation: pasar-pagina 160ms ease-out;
+  }
+  .libreta-mate {
+    animation: ofrecer-mate 720ms steps(4, end);
+  }
+}
+@keyframes pasar-pagina {
+  from {
+    transform: translateX(var(--origen-libro));
+  }
+}
+@keyframes ofrecer-mate {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -640px;
   }
 }

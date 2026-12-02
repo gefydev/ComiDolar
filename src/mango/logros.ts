@@ -2,6 +2,7 @@
  * Logros (economia-v3.md §3.5): una vez cada uno, sin azar y sin depender de
  * eventos sensibles. Nunca se pierden. Los premios entran bajo el tope del día.
  */
+import { completas, premiar } from "./colecciones";
 import { cobrarPendiente, diaDe } from "./economia";
 import type { Estado } from "./guardado";
 import type { Accesorio, Logro } from "./tipos";
@@ -118,6 +119,8 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
         return estado.destinosViajados.length;
       case "hito":
         return estado.hitos.includes(logro.id) ? 1 : 0;
+      case "colecciones":
+        return completas(estado);
       case "pronto":
         return 0;
     }
@@ -149,6 +152,8 @@ export function revisarLogros(
   // Antes del tutorial no se da nada
   if (!estado.tutorial) return [];
   hitosDeAhora(estado, ahora, contexto.real);
+  // El legendario de cada colección completa entra al ropero, sin ponerse
+  premiar(estado);
   const nuevos = logros.filter(
     (l) =>
       l.tipo !== "pronto" &&

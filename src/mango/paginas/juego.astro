@@ -793,6 +793,9 @@ const url = "https://comidolar.com.ar/mango";
           <img class="ic" src="/mango/iconos/libreta.png" width="32" height="32" alt="" aria-hidden="true" /><span>Libreta</span>
           <i id="m-libreta-punto" class="punto" aria-hidden="true" hidden></i>
         </button>
+        <button id="m-colecciones-boton" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/colecciones.png" width="32" height="32" alt="" aria-hidden="true" /><span>Colecciones</span>
+        </button>
         <button id="m-mas-logros" class="acc" type="button">
           <img class="ic" src="/mango/iconos/logros.png" width="32" height="32" alt="" aria-hidden="true" /><span>Logros</span>
         </button>
@@ -800,6 +803,17 @@ const url = "https://comidolar.com.ar/mango";
           <img class="ic" src="/mango/iconos/ajustes.png" width="32" height="32" alt="" aria-hidden="true" /><span>Ajustes</span>
         </button>
       </div>
+    </dialog>
+
+    <dialog id="m-colecciones" class="hoja" aria-labelledby="m-col-titulo">
+      <header class="vent-cab">
+        <h2 id="m-col-titulo" class="vent-titulo" tabindex="-1" autofocus>Colecciones y cofres</h2>
+        <button id="m-col-x" class="vent-x" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="m-col-cuerpo"></div>
+      <form method="dialog" class="pie-dialogo">
+        <button class="boton verde">Listo</button>
+      </form>
     </dialog>
 
     <dialog id="m-nido" aria-labelledby="m-nido-titulo">

@@ -57,6 +57,8 @@ import {
 } from "./nido";
 import { paginasJugadas } from "./libreta";
 import { crearNido } from "./nido-ui";
+import { crearColecciones } from "./colecciones-ui";
+import { COLECCIONES, type Coleccion } from "./colecciones";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
@@ -677,6 +679,7 @@ export async function iniciar(datos: Datos) {
           // Ya se jugó en otra pestaña
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
+          detectarColecciones();
           if (!evento.sinAzar)
             registrarMision({
               tipo: "evento",
@@ -878,6 +881,18 @@ export async function iniciar(datos: Datos) {
   /** Logros cuyo premio quedó sin cobrar, por el tope o el saldo */
   let pendientes = new Set<string>();
 
+  function cartelColeccion(c: Coleccion) {
+    const arte = PIEZAS[c.legendario]?.icono;
+    return cartel(
+      "accesorio",
+      arte
+        ? `/mango/accesorios/${arte}`
+        : "/mango/premios/insignias/una-coleccion.png",
+      `Colección ${c.nombre} completa`,
+      `Ganaste: ${datos.accesorios.find((a) => a.id === c.legendario)?.nombre ?? ""}`,
+    );
+  }
+
   function cartelLogro(l: Datos["logros"][number]) {
     const pendiente = pendientes.has(l.id);
     const regalo = datos.accesorios.find((a) => a.id === l.pieza);
@@ -961,36 +976,79 @@ export async function iniciar(datos: Datos) {
       return revisarLogros(e, datos.logros, ahoraReal(), contexto);
     });
     medirLogros(nuevos);
+    detectarColecciones();
     porAvisar.push(...nuevos);
     avisarLogros();
+    coleccionesAbrir.refrescar();
+  }
+
+  /**
+   * Colecciones cuyo legendario ya se avisó. Se arranca con las que ya estaban
+   * completas: cualquier camino que las complete (evento, viaje, canje, cofre)
+   * pasa por `detectarColecciones` y avisa una sola vez.
+   */
+  const coleccionesVistas = new Set(
+    COLECCIONES.filter((c) =>
+      almacen.leer().accesorios.includes(c.legendario),
+    ).map((c) => c.id),
+  );
+  function detectarColecciones() {
+    const tiene = almacen.leer().accesorios;
+    for (const c of COLECCIONES) {
+      if (coleccionesVistas.has(c.id) || !tiene.includes(c.legendario))
+        continue;
+      coleccionesVistas.add(c.id);
+      medir("coleccion", { id: c.id });
+      porColecciones.push(c);
+    }
   }
 
   /** Con un diálogo abierto los carteles esperan: quedarían tapados */
   let porAvisar: Datos["logros"] = [];
+  let porColecciones: Coleccion[] = [];
   /** Los que no entraron en pantalla: se cuentan en un solo renglón */
   let demas = 0;
   let renglon: HTMLElement | null = null;
   let apagarRenglon = 0;
   function avisarLogros() {
-    if (!porAvisar.length || document.querySelector("dialog[open]")) return;
+    if (
+      (!porAvisar.length && !porColecciones.length) ||
+      document.querySelector("dialog[open]")
+    )
+      return;
     const caja = $("carteles");
     // En pantallas bajas, uno por vez: no se tapa a Mango
     const lugar = innerHeight < 500 ? 1 : 2;
-    for (const l of porAvisar) {
+    const avisos = [
+      ...porColecciones.map((c) => () => cartelColeccion(c)),
+      ...porAvisar.map((l) => () => cartelLogro(l)),
+    ];
+    // Las colecciones no se resumen: si no entran, esperan su lugar
+    const esperan: Coleccion[] = [];
+    for (const [i, hacer] of avisos.entries()) {
       if (caja.querySelectorAll(".premio").length >= lugar) {
-        demas += 1;
+        if (i < porColecciones.length) esperan.push(porColecciones[i]);
+        else demas += 1;
         continue;
       }
-      const aviso = cartelLogro(l);
-      const sacar = () => aviso.remove();
+      const aviso = hacer();
+      const sacar = () => {
+        clearTimeout(vidas.get(aviso)?.id);
+        aviso.remove();
+        // El que no entraba (pantalla baja) aparece al irse el anterior
+        ubicarCarteles();
+        avisarLogros();
+      };
       aviso.onclick = sacar;
       caja.append(aviso);
-      setTimeout(sacar, 5000);
+      // Sus 5 s corren desde que se ve, no desde que se agrega
+      vidas.set(aviso, { restante: 5000, desde: null, id: undefined, sacar });
     }
     porAvisar = [];
+    porColecciones = esperan;
     if (demas) {
       renglon ??= crear("p", "", "tarjeta nota");
-      renglon.textContent = `Y ${demas} ${demas === 1 ? "logro" : "logros"} más: miralos en ★.`;
+      renglon.textContent = `Y ${demas} ${demas === 1 ? "aviso" : "avisos"} más: miralos en ★ y en Más › Colecciones.`;
       caja.append(renglon);
       clearTimeout(apagarRenglon);
       apagarRenglon = window.setTimeout(() => {
@@ -1750,6 +1808,19 @@ export async function iniciar(datos: Datos) {
     },
   });
 
+  // --- Colecciones y cofres ---
+  const coleccionesAbrir = crearColecciones({
+    estado: almacen.leer,
+    accesorios: datos.accesorios,
+    icono: (id) => PIEZAS[id]?.icono,
+    abrir: () => {
+      abrir("colecciones");
+      // El fondo no se desplaza mientras el panel está abierto
+      document.documentElement.style.overflow = "hidden";
+    },
+    abrirCofres: () => misionesUi.abrir(),
+  });
+
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({
     almacen,
@@ -1975,31 +2046,42 @@ export async function iniciar(datos: Datos) {
     document.documentElement.style.overflow = "hidden";
   };
   hoja.addEventListener("close", () => {
-    document.documentElement.style.overflow = "";
+    // Si de la hoja se pasó a «Colecciones», el fondo sigue quieto
+    if (!$<HTMLDialogElement>("colecciones").open)
+      document.documentElement.style.overflow = "";
   });
   $("mas-x").onclick = () => hoja.close();
   // Tocar afuera cierra solo si el toque empezó y terminó en el fondo
   // (el toque se mide por dónde empieza y dónde termina: con el dedo, el
   // evento de soltar llega al elemento donde empezó)
-  let empezoAfuera = false;
-  let terminoAfuera = false;
-  const esFondo = (e: PointerEvent) =>
-    document.elementFromPoint(e.clientX, e.clientY) === hoja;
-  hoja.addEventListener("pointerdown", (e) => {
-    empezoAfuera = esFondo(e);
-    terminoAfuera = false;
+  function cerrarAfuera(d: HTMLDialogElement) {
+    let empezoAfuera = false;
+    let terminoAfuera = false;
+    const esFondo = (e: PointerEvent) =>
+      document.elementFromPoint(e.clientX, e.clientY) === d;
+    d.addEventListener("pointerdown", (e) => {
+      empezoAfuera = esFondo(e);
+      terminoAfuera = false;
+    });
+    d.addEventListener("pointerup", (e) => {
+      terminoAfuera = esFondo(e);
+    });
+    d.addEventListener("pointercancel", () => {
+      empezoAfuera = false;
+    });
+    d.addEventListener("click", (e) => {
+      if (empezoAfuera && terminoAfuera && e.target === d) d.close();
+      empezoAfuera = false;
+      terminoAfuera = false;
+    });
+  }
+  cerrarAfuera(hoja);
+  $<HTMLDialogElement>("colecciones").addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
   });
-  hoja.addEventListener("pointerup", (e) => {
-    terminoAfuera = esFondo(e);
-  });
-  hoja.addEventListener("pointercancel", () => {
-    empezoAfuera = false;
-  });
-  hoja.addEventListener("click", (e) => {
-    if (empezoAfuera && terminoAfuera && e.target === hoja) hoja.close();
-    empezoAfuera = false;
-    terminoAfuera = false;
-  });
+  // «Colecciones»: ✕ y tocar afuera, como «Más»
+  cerrarAfuera($<HTMLDialogElement>("colecciones"));
+  $("col-x").onclick = () => $<HTMLDialogElement>("colecciones").close();
   // Cada acceso de adentro cierra la hoja y abre lo suyo
   const desdeMas = (id: string, accion: () => void) => {
     $(id).onclick = () => {
@@ -2010,6 +2092,7 @@ export async function iniciar(datos: Datos) {
   const libretaAbrir = libreta;
   desdeMas("libreta-boton", () => libretaAbrir());
   desdeMas("nido-boton", () => nidoAbrir());
+  desdeMas("colecciones-boton", () => coleccionesAbrir());
   desdeMas("mas-logros", () => $("ver-logros").click());
   desdeMas("mas-ajustes", () => $("ajustes").click());
   $("ropero").onclick = () => {

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "puerto",
+    "nombre": "Puerto",
+    "descripcion": "Marineros, instrumentos y cargas del puerto de Buenos Aires.",
+    "piezas": ["a019", "a020", "a026", "a028", "a056", "a010"],
+    "legendario": "a090"
+  },
+  {
+    "id": "cabildo",
+    "nombre": "Cabildo",
+    "descripcion": "Escribanos, pelucas y ropa de gala de la plaza y el Cabildo.",
+    "piezas": ["a002", "a021", "a055", "a059", "a063", "a068"],
+    "legendario": "a091"
+  },
+  {
+    "id": "campana",
+    "nombre": "Campaña",
+    "descripcion": "Lo que se lleva al campo: poncho, guitarra, boleadoras y espuelas.",
+    "piezas": ["a037", "a040", "a044", "a045", "a046", "a048"],
+    "legendario": "a092"
+  },
+  {
+    "id": "nido",
+    "nombre": "El nido",
+    "descripcion": "Cosas de casa y de hornero. Pide además el nido en nivel 3.",
+    "piezas": ["a003", "a013", "a034", "a052", "a085", "a087"],
+    "nido": 3,
+    "legendario": "a089"
+  }
+]

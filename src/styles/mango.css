@@ -1082,6 +1082,19 @@ dialog ul.misiones {
   display: flex;
   visibility: hidden;
 }
+/* Cada acceso tiene su columna: si falta uno, su lugar queda vacío */
+#m-viajar {
+  grid-column: 1;
+}
+#m-misiones-boton {
+  grid-column: 2;
+}
+#m-minijuegos-boton {
+  grid-column: 3;
+}
+#m-mas-boton {
+  grid-column: 4;
+}
 .acc {
   position: relative;
   min-width: 0;

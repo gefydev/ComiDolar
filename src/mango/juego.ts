@@ -1945,8 +1945,17 @@ export async function iniciar(datos: Datos) {
       }),
     ).then(() => pintarMisiones());
   };
+  const verAvisos = $<HTMLInputElement>("ver-avisos");
+  verAvisos.onchange = () => {
+    void exclusivo(() =>
+      almacen.cambiar((e) => {
+        e.sinAvisos = !verAvisos.checked;
+      }),
+    ).then(() => pintarMisiones());
+  };
   $("ajustes").onclick = () => {
     gestoMate.checked = !almacen.leer().sinMate;
+    verAvisos.checked = !almacen.leer().sinAvisos;
     globoEn("opciones-globo", "");
     abrir("opciones");
   };
@@ -1962,7 +1971,12 @@ export async function iniciar(datos: Datos) {
     // Se apaga al abrirlo
     masVisto = Number.MAX_SAFE_INTEGER;
     pintarAccesos();
+    // El fondo no se desplaza mientras la hoja está abierta
+    document.documentElement.style.overflow = "hidden";
   };
+  hoja.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+  });
   $("mas-x").onclick = () => hoja.close();
   // Tocar afuera cierra solo si el toque empezó y terminó en el fondo
   // (el toque se mide por dónde empieza y dónde termina: con el dedo, el

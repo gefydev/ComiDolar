@@ -141,22 +141,12 @@ export function crearMisiones(o: {
       hijos.push(abrir);
       foco = "titulo";
     }
-    const avisos = crear("label", "", "campo");
-    const marca = crear("input");
-    marca.type = "checkbox";
-    marca.checked = !e.sinAvisos;
-    marca.onchange = () => {
-      almacen.cambiar((x) => (x.sinAvisos = !marca.checked));
-      o.alAvisos();
-    };
-    avisos.append(marca, " Mostrar avisos de misiones y saludos");
     hijos.push(
       crear(
         "p",
         "Faltar nunca quita nada: lo que no hiciste simplemente vence.",
         "suave",
       ),
-      avisos,
       boton("Listo", "boton verde ancho", cerrar),
     );
     ver("Misiones", hijos, foco);

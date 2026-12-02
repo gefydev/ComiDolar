@@ -16,7 +16,7 @@ const [ANCHO, ALTO] = nido.tamano;
 const numeros = new Intl.NumberFormat("es-AR");
 
 const NOTAS = [
-  "Todavía no hay nido. Un poste solo y mucho barro por juntar.",
+  "Todavía no hay nido. Acá va a ir el primero: falta juntar barro.",
   "Una base de barro sobre el poste.",
   "Las paredes empiezan a subir.",
   "Ya tiene cúpula y entrada.",
@@ -69,6 +69,11 @@ export function crearNido({
   };
   let pintando = 0;
   let ocupado = false;
+  // Tras mejorar, un clic repetido (doble clic o toque) no compra el siguiente
+  // nivel sin que se haya visto el nuevo: el botón espera un momento
+  const ESPERA_MS = 800;
+  let bloqueadoHasta = 0;
+  const enEspera = () => performance.now() < bloqueadoHasta;
 
   async function pintar() {
     const e = estado();
@@ -85,7 +90,7 @@ export function crearNido({
       : "";
     const falta = puedeMejorar(e);
     boton.hidden = !proximo;
-    boton.disabled = ocupado || falta !== "ok";
+    boton.disabled = ocupado || enEspera() || falta !== "ok";
     if (!ocupado && !$("aviso").textContent && falta !== "ok")
       $("aviso").textContent = FALTA[falta];
     const piezas = colgadas(e, accesorios, (id) => !!icono(id));
@@ -95,7 +100,7 @@ export function crearNido({
         ? `Nido de nivel ${e.nido}${piezas.length ? `, con ${piezas.length} piezas colgadas` : ""}`
         : "Un poste sin nido",
     );
-    const base = e.nido ? await imagen(ARTE + `nido-${e.nido}.png`) : null;
+    const base = await imagen(ARTE + `nido-${e.nido || 1}.png`);
     const colgadores = await Promise.all(
       piezas.map((id) => imagen(`/mango/accesorios/${icono(id)}`)),
     );
@@ -109,7 +114,7 @@ export function crearNido({
       1,
       Math.min(
         4,
-        Math.floor(Math.min(innerWidth - 80, 480) / ANCHO),
+        Math.floor(Math.min(dialogo.clientWidth - 64, 480) / ANCHO),
         Math.floor((innerHeight - 140) / ALTO),
       ),
     );
@@ -117,7 +122,10 @@ export function crearNido({
     lienzo.style.height = `${ALTO * escala}px`;
     g.imageSmoothingEnabled = false;
     g.clearRect(0, 0, ANCHO, ALTO);
+    // Sin nido, el lugar donde va a estar el primer nivel, en tenue
+    g.globalAlpha = e.nido ? 1 : 0.3;
     if (base) g.drawImage(base, 0, 0);
+    g.globalAlpha = 1;
     if (e.nido >= PERCHERO.desde)
       colgadores.forEach((dibujo, i) => {
         if (!dibujo || i >= COLGADORES) return;
@@ -133,15 +141,21 @@ export function crearNido({
   }
 
   boton.onclick = async () => {
-    if (ocupado) return;
+    if (ocupado || enEspera()) return;
     ocupado = true;
     boton.disabled = true;
     try {
       const resultado = await mejorar();
       $("aviso").textContent =
         resultado === "ok"
-          ? `¡Listo! El nido pasó al nivel ${estado().nido}.`
+          ? `¡Listo! El nido pasó al nivel ${estado().nido}. ${FALTA[puedeMejorar(estado())]}`.trim()
           : FALTA[resultado];
+      if (resultado === "ok") {
+        bloqueadoHasta = performance.now() + ESPERA_MS;
+        setTimeout(() => {
+          if (dialogo.open) void pintar();
+        }, ESPERA_MS + 20);
+      }
     } finally {
       ocupado = false;
       if (dialogo.open) void pintar();

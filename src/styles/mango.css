@@ -1061,16 +1061,19 @@ dialog ul.misiones {
   font-weight: 700;
 }
 
+/* Los accesos pasan a otra fila en vez de desbordar: no hace falta deslizar */
 .barra2 {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .barra2 > * {
-  flex: 1;
+  flex: 1 1 96px;
   pointer-events: auto;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 4px 8px;
   font-size: 14px;
+  line-height: 1.15;
 }
 .barra2 > [hidden] {
   display: none;

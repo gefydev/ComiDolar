@@ -2,9 +2,15 @@
 import type { Ropa } from "../ropero";
 import { crearCargador } from "../ropero-ui";
 import type { Accesorio } from "../tipos";
-import { archivosDe, dibujarMango, precargar } from "../vestir";
-import { H, SUELO, W, del, sprite, type Opciones, type Partida } from "./comun";
-import { DURACION as T, nucleoLluvia } from "./lluvia-nucleo";
+import {
+  archivosDe,
+  dibujarMango,
+  precargar,
+  usaHojaSinCopete,
+} from "../vestir";
+import { H, W, del, sprite, type Opciones, type Partida } from "./comun";
+import { ANCHO_MANGO, CELDA_VESTIDA, MANGO_Y, poseDe } from "./lluvia-contacto";
+import { DURACION as T, limitarMango, nucleoLluvia } from "./lluvia-nucleo";
 
 /** Lo que Mango lleva puesto; el fondo y el efecto no entran: tapan el juego */
 export interface Vestimenta {
@@ -45,10 +51,12 @@ export async function lluvia(
   cv.width = W;
   cv.height = H;
   g.imageSmoothingEnabled = false;
-  const { s, paso: avanzar } = nucleoLluvia(reducido, semilla);
+  const sinCopete =
+    !!vestimenta && usaHojaSinCopete(ropa, vestimenta.accesorios);
+  const { s, paso: avanzar } = nucleoLluvia(reducido, semilla, sinCopete);
   // Celda de 80 × 80 con Mango en (10, 20): las prendas se salen de los 60 × 60
   const celda = document.createElement("canvas");
-  celda.width = celda.height = 80;
+  celda.width = celda.height = CELDA_VESTIDA;
   const cg = celda.getContext("2d")!;
   cg.imageSmoothingEnabled = false;
 
@@ -76,24 +84,15 @@ export async function lluvia(
   }
 
   function mango(top: number) {
-    let hoja: "idle" | "caminata" | "expresiones" = "idle";
-    let n = 0;
-    if (s.aturdido > 0) {
-      hoja = "expresiones";
-      n = 2;
-    } else if (s.mov) {
-      hoja = "caminata";
-      n = Math.floor(s.t / 90) % 8;
-    } else if (s.alegre > 0) {
-      hoja = "expresiones";
-      n = 0;
-    }
-    const izquierda = s.dir < 0 && hoja === "caminata";
+    const { hoja, n } = poseDe(s);
     g.save();
+    g.translate(Math.round(s.x), top);
+    if (s.dir < 0) g.scale(-1, 1);
+
     if (vestido) {
-      cg.clearRect(0, 0, 80, 80);
+      cg.clearRect(0, 0, celda.width, celda.height);
       cg.save();
-      cg.translate(10, 20);
+      cg.translate((CELDA_VESTIDA - ANCHO_MANGO) / 2, 20);
       dibujarMango(cg, cargar, {
         hoja,
         n,
@@ -102,20 +101,21 @@ export async function lluvia(
         t: 0,
       });
       cg.restore();
-      if (izquierda) {
-        g.translate(Math.round(s.x) + 30, 0);
-        g.scale(-1, 1);
-        g.drawImage(celda, -10, top - 20);
-      } else g.drawImage(celda, Math.round(s.x) - 40, top - 20);
+      g.drawImage(celda, -CELDA_VESTIDA / 2, -20);
     } else {
       const img =
         hoja === "idle" ? idle! : hoja === "caminata" ? caminata! : expr!;
-      if (izquierda) {
-        g.translate(Math.round(s.x) + 30, 0);
-        g.scale(-1, 1);
-        g.drawImage(img, n * 60, 0, 60, 60, 0, top, 60, 60);
-      } else
-        g.drawImage(img, n * 60, 0, 60, 60, Math.round(s.x) - 30, top, 60, 60);
+      g.drawImage(
+        img,
+        n * ANCHO_MANGO,
+        0,
+        ANCHO_MANGO,
+        ANCHO_MANGO,
+        -ANCHO_MANGO / 2,
+        0,
+        ANCHO_MANGO,
+        ANCHO_MANGO,
+      );
     }
     g.restore();
   }
@@ -123,7 +123,7 @@ export async function lluvia(
   function pinta() {
     g.drawImage(fondo, 0, 0);
     // Mango va atrás: monedas y cascotes siempre se ven por encima de la ropa
-    const top = SUELO - 57;
+    const top = MANGO_Y;
     mango(top);
     for (const m of s.monedas)
       g.drawImage(moneda, Math.round(m.x - 8), Math.round(m.y - 8));
@@ -180,29 +180,43 @@ export async function lluvia(
     pinta();
     if (!s.fin) raf = requestAnimationFrame(bucle);
   }
-  const aX = (e: PointerEvent) => {
-    const r = cv.getBoundingClientRect();
-    return ((e.clientX - r.left) / r.width) * W;
-  };
   const mover = (e: PointerEvent) => {
-    if (activo) s.meta = Math.max(14, Math.min(W - 14, aX(e)));
+    const r = cv.getBoundingClientRect();
+    if (r.width > 0)
+      s.meta = limitarMango(((e.clientX - r.left) / r.width) * W);
   };
-  const abajo = (e: PointerEvent) => mover(e);
+  const abajo = (e: PointerEvent) => {
+    if (!activo || !e.isPrimary || e.button !== 0) return;
+    campo.setPointerCapture(e.pointerId);
+    mover(e);
+  };
   const mueve = (e: PointerEvent) => {
-    if (e.buttons || e.pointerType === "touch" || e.pointerType === "mouse")
+    if (
+      activo &&
+      e.isPrimary &&
+      (e.pointerType === "mouse" || campo.hasPointerCapture(e.pointerId))
+    )
       mover(e);
   };
   campo.addEventListener("pointerdown", abajo);
   campo.addEventListener("pointermove", mueve);
+
   const kd = (e: KeyboardEvent) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    if (activo && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       s.teclas.add(e.key);
-      if (activo) e.preventDefault();
+      e.preventDefault();
     }
   };
-  const ku = (e: KeyboardEvent) => s.teclas.delete(e.key);
+  const ku = (e: KeyboardEvent) => {
+    if (s.teclas.delete(e.key) && s.teclas.size === 0) s.meta = s.x;
+  };
+  const soltarTeclas = () => {
+    s.teclas.clear();
+    s.meta = s.x;
+  };
   addEventListener("keydown", kd);
   addEventListener("keyup", ku);
+  addEventListener("blur", soltarTeclas);
   // Si la pestaña se oculta, la partida termina
   const oculta = () => {
     if (document.hidden && activo && !s.fin) {
@@ -217,6 +231,7 @@ export async function lluvia(
     cancelAnimationFrame(raf);
     removeEventListener("keydown", kd);
     removeEventListener("keyup", ku);
+    removeEventListener("blur", soltarTeclas);
     document.removeEventListener("visibilitychange", oculta);
     campo.removeEventListener("pointerdown", abajo);
     campo.removeEventListener("pointermove", mueve);

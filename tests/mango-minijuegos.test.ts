@@ -24,6 +24,12 @@ import {
 } from "../src/mango/minijuegos";
 import { asegurar, registrar } from "../src/mango/misiones";
 import { huella, limpiar } from "../src/mango/respaldo/partida";
+import { W } from "../src/mango/minijuegos/comun";
+import { tocaMango } from "../src/mango/minijuegos/lluvia-contacto";
+import {
+  MARGEN_MANGO,
+  nucleoLluvia,
+} from "../src/mango/minijuegos/lluvia-nucleo";
 import { PERFILES, medir } from "../src/mango/minijuegos/simulacion";
 
 const datos = datosPublicos();
@@ -38,17 +44,77 @@ const con = (cambios: Partial<Estado> = {}): Estado => ({
 });
 const oro = (juego: Juego): Final =>
   juego === "lluvia"
-    ? { puntaje: 56, segundos: 45 }
+    ? { puntaje: 60, segundos: 45 }
     : { puntaje: 7, completo: true, segundos: 40 };
 const jugada = (e: Estado, juego: Juego, f: Final, ahora = LUNES) => {
   const g = empezar(e, ahora)!;
   return terminar(e, juego, f, g.paga, ahora, todas);
 };
 
+describe("campo de Lluvia", () => {
+  test("los bordes mantienen a Mango adentro sin cambiar la orientación al llegar", () => {
+    const { s, paso } = nucleoLluvia(false, 1);
+    s.nc = s.nr = 60_000;
+    s.meta = -100;
+    for (let i = 0; i < 40; i++) paso(16);
+    expect([s.x, s.dir, s.mov]).toEqual([MARGEN_MANGO, -1, false]);
+    s.teclas.add("ArrowRight");
+    for (let i = 0; i < 80; i++) paso(16);
+    expect([s.x, s.dir, s.mov]).toEqual([W - MARGEN_MANGO, 1, false]);
+    s.teclas.add("ArrowLeft");
+    paso(16);
+    expect(s.x).toBe(W - MARGEN_MANGO);
+    s.teclas.clear();
+    s.meta = s.x - 0.5;
+    paso(16);
+    expect(s.x).toBe(W - MARGEN_MANGO - 0.5);
+  });
+
+  test("monedas y cascotes tocan plumas visibles y dejan pasar las esquinas transparentes", () => {
+    const { s, paso } = nucleoLluvia(false, 1);
+    s.nc = s.nr = 60_000;
+    expect(tocaMango(s, "moneda", 78, 133)).toBe(true);
+    expect(tocaMango(s, "moneda", 78, 133, true)).toBe(false);
+    expect(tocaMango(s, "moneda", 112, 169)).toBe(true);
+    expect(tocaMango(s, "moneda", 112, 136)).toBe(false);
+    expect(tocaMango(s, "cascote", 112, 169)).toBe(true);
+    expect(tocaMango(s, "cascote", 112, 136)).toBe(false);
+    expect(tocaMango({ ...s, dir: -1 }, "moneda", 112, 169)).toBe(false);
+    expect(tocaMango({ ...s, dir: -1 }, "moneda", 48, 169)).toBe(true);
+    s.monedas = [
+      { x: 112, y: 169 },
+      { x: 112, y: 136 },
+    ];
+    s.rocas = [
+      { x: 112, y: 136 },
+      { x: 112, y: 169 },
+    ];
+    paso(1);
+    expect(s.pts).toBe(1);
+    expect(s.monedas).toHaveLength(1);
+    expect(s.rocas).toHaveLength(1);
+    expect(s.aturdido).toBeGreaterThan(0);
+  });
+
+  test("los extremos de caída siguen alcanzables con la celda entera dentro", () => {
+    const { s } = nucleoLluvia(false, 1);
+    for (const [x, dir, moneda] of [
+      [MARGEN_MANGO, -1, 12],
+      [W - MARGEN_MANGO, 1, W - 12],
+    ]) {
+      expect(
+        Array.from({ length: 64 }, (_, i) =>
+          tocaMango({ ...s, x, dir }, "moneda", moneda, 130 + i),
+        ).some(Boolean),
+      ).toBe(true);
+    }
+  });
+});
+
 describe("medallas", () => {
   test("Lluvia: más monedas es mejor; Memoria: menos jugadas es mejor", () => {
     expect(
-      [0, 34, 35, 44, 45, 54, 55, 80].map((n) => medallaDe("lluvia", n)),
+      [0, 43, 44, 50, 51, 58, 59, 80].map((n) => medallaDe("lluvia", n)),
     ).toEqual([
       "nada",
       "nada",
@@ -66,9 +132,9 @@ describe("medallas", () => {
 
   test("premios: bronce 4, plata 7, oro 10, y 1 de barro", () => {
     for (const [f, monedas] of [
-      [{ puntaje: 36, segundos: 45 }, 4],
-      [{ puntaje: 46, segundos: 45 }, 7],
-      [{ puntaje: 56, segundos: 45 }, 10],
+      [{ puntaje: 44, segundos: 45 }, 4],
+      [{ puntaje: 51, segundos: 45 }, 7],
+      [{ puntaje: 60, segundos: 45 }, 10],
     ] as const) {
       // Un día en que lluvia no es el del día: sin el +5
       const dia = [LUNES, LUNES + DIA].find(
@@ -219,7 +285,7 @@ describe("antitrampa", () => {
       monedas: 0,
     });
     const cortada = jugada(e, "lluvia", {
-      puntaje: 56,
+      puntaje: 60,
       segundos: 20,
       oculta: true,
     });

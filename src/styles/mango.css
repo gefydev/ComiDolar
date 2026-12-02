@@ -1260,7 +1260,7 @@ ul.mj-juegos {
   background: url(/mango/minijuegos/carta-dorso.png) 0 0 / 100% 100%;
   image-rendering: pixelated;
 }
-.mj-carta.arriba .cara {
+.mj-carta.mj-volteada .cara {
   background-image: var(--img);
 }
 .mj-carta.gira .cara {

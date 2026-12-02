@@ -171,6 +171,25 @@ export function precargar(cargar: Cargar, rutas: string[], ms: number) {
   });
 }
 
+const PRENDAS = [
+  "cabeza",
+  "cuello",
+  "cuerpo",
+  "ala",
+  "espalda",
+  "pies",
+] as const;
+
+const tapaCopete = (a: Accesorio, espacio: Espacio) =>
+  PIEZAS[a.id] ? PIEZAS[a.id].sinCopete : espacio === "cabeza";
+
+export function usaHojaSinCopete(ropa: Ropa, accesorios: Accesorio[]) {
+  return PRENDAS.some((espacio) => {
+    const a = accesorios.find((a) => a.id === ropa[espacio]);
+    return !!a && tapaCopete(a, espacio);
+  });
+}
+
 /** Mango con todo puesto. El (0, 0) es la esquina de su celda. */
 export function dibujarMango(
   g: CanvasRenderingContext2D,
@@ -243,9 +262,7 @@ export function dibujarMango(
     estampar(pieza.archivo, base.cuerpo, puntos.cuerpo, cuadro * 80);
   };
 
-  const puestas = (
-    ["cabeza", "cuello", "cuerpo", "ala", "espalda", "pies"] as const
-  ).flatMap((espacio) => {
+  const puestas = PRENDAS.flatMap((espacio) => {
     const a = puesta(espacio);
     return a ? [{ a, espacio }] : [];
   });
@@ -262,9 +279,7 @@ export function dibujarMango(
   if (!espaldaDelante) vestir("espalda");
 
   // Con sombrero (también el provisorio) va la hoja sin copete
-  const sinCopete = puestas.some(({ a, espacio }) =>
-    PIEZAS[a.id] ? PIEZAS[a.id].sinCopete : espacio === "cabeza",
-  );
+  const sinCopete = puestas.some(({ a, espacio }) => tapaCopete(a, espacio));
   const cuerpoDe = cargar(
     `sprites/${hoja}${sinCopete ? "-sin-copete" : ""}.png`,
   );

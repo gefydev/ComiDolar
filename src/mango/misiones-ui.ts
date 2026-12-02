@@ -246,7 +246,12 @@ export function crearMisiones(o: {
     abrir: lista,
     regreso,
     pendientes,
-    /** Texto del botón */
+    /** Número para el botón: pendientes y cofres por abrir */
+    aviso() {
+      const e = almacen.leer();
+      return e.sinAvisos ? 0 : pendientes() + e.cofres.length;
+    },
+    /** Texto para el lector de pantalla */
     etiqueta() {
       const e = almacen.leer();
       const n = pendientes();

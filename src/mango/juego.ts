@@ -51,7 +51,11 @@ import {
   type Regreso,
 } from "./misiones";
 import { crearLibreta } from "./libreta-ui";
-import { mejorar as mejorarNido } from "./nido";
+import {
+  mejorar as mejorarNido,
+  puedeMejorar as puedeMejorarNido,
+} from "./nido";
+import { paginasJugadas } from "./libreta";
 import { crearNido } from "./nido-ui";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
@@ -905,8 +909,19 @@ export async function iniciar(datos: Datos) {
   new MutationObserver(() => ubicarCarteles()).observe($("carteles"), {
     childList: true,
   });
-  /** Avisos que cuentan su tiempo recién cuando se ven */
-  const alMostrar = new WeakMap<HTMLElement, () => void>();
+  /**
+   * Avisos de misión: sus 5 s corren solo mientras se ven en el tablero (sin
+   * diálogo encima y por arriba de la barra). Si dejan de verse, se frenan.
+   */
+  interface Vida {
+    restante: number;
+    desde: number | null;
+    id: number | undefined;
+    sacar: () => void;
+  }
+  const vidas = new WeakMap<HTMLElement, Vida>();
+  // Al cerrarse un diálogo, los avisos que esperaban se ven de nuevo
+  document.addEventListener("close", () => ubicarCarteles(), true);
   function ubicarCarteles() {
     const arriba = document.querySelector<HTMLElement>(".arriba")!;
     const carteles = $("carteles");
@@ -917,10 +932,16 @@ export async function iniciar(datos: Datos) {
     for (const aviso of carteles.children as Iterable<HTMLElement>) {
       const entra = aviso.getBoundingClientRect().bottom <= limite;
       aviso.style.visibility = entra ? "" : "hidden";
-      const empezar = entra ? alMostrar.get(aviso) : undefined;
-      if (empezar) {
-        alMostrar.delete(aviso);
-        empezar();
+      const vida = vidas.get(aviso);
+      if (!vida) continue;
+      const seVe = entra && !document.querySelector("dialog[open]");
+      if (seVe && vida.desde === null) {
+        vida.desde = performance.now();
+        vida.id = window.setTimeout(vida.sacar, vida.restante);
+      } else if (!seVe && vida.desde !== null) {
+        clearTimeout(vida.id);
+        vida.restante -= performance.now() - vida.desde;
+        vida.desde = null;
       }
     }
   }
@@ -1066,6 +1087,7 @@ export async function iniciar(datos: Datos) {
     $("proximo").hidden = !!viaje || fuera || sinHistorias || !estado.tutorial;
     // Viaje en el tiempo: entrada, estado del viaje y cotización congelada
     $("viajar").hidden = !!viaje || !estado.tutorial || salto !== null;
+    pintarAccesos();
     $("viajando").hidden = !viaje || salto !== null;
     $<HTMLSelectElement>("casa").disabled = !!viaje;
     if (viaje) {
@@ -1120,6 +1142,8 @@ export async function iniciar(datos: Datos) {
     ))
       lienzoPremio.style.top = "0px";
     d.showModal();
+    // Con un diálogo encima, los avisos frenan su cuenta
+    ubicarCarteles();
     d.scrollTop = 0;
     // Si el diálogo no entra, el navegador deja el foco en un botón que no se
     // ve: va al diálogo, que se lee desde el título
@@ -1553,11 +1577,48 @@ export async function iniciar(datos: Datos) {
     const estado = almacen.leer();
     $("misiones-boton").hidden = !estado.tutorial;
     $("minijuegos-boton").hidden = !estado.tutorial;
-    $("libreta-boton").hidden = !estado.tutorial;
-    $("nido-boton").hidden = !estado.tutorial;
-    poner("misiones-boton", misionesUi.etiqueta());
+    $("mas-boton").hidden = !estado.tutorial;
+    pintarAccesos();
     // La barra puede cambiar de alto: los avisos se acomodan de nuevo
     ubicarCarteles();
+  }
+
+  /** Avisos con número en los accesos; «Más» suma los de lo que tiene adentro */
+  const tope = (n: number) => (n > 9 ? "9+" : String(n));
+  let masVisto = 0;
+  function punto(id: string, n: number) {
+    const el = $(id);
+    el.hidden = n <= 0;
+    el.textContent = n > 0 ? tope(n) : "";
+  }
+  function pintarAccesos() {
+    const e = almacen.leer();
+    const sinAvisos = e.sinAvisos || !e.tutorial;
+    const misiones = misionesUi.aviso();
+    // Libreta: páginas de historias jugadas que todavía no se leyeron
+    const leidas = new Set(e.paginasLeidas);
+    const alias = datos.libreta.alias;
+    const sinLeer = new Set(
+      [...paginasJugadas(e)].map((id) => alias[id] ?? id),
+    );
+    const libreta = [...sinLeer].filter((id) => !leidas.has(id)).length;
+    const nido = puedeMejorarNido(e) === "ok" ? 1 : 0;
+    const dentro = sinAvisos ? 0 : libreta + nido;
+    // «Más» se apaga al abrirlo y vuelve si aparece algo nuevo adentro
+    masVisto = Math.min(masVisto, dentro);
+    punto("misiones-punto", sinAvisos ? 0 : misiones);
+    punto("libreta-punto", sinAvisos ? 0 : libreta);
+    punto("nido-punto", sinAvisos ? 0 : nido);
+    punto("mas-punto", dentro > masVisto ? dentro : 0);
+    const etiqueta = misionesUi.etiqueta();
+    $("misiones-boton").setAttribute(
+      "aria-label",
+      etiqueta === "Misiones" ? "Misiones" : etiqueta,
+    );
+    $("mas-boton").setAttribute(
+      "aria-label",
+      dentro > masVisto ? `Más, ${dentro} avisos` : "Más",
+    );
   }
 
   /** Avisos de misiones cumplidas; con un diálogo abierto esperan */
@@ -1584,6 +1645,7 @@ export async function iniciar(datos: Datos) {
         "tarjeta nota",
       );
       const sacar = () => {
+        clearTimeout(vidas.get(aviso)?.id);
         aviso.remove();
         // El que no entraba (pantalla baja) aparece al irse el anterior
         ubicarCarteles();
@@ -1591,7 +1653,12 @@ export async function iniciar(datos: Datos) {
       aviso.onclick = sacar;
       $("carteles").append(aviso);
       // Si no entra (pantalla baja), espera: sus 5 s corren desde que se ve
-      alMostrar.set(aviso, () => setTimeout(sacar, 5000));
+      vidas.set(aviso, {
+        restante: 5000,
+        desde: null,
+        id: undefined,
+        sacar,
+      });
     }
     ubicarCarteles();
   }
@@ -1662,10 +1729,9 @@ export async function iniciar(datos: Datos) {
         }),
       ),
   });
-  $("libreta-boton").onclick = libreta;
 
   // --- Nido ---
-  $("nido-boton").onclick = crearNido({
+  const nidoAbrir = crearNido({
     estado: almacen.leer,
     accesorios: datos.accesorios,
     icono: (id) => PIEZAS[id]?.icono,
@@ -1888,6 +1954,50 @@ export async function iniciar(datos: Datos) {
     pintarLogros();
     abrir("logros");
   };
+
+  // --- «Más»: hoja inferior con los accesos que se usan menos ---
+  const hoja = $<HTMLDialogElement>("mas");
+  $("mas-boton").onclick = () => {
+    abrir("mas");
+    // Se apaga al abrirlo
+    masVisto = Number.MAX_SAFE_INTEGER;
+    pintarAccesos();
+  };
+  $("mas-x").onclick = () => hoja.close();
+  // Tocar afuera cierra solo si el toque empezó y terminó en el fondo
+  // (el toque se mide por dónde empieza y dónde termina: con el dedo, el
+  // evento de soltar llega al elemento donde empezó)
+  let empezoAfuera = false;
+  let terminoAfuera = false;
+  const esFondo = (e: PointerEvent) =>
+    document.elementFromPoint(e.clientX, e.clientY) === hoja;
+  hoja.addEventListener("pointerdown", (e) => {
+    empezoAfuera = esFondo(e);
+    terminoAfuera = false;
+  });
+  hoja.addEventListener("pointerup", (e) => {
+    terminoAfuera = esFondo(e);
+  });
+  hoja.addEventListener("pointercancel", () => {
+    empezoAfuera = false;
+  });
+  hoja.addEventListener("click", (e) => {
+    if (empezoAfuera && terminoAfuera && e.target === hoja) hoja.close();
+    empezoAfuera = false;
+    terminoAfuera = false;
+  });
+  // Cada acceso de adentro cierra la hoja y abre lo suyo
+  const desdeMas = (id: string, accion: () => void) => {
+    $(id).onclick = () => {
+      hoja.close();
+      accion();
+    };
+  };
+  const libretaAbrir = libreta;
+  desdeMas("libreta-boton", () => libretaAbrir());
+  desdeMas("nido-boton", () => nidoAbrir());
+  desdeMas("mas-logros", () => $("ver-logros").click());
+  desdeMas("mas-ajustes", () => $("ajustes").click());
   $("ropero").onclick = () => {
     ropero.abrir(() => abrir("vestidor"));
     // Con el diálogo ya abierto, el aviso espera a que se cierre
@@ -1971,8 +2081,8 @@ export async function iniciar(datos: Datos) {
 
   // Lugar que ocupan los controles de abajo, con el botón flotante incluido
   const barra = document.querySelector<HTMLElement>(".barra")!;
-  /** Viajar y misiones: una fila fija arriba de la barra */
-  const barra2 = document.querySelector<HTMLElement>(".barra2")!;
+  /** Viajar, misiones, juegos y más: una fila fija arriba de la barra */
+  const barra2 = document.querySelector<HTMLElement>(".accesos")!;
   const medirTablero = () => {
     const fila = barra2.offsetHeight ? barra2.offsetHeight + 8 : 0;
     escena.medir(barra.offsetHeight + fila + 12 + 56);

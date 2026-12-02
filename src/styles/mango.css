@@ -104,7 +104,7 @@ select {
 }
 /* Entre los botones el gesto no llega al tablero: no mueve la cámara */
 .barra,
-.barra2 {
+.accesos {
   pointer-events: auto;
   touch-action: pan-y;
 }
@@ -1067,27 +1067,150 @@ dialog ul.misiones {
   font-weight: 700;
 }
 
-/* Los accesos pasan a otra fila en vez de desbordar: no hace falta deslizar */
-.barra2 {
-  display: flex;
-  flex-wrap: wrap;
+/* Barra de accesos: 4 lugares fijos (Viajar, Misiones, Juegos, Más) */
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
-.barra2 > * {
-  flex: 1 1 96px;
-  pointer-events: auto;
-  min-height: 44px;
-  padding: 4px 8px;
-  font-size: 14px;
-  line-height: 1.15;
+/* Sin tutorial no hay accesos: ni siquiera queda el lugar */
+.accesos:not(:has(> :not([hidden]))) {
+  display: none;
 }
-.barra2 > [hidden] {
+/* Un lugar vacío (viaje en curso) se queda en su sitio */
+.accesos > [hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.acc {
+  position: relative;
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.acc .ic {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.acc > span:not(.ic) {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.punto {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  background: #d93c2b;
+  color: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 99px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.punto[hidden] {
   display: none;
 }
 @media (max-height: 400px) {
-  .barra2 > * {
-    min-height: 40px;
-    font-size: 13px;
+  .acc {
+    min-height: 44px;
+    flex-direction: row;
+    gap: 6px;
+  }
+}
+
+/* Hoja inferior «Más» (PATRON.md, regla 11) */
+#m-mas {
+  padding: 0;
+  overflow: hidden;
+}
+#m-mas[open] {
+  display: flex;
+  flex-direction: column;
+}
+#m-mas > * + * {
+  margin-top: 0;
+}
+#m-mas .vent-cab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 10px 16px;
+  border-bottom: 2px solid var(--tinta);
+}
+#m-mas .vent-titulo {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+}
+#m-mas .vent-x {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 99px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+#m-mas .mas {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 16px;
+}
+#m-mas .mas .acc {
+  min-height: 72px;
+  font-size: 15px;
+}
+#m-mas .vent-x:focus-visible,
+#m-mas .acc:focus-visible {
+  outline: 3px solid #3f86c4;
+  outline-offset: 2px;
+}
+@media (max-height: 480px) {
+  #m-mas .vent-cab {
+    padding-block: 4px;
+  }
+  #m-mas .mas {
+    padding: 8px 16px;
+  }
+  #m-mas .mas .acc {
+    min-height: 56px;
   }
 }
 #m-misiones input[type="checkbox"],

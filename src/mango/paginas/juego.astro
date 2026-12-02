@@ -173,23 +173,22 @@ const url = "https://comidolar.com.ar/mango";
             Volver con Mango
           </button>
         </div>
-        <div class="barra2">
-          <button id="m-viajar" class="boton" type="button" hidden>
-            Viajar en el tiempo
+        <nav class="accesos" aria-label="Accesos">
+          <button id="m-viajar" class="acc" type="button" hidden>
+            <img class="ic" src="/mango/iconos/viajar.png" width="32" height="32" alt="" aria-hidden="true" /><span>Viajar</span>
           </button>
-          <button id="m-misiones-boton" class="boton" type="button" hidden>
-            Misiones
+          <button id="m-misiones-boton" class="acc" type="button" hidden>
+            <img class="ic" src="/mango/iconos/misiones.png" width="32" height="32" alt="" aria-hidden="true" /><span>Misiones</span>
+            <i id="m-misiones-punto" class="punto" aria-hidden="true" hidden></i>
           </button>
-          <button id="m-minijuegos-boton" class="boton" type="button" hidden>
-            Minijuegos
+          <button id="m-minijuegos-boton" class="acc" type="button" hidden>
+            <img class="ic" src="/mango/iconos/juegos.png" width="32" height="32" alt="" aria-hidden="true" /><span>Juegos</span>
           </button>
-          <button id="m-libreta-boton" class="boton" type="button" hidden>
-            Libreta
+          <button id="m-mas-boton" class="acc" type="button" aria-haspopup="dialog" hidden>
+            <img class="ic" src="/mango/iconos/mas.png" width="32" height="32" alt="" aria-hidden="true" /><span>Más</span>
+            <i id="m-mas-punto" class="punto" aria-hidden="true" hidden></i>
           </button>
-          <button id="m-nido-boton" class="boton" type="button" hidden>
-            Nido
-          </button>
-        </div>
+        </nav>
         <div class="barra">
           <label class="tarjeta cotizacion">
             <span id="m-fuente">Dólar · venta</span>
@@ -778,6 +777,29 @@ const url = "https://comidolar.com.ar/mango";
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
       </form>
+    </dialog>
+
+    <dialog id="m-mas" class="hoja" aria-labelledby="m-mas-titulo">
+      <header class="vent-cab">
+        <h2 id="m-mas-titulo" class="vent-titulo">Más</h2>
+        <button id="m-mas-x" class="vent-x" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="mas">
+        <button id="m-nido-boton" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/nido.png" width="32" height="32" alt="" aria-hidden="true" /><span>Nido</span>
+          <i id="m-nido-punto" class="punto" aria-hidden="true" hidden></i>
+        </button>
+        <button id="m-libreta-boton" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/libreta.png" width="32" height="32" alt="" aria-hidden="true" /><span>Libreta</span>
+          <i id="m-libreta-punto" class="punto" aria-hidden="true" hidden></i>
+        </button>
+        <button id="m-mas-logros" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/logros.png" width="32" height="32" alt="" aria-hidden="true" /><span>Logros</span>
+        </button>
+        <button id="m-mas-ajustes" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/ajustes.png" width="32" height="32" alt="" aria-hidden="true" /><span>Ajustes</span>
+        </button>
+      </div>
     </dialog>
 
     <dialog id="m-nido" aria-labelledby="m-nido-titulo">

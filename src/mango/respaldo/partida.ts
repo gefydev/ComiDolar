@@ -68,6 +68,7 @@ export function limpiar(entrada: unknown): Partida | null {
     logros: ids(completo.logros, 100),
     marcas: ids(completo.marcas, 20),
     hitos: ids(completo.hitos, 40),
+    efemerideVista: ids(completo.efemerideVista, 16),
     voces: porVoz(completo.voces),
     leidas: porVoz(completo.leidas),
   };
@@ -139,6 +140,8 @@ export function huella(estado: Estado | Partida) {
     estado.paginasSinCobrar,
     estado.sinMate,
     estado.nido,
+    estado.efemerideVista,
+    estado.efemerideSensible,
     estado.mateDia,
     estado.sinAvisos,
     estado.racha,

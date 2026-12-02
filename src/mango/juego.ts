@@ -58,6 +58,15 @@ import {
 import { paginasJugadas } from "./libreta";
 import { crearNido } from "./nido-ui";
 import { crearColecciones } from "./colecciones-ui";
+import { crearEfemerides } from "./efemerides-ui";
+import {
+  claveDe,
+  entregar,
+  fiestasActivas,
+  sensibleDeHoy,
+  type Fiesta,
+  type Sensible,
+} from "./efemerides";
 import { COLECCIONES, type Coleccion } from "./colecciones";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
@@ -1226,6 +1235,7 @@ export async function iniciar(datos: Datos) {
         if (porDecir) decir(porDecir);
         avisarLogros();
         avisarMisiones();
+        avisarEfemeride();
       });
     });
 
@@ -1377,6 +1387,8 @@ export async function iniciar(datos: Datos) {
     });
     saludar();
     revisar();
+    efemerideDeHoy();
+    avisarEfemeride();
     if (enlace === null && !almacen.leer().respaldo.apagado)
       void respaldo.codigo();
     if (anio !== null) turnos(anio);
@@ -1765,6 +1777,8 @@ export async function iniciar(datos: Datos) {
       regresoPorMostrar = regreso;
       avisarMisiones();
     }
+    efemerideDeHoy();
+    avisarEfemeride();
     pintarMisiones();
   }
   $("misiones-boton").onclick = () => misionesUi.abrir();
@@ -1820,6 +1834,88 @@ export async function iniciar(datos: Datos) {
     },
     abrirCofres: () => misionesUi.abrir(),
   });
+
+  // --- Efemérides ---
+  const efemeridesUi = crearEfemerides({
+    estado: almacen.leer,
+    accesorios: datos.accesorios,
+    ahora: () => (confirmada ? ahoraReal() : null),
+    abrir: () => {
+      abrir("efemeride");
+      document.documentElement.style.overflow = "hidden";
+    },
+  });
+  type PorMostrar =
+    | { fiesta: Fiesta; dia: number; nueva: string | null }
+    | { sensible: Sensible; fecha: number };
+  /** En cola: pueden ser dos fiestas a la vez; se muestran de a una */
+  let efemeridesPorMostrar: PorMostrar[] = [];
+  function avisarEfemeride() {
+    if (!efemeridesPorMostrar.length || document.querySelector("dialog[open]"))
+      return;
+    const p = efemeridesPorMostrar.shift()!;
+    const real = ahoraReal();
+    // Un mensaje sensible de ayer no se muestra hoy: se evalúa el día nuevo
+    if ("sensible" in p && p.fecha !== diaDe(real)) {
+      efemerideDeHoy();
+      return avisarEfemeride();
+    }
+    // Recién ahora se da por vista: si se recarga antes, vuelve a salir
+    almacen.cambiar((x) => {
+      if ("sensible" in p) x.efemerideSensible = p.fecha;
+      else
+        x.efemerideVista = [
+          ...new Set([...x.efemerideVista, claveDe(p.fiesta, real)]),
+        ].slice(-16);
+    });
+    // Con los avisos apagados la pieza ya se entregó; el cartel no sale
+    if (almacen.leer().sinAvisos) return avisarEfemeride();
+    if ("sensible" in p) efemeridesUi.sensible(p.sensible);
+    else efemeridesUi.fiesta(p.fiesta, p.dia, p.nueva);
+  }
+  /** Una vez por día con la hora del servidor: fiestas de estos días o fecha sensible */
+  function efemerideDeHoy() {
+    if (!confirmada) return;
+    const real = ahoraReal();
+    const e = almacen.leer();
+    // Durante el tutorial no: al terminarlo se vuelve a mirar
+    if (!e.tutorial) return;
+    // Lo que quedó de otro día sin mostrar se descarta
+    efemeridesPorMostrar = efemeridesPorMostrar.filter(
+      (p) => !("sensible" in p) || p.fecha === diaDe(real),
+    );
+    const sensible = sensibleDeHoy(real);
+    if (sensible) {
+      if (e.efemerideSensible === diaDe(real)) return;
+      if (efemeridesPorMostrar.some((p) => "sensible" in p)) return;
+      // El bloqueo de minijuegos rige desde que se sabe la fecha
+      if (e.sensibleDia !== diaDe(real))
+        almacen.cambiar((x) => (x.sensibleDia = diaDe(real)));
+      medir("efemeride", { id: sensible.id, sensible: true });
+      efemeridesPorMostrar.push({ sensible, fecha: diaDe(real) });
+      return;
+    }
+    let nuevas = false;
+    for (const activa of fiestasActivas(real)) {
+      const clave = claveDe(activa.fiesta, real);
+      if (
+        e.efemerideVista.includes(clave) ||
+        efemeridesPorMostrar.some(
+          (p) => "fiesta" in p && p.fiesta.id === activa.fiesta.id,
+        )
+      )
+        continue;
+      const nueva = almacen.cambiar((x) => entregar(x, activa.fiesta));
+      medir("efemeride", { id: activa.fiesta.id, pieza: nueva });
+      efemeridesPorMostrar.push({
+        fiesta: activa.fiesta,
+        dia: activa.dia,
+        nueva,
+      });
+      nuevas = true;
+    }
+    if (nuevas) revisar();
+  }
 
   // --- Minijuegos ---
   const minijuegosUi = crearMinijuegos({
@@ -2047,7 +2143,10 @@ export async function iniciar(datos: Datos) {
   };
   hoja.addEventListener("close", () => {
     // Si de la hoja se pasó a «Colecciones», el fondo sigue quieto
-    if (!$<HTMLDialogElement>("colecciones").open)
+    if (
+      !$<HTMLDialogElement>("colecciones").open &&
+      !$<HTMLDialogElement>("efemeride").open
+    )
       document.documentElement.style.overflow = "";
   });
   $("mas-x").onclick = () => hoja.close();
@@ -2079,6 +2178,13 @@ export async function iniciar(datos: Datos) {
   $<HTMLDialogElement>("colecciones").addEventListener("close", () => {
     document.documentElement.style.overflow = "";
   });
+  // «Efemérides»: ✕, tocar afuera y fondo quieto, como «Colecciones»
+  const efemeride = $<HTMLDialogElement>("efemeride");
+  cerrarAfuera(efemeride);
+  $("efe-x").onclick = () => efemeride.close();
+  efemeride.addEventListener("close", () => {
+    document.documentElement.style.overflow = "";
+  });
   // «Colecciones»: ✕ y tocar afuera, como «Más»
   cerrarAfuera($<HTMLDialogElement>("colecciones"));
   $("col-x").onclick = () => $<HTMLDialogElement>("colecciones").close();
@@ -2093,6 +2199,7 @@ export async function iniciar(datos: Datos) {
   desdeMas("libreta-boton", () => libretaAbrir());
   desdeMas("nido-boton", () => nidoAbrir());
   desdeMas("colecciones-boton", () => coleccionesAbrir());
+  desdeMas("efemerides-boton", () => efemeridesUi.calendario());
   desdeMas("mas-logros", () => $("ver-logros").click());
   desdeMas("mas-ajustes", () => $("ajustes").click());
   $("ropero").onclick = () => {

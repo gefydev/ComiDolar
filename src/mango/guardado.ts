@@ -145,6 +145,10 @@ export interface Estado {
   /** Nivel del nido, de 0 (sin nido) a 6 */
   nido: number;
   mateDia: number;
+  /** Efemérides ya mostradas, «id-año»: una vez por fiesta y por año */
+  efemerideVista: string[];
+  /** Último día (número) en que se mostró el mensaje de una fecha sensible */
+  efemerideSensible: number;
   /** Última frase dicha en cada momento, para no repetirla */
   dichas: Record<string, string>;
   /** Copia anónima en la nube. No viaja dentro de la propia copia. */
@@ -226,6 +230,8 @@ export const nuevo = (): Estado => ({
   sinMate: false,
   nido: 0,
   mateDia: -1,
+  efemerideVista: [],
+  efemerideSensible: -1,
   dichas: {},
   respaldo: {
     codigo: null,
@@ -525,6 +531,17 @@ export function interpretar(crudo: string | null): Estado {
       Number.isSafeInteger(d.mateDia) &&
       d.mateDia >= 0
         ? d.mateDia
+        : -1,
+    efemerideVista: [
+      ...new Set(
+        textos(d.efemerideVista).filter((v) => /^[a-z0-9-]{1,32}$/.test(v)),
+      ),
+    ].slice(-16),
+    efemerideSensible:
+      typeof d.efemerideSensible === "number" &&
+      Number.isSafeInteger(d.efemerideSensible) &&
+      d.efemerideSensible >= 0
+        ? d.efemerideSensible
         : -1,
     oros: Object.fromEntries(
       JUEGOS.map((j) => [

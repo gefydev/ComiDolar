@@ -796,6 +796,9 @@ const url = "https://comidolar.com.ar/mango";
         <button id="m-colecciones-boton" class="acc" type="button">
           <img class="ic" src="/mango/iconos/colecciones.png" width="32" height="32" alt="" aria-hidden="true" /><span>Colecciones</span>
         </button>
+        <button id="m-efemerides-boton" class="acc" type="button">
+          <img class="ic" src="/mango/iconos/efemerides.png" width="32" height="32" alt="" aria-hidden="true" /><span>Efemérides</span>
+        </button>
         <button id="m-mas-logros" class="acc" type="button">
           <img class="ic" src="/mango/iconos/logros.png" width="32" height="32" alt="" aria-hidden="true" /><span>Logros</span>
         </button>
@@ -813,6 +816,17 @@ const url = "https://comidolar.com.ar/mango";
       <div id="m-col-cuerpo"></div>
       <form method="dialog" class="pie-dialogo">
         <button class="boton verde">Listo</button>
+      </form>
+    </dialog>
+
+    <dialog id="m-efemeride" class="hoja" aria-labelledby="m-efe-titulo">
+      <header class="vent-cab">
+        <h2 id="m-efe-titulo" class="vent-titulo" tabindex="-1"></h2>
+        <button id="m-efe-x" class="vent-x" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="m-efe-cuerpo"></div>
+      <form method="dialog" class="pie-dialogo">
+        <button id="m-efe-listo" class="boton verde">Listo</button>
       </form>
     </dialog>
 

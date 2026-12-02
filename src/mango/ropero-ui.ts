@@ -27,7 +27,7 @@ type Solapa = "vidriera" | "conjuntos" | Espacio;
 
 const OTRAS_VIAS: Record<string, string> = {
   colección: "Premio de una colección (mirala en Más › Colecciones)",
-  temporada: "Es de temporada (pronto)",
+  temporada: "Es de temporada: se gana en una efeméride (Más › Efemérides)",
   "mala suerte": "Consuelo por la mala suerte (pronto)",
 };
 

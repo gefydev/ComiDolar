@@ -1798,6 +1798,295 @@ ul.mj-juegos {
   padding: 8px 16px 16px;
 }
 
+/* Minijuegos: El vuelto y Vuelo del hornero */
+.mj-vt {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.mj-vt-cuenta {
+  font-size: 18px;
+  font-weight: 800;
+  min-height: 3em;
+}
+.mj-vt-espera {
+  width: 100%;
+  height: 10px;
+  border: 2px solid var(--tinta);
+  border-radius: 99px;
+  overflow: hidden;
+  background: #fff;
+}
+.mj-vt-espera i {
+  display: block;
+  height: 100%;
+  background: #e0a63c;
+  transform-origin: left;
+}
+.mj-vt-dado {
+  font-size: 20px;
+  font-weight: 900;
+}
+.mj-vt-estado {
+  min-height: 1.4em;
+  font-weight: 800;
+}
+.mj-vt-monedas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.mj-vt-monedas button {
+  padding: 6px;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+}
+.mj-vt-monedas button[aria-disabled="true"],
+.mj-vt-sacar[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+.mj-vt-monedas img {
+  display: block;
+  width: calc(24px * 2);
+  height: calc(32px * 2);
+  image-rendering: pixelated;
+}
+.mj-plumas {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Pantallas chicas: el texto de inicio y El vuelto tienen que entrar sin scroll */
+.mj-campo .mj-velo {
+  gap: 6px;
+  padding: 8px;
+  overflow: auto;
+}
+.mj-campo .mj-velo p {
+  font-size: 16px;
+}
+.mj-campo .mj-velo span {
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+@media (max-height: 480px) {
+  [data-mj="vuelto"] h2,
+  [data-mj="vuelto"] > p.suave {
+    display: none;
+  }
+  .mj-vt {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 8px 12px;
+    text-align: left;
+    justify-items: stretch;
+  }
+  .mj-vt-cuenta {
+    min-height: 0;
+    font-size: 15px;
+    grid-column: 1;
+  }
+  .mj-vt-espera,
+  .mj-vt-dado,
+  .mj-vt-estado {
+    grid-column: 1;
+  }
+  .mj-vt-monedas {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .mj-vt-sacar {
+    grid-column: 2;
+    min-height: 40px;
+  }
+  .mj-vt-monedas img {
+    width: 24px;
+    height: 32px;
+  }
+  .mj-vt .mj-velo {
+    padding: 6px;
+  }
+}
+
+/* Arte definitivo del bloque 12 */
+.mj-vt {
+  --e: 4;
+}
+.mj-vt-cli {
+  --a: 0;
+  --c: 0;
+  display: block;
+  width: calc(32px * var(--e));
+  height: calc(32px * var(--e));
+  background: url(/mango/minijuegos/vuelto-clientes.png) no-repeat;
+  background-size: calc(96px * var(--e)) calc(96px * var(--e));
+  background-position: calc(var(--c) * -32px * var(--e))
+    calc(var(--a) * -32px * var(--e));
+  image-rendering: pixelated;
+  position: relative;
+  z-index: 1;
+}
+.mj-vt-mostrador {
+  justify-self: stretch;
+  width: auto;
+  height: calc(16px * var(--e));
+  margin: calc(-6px * var(--e)) -14px 0;
+  background: url(/mango/minijuegos/vuelto-mostrador.png) repeat-x;
+  background-size: calc(16px * var(--e)) calc(16px * var(--e));
+  image-rendering: pixelated;
+}
+.mj-vt-dado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(64px * var(--e));
+  max-width: 100%;
+  height: calc(16px * var(--e));
+  margin-top: 0;
+  color: #fff;
+  background: url(/mango/minijuegos/vuelto-bandeja.png) no-repeat center / 100%
+    100%;
+  image-rendering: pixelated;
+  position: relative;
+}
+.mj-plumas img {
+  width: 24px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+@media (max-height: 480px) {
+  .mj-vt {
+    --e: 2;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+  }
+  .mj-vt-mostrador {
+    display: none;
+  }
+  .mj-vt-dado {
+    margin-top: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    justify-content: flex-start;
+  }
+}
+
+/* El cliente no tapa el velo de inicio */
+.mj-vt .mj-velo {
+  z-index: 3;
+}
+@media (max-height: 480px) {
+  .mj-vt {
+    grid-template-columns: auto 1fr auto;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  .mj-vt-cuenta,
+  .mj-vt-espera,
+  .mj-vt-dado,
+  .mj-vt-estado {
+    grid-column: 2;
+  }
+  .mj-vt-monedas {
+    grid-column: 3;
+  }
+  .mj-vt-sacar {
+    grid-column: 3;
+  }
+  .mj-vt-dado {
+    color: inherit;
+  }
+}
+
+/* Pantalla baja: tres columnas (ave, cuenta, monedas) para que «Salir» quede a la vista */
+@media (max-height: 480px) {
+  .mj-vt {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 8px 12px;
+  }
+  .mj-vt-cli {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .mj-vt-estado {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    font-size: 13px;
+    text-align: center;
+  }
+  .mj-vt-cuenta {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .mj-vt-espera {
+    grid-column: 2;
+    grid-row: 2;
+    height: 8px;
+  }
+  .mj-vt-dado {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .mj-vt-monedas {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .mj-vt-sacar {
+    grid-column: 3;
+    grid-row: 3 / span 2;
+    min-height: 36px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+}
+
+/* El velo de inicio del Vuelto: más opaco y compacto para que no se lea lo de atrás */
+.mj-vt .mj-velo {
+  background: rgba(16, 32, 15, 0.92);
+}
+@media (max-height: 480px) {
+  .mj-vt .mj-velo {
+    gap: 4px;
+    padding: 4px 10px;
+  }
+  .mj-vt .mj-velo p {
+    font-size: 14px;
+  }
+  .mj-vt .mj-velo span {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .mj-vt .mj-velo .boton {
+    min-height: 36px;
+    padding: 2px 18px;
+  }
+}
+
 /* Avisos al celular (Ajustes y oferta) */
 #m-avisos {
   border: 2px solid var(--tinta);

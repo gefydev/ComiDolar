@@ -7,9 +7,12 @@
  */
 import { cobrar, diaDe, hoyDe } from "./economia";
 import type { Estado } from "./guardado";
+import { TOPE_NIDO } from "./minijuegos/nido-nucleo";
+import { DURACION_VUELO, TOPE_POR_S } from "./minijuegos/vuelo-nucleo";
+import { TOPE_VUELTO } from "./minijuegos/vuelto-nucleo";
 import type { Accesorio } from "./tipos";
 
-export const JUEGOS = ["lluvia", "memoria"] as const;
+export const JUEGOS = ["lluvia", "memoria", "nido", "vuelto", "vuelo"] as const;
 export type Juego = (typeof JUEGOS)[number];
 export type Medalla = "oro" | "plata" | "bronce" | "nada";
 
@@ -26,11 +29,17 @@ export const MEDALLAS: Record<Exclude<Medalla, "nada">, number> = {
 export const NOMBRES: Record<Juego, string> = {
   lluvia: "Lluvia de monedas",
   memoria: "Memoria de billetes",
+  nido: "El nido del hornero",
+  vuelto: "El vuelto",
+  vuelo: "Vuelo del hornero",
 };
 /** Pieza que da cada juego con 5 oros (a confirmar con Gena) */
 export const PIEZAS: Record<Juego, string> = {
   lluvia: "a083",
   memoria: "a086",
+  nido: "a085",
+  vuelto: "a084",
+  vuelo: "a087",
 };
 
 /**
@@ -44,6 +53,15 @@ export const UMBRALES = {
   /** Con movimiento reducido (todo cae más lento): se mide aparte */
   lluviaReducido: { bronce: 40, plata: 48, oro: 59 },
   memoria: { oro: 9, plata: 13, bronce: 17 },
+  /** Nido: capas puestas en 60 s */
+  nido: { bronce: 16, plata: 25, oro: 38 },
+  /** Con la bolita más lenta y sin que se apure */
+  nidoReducido: { bronce: 14, plata: 21, oro: 27 },
+  /** Vuelto: vueltos justos en 60 s */
+  vuelto: { bronce: 9, plata: 15, oro: 25 },
+  /** Vuelo: ramas pasadas antes de perder las 3 plumas o de los 90 s */
+  vuelo: { bronce: 7, plata: 11, oro: 28 },
+  vueloReducido: { bronce: 7, plata: 11, oro: 35 },
 };
 /**
  * Lluvia: nunca caen más de ~100 monedas y la partida dura 45 s; Memoria: el
@@ -52,15 +70,28 @@ export const UMBRALES = {
 export const MAXIMO_LLUVIA = 100;
 export const DURACION_LLUVIA_S = 45;
 export const DURACION_MEMORIA_S = 60;
+export const MAXIMO_NIDO = TOPE_NIDO;
+export const DURACION_NIDO_S = 60;
+export const MAXIMO_VUELTO = TOPE_VUELTO;
+export const DURACION_VUELTO_S = 60;
+export const MAXIMO_VUELO_S = DURACION_VUELO / 1000;
 const MARGEN_S = 2;
+
+/** Los juegos donde más puntaje es mejor, con sus umbrales (y los de movimiento reducido) */
+const SUBEN = {
+  lluvia: [UMBRALES.lluvia, UMBRALES.lluviaReducido],
+  nido: [UMBRALES.nido, UMBRALES.nidoReducido],
+  vuelto: [UMBRALES.vuelto, UMBRALES.vuelto],
+  vuelo: [UMBRALES.vuelo, UMBRALES.vueloReducido],
+} as const;
 
 export function medallaDe(
   juego: Juego,
   valor: number,
   reducido = false,
 ): Medalla {
-  if (juego === "lluvia") {
-    const u = reducido ? UMBRALES.lluviaReducido : UMBRALES.lluvia;
+  if (juego !== "memoria") {
+    const u = SUBEN[juego][reducido ? 1 : 0];
     return valor >= u.oro
       ? "oro"
       : valor >= u.plata
@@ -117,7 +148,7 @@ export interface Final {
   espera?: number;
   /** Memoria sin ningún error */
   perfecta?: boolean;
-  /** Lluvia con movimiento reducido */
+  /** Con movimiento reducido: Lluvia, Nido y Vuelo miden distinto */
   reducido?: boolean;
 }
 
@@ -140,6 +171,24 @@ export function posible(juego: Juego, f: Final) {
     return (
       f.puntaje <= MAXIMO_LLUVIA &&
       Math.abs(f.segundos - DURACION_LLUVIA_S) <= MARGEN_S
+    );
+  if (juego === "nido")
+    return (
+      f.puntaje <= MAXIMO_NIDO &&
+      Math.abs(f.segundos - DURACION_NIDO_S) <= MARGEN_S
+    );
+  if (juego === "vuelto")
+    return (
+      f.puntaje <= MAXIMO_VUELTO &&
+      Math.abs(f.segundos - DURACION_VUELTO_S) <= MARGEN_S
+    );
+  // Vuelo: dura hasta que se pierden las 3 plumas, y a lo sumo 90 s. Las
+  // ramas pasan a una velocidad máxima: no se pueden pasar más que eso.
+  if (juego === "vuelo")
+    return (
+      f.segundos >= 0 &&
+      f.segundos <= MAXIMO_VUELO_S + MARGEN_S &&
+      f.puntaje <= Math.ceil(f.segundos * TOPE_POR_S) + 1
     );
   if (f.completo)
     return (

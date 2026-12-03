@@ -45,7 +45,13 @@ const con = (cambios: Partial<Estado> = {}): Estado => ({
 const oro = (juego: Juego): Final =>
   juego === "lluvia"
     ? { puntaje: 60, segundos: 45 }
-    : { puntaje: 7, completo: true, segundos: 40 };
+    : juego === "nido"
+      ? { puntaje: 40, segundos: 60 }
+      : juego === "vuelto"
+        ? { puntaje: 26, segundos: 60 }
+        : juego === "vuelo"
+          ? { puntaje: 30, segundos: 40 }
+          : { puntaje: 7, completo: true, segundos: 40 };
 const jugada = (e: Estado, juego: Juego, f: Final, ahora = LUNES) => {
   const g = empezar(e, ahora)!;
   return terminar(e, juego, f, g.paga, ahora, todas);
@@ -428,6 +434,9 @@ describe("guardado, respaldo y arte", () => {
       "brillo",
       "mini-lluvia",
       "mini-memoria",
+      "mini-nido",
+      "mini-vuelto",
+      "mini-vuelo",
       "carta-dorso",
       "carta-b100",
       "carta-b500",
@@ -467,6 +476,12 @@ describe("umbrales medidos con jugadores simulados", () => {
       ["lluvia", false],
       ["lluvia", true],
       ["memoria", false],
+      ["nido", false],
+      ["nido", true],
+      ["vuelto", false],
+      ["vuelto", true],
+      ["vuelo", false],
+      ["vuelo", true],
     ];
     for (const [juego, reducido] of casos) {
       const b = tasa(bueno, juego, reducido);

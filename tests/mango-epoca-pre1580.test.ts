@@ -183,9 +183,10 @@ describe("1–1579: escenas y libreta", () => {
       "paris-1163",
     ]);
     expect(
-      [1201, 1300, 1301, 1400, 1401, 1500, 1501, 1516, 1517, 1579, 1580].map(
-        de,
-      ),
+      [
+        1201, 1300, 1301, 1400, 1401, 1500, 1501, 1509, 1510, 1511, 1514, 1516,
+        1517, 1579, 1580,
+      ].map(de),
     ).toEqual([
       "ruan-1250",
       "ruan-1250",
@@ -194,6 +195,10 @@ describe("1–1579: escenas y libreta", () => {
       "florencia-1450",
       "florencia-1450",
       "sevilla-1503",
+      "sevilla-1503",
+      "sanlucar-1510",
+      "sanlucar-1510",
+      "sanlucar-1510",
       "sanlucar-1510",
       "rio-plata-antes-1580",
       "rio-plata-antes-1580",

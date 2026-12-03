@@ -99,5 +99,15 @@
       "hasta": 1849
     }
   ],
-  "diferidosAntes": 1580
+  "diferidosAntes": 1580,
+  "fondos": [
+    {
+      "id": "rio-plata-antes-1580",
+      "lugar": "Río de la Plata"
+    },
+    {
+      "id": "valle-calchaqui-tambo",
+      "lugar": "Valle Calchaquí"
+    }
+  ]
 }

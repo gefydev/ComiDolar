@@ -1185,7 +1185,15 @@ export async function iniciar(datos: Datos) {
     poner("anio", visible === null ? "…" : String(visible));
 
     const activo = visible !== null && enZona(visible, zona);
-    const lugar = tramoDe(datos, visible ?? 0)?.lugar;
+    // «Mientras tanto»: mientras la historia está pendiente, su propio fondo
+    // (el lienzo solo lo usa si la cámara está cerca de Mango)
+    const enPendiente = viaje ? null : pendiente();
+    vista.escenaFija = enPendiente?.escena ?? null;
+    const lugar =
+      enPendiente?.escena && !mirando
+        ? datos.manifiesto.fondos.find((f) => f.id === enPendiente.escena)
+            ?.lugar
+        : tramoDe(datos, visible ?? 0)?.lugar;
     poner(
       "lugar",
       visible === null

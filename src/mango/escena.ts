@@ -32,6 +32,8 @@ export interface Vista {
   caminando: boolean;
   atras: boolean;
   festejo: boolean;
+  /** Escena (id) que pisa la del año mientras Mango mira de cerca: un «Mientras tanto» */
+  escenaFija?: string | null;
   /** Lo que Mango tiene puesto */
   ropa: Ropa;
   /** 0 a 1: destello del salto en el tiempo */
@@ -92,7 +94,10 @@ export function crearEscena(
     ctx.imageSmoothingEnabled = false;
   };
 
+  /** La escena que pisa a la del año en este cuadro, si hay */
+  let fija: Escena | null = null;
   const escenaDe = (x: number): Escena | null => {
+    if (fija) return fija;
     const anio = Math.floor(x / PX_ANIO);
     if (!enZona(anio, datos.manifiesto.zona)) return null;
     const tramo = tramoDe(datos, anio);
@@ -190,6 +195,12 @@ export function crearEscena(
     ctx.fillRect(0, 0, ancho, alto);
     // Lo que existe depende del año que se está mirando
     const anioVista = Math.floor(v.camara / PX_ANIO);
+    // Mirando de cerca el lugar de Mango, un «Mientras tanto» cambia el fondo
+    fija =
+      (v.escenaFija &&
+        Math.abs(v.camara - v.mango) <= PX_ANIO &&
+        datos.escenas.find((e) => e.id === v.escenaFija)) ||
+      null;
     mover(escenaDe(v.camara), t, v.quieta, anioVista);
     // Si se subió la escena, abajo sigue el campo
     if (y0 + ALTO < alto) {

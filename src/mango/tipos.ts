@@ -36,6 +36,11 @@ export interface Evento {
    * a Mango. El hecho histórico (la intro) es el mismo en todas las ramas.
    */
   azar?: "mango";
+  /**
+   * Escena (id) sobre la que se ve esta historia, en vez de la del año: «Mientras
+   * tanto, en el Río de la Plata». Vale mientras la historia está pendiente.
+   */
+  escena?: string;
   /** Por qué no se publica, si hay texto y fuente pero está retenido */
   motivo?: string;
   /** `url` null: la cita completa está en el título */
@@ -192,6 +197,8 @@ export interface Manifiesto {
   diferidos: number;
   /** Y los de décadas anteriores a esta (las épocas lejanas, 1–1579) */
   diferidosAntes: number;
+  /** Escenas sueltas para los «Mientras tanto»: no dependen del año */
+  fondos: { id: string; lugar: string }[];
   /** Qué escena se ve en cada tramo de años (inclusive) */
   escenas: { id: string; lugar: string; desde: number; hasta: number }[];
 }
@@ -232,6 +239,7 @@ export interface Datos {
     | "sensible"
     | "sinAzar"
     | "azar"
+    | "escena"
   >[];
   /** Eventos y páginas de la libreta que no vienen en la página */
   tramos: Tramo[];

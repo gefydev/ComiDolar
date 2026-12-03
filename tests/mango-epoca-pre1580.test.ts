@@ -300,3 +300,58 @@ describe("1–1579: el validador", () => {
     );
   });
 });
+
+describe("«Mientras tanto»: fondo propio", () => {
+  test("las 6 fichas AM- llevan su escena y ninguna otra la lleva", () => {
+    const con = todos.filter((e) => e.escena);
+    expect(con.map((e) => e.id).sort()).toEqual([
+      "AM-ARB",
+      "AM-CERR",
+      "AM-FRED",
+      "AM-FRED-T",
+      "AM-GUI1",
+      "AM-TAMBO",
+    ]);
+    // El noroeste tiene su propio fondo: el valle Calchaquí
+    expect(Object.fromEntries(con.map((e) => [e.id, e.escena]))).toMatchObject({
+      "AM-TAMBO": "valle-calchaqui-tambo",
+      "AM-GUI1": "rio-plata-antes-1580",
+      "AM-FRED": "rio-plata-antes-1580",
+    });
+    expect(datos.manifiesto.fondos.map((f) => f.id)).toEqual([
+      "rio-plata-antes-1580",
+      "valle-calchaqui-tambo",
+    ]);
+    for (const f of datos.manifiesto.fondos)
+      expect(datos.escenas.some((s) => s.id === f.id)).toBe(true);
+    // El tambo, entre 1470 y 1515 (el dominio inca empieza entre 1470 y 1480)
+    const tambo = todos.find((e) => e.id === "AM-TAMBO")!;
+    expect(tambo.rango).toEqual([1470, 1515]);
+    expect(tambo.intro).toContain("entre el año 1470 y el 1515");
+    expect(idsDe(1469)).not.toContain("AM-TAMBO");
+    expect(idsDe(1470)).toContain("AM-TAMBO");
+    // El tramo lo publica en la ficha pública
+    expect(tramo("1200").eventos.find((e) => e.id === "AM-FRED")!.escena).toBe(
+      "rio-plata-antes-1580",
+    );
+  });
+
+  test("el validador rechaza una escena que no existe", () => {
+    const e = copia(
+      contenido.eventos.find((x) => x.id === "AM-GUI1"),
+    ) as Evento;
+    expect(
+      validar({
+        ...contenido,
+        eventos: contenido.eventos.map((x) => (x.id === e.id ? e : x)),
+      }).join(""),
+    ).toBe("");
+    e.escena = "no-existe";
+    expect(
+      validar({
+        ...contenido,
+        eventos: contenido.eventos.map((x) => (x.id === e.id ? e : x)),
+      }).join(""),
+    ).toContain("la escena no-existe no existe");
+  });
+});

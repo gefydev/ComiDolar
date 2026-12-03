@@ -345,12 +345,12 @@
   },
   {
     "id": "AM-TAMBO",
-    "decada": 1410,
+    "decada": 1470,
     "anio": null,
     "tipo": "cotidiano",
-    "rango": [1412, 1515],
+    "rango": [1470, 1515],
     "titulo": "Recintos en el Tambo de Angastaco",
-    "intro": "Mientras tanto, en el noroeste. Tambo de Angastaco, valle Calchaquí medio, entre el año 1412 y el 1515, aproximadamente. Mango observa recintos y circulación en un sitio de arquitectura inca.",
+    "intro": "Mientras tanto, en el noroeste. Tambo de Angastaco, valle Calchaquí medio, entre el año 1470 y el 1515, aproximadamente. Mango observa recintos y circulación en un sitio de arquitectura inca.",
     "opciones": [
       {
         "texto": "Recorrer los recintos por el camino.",
@@ -378,10 +378,15 @@
       {
         "titulo": "Williams y Castellanos, arqueología del valle Calchaquí medio",
         "url": "https://www.scielo.cl/scielo.php?pid=S0719-26812016000100026&script=sci_arttext"
+      },
+      {
+        "titulo": "Wikipedia (en), Calchaquí Valley",
+        "url": "https://en.wikipedia.org/wiki/Calchaqu%C3%AD_Valley"
       }
     ],
     "publicable": true,
-    "marca": null
+    "marca": null,
+    "escena": "valle-calchaqui-tambo"
   },
   {
     "id": "FLO-obra",
@@ -629,7 +634,8 @@
       }
     ],
     "publicable": true,
-    "marca": null
+    "marca": null,
+    "escena": "rio-plata-antes-1580"
   },
   {
     "id": "AM-FRED-T",
@@ -673,7 +679,8 @@
       }
     ],
     "publicable": true,
-    "marca": null
+    "marca": null,
+    "escena": "rio-plata-antes-1580"
   },
   {
     "id": "FLO-1471",

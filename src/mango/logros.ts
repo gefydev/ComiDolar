@@ -14,6 +14,10 @@ export const tramoDeAnio = (anio: number) =>
     ? null
     : TRAMOS.filter((d) => anio >= d).length - 1;
 
+/** Capicúa solo de cuatro cifras en adelante: antes casi todo lo es (1, 11, 101…) */
+export const esCapicua = (anio: number) =>
+  anio >= 1001 && String(anio) === [...String(anio)].reverse().join("");
+
 export const DIAS_SIN_VOLVER = 14;
 export const TOQUES_EN_SILENCIO = 10;
 export const SIN_SUERTE_SEGUIDOS = 5;

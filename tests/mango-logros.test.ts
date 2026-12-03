@@ -6,6 +6,7 @@ import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
 import { jugar, type EventoPublico } from "../src/mango/logica";
 import {
   anotar,
+  esCapicua,
   progreso,
   revisarLogros,
   sinCobrar,
@@ -247,5 +248,14 @@ describe("guardado y respaldo", () => {
       voces: { "esto es publicidad": 1 },
     })!;
     expect(JSON.stringify(mala)).not.toMatch(/libre|publicidad/);
+  });
+});
+
+describe("capicúa", () => {
+  test("solo de cuatro cifras: no sale en 1, 11, 101 ni 999; sí en 1001 y 1661", () => {
+    for (const anio of [1, 11, 101, 999, 9, 1000, 1662])
+      expect([anio, esCapicua(anio)]).toEqual([anio, false]);
+    for (const anio of [1001, 1661, 1991, 2002])
+      expect([anio, esCapicua(anio)]).toEqual([anio, true]);
   });
 });

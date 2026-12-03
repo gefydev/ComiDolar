@@ -37,6 +37,7 @@ import {
   revisarLogros,
   sinCobrar,
   type Contexto,
+  esCapicua,
 } from "./logros";
 import { bitDeFrase, cuantasFrases } from "./frases";
 import {
@@ -561,8 +562,7 @@ export async function iniciar(datos: Datos) {
       const antes = e.checkpoint;
       if (antes?.casa === e.casa) e.caminado += Math.abs(anio! - antes.anio);
       else if (antes?.anio === anio) anotar(e, "mismo-anio-otro-dolar");
-      if (String(anio) === [...String(anio)].reverse().join(""))
-        anotar(e, "capicua");
+      if (anio !== null && esCapicua(anio)) anotar(e, "capicua");
     });
     const primera = !listo;
     listo = true;

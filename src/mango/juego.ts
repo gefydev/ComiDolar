@@ -83,6 +83,7 @@ import {
   type Motivo,
 } from "./travesia";
 import { crearTravesia } from "./travesia-ui";
+import { crearTramos, decadaDeId } from "./tramos";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -221,6 +222,7 @@ export async function iniciar(datos: Datos) {
   if (!(await adquirirPestana())) return avisoOtraPestana();
   const almacen = crearAlmacen();
   const { zona } = datos.manifiesto;
+  const tramos = crearTramos(datos);
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 
   // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20
@@ -453,6 +455,43 @@ export async function iniciar(datos: Datos) {
     llegar();
   };
 
+  // --- Eventos por tramos ---
+  /** Años que tienen que estar cargados para retomar lo que hay en juego */
+  function aniosEnJuego(estado: Estado, nuevo: number, antes: number | null) {
+    const t = estado.travesia;
+    const decada = (id: string) => decadaDeId(id) ?? nuevo;
+    const anios = [
+      nuevo,
+      antes ?? estado.checkpoint?.anio ?? nuevo,
+      estado.pendiente?.anio ?? nuevo,
+      ...(t ? t.anios : []),
+      ...(t ? t.eventos.flatMap((id) => [decada(id), decada(id) + 9]) : []),
+      ...(estado.pendiente
+        ? [decada(estado.pendiente.id), decada(estado.pendiente.id) + 9]
+        : []),
+    ];
+    return [Math.min(...anios), Math.max(...anios)] as const;
+  }
+  function tramosListos(estado: Estado, nuevo: number, antes: number | null) {
+    return tramos.listo(...aniosEnJuego(estado, nuevo, antes));
+  }
+  let esperandoTramos = false;
+  function aguardarTramos(
+    estado: Estado,
+    nuevo: number,
+    antes: number | null,
+    seguir: () => void,
+  ) {
+    if (esperandoTramos) return;
+    esperandoTramos = true;
+    void tramos.cargar(...aniosEnJuego(estado, nuevo, antes)).then((ok) => {
+      // Sin conexión con los archivos del juego: se reintenta en un rato
+      if (ok) esperandoTramos = false;
+      else setTimeout(() => (esperandoTramos = false), 5000);
+      setTimeout(seguir, ok ? 0 : 5000);
+    });
+  }
+
   // --- Cotización y año ---
   /** `eco`: reacciona a otra pestaña, así que no vuelve a escribir */
   function actualizar(eco = false) {
@@ -460,7 +499,16 @@ export async function iniciar(datos: Datos) {
     const dato = cotizaciones?.casas[estado.casa];
     venta = anioPrueba ?? dato?.venta ?? null;
     const antes = anio;
-    anio = venta === null ? null : anioDe(venta);
+    const nuevo = venta === null ? null : anioDe(venta);
+    // Los eventos de las épocas lejanas se bajan al llegar; hasta entonces no
+    // se corre ningún turno (se perderían) ni se cambia de año
+    if (nuevo !== null && !tramosListos(estado, nuevo, antes)) {
+      aguardarTramos(estado, nuevo, antes, () => actualizar(eco));
+      return;
+    }
+    anio = nuevo;
+    // Cerca del borde de un tramo se baja el que viene, sin esperar
+    if (nuevo !== null) tramos.precargar(nuevo - 3, nuevo + 3);
     // De viaje, lo que se ve de la cotización y el punto guardado no cambian
     if (estado.travesia) {
       const punto = estado.checkpoint;
@@ -677,7 +725,8 @@ export async function iniciar(datos: Datos) {
                   0,
                 );
               }
-              if (hecha && !evento.sinAzar)
+              // Los logros no dependen de lo sensible: sin carteles tras una batalla
+              if (hecha && !evento.sinAzar && !evento.sensible)
                 logrados = revisarLogros(
                   e,
                   datos.logros,
@@ -710,7 +759,9 @@ export async function iniciar(datos: Datos) {
           $("evento-despues").hidden = true;
           $("evento-desenlace").textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
-          $("evento-suerte").replaceChildren(...contarMonedas(jugada));
+          $("evento-suerte").replaceChildren(
+            ...contarMonedas(jugada, evento.sensible),
+          );
           // En lo sensible Mango no dice nada: texto neutro
           globoEn(
             "evento-globo",
@@ -734,14 +785,16 @@ export async function iniciar(datos: Datos) {
           const { monedas } = jugada;
           // Bono, racha y premios de logros: todo lo que no es del evento
           const extra = almacen.leer().monedas - antes - monedas.evento;
-          volarMonedas(
-            "evento",
-            [
-              { variante: "evento", cantidad: monedas.evento },
-              { variante: "bono", cantidad: extra },
-            ],
-            "evento-desenlace",
-          );
+          // En una batalla las monedas se cuentan, pero no vuelan
+          if (!evento.sensible)
+            volarMonedas(
+              "evento",
+              [
+                { variante: "evento", cantidad: monedas.evento },
+                { variante: "bono", cantidad: extra },
+              ],
+              "evento-desenlace",
+            );
           vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           if (enViaje) {
@@ -759,15 +812,20 @@ export async function iniciar(datos: Datos) {
   }
 
   /** Lo que entró al jugar; vacío en los eventos sin azar */
-  function contarMonedas({ suerte, monedas }: Jugada) {
+  function contarMonedas({ suerte, monedas }: Jugada, sobrio = false) {
     if (suerte === null) return [];
     const { evento, bono, racha } = monedas;
     const texto: (string | Node)[] = [
-      ...(suerte
+      // Una batalla no se celebra: solo se dicen las monedas, si hubo
+      ...(sobrio
         ? evento
-          ? ["Hubo suerte: ", monto(`+${evento}`), "."]
-          : ["Hubo suerte."]
-        : ["Esta vez no hubo suerte. No perdés nada."]),
+          ? ["Monedas: ", monto(`+${evento}`), "."]
+          : []
+        : suerte
+          ? evento
+            ? ["Hubo suerte: ", monto(`+${evento}`), "."]
+            : ["Hubo suerte."]
+          : ["Esta vez no hubo suerte. No perdés nada."]),
       ...(bono ? [" Primer evento del día: ", monto(`+${bono}`), "."] : []),
       ...(racha ? [" Racha: ", monto(`+${racha}`), "."] : []),
     ];
@@ -1097,7 +1155,8 @@ export async function iniciar(datos: Datos) {
         ? null
         : visible === zona[0]
           ? "visto-1580"
-          : visible === zona[1]
+          : // El extremo de la primera zona (1580-1799): no cambia al sumar épocas
+            visible === 1799
             ? "visto-1799"
             : null;
     if (extremo && estado.tutorial && !estado.hitos.includes(extremo))
@@ -1152,6 +1211,7 @@ export async function iniciar(datos: Datos) {
       !viaje &&
       anio !== null &&
       !fuera &&
+      tramos.listo(anio) &&
       !pool(datos.eventos, anio, zona).length;
     $("sin-historias").hidden = !sinHistorias;
     $("proximo").hidden = !!viaje || fuera || sinHistorias || !estado.tutorial;
@@ -1791,6 +1851,7 @@ export async function iniciar(datos: Datos) {
   // --- Libreta y ánimo ---
   const libreta = crearLibreta({
     datos: datos.libreta,
+    cargarTodo: tramos.cargarTodo,
     estado: almacen.leer,
     hora: () => (confirmada ? ahoraReal() : null),
     abrir: () => abrir("libreta"),

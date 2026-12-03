@@ -1,0 +1,3205 @@
+[
+  {
+    "id": "1830-01",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reducción del personal de Marina",
+    "intro": "Buenos Aires, 6 de marzo de 1830. Se reduce el personal de Marina y se concentra su mando.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el muelle qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al despacho.",
+        "desenlace": "El papel llega y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos amarrados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 65",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=65"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-02",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Jura de la Constitución en el Teatro de San Felipe y Santiago",
+    "intro": "Montevideo, 18 de julio de 1830. El Teatro de San Felipe y Santiago celebra la jura de la Constitución con una función de la tragedia Lanuza.",
+    "opciones": [
+      {
+        "texto": "Ver la función desde la galería.",
+        "desenlace": "Mango oye la tragedia completa y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve el escenario.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo al teatro.",
+        "desenlace": "Lo ponen en el palco y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la obra.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Revista Nacional, teatro montevideano, p. 14",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/388/1/Revista_Nacional_a15_n161_mayo_1952.pdf#page=14"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-03",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mulas de las panaderías en los portones de Montevideo",
+    "intro": "Montevideo, 1830. Un cálculo de la época estimaba que por los portones de la ciudad pasaban diariamente más de 500 mulas de panaderías.",
+    "opciones": [
+      {
+        "texto": "Contar las mulas que pasan por el portón.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se pierde después de la cuadragésima.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a un carretero.",
+        "desenlace": "El carretero lo agradece y gana monedas.",
+        "sinSuerte": "El balde se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la cifra del cálculo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, p. 3",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-04",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Venta de la canción El sol de Mayo",
+    "intro": "Buenos Aires, 1 de marzo de 1830. Un aviso da a conocer la venta de la canción patriótica El sol de Mayo con acompañamiento de piano.",
+    "opciones": [
+      {
+        "texto": "Buscar la partitura en la tienda.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar un verso en la plaza.",
+        "desenlace": "La gente canta con él y Mango gana monedas.",
+        "sinSuerte": "Nadie lo acompaña.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar el título en la libreta.",
+        "desenlace": "Queda bien copiado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Guillamon, UNLP, avisos musicales",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.13686/pr.13686.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-05",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera Constitución del Estado Oriental",
+    "intro": "Estado Oriental, 18 de julio de 1830. Se jura la primera Constitución del Estado Oriental.",
+    "opciones": [
+      {
+        "texto": "Escuchar la jura desde la plaza.",
+        "desenlace": "Mango oye el juramento y gana monedas.",
+        "sinSuerte": "Hay ruido.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un vecino.",
+        "desenlace": "El vecino la lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la jura.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ministerio del Interior, fuentes uruguayas",
+        "url": "https://www.gub.uy/ministerio-interior/sites/ministerio-interior/files/2026-11/Temario%20F%C3%ADsico%20y%20Cultural.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-06",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memorias de William Miller en El Lucero",
+    "intro": "Buenos Aires, 8 de febrero de 1830. El Lucero comienza a publicar por entregas las memorias del general británico William Miller.",
+    "opciones": [
+      {
+        "texto": "Comprar la primera entrega.",
+        "desenlace": "Mango consigue la entrega y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer la entrega en la plaza.",
+        "desenlace": "Mango lee un capítulo entero y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la entrega a un lector.",
+        "desenlace": "El lector la aprecia y gana una moneda.",
+        "sinSuerte": "Lo usa para envolver algo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, publicaciones por entregas, p. 105",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=105"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-07",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Compañía de artillería para la escuadra",
+    "intro": "Buenos Aires, 1 de diciembre de 1830. Se crea una compañía para el servicio de artillería de la escuadra.",
+    "opciones": [
+      {
+        "texto": "Mirar los cañones en el muelle.",
+        "desenlace": "Mango cuenta los cañones y gana monedas.",
+        "sinSuerte": "Hay humo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de cañones al cuartel.",
+        "desenlace": "La lista sirve y gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Preguntar a un artillero por el servicio.",
+        "desenlace": "Le explica bien y gana una moneda.",
+        "sinSuerte": "Está ocupado.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 261",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=261"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1830-08",
+    "decada": 1830,
+    "anio": 1830,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bailes y pantomimas de los Cañete en el Coliseo",
+    "intro": "Buenos Aires, 1830. En el Coliseo, José y Juana Cañete presentan bailes y pantomimas tras llegar desde Montevideo.",
+    "opciones": [
+      {
+        "texto": "Ver el baile desde la galería.",
+        "desenlace": "Mango ve la pantomima completa y gana monedas.",
+        "sinSuerte": "Se corta la música.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta para el vestuario.",
+        "desenlace": "La usan en la función y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bailarines.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 3 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-01",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Captura de José María Paz",
+    "intro": "Córdoba, 1831. José María Paz es capturado después de que su caballo recibe un tiro de boleadoras.",
+    "opciones": [
+      {
+        "texto": "Observar la captura desde lejos.",
+        "desenlace": "Mango ve el movimiento y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al pueblo.",
+        "desenlace": "El aviso llega. La captura ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "MHN, Tiempo de Provincias",
+        "url": "https://museohistoriconacional.cultura.gob.ar/noticia/tiempo-de-provincias/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-02",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pacto Federal de Buenos Aires, Santa Fe y Entre Ríos",
+    "intro": "Litoral, 4 de enero de 1831. Buenos Aires, Santa Fe y Entre Ríos suscriben el Pacto Federal al que luego adhiere Corrientes.",
+    "opciones": [
+      {
+        "texto": "Acercarse al lugar de la firma.",
+        "desenlace": "Mango oye la firma y gana monedas.",
+        "sinSuerte": "No se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a los firmantes.",
+        "desenlace": "Lo aceptan y Mango gana monedas.",
+        "sinSuerte": "Se enfría.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar los nombres de las provincias.",
+        "desenlace": "Los anota bien y gana una moneda.",
+        "sinSuerte": "Se confunde una.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AGN y Ministerio de Justicia, pactos",
+        "url": "https://www.argentina.gob.ar/sites/default/files/constitucionalismo_en_argentina.pdf#page=28"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-03",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sociedad Dramática Argentina en el Parque Argentino",
+    "intro": "Buenos Aires, 1831. Se forma la Sociedad Dramática Argentina para dar funciones de verano en el Parque Argentino.",
+    "opciones": [
+      {
+        "texto": "Asistir a la primera función de verano.",
+        "desenlace": "Mango ve la obra y gana monedas.",
+        "sinSuerte": "Llueve y se suspende.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol a la función.",
+        "desenlace": "Alumbra el escenario y gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas del parque.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 4 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-04",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sainete Las bodas de Chivico y Pancha",
+    "intro": "Buenos Aires, 1831. Se repone el sainete Las bodas de Chivico y Pancha durante la temporada porteña.",
+    "opciones": [
+      {
+        "texto": "Ver el sainete desde la platea.",
+        "desenlace": "Mango se ríe con los personajes y gana monedas.",
+        "sinSuerte": "Se corta la función.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un sombrero de paja a la función.",
+        "desenlace": "Se lo prestan a un actor y Mango gana monedas.",
+        "sinSuerte": "Se cae en el escenario.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título del sainete.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 4 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-05",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Títeres de Luis y Teresa Smolzi",
+    "intro": "Buenos Aires, 1831. Luis y Teresa Smolzi presentan títeres en un café-teatro próximo a las actuales Florida y Paraguay.",
+    "opciones": [
+      {
+        "texto": "Ver la función de títeres desde la mesa.",
+        "desenlace": "Mango ve la función entera y gana monedas.",
+        "sinSuerte": "Un títere se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un títere de repuesto.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los personajes de la función.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 4 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-06",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Masacre de Salsipuedes contra la nación charrúa",
+    "intro": "Salsipuedes, Uruguay, 11 de abril de 1831. El gobierno de Rivera perpetra una masacre contra la nación charrúa. La Asociación de Descendientes conmemora a las víctimas.",
+    "opciones": [
+      {
+        "texto": "Acercarse al lugar de la conmemoración.",
+        "desenlace": "Mango se queda en silencio junto a quienes recuerdan a las víctimas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al monumento.",
+        "desenlace": "La flor queda en el lugar. Nada cambia el hecho.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el monte.",
+        "desenlace": "Mango escucha a lo lejos y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ADENCH, carta abierta en INDDHH",
+        "url": "https://www.gub.uy/institucion-nacional-derechos-humanos-uruguay/sites/institucion-nacional-derechos-humanos-uruguay/files/documentos/publicaciones/18_ADENCH.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-07",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Gravamen de los saladeros por cabeza de ganado",
+    "intro": "Buenos Aires, 2 de noviembre de 1831. Se propone reducir el gravamen de los saladeros por cabeza de ganado.",
+    "opciones": [
+      {
+        "texto": "Contar las reses que entran al saladero.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel de cuenta al despacho.",
+        "desenlace": "El despacho lo recibe y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la cifra del gravamen.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 6 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201831.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1831-08",
+    "decada": 1830,
+    "anio": 1831,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Corbeta Lexington en Puerto Soledad",
+    "intro": "Puerto Soledad, Malvinas, 28 de diciembre de 1831. La corbeta estadounidense Lexington fondea en Puerto Soledad durante la crisis con el asentamiento isleño.",
+    "opciones": [
+      {
+        "texto": "Observar el fondeo desde la costa.",
+        "desenlace": "Mango ve la corbeta y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al asentamiento.",
+        "desenlace": "El aviso llega. El fondeo sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 277",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=277"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-01",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Billetes del Banco como moneda corriente en Patagones",
+    "intro": "Carmen de Patagones, 24 de marzo de 1832. Los billetes del Banco se declaran moneda corriente en Patagones.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la tienda si aceptan billetes.",
+        "desenlace": "Le dicen que sí y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete al comerciante.",
+        "desenlace": "Lo acepta y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201832.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-02",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Aviso de partituras y clases de guitarra",
+    "intro": "Buenos Aires, 31 de agosto de 1832. Un aviso ofrece partituras, clases de guitarra, copias de música y afinación de pianos.",
+    "opciones": [
+      {
+        "texto": "Preguntar por las clases de guitarra.",
+        "desenlace": "Mango aprende un acorde y gana monedas.",
+        "sinSuerte": "Se corta la cuerda.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un instrumento a afinar.",
+        "desenlace": "Lo afinan y Mango gana monedas.",
+        "sinSuerte": "Se desafina de nuevo.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio de una clase.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se borra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Guillamon, UNLP, avisos musicales",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.13686/pr.13686.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-03",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Compañía Dramática de Montevideo en el Coliseo",
+    "intro": "Buenos Aires, 1832. La Compañía Dramática de Montevideo se presenta en el Coliseo porteño.",
+    "opciones": [
+      {
+        "texto": "Ver la función desde la galería.",
+        "desenlace": "Mango ve la obra completa y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la compañía.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la compañía.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 4 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-04",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casacuberta vuelve a trabajar",
+    "intro": "Buenos Aires, 1832. Casacuberta vuelve a trabajar como bordador y maestro de baile tras una negociación con el empresario teatral.",
+    "opciones": [
+      {
+        "texto": "Visitar el taller de bordado de Casacuberta.",
+        "desenlace": "Mango ve un bordado y gana monedas.",
+        "sinSuerte": "El taller está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un hilo de color al taller.",
+        "desenlace": "Lo usa en un bordado y Mango gana monedas.",
+        "sinSuerte": "Se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del acuerdo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 4 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-05",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estreno de Los falsos amigos",
+    "intro": "Buenos Aires, 1832. Se estrena Los falsos amigos, comedia en un acto, durante la temporada porteña.",
+    "opciones": [
+      {
+        "texto": "Ver el estreno desde la platea.",
+        "desenlace": "Mango sigue la trama y gana monedas.",
+        "sinSuerte": "Se confunde con los personajes.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la actriz.",
+        "desenlace": "Se la reciben y Mango gana monedas.",
+        "sinSuerte": "Se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la comedia.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-06",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pinedo llega a Malvinas con la goleta Sarandí",
+    "intro": "Malvinas, 10 de octubre de 1832. José María Pinedo llega a las islas al mando de la goleta Sarandí.",
+    "opciones": [
+      {
+        "texto": "Observar la llegada desde la costa.",
+        "desenlace": "Mango ve la goleta y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al asentamiento.",
+        "desenlace": "El aviso llega. La llegada ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 224",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=224"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-07",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Venta de una tirana con piano",
+    "intro": "Buenos Aires, 10 de diciembre de 1832. La Gaceta Mercantil anuncia la venta de una tirana con acompañamiento de piano.",
+    "opciones": [
+      {
+        "texto": "Buscar la tirana en la tienda de música.",
+        "desenlace": "Mango la encuentra y gana monedas.",
+        "sinSuerte": "Está vendida.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar la tirana en la plaza.",
+        "desenlace": "Alguien la acompaña y Mango gana monedas.",
+        "sinSuerte": "Nadie la sigue.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar el anuncio en la libreta.",
+        "desenlace": "Queda bien copiado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Guillamon, UNLP, avisos musicales",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.13686/pr.13686.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1832-08",
+    "decada": 1830,
+    "anio": 1832,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reglamentación de la enfiteusis",
+    "intro": "Buenos Aires, 8 de noviembre de 1832. Se reglamenta la concesión de terrenos en enfiteusis.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina de tierras cómo se concede.",
+        "desenlace": "Le explican el trámite. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un poblador.",
+        "desenlace": "La carta llega. La reglamentación sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el campo a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 9 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201832.pdf#page=9"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-01",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Onslow toma el control británico de Malvinas",
+    "intro": "Islas Malvinas, 3 de enero de 1833. John Onslow toma el control británico de las islas con la corbeta Clío.",
+    "opciones": [
+      {
+        "texto": "Observar la toma desde la costa.",
+        "desenlace": "Mango ve la bandera cambiar y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al asentamiento.",
+        "desenlace": "El aviso llega. La toma ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 11",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=11"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-02",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pantomima sobre el puente de Lodi",
+    "intro": "Buenos Aires, septiembre de 1833. Felipe Catón anuncia una pantomima sobre el paso de Napoleón por el puente de Lodi.",
+    "opciones": [
+      {
+        "texto": "Ver la pantomima desde la galería.",
+        "desenlace": "Mango ve el puente en escena y gana monedas.",
+        "sinSuerte": "Se corta la función.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol a la función.",
+        "desenlace": "Alumbra el escenario y gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los actores de la pantomima.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-03",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Balneario del Paseo de las Delicias",
+    "intro": "Montevideo, 25 de mayo de 1833. Se inaugura el balneario del Paseo de las Delicias.",
+    "opciones": [
+      {
+        "texto": "Caminar por el balneario.",
+        "desenlace": "Mango ve el agua y gana monedas.",
+        "sinSuerte": "Hace frío y no se puede.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una toalla al balneario.",
+        "desenlace": "La toalla se usa y Mango gana monedas.",
+        "sinSuerte": "Se moja de más.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bañistas de la tarde.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-04",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Función de gala por el aniversario de la Independencia",
+    "intro": "Buenos Aires, 9 de julio de 1833. Un elenco que reúne aficionados y profesionales presenta una función de gala por el aniversario de la Independencia.",
+    "opciones": [
+      {
+        "texto": "Ver la función de gala desde la galería.",
+        "desenlace": "Mango oye el himno y gana monedas.",
+        "sinSuerte": "Se corta la música.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta celeste y blanca.",
+        "desenlace": "La cinta queda bien y Mango gana monedas.",
+        "sinSuerte": "El viento la arrastra.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el programa de la función.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-05",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Partituras de Pablo Rosquellas",
+    "intro": "Buenos Aires, 1 de octubre de 1833. Un aviso presenta partituras para piano de composiciones de Pablo Rosquellas.",
+    "opciones": [
+      {
+        "texto": "Buscar las partituras en la tienda.",
+        "desenlace": "Mango encuentra una y gana monedas.",
+        "sinSuerte": "Están agotadas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una partitura a un pianista.",
+        "desenlace": "La toca y Mango gana monedas.",
+        "sinSuerte": "La partitura se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del compositor.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Guillamon, UNLP, avisos musicales",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.13686/pr.13686.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-06",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Campaña militar de Rosas sobre territorios indígenas",
+    "intro": "San Miguel del Monte y frontera sur, 22 de marzo de 1833. Rosas inicia su campaña militar de 1833 sobre territorios indígenas.",
+    "opciones": [
+      {
+        "texto": "Observar la salida de la columna desde la frontera.",
+        "desenlace": "Mango ve la columna alejarse y se queda en el monte.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al fortín.",
+        "desenlace": "El aviso llega. La campaña ya comenzó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 75",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=75"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-07",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Actriz Francisca Peñaloza en el Coliseo",
+    "intro": "Buenos Aires, abril de 1833. La actriz Francisca Peñaloza se incorpora al elenco de la nueva temporada del Coliseo.",
+    "opciones": [
+      {
+        "texto": "Esperar la función de la nueva temporada.",
+        "desenlace": "Mango la ve actuar y gana monedas.",
+        "sinSuerte": "La función se suspende.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la actriz.",
+        "desenlace": "Lo recibe con una sonrisa y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la actriz.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1833-08",
+    "decada": 1830,
+    "anio": 1833,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Exploración naval del río Negro por Descalzi",
+    "intro": "Río Negro, 10 de agosto de 1833. El piloto Nicolás Descalzi inicia una exploración naval del río Negro.",
+    "opciones": [
+      {
+        "texto": "Acompañar al piloto en la primera salida.",
+        "desenlace": "La exploración sale bien y Mango gana monedas.",
+        "sinSuerte": "Un bote se atasca en un banco de arena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una sonda al piloto.",
+        "desenlace": "La sonda sirve y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar las profundidades del canal.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se confunde una cifra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 185",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=185"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-01",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estampa satírica de Bacle sobre los peinetones",
+    "intro": "Buenos Aires, 1834. Bacle publica una estampa satírica sobre los peinetones de moda en la ciudad.",
+    "opciones": [
+      {
+        "texto": "Buscar la estampa en la vidriera.",
+        "desenlace": "Mango la ve y gana monedas.",
+        "sinSuerte": "La vidriera está tapada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un peinetón a la tienda.",
+        "desenlace": "La tienda lo exhibe y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los peinetones de la calle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": "a104",
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Casa Rosada, estampa de 1834",
+        "url": "https://www.argentina.gob.ar/secretariageneral/museo-casa-rosada/peinetones-en-la-calle-extravagancias-de-1834"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-02",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pontón faro Republicano",
+    "intro": "Buenos Aires, 28 de febrero de 1834. Se destina a la navegación portuaria el pontón faro Republicano.",
+    "opciones": [
+      {
+        "texto": "Mirar el pontón desde el muelle.",
+        "desenlace": "Mango ve la luz encenderse y gana monedas.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lámpara al pontón.",
+        "desenlace": "La lámpara ilumina y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos que pasan por el pontón.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 56",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=56"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-03",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Derrotero de Tomás Espora",
+    "intro": "Río de la Plata, 12 de marzo de 1834. Tomás Espora hace editar un derrotero para la navegación.",
+    "opciones": [
+      {
+        "texto": "Buscar el derrotero en la librería.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Está agotado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el derrotero a un piloto.",
+        "desenlace": "El piloto lo usa y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título del derrotero.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 70",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=70"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-04",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comisión para una luz de orientación",
+    "intro": "Buenos Aires, 18 de marzo de 1834. Una comisión estudia dónde instalar una luz para orientar a los barcos.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la comisión a escuchar.",
+        "desenlace": "Mango oye el lugar propuesto y gana monedas.",
+        "sinSuerte": "No se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol al muelle.",
+        "desenlace": "El farol sirve y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el lugar propuesto.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 74",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=74"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-05",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Circo Olímpico en una carpa",
+    "intro": "Buenos Aires, 25 de junio de 1834. El Circo Olímpico comienza a presentar su compañía ecuestre y de pantomima en una carpa.",
+    "opciones": [
+      {
+        "texto": "Ver la función ecuestre desde la gradería.",
+        "desenlace": "Mango aplaude a los jinetes y gana monedas.",
+        "sinSuerte": "Llueve y la carpa se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta para el caballo.",
+        "desenlace": "La cinta queda bien y Mango gana monedas.",
+        "sinSuerte": "Se suelta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos de la compañía.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-06",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Autorización para distribuir 50 leguas cuadradas de tierras del Estado",
+    "intro": "Buenos Aires, 30 de septiembre de 1834. Se autoriza al Gobierno para distribuir 50 leguas cuadradas de tierras del Estado.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina de tierras cómo se reparte.",
+        "desenlace": "Le explican el trámite. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un poblador.",
+        "desenlace": "La carta llega. El reparto sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el campo a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 8 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201834.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-07",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cosmópolis, origen de Villa del Cerro",
+    "intro": "Cerro de Montevideo, 9 de septiembre de 1834. Se dispone la creación de Cosmópolis, el poblado que luego se conocerá como Villa del Cerro.",
+    "opciones": [
+      {
+        "texto": "Caminar por el cerro a ver el terreno.",
+        "desenlace": "Mango encuentra el mejor mirador y gana monedas.",
+        "sinSuerte": "Se pierde entre las piedras.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al poblador.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del poblado.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1834-08",
+    "decada": 1830,
+    "anio": 1834,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Descripción de la cazuela del teatro",
+    "intro": "Buenos Aires, 1834. Arsène Isabelle describe la cazuela del teatro, la galería donde se ubicaban las espectadoras que no tomaban palco.",
+    "opciones": [
+      {
+        "texto": "Subir a la cazuela a ver la función.",
+        "desenlace": "Mango ve la función desde arriba y gana monedas.",
+        "sinSuerte": "Está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un abanico a la cazuela.",
+        "desenlace": "La espectadora lo usa y Mango gana monedas.",
+        "sinSuerte": "Se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas de la galería.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 5 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-01",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Librería Argentina de Marcos Sastre con gabinete de lectura",
+    "intro": "Buenos Aires, 1835. La Librería Argentina de Marcos Sastre incorpora un gabinete de lectura y préstamo a domicilio.",
+    "opciones": [
+      {
+        "texto": "Pedir un libro en préstamo.",
+        "desenlace": "Mango se lleva un libro y gana monedas.",
+        "sinSuerte": "Está prestado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro usado a la librería.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el horario del préstamo.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNLP, La Gaceta Mercantil y la venta de libros, p. 4",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17309/pr.17309.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-02",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bailes de carnaval en el Coliseo",
+    "intro": "Buenos Aires, 1835. El Coliseo organiza bailes de carnaval con la orquesta en el escenario y la platea alfombrada.",
+    "opciones": [
+      {
+        "texto": "Entrar al baile de carnaval.",
+        "desenlace": "Mango baila una pieza y gana monedas.",
+        "sinSuerte": "Se pisa la capa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una máscara al baile.",
+        "desenlace": "La máscara queda bien y gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las parejas de la pista.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 6 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-03",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Equilibristas nacidas en el país en el Jardín del Retiro",
+    "intro": "Jardín del Retiro, Buenos Aires, abril de 1835. La prensa anuncia equilibristas nacidas en el país que actuarán en el Jardín del Retiro.",
+    "opciones": [
+      {
+        "texto": "Ver a las equilibristas desde la platea.",
+        "desenlace": "Mango aplaude el número y gana monedas.",
+        "sinSuerte": "Se cae una cuerda.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pluma para la función.",
+        "desenlace": "La usan en el número y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los números del programa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 6 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-04",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Supresión de la pena de confiscación",
+    "intro": "Buenos Aires, 20 de mayo de 1835. Un decreto suprime la pena de confiscación.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el juzgado qué significa la medida.",
+        "desenlace": "Le explican el decreto. Mango anota la fecha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota a un vecino.",
+        "desenlace": "La nota llega. El decreto sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201835.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-05",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Modificaciones en los uniformes de Marina",
+    "intro": "Buenos Aires, 8 de agosto de 1835. Rosas dispone modificaciones en los uniformes de Marina.",
+    "opciones": [
+      {
+        "texto": "Mirar los uniformes en el muelle.",
+        "desenlace": "Mango distingue el cambio y gana monedas.",
+        "sinSuerte": "Se confunden.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un botón al sastre.",
+        "desenlace": "Lo usa en un uniforme y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar el cambio en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre el trazo.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 183",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=183"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-06",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Museo Americano en el taller de Bacle",
+    "intro": "Buenos Aires, abril de 1835. Empieza a publicarse El Museo Americano en el taller de Bacle, con ilustraciones litográficas.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número en el taller.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar una litografía en la vidriera.",
+        "desenlace": "Mango la ve bien y gana monedas.",
+        "sinSuerte": "El vidrio refleja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un dibujo al taller.",
+        "desenlace": "Lo imprimen y Mango gana una moneda.",
+        "sinSuerte": "Se mancha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio de los periódicos ilustrados de Bacle",
+        "url": "https://www.scielo.cl/scielo.php?pid=S0071-17132022000200083&script=sci_arttext"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-07",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Baños en el Cubo del Norte de la Ciudadela",
+    "intro": "Montevideo, 1835. Abre un establecimiento de baños en el Cubo del Norte de la Ciudadela.",
+    "opciones": [
+      {
+        "texto": "Caminar hasta los baños.",
+        "desenlace": "Mango encuentra el agua tibia y gana monedas.",
+        "sinSuerte": "Está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una toalla al baño.",
+        "desenlace": "La toalla sirve y Mango gana monedas.",
+        "sinSuerte": "Se moja de más.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bañistas de la mañana.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1835-08",
+    "decada": 1830,
+    "anio": 1835,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sainete El casamiento del gaucho santafesino",
+    "intro": "Buenos Aires, 1835. El Coliseo presenta el sainete El casamiento del gaucho santafesino.",
+    "opciones": [
+      {
+        "texto": "Ver el sainete desde la platea.",
+        "desenlace": "Mango se ríe con la fiesta y gana monedas.",
+        "sinSuerte": "Se corta la función.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una guitarra a la función.",
+        "desenlace": "La usan en la escena y Mango gana monedas.",
+        "sinSuerte": "Se desafina.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título del sainete.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 6 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-01",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mercado Público en la antigua Ciudadela",
+    "intro": "Montevideo, 1836. El Mercado Público abre en la antigua Ciudadela.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos del mercado.",
+        "desenlace": "Mango encuentra un puesto lindo y gana monedas.",
+        "sinSuerte": "Está lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una canasta al vendedor.",
+        "desenlace": "La llena y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-02",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Recopilador con láminas litográficas",
+    "intro": "Buenos Aires, mayo de 1836. Sale El Recopilador, con una lámina litográfica de página entera en cada número.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la lámina de la portada.",
+        "desenlace": "Mango la ve completa y gana monedas.",
+        "sinSuerte": "La tinta está corrida.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el número a un vecino.",
+        "desenlace": "El vecino lo lee y gana una moneda.",
+        "sinSuerte": "Lo deja en la mesa.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio de los periódicos ilustrados de Bacle",
+        "url": "https://www.scielo.cl/scielo.php?pid=S0071-17132022000200083&script=sci_arttext"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-03",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sociedad Pastoril de Merinos en Cañuelas",
+    "intro": "Cañuelas, 1836. Se organiza la Sociedad Pastoril de Merinos, vinculada a la cría de ovejas para lana.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la sede de la sociedad.",
+        "desenlace": "Mango ve un merino y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vellón de lana.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los merinos del corral.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, cría de ovejas, p. 145",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=145"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-04",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Trámites para vender tierras en enfiteusis",
+    "intro": "Buenos Aires, 16 de mayo de 1836. Se establecen trámites para vender tierras en enfiteusis y se dispone una emisión provisional sobre su producto.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina por los trámites.",
+        "desenlace": "Le explican los pasos. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un enfiteuta.",
+        "desenlace": "La carta llega. Los trámites siguen igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el campo a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 11 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201836.pdf#page=11"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-05",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Divisa blanca con lema político ordenada por Oribe",
+    "intro": "Uruguay, agosto de 1836. Un decreto de Oribe ordena usar una divisa blanca con lema político, incluso a civiles.",
+    "opciones": [
+      {
+        "texto": "Ver a los vecinos con la divisa.",
+        "desenlace": "Mango ve la divisa en la gente y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la plaza.",
+        "desenlace": "El aviso llega. El decreto sigue en vigor.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango evita la plaza.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ANEP, Carpintería",
+        "url": "https://uruguayeduca.anep.edu.uy/efemerides/batalla-de-carpinteria"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-06",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Carpintería",
+    "intro": "Uruguay, septiembre de 1836. Se libra la batalla de Carpintería entre fuerzas de Oribe y Rivera.",
+    "opciones": [
+      {
+        "texto": "Observar el combate desde lejos",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del pueblo",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "ANEP, Carpintería",
+        "url": "https://uruguayeduca.anep.edu.uy/efemerides/batalla-de-carpinteria"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-07",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comedias en las fiestas patronales de Santa Fe",
+    "intro": "Santa Fe, 1836. Las fiestas patronales tienen tres comedias, con músicos y cantores contratados.",
+    "opciones": [
+      {
+        "texto": "Ver la primera comedia en la plaza.",
+        "desenlace": "Mango se ríe y gana monedas.",
+        "sinSuerte": "Se corta el escenario.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela para la procesión.",
+        "desenlace": "Llega encendida y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las comedias del programa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 6 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1836-08",
+    "decada": 1830,
+    "anio": 1836,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Servicio de médico de puerto",
+    "intro": "Buenos Aires, 25 de noviembre de 1836. Se organiza el servicio de médico de puerto.",
+    "opciones": [
+      {
+        "texto": "Acercarse al puerto a ver al médico.",
+        "desenlace": "Mango ve al médico llegar y gana monedas.",
+        "sinSuerte": "No hay nadie.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un botiquín al muelle.",
+        "desenlace": "Lo usa el médico y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el horario del servicio.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 255",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=255"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-01",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cementerio Inglés en Montevideo",
+    "intro": "Montevideo, 1837. Se habilita el Cementerio Inglés en su primera ubicación.",
+    "opciones": [
+      {
+        "texto": "Caminar por el cementerio con cuidado.",
+        "desenlace": "Mango ve las lápidas y gana monedas.",
+        "sinSuerte": "Se pierde entre los senderos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al cementerio.",
+        "desenlace": "La deja en una tumba y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las lápidas de la primera fila.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-02",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Volatinería en el Jardín del Retiro",
+    "intro": "Jardín del Retiro, Buenos Aires, 10 de noviembre de 1837. Un aviso anuncia una función de volatinería con equilibristas en la calle Esmeralda.",
+    "opciones": [
+      {
+        "texto": "Ir a la función en la calle Esmeralda.",
+        "desenlace": "Mango ve el número final y gana monedas.",
+        "sinSuerte": "Se suspende.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol a la función.",
+        "desenlace": "Alumbra el número y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los volatineros.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Hemeroteca BNMM, La Gaceta Mercantil n.º 4328, p. 3",
+        "url": "https://hemerotecadigital.bn.gob.ar/render.php?url=001196977/1837/BNA_S001196977_18371110N4328.pdf&system=001196977#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-03",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Guía de forasteros y almanaque de la ciudad",
+    "intro": "Buenos Aires, 1837. Se imprime una guía de forasteros que sirve también de almanaque de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Buscar la guía en la librería.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la guía a un forastero.",
+        "desenlace": "El forastero le da una moneda por la ayuda.",
+        "sinSuerte": "Ya tiene una.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del almanaque.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional, Galván Moreno, p. 171",
+        "url": "https://escritoriopt.bn.gov.ar/pdfs/Galv%C3%A1nMorenoC-1944-El%20periodismo%20argentino.pdf#page=171"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-04",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Emisión de 4.200.000 pesos en billetes de la Casa de Moneda",
+    "intro": "Buenos Aires, 11 de marzo de 1837. Se autoriza al Gobierno para emitir 4.200.000 pesos en billetes de la Casa de Moneda, para llenar parte del déficit que resulta en el presupuesto de este año.",
+    "opciones": [
+      {
+        "texto": "Mirar los billetes nuevos en la vitrina.",
+        "desenlace": "Mango los ve bien y gana monedas.",
+        "sinSuerte": "El vidrio refleja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete al comerciante.",
+        "desenlace": "Lo acepta y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los billetes de una caja.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Una hoja se cae.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 14 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201837.pdf#page=14"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-05",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "La Moda, semanario del vestir",
+    "intro": "Buenos Aires, 18 de noviembre de 1837. Sale La Moda, un semanario que ofrece música, literatura, costumbres y novedades del vestir.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer las novedades del vestir en la vidriera.",
+        "desenlace": "Mango ve una moda nueva y gana monedas.",
+        "sinSuerte": "La vidriera está tapada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el semanario a una modista.",
+        "desenlace": "La modista lo guarda y Mango gana una moneda.",
+        "sinSuerte": "Lo usa para envolver un paquete.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, tesis UNLP, p. 60",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=60"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-06",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Venta de tierras en enfiteusis y baldías del Estado",
+    "intro": "Buenos Aires, 27 de julio de 1837. Decreto sobre disposiciones generales acerca de la venta de las tierras en enfiteusis y baldías del Estado.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina por el decreto.",
+        "desenlace": "Le explican las condiciones. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un vecino del campo.",
+        "desenlace": "La carta llega. El decreto sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el campo a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 16 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201837.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-07",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ovejas negretes importadas de Alemania",
+    "intro": "Campaña bonaerense, 1837. Se importan de Alemania ovejas negretes para la cría lanera.",
+    "opciones": [
+      {
+        "texto": "Mirar las ovejas recién llegadas.",
+        "desenlace": "Mango ve la lana y gana monedas.",
+        "sinSuerte": "Están muy lejos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua al corral de las ovejas.",
+        "desenlace": "Las ovejas beben y Mango gana monedas.",
+        "sinSuerte": "El balde se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ovejas del lote.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, cría de ovejas, p. 145",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=145"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1837-08",
+    "decada": 1830,
+    "anio": 1837,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Anuncio de remate de herramientas de ferretería",
+    "intro": "Buenos Aires, 10 de noviembre de 1837. Un anuncio de remate ofrece herramientas de ferretería, entre ellas formones, llaves inglesas y cepillos de carpintero.",
+    "opciones": [
+      {
+        "texto": "Ir al remate a mirar las herramientas.",
+        "desenlace": "Mango encuentra un formón bueno y gana monedas.",
+        "sinSuerte": "Se vende todo antes.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta usada al remate.",
+        "desenlace": "La compran y Mango gana monedas.",
+        "sinSuerte": "No se vende.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar los precios del remate.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Hemeroteca BNMM, La Gaceta Mercantil n.º 4328, p. 3",
+        "url": "https://hemerotecadigital.bn.gob.ar/render.php?url=001196977/1837/BNA_S001196977_18371110N4328.pdf&system=001196977#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-01",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Subasta de tierras por falta de pago",
+    "intro": "Buenos Aires, 16 de enero de 1838. Se manda publicar y subastar tierras cuyo derecho de uso se perdió por falta de pago.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el juzgado por la subasta.",
+        "desenlace": "Le explican el procedimiento. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al ocupante.",
+        "desenlace": "La carta llega. La subasta sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el campo.",
+        "desenlace": "Mango se queda sin decidir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 2 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201838.pdf#page=2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-02",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bloqueo francés del puerto de Buenos Aires",
+    "intro": "Buenos Aires, 28 de marzo de 1838. La escuadra francesa dirigida por Leblanc bloquea el puerto de Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Mirar los barcos franceses desde el muelle.",
+        "desenlace": "Mango ve las velas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a un capitán del puerto.",
+        "desenlace": "El mensaje llega. El bloqueo sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 79",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=79"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-03",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Billetes de Tesorería en papel blanco y tinta colorada",
+    "intro": "Buenos Aires, 28 de abril de 1838. Se ordena que la impresión de los billetes de Tesorería se haga, hasta nueva determinación, en papel blanco y tinta colorada.",
+    "opciones": [
+      {
+        "texto": "Mirar los billetes en la imprenta.",
+        "desenlace": "Mango ve el color y gana monedas.",
+        "sinSuerte": "La tinta se corre.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete de prueba al comerciante.",
+        "desenlace": "Lo acepta y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el color del papel.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 5 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201838.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-04",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Biblioteca y Museo públicos de Montevideo",
+    "intro": "Montevideo, 18 de julio de 1838. Se habilitan la Biblioteca y el Museo públicos.",
+    "opciones": [
+      {
+        "texto": "Entrar a la biblioteca a mirar los libros.",
+        "desenlace": "Mango encuentra un libro lindo y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro a la biblioteca.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vitrinas del museo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-05",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate francés contra la guarnición de Martín García",
+    "intro": "Isla Martín García, 11 de octubre de 1838. Una fuerza francesa ataca la guarnición de la isla.",
+    "opciones": [
+      {
+        "texto": "Observar el ataque desde la costa",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puesto de la isla",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango se queda a salvo y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 224",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=224"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-06",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Propuesta de un fuelle para preparar reses",
+    "intro": "Montevideo, 16 de junio de 1838. Una carta en El Universal propone usar un fuelle al preparar las reses para el abasto. La propuesta responde a las preocupaciones sanitarias de lectores de la época.",
+    "opciones": [
+      {
+        "texto": "Leer la carta en el periódico.",
+        "desenlace": "Mango entiende la propuesta y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la carta al matadero.",
+        "desenlace": "Un trabajador la lee y Mango gana monedas.",
+        "sinSuerte": "Se olvida en el piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del periódico.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, notas 69–71",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-07",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Peluquería de la calle Perú en La Moda",
+    "intro": "Buenos Aires, 3 de marzo de 1838. La Moda da a conocer una peluquería de la calle Perú que ofrece postizos, flores y adornos para el pelo.",
+    "opciones": [
+      {
+        "texto": "Visitar la peluquería.",
+        "desenlace": "Mango ve un adorno lindo y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la peluquería.",
+        "desenlace": "La usan en un peinado y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la dirección.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, anuncio de peluquería en La Moda, p. 85",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=85"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1838-08",
+    "decada": 1830,
+    "anio": 1838,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Apertura del Teatro de la Victoria",
+    "intro": "Buenos Aires, mayo de 1838. Abre el Teatro de la Victoria con un elenco que suma artistas procedentes de Montevideo.",
+    "opciones": [
+      {
+        "texto": "Ver la función de apertura desde la galería.",
+        "desenlace": "Mango aplaude al elenco y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la actriz principal.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del teatro.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 8 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-01",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Prohibición de contratos de cambio por billetes",
+    "intro": "Buenos Aires, 16 de abril de 1839. Se prohíbe todo contrato de cambio, compra o venta de moneda metálica por billetes de la Casa de Moneda.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el cambio qué significa la medida.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete al cambista.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la prohibición.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 5 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201839.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-02",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ataque de fuerzas francesas a Atalaya",
+    "intro": "Atalaya, Buenos Aires, 9 de mayo de 1839. Fuerzas francesas del bloqueo atacan la localidad costera de Atalaya.",
+    "opciones": [
+      {
+        "texto": "Ponerse a resguardo en el monte.",
+        "desenlace": "Mango se queda a salvo hasta que termina el ataque.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la costa.",
+        "desenlace": "El aviso llega. El ataque ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 115",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=115"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-03",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Acuerdo con Gran Bretaña contra el tráfico esclavista",
+    "intro": "Montevideo y Gran Bretaña, 13 de julio de 1839. El Estado Oriental acuerda con Gran Bretaña prohibir el tráfico esclavista y habilitar inspecciones navales.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por el acuerdo.",
+        "desenlace": "Le explican la medida. Mango anota la fecha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota a un inspector.",
+        "desenlace": "La nota llega. El acuerdo sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-04",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comedia y sainete en el Teatro Menor",
+    "intro": "Buenos Aires, 1839. Una compañía aficionada presenta una comedia y un sainete en el Teatro Menor, en la calle 25 de Mayo.",
+    "opciones": [
+      {
+        "texto": "Ver la función desde la platea.",
+        "desenlace": "Mango ve la comedia entera y gana monedas.",
+        "sinSuerte": "Se corta la función.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la compañía.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la comedia.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 8 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-05",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Premios y tierras tras una acción contra grupos indígenas",
+    "intro": "Buenos Aires, 24 de agosto de 1839. El gobierno acuerda premios, tierras y gratificaciones tras una acción contra grupos indígenas.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el cuartel por la acción.",
+        "desenlace": "Le explican lo que se acordó. Mango no celebra los premios.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un vecino de la frontera.",
+        "desenlace": "La carta llega. Las gratificaciones siguen igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda al margen.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 8 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201839.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-06",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Jardín Florida",
+    "intro": "Buenos Aires, 1839. Abre el Jardín Florida, un espacio de espectáculos de breve existencia.",
+    "opciones": [
+      {
+        "texto": "Entrar al jardín a ver el espectáculo.",
+        "desenlace": "Mango ve la función entera y gana monedas.",
+        "sinSuerte": "Se cierra temprano.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al jardín.",
+        "desenlace": "La ponen en una mesa y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las sillas del jardín.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Instituto Nacional del Teatro, salas y circo, p. 265",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/ensayosTEATRALESctapa.pdf#page=265"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-07",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Teatro Argentino cerrado mientras se reorganiza el Victoria",
+    "intro": "Buenos Aires, abril de 1839. En medio de las dificultades del bloqueo francés, se anuncia un acuerdo por el que el Teatro Argentino permanecerá cerrado mientras se reorganiza la cartelera del Victoria.",
+    "opciones": [
+      {
+        "texto": "Ir al Teatro Argentino a preguntar.",
+        "desenlace": "Le explican el acuerdo y Mango gana monedas.",
+        "sinSuerte": "Está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al Victoria.",
+        "desenlace": "La cartelera se reorganiza y Mango gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del acuerdo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 8 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1839-08",
+    "decada": 1830,
+    "anio": 1839,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Cagancha",
+    "intro": "Cagancha, Uruguay, 29 de diciembre de 1839. Las fuerzas de Rivera derrotan a las de Echagüe.",
+    "opciones": [
+      {
+        "texto": "Observar la batalla desde lejos",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al pueblo",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

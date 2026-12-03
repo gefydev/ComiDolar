@@ -1,0 +1,69 @@
+{
+  "id": "buenos-aires-1810",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#5a8fc0",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "buenos-aires-1810/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "buenos-aires-1810/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "buenos-aires-1810/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "buenos-aires-1810/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  },
+  "objetos": [
+    {
+      "id": "piramide",
+      "png": "buenos-aires-1810/obj-piramide.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1811
+    },
+    {
+      "id": "arco-recova",
+      "png": "buenos-aires-1810/obj-arco-recova.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1804
+    }
+  ]
+}

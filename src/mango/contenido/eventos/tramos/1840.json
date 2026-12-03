@@ -1,0 +1,3209 @@
+[
+  {
+    "id": "1840-01",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Daguerrotipo de la Plaza Matriz",
+    "intro": "Montevideo, 1840. Louis Compte toma un daguerrotipo que registra la Plaza Matriz y su iglesia.",
+    "opciones": [
+      {
+        "texto": "Mirar la placa en el taller de Compte.",
+        "desenlace": "Mango ve la plaza con detalle y gana monedas.",
+        "sinSuerte": "La placa está empañada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la plaza para la toma.",
+        "desenlace": "Sale en la imagen y Mango gana monedas.",
+        "sinSuerte": "Se mueve y no sale.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas de la iglesia.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-02",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Moneda de cobre y retiro de cédulas de pago",
+    "intro": "Buenos Aires, 7 de marzo de 1840. Se autoriza emitir moneda de cobre y se ordena retirar las cédulas de pago emitidas por particulares.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el banco qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cédula al cambio.",
+        "desenlace": "La cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 5 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201840.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-03",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Emisión de 12 millones en billetes y 10 millones en Fondos Públicos",
+    "intro": "Buenos Aires, 28 de marzo de 1840. Se ordena una emisión de 12 millones de pesos en billetes de la Casa de Moneda y de 10 millones en Fondos Públicos del 6 por ciento.",
+    "opciones": [
+      {
+        "texto": "Mirar los billetes nuevos en la vitrina.",
+        "desenlace": "Mango los ve bien y gana monedas.",
+        "sinSuerte": "El vidrio refleja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete al comerciante.",
+        "desenlace": "Lo acepta y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los billetes de una caja.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Una hoja se cae.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 6 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201840.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-04",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Negociaciones con representantes ranqueles",
+    "intro": "Territorio ranquel y Buenos Aires, abril de 1840. Se realizan negociaciones entre representantes ranqueles y el gobierno bonaerense, sin acuerdo definitivo.",
+    "opciones": [
+      {
+        "texto": "Acercarse a escuchar la reunión.",
+        "desenlace": "Mango oye la conversación y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la frontera.",
+        "desenlace": "El mensaje llega. La negociación sigue sin acuerdo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el monte.",
+        "desenlace": "Mango se queda al margen.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Tesis de frontera, cuadro 1830–1852",
+        "url": "https://www.academia.edu/4146569/Estado_vecinos_e_ind%C3%ADgenas_en_la_conformaci%C3%B3n_del_espacio_fronterizo_Buenos_Aires_1810_1852_Tesis_doctoral_2004"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-05",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Teatros Argentino y de la Victoria retoman sus temporadas",
+    "intro": "Buenos Aires, abril de 1840. Los teatros Argentino y de la Victoria retoman sus temporadas.",
+    "opciones": [
+      {
+        "texto": "Ir a la función de reapertura.",
+        "desenlace": "Mango ve la función y gana monedas.",
+        "sinSuerte": "Hay mucha gente y no entra.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la compañía.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la reapertura.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Beatriz Seibel, Instituto Nacional del Teatro, p. 8 del PDF",
+        "url": "https://inteatro.ar/wp-content/uploads/2022/10/Antologia_teatro_argentinoT3-1.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-06",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bienes de personas del bando unitario sujetos a reparar daños",
+    "intro": "Buenos Aires, 16 de septiembre de 1840. El gobierno declara los bienes de personas vinculadas al bando unitario sujetos a reparar daños atribuidos a Lavalle.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el juzgado por la medida.",
+        "desenlace": "Le explican el alcance. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a una familia afectada.",
+        "desenlace": "La carta llega. La medida sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 8 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201840.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-07",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escuadra francesa levanta el bloqueo",
+    "intro": "Río de la Plata, 28 de octubre de 1840. La escuadra francesa recibe la orden de levantar el bloqueo.",
+    "opciones": [
+      {
+        "texto": "Observar las velas desde la costa.",
+        "desenlace": "Mango ve los barcos alejarse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puerto.",
+        "desenlace": "El aviso llega. La orden ya fue dada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 234",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=234"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1840-08",
+    "decada": 1840,
+    "anio": 1840,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Martín García vuelve a la Confederación",
+    "intro": "Isla Martín García, 29 de octubre de 1840. La isla vuelve al control de la Confederación tras el acuerdo con Francia.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la costa por el cambio de control.",
+        "desenlace": "Le explican el acuerdo y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al faro.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del acuerdo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 235",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=235"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-01",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Establecimiento saladeril y de producción química en el Cerro",
+    "intro": "Cerro de Montevideo, 1841. H. Doinell instala un establecimiento saladeril y de producción química.",
+    "opciones": [
+      {
+        "texto": "Caminar hasta el establecimiento.",
+        "desenlace": "Mango ve la fábrica y gana monedas.",
+        "sinSuerte": "Hay humo y no se ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lata al taller.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se abolla.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las chimeneas del predio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-03",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Arcos de la Pasiva en la Plaza Independencia",
+    "intro": "Montevideo, 1841. Se abren los arcos de la Pasiva en el costado sur de la Plaza Independencia.",
+    "opciones": [
+      {
+        "texto": "Pasear por los arcos.",
+        "desenlace": "Mango encuentra la sombra y gana monedas.",
+        "sinSuerte": "Está lleno de gente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al albañil.",
+        "desenlace": "La usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los arcos.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-04",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Miscelánea en el Diario de la Tarde",
+    "intro": "Buenos Aires, 9 de junio de 1841. El Diario de la Tarde reúne textos de periódicos extranjeros bajo la sección «Miscelánea».",
+    "opciones": [
+      {
+        "texto": "Leer la sección en el diario.",
+        "desenlace": "Mango entiende un texto extranjero y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a un lector.",
+        "desenlace": "El lector lo aprecia y Mango gana monedas.",
+        "sinSuerte": "Lo deja en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la sección.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde, p. 8",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-05",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Retiro de las fuerzas francesas de la rada",
+    "intro": "Buenos Aires, 21 de enero de 1841. Las fuerzas francesas se retiran de la rada tras el tratado con la Confederación.",
+    "opciones": [
+      {
+        "texto": "Mirar la rada desde el muelle.",
+        "desenlace": "Mango ve los barcos irse y gana monedas.",
+        "sinSuerte": "Hay niebla.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al capitán del puerto.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos que se van.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 24",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=24"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-06",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cierre de la navegación a embarcaciones uruguayas",
+    "intro": "Ríos Paraná y Uruguay, 22 de enero de 1841. Se cierra la navegación a embarcaciones uruguayas.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por la medida.",
+        "desenlace": "Le explican el cierre. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a un patrón.",
+        "desenlace": "El aviso llega. La medida sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el muelle.",
+        "desenlace": "Mango se queda sin decidir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 24",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=24"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-07",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Certamen literario de Gutiérrez, Mármol y Domínguez",
+    "intro": "Montevideo, 23 de mayo de 1841. Un certamen literario reúne a Gutiérrez, Mármol y Domínguez.",
+    "opciones": [
+      {
+        "texto": "Asistir al certamen.",
+        "desenlace": "Mango escucha a los autores y gana monedas.",
+        "sinSuerte": "La sala está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un poema al jurado.",
+        "desenlace": "El jurado lo lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar los nombres de los autores.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-08",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Joaquín Suárez encargado del Poder Ejecutivo",
+    "intro": "Montevideo, 26 de octubre de 1841. Joaquín Suárez queda encargado del Poder Ejecutivo.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo por el cambio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al despacho.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cargo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 15 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1841-09",
+    "decada": 1840,
+    "anio": 1841,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escuadra de Brown frente a Montevideo",
+    "intro": "Montevideo, 3 de agosto de 1841. La escuadra de Brown se enfrenta a la de Coe frente a Montevideo.",
+    "opciones": [
+      {
+        "texto": "Observar el combate desde lejos",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la costa",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 180",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=180"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-01",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Muelle Victoria en la bahía de Montevideo",
+    "intro": "Montevideo, 1842. Gowland construye el muelle Victoria en la bahía.",
+    "opciones": [
+      {
+        "texto": "Caminar por el muelle nuevo.",
+        "desenlace": "Mango ve los barcos atracar y gana monedas.",
+        "sinSuerte": "Está en obra.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una soga a los estibadores.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se corta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los pilotes del muelle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-02",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Subsidio mensual del Senado oriental a Corrientes",
+    "intro": "Montevideo, 7 de enero de 1842. El Senado oriental aprueba un subsidio mensual a Corrientes.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Senado por el subsidio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a Corrientes.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el monto del subsidio.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-03",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Gabinete Óptico en El Nacional",
+    "intro": "Montevideo, 14 de julio de 1842. El Nacional anuncia un «Gabinete Óptico», según el aviso conservado por el Centro de Fotografía.",
+    "opciones": [
+      {
+        "texto": "Ir a ver el gabinete.",
+        "desenlace": "Mango ve las imágenes y gana monedas.",
+        "sinSuerte": "Está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vidrio al gabinete.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del gabinete.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Centro de Fotografía de Montevideo, exposición",
+        "url": "https://cdf.montevideo.gub.uy/exposicion/fotografia-en-uruguay-historia-y-usos-sociales-1840-1930"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-04",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sección de misceláneas en el Diario de la Tarde",
+    "intro": "Buenos Aires, 1 de marzo de 1842. La primera plana del Diario de la Tarde abre espacio a una sección de misceláneas.",
+    "opciones": [
+      {
+        "texto": "Leer la miscelánea de la primera plana.",
+        "desenlace": "Mango entiende la nota y gana monedas.",
+        "sinSuerte": "La tinta está corrida.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario al lector del barrio.",
+        "desenlace": "Lo lee y Mango gana monedas.",
+        "sinSuerte": "Se olvida en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el encabezado de la sección.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde, p. 8",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-05",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Obras del edificio del Teatro Solís",
+    "intro": "Montevideo, 1842. Avanzan los trabajos del edificio del Teatro Solís. La inauguración ocurrirá años después.",
+    "opciones": [
+      {
+        "texto": "Mirar la obra desde la vereda.",
+        "desenlace": "Mango ve la fachada y gana monedas.",
+        "sinSuerte": "Hay andamios.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ladrillo al albañil.",
+        "desenlace": "Lo usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas del edificio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Revista Nacional, teatro montevideano, p. 14",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/388/1/Revista_Nacional_a15_n161_mayo_1952.pdf#page=14"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-06",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de Costa Brava",
+    "intro": "Río Paraná, 15 de agosto de 1842. Las escuadrillas de Brown y Garibaldi combaten en Costa Brava.",
+    "opciones": [
+      {
+        "texto": "Observar el combate desde la costa",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la orilla",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 189",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=189"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-07",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Arroyo Grande",
+    "intro": "Arroyo Grande, Entre Ríos, 6 de diciembre de 1842. Las fuerzas de Oribe derrotan al ejército de Rivera.",
+    "opciones": [
+      {
+        "texto": "Observar la batalla desde lejos",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al pueblo",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "AGN, Fondo José María Paz, p. 91",
+        "url": "https://www.argentina.gob.ar/sites/default/files/archivosprivadostomoii4.pdf#page=91"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1842-08",
+    "decada": 1840,
+    "anio": 1842,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de abolición de la esclavitud en Montevideo",
+    "intro": "Montevideo, 12 de diciembre de 1842. El gobierno de la Defensa promulga la ley de abolición, con condiciones que mantuvieron formas de tutela y reclutamiento.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo qué dice la ley.",
+        "desenlace": "Le explican las condiciones. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a una familia del barrio.",
+        "desenlace": "La copia llega. Las condiciones siguen igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el puerto a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ANEP, ley del 12-XII-1842",
+        "url": "https://uruguayeduca.anep.edu.uy/efemerides/abolicion-de-la-esclavitud-en-uruguay"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-01",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comienza a circular Le Patriote Français",
+    "intro": "Montevideo, 1843. Comienza a circular Le Patriote Français.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número en la librería.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el periódico en la plaza.",
+        "desenlace": "Mango entiende una nota y gana monedas.",
+        "sinSuerte": "Está en otro idioma y no sigue.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el periódico a un lector francés.",
+        "desenlace": "Lo lee y Mango gana una moneda.",
+        "sinSuerte": "Lo deja en el banco.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-02",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Paso de un cometa visible desde Montevideo",
+    "intro": "Montevideo, 1843. La prensa montevideana describe el paso de un cometa visible desde la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar el cielo desde la azotea.",
+        "desenlace": "Mango ve la cola del cometa y gana monedas.",
+        "sinSuerte": "Hay nubes.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol a la azotea.",
+        "desenlace": "Alumbra y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las estrellas visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-03",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "José María Paz asume la dirección militar de la Defensa",
+    "intro": "Montevideo, 3 de febrero de 1843. José María Paz asume la dirección militar de la Defensa.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el cuartel por el nuevo mando.",
+        "desenlace": "Le explican el cambio. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al despacho militar.",
+        "desenlace": "La carta llega. El mando sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda al margen.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-04",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inicio del sitio de Montevideo por las fuerzas de Oribe",
+    "intro": "Montevideo, 16 de febrero de 1843. Las fuerzas de Oribe inician el sitio de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Observar las fuerzas desde la muralla.",
+        "desenlace": "Mango ve el movimiento y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la plaza.",
+        "desenlace": "El mensaje llega. El sitio sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-05",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Carne en mal estado retirada del Mercado Público",
+    "intro": "Montevideo, 5 de mayo de 1843. El Constitucional informa que el comisario del Mercado Público retira carne en mal estado y veinticuatro panes.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el mercado por el control.",
+        "desenlace": "Le explican el control y Mango gana monedas.",
+        "sinSuerte": "Está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pan al comisario.",
+        "desenlace": "Lo revisa y Mango gana monedas.",
+        "sinSuerte": "Se aplasta.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la cantidad de panes.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, notas 69–71",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-06",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Brown ocupa la isla de las Ratas",
+    "intro": "Bahía de Montevideo, 7 de abril de 1843. Brown ocupa la isla de las Ratas en el contexto del bloqueo.",
+    "opciones": [
+      {
+        "texto": "Mirar la isla desde la costa.",
+        "desenlace": "Mango ve los barcos y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puerto.",
+        "desenlace": "El aviso llega. La ocupación ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 92",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=92"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-07",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "La escuadra de Brown retoma el bloqueo",
+    "intro": "Montevideo, 19 de junio de 1843. La escuadra de Brown retoma el bloqueo naval del puerto.",
+    "opciones": [
+      {
+        "texto": "Mirar la escuadra desde el muelle.",
+        "desenlace": "Mango ve las velas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la costa.",
+        "desenlace": "El aviso llega. El bloqueo ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 147",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=147"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1843-08",
+    "decada": 1840,
+    "anio": 1843,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto sobre acuñación de moneda en Córdoba",
+    "intro": "Córdoba, 3 de agosto de 1843. Se dicta un decreto sobre acuñación de moneda en Córdoba.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la casa de moneda por el decreto.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al cambio.",
+        "desenlace": "La cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 4 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201843.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-01",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comienza a publicarse Il Legionario Italiano",
+    "intro": "Montevideo, 1844. Comienza a publicarse Il Legionario Italiano.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el periódico en la plaza.",
+        "desenlace": "Mango entiende un artículo y gana monedas.",
+        "sinSuerte": "Está en otro idioma.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el periódico a un lector italiano.",
+        "desenlace": "Lo lee y Mango gana una moneda.",
+        "sinSuerte": "Lo deja en el banco.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-02",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Interrupción del comercio con la ciudad sitiada",
+    "intro": "Cerrito, 1844. El gobierno del Cerrito ordena interrumpir el comercio con la ciudad sitiada.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por la orden.",
+        "desenlace": "Le explican la medida. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al comerciante.",
+        "desenlace": "La carta llega. La orden sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda sin decidir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-03",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Muerte de Payné y división de los linajes ranqueles",
+    "intro": "Territorio ranquel, 1844. Muere Payné y su sucesión acaba dividiendo los linajes políticos de Leuvucó y Poitagüé.",
+    "opciones": [
+      {
+        "texto": "Escuchar a las familias en el toldo.",
+        "desenlace": "Mango escucha el duelo y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a una familia.",
+        "desenlace": "El mate se acepta. La sucesión sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el monte.",
+        "desenlace": "Mango respeta el silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "CONICET, artículo sobre Payán, p. 7",
+        "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/196350/CONICET_Digital_Nro.b7c736b8-e03c-42c4-b729-de2362aea6a3_B.pdf?isAllowed=y&sequence=2#page=7"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-04",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Azoteas y miradores en las obras de vivienda",
+    "intro": "Montevideo, 1844. En las obras de vivienda se difunden las azoteas y aparecen miradores, según la cronología municipal.",
+    "opciones": [
+      {
+        "texto": "Subir a ver las azoteas de la cuadra.",
+        "desenlace": "Mango ve la vista y gana monedas.",
+        "sinSuerte": "Hay mucho viento.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una maceta a la azotea.",
+        "desenlace": "La ponen en el mirador y Mango gana monedas.",
+        "sinSuerte": "Se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los miradores de la calle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 6",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-05",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casa de Moneda en la ciudad sitiada",
+    "intro": "Montevideo, febrero de 1844. Abre una Casa de Moneda en la ciudad sitiada.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la casa de moneda.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al cambio.",
+        "desenlace": "La cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de apertura.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-06",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casa de Moneda provincial en Córdoba",
+    "intro": "Córdoba, 2 de febrero de 1844. El gobierno cordobés decreta establecer una Casa de Moneda provincial.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina por el decreto.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al cambio.",
+        "desenlace": "La cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201844.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-07",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "La Gaceta Mercantil retira la sección de variedades",
+    "intro": "Buenos Aires, 25 de mayo de 1844. La Gaceta Mercantil cambia su propuesta editorial y retira la sección de variedades.",
+    "opciones": [
+      {
+        "texto": "Buscar la sección en el número del día.",
+        "desenlace": "Mango la encuentra y gana monedas.",
+        "sinSuerte": "Ya no está.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota de variedades al redactor.",
+        "desenlace": "La publican y Mango gana monedas.",
+        "sinSuerte": "La descartan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cambio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde y La Gaceta Mercantil, p. 101",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=101"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1844-08",
+    "decada": 1840,
+    "anio": 1844,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de contribución sobre puertas y ventanas",
+    "intro": "Montevideo, agosto de 1844. Se registra una ley de contribución sobre puertas y ventanas.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la oficina de rentas por la ley.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una puerta vieja al carpintero.",
+        "desenlace": "La arregla y Mango gana monedas.",
+        "sinSuerte": "Se astilla.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el monto de la contribución.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-01",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Biblioteca del Comercio del Plata",
+    "intro": "Montevideo, 1845. Empieza la Biblioteca del Comercio del Plata, ligada a Florencio Varela y Adolfo Alsina.",
+    "opciones": [
+      {
+        "texto": "Entrar a la biblioteca a mirar los libros.",
+        "desenlace": "Mango encuentra un libro lindo y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro a la biblioteca.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los estantes.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-02",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Buenos Aires cierra las comunicaciones con Montevideo",
+    "intro": "Buenos Aires y Montevideo, 13 de febrero de 1845. Buenos Aires cierra las comunicaciones con Montevideo por decreto.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por el decreto.",
+        "desenlace": "Le explican la medida. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al barquero.",
+        "desenlace": "La carta llega. La medida sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda sin decidir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1829_1851/A%C3%B1o%201845.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-03",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Vidrios rotos juntados en vez de tirarlos a la calle",
+    "intro": "Montevideo, 3 de abril de 1845. El Constitucional pide a pulperías y almacenes que junten los vidrios rotos en vez de tirarlos a la calle.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la pulpería por la cajita de vidrios.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "No hay ninguna.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vidrio roto al pulpero.",
+        "desenlace": "Lo guarda y Mango gana monedas.",
+        "sinSuerte": "Se corta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vidrios de la vereda.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, nota 73",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=13"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-04",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reconocimiento de la independencia del Paraguay",
+    "intro": "Montevideo, 14 de junio de 1845. El gobierno oriental reconoce desde Montevideo la independencia del Paraguay.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo por el reconocimiento.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al Paraguay.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del reconocimiento.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 16 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=16"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-05",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Captura de la escuadra de Brown por británicos y franceses",
+    "intro": "Montevideo, 2 de agosto de 1845. Naves británicas y francesas apresan las de la escuadra de Brown.",
+    "opciones": [
+      {
+        "texto": "Observar el apresamiento desde el muelle",
+        "desenlace": "Mango ve las velas y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la costa",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango se queda a salvo y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 178",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=178"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-06",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bloqueo británico y francés de los puertos de la Confederación",
+    "intro": "Río de la Plata, 18 de septiembre de 1845. Gran Bretaña y Francia declaran el bloqueo de puertos de la Confederación.",
+    "opciones": [
+      {
+        "texto": "Mirar los barcos desde la costa.",
+        "desenlace": "Mango ve las velas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puerto.",
+        "desenlace": "El aviso llega. El bloqueo ya fue declarado.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 207",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=207"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-07",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ataque y saqueo de Gualeguaychú",
+    "intro": "Gualeguaychú, Entre Ríos, 17 de octubre de 1845. Las fuerzas de Garibaldi atacan y saquean Gualeguaychú.",
+    "opciones": [
+      {
+        "texto": "Ponerse a resguardo en el monte.",
+        "desenlace": "Mango se queda a salvo hasta que termina el ataque.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del pueblo.",
+        "desenlace": "El aviso llega. El ataque ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 228",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=228"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1845-08",
+    "decada": 1840,
+    "anio": 1845,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de la Vuelta de Obligado",
+    "intro": "Vuelta de Obligado, Buenos Aires, 20 de noviembre de 1845. Un convoy anglo-francés enfrenta la defensa de la Confederación en el Paraná.",
+    "opciones": [
+      {
+        "texto": "Observar el combate desde la barranca",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del puerto",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 252",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=252"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-01",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Daguerrotipo de uso comercial en Montevideo",
+    "intro": "Montevideo, 1846. Se usa comercialmente el daguerrotipo en la ciudad.",
+    "opciones": [
+      {
+        "texto": "Ir al estudio a sacarse una foto.",
+        "desenlace": "Mango posa y gana monedas.",
+        "sinSuerte": "Está ocupado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un espejo al fotógrafo.",
+        "desenlace": "Lo usa en la sesión y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las placas del estudio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 17 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-02",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Enfrentamiento en el Paso del Tonelero",
+    "intro": "Paso del Tonelero, Paraná, 9 de enero de 1846. Las fuerzas de Mansilla enfrentan a buques de la escuadra anglo-francesa.",
+    "opciones": [
+      {
+        "texto": "Observar el combate desde la orilla",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del paso",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 15",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-03",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Diario de la Tarde publica El judío errante",
+    "intro": "Buenos Aires, 16 de marzo de 1846. El Diario de la Tarde empieza a publicar por entregas El judío errante, de Eugène Sue.",
+    "opciones": [
+      {
+        "texto": "Comprar la primera entrega.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer la entrega en la plaza.",
+        "desenlace": "Mango lee un capítulo entero y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la entrega a un lector.",
+        "desenlace": "El lector la aprecia y gana una moneda.",
+        "sinSuerte": "Lo usa para envolver algo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde, p. 13",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=13"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-04",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Teatro de la Federación en Buenos Aires",
+    "intro": "Buenos Aires, 1846. La ciudad incorpora el Teatro de la Federación, una sala que dura pocos años.",
+    "opciones": [
+      {
+        "texto": "Ir a la primera función de la sala.",
+        "desenlace": "Mango ve la obra y gana monedas.",
+        "sinSuerte": "Se suspende.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la compañía.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la sala.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Instituto Histórico de la Ciudad, Teatro y literatura, p. 20",
+        "url": "https://buenosaires.gob.ar/sites/default/files/media/document/2015/02/09/7d1e413a46349fc544ec12fbb1f0ded26fb2ced9.pdf#page=20"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-05",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Venta del final de una novela en La Gaceta Mercantil",
+    "intro": "Buenos Aires, 27 de abril de 1846. La Gaceta Mercantil anuncia la venta del final de una novela mientras el periódico todavía la está publicando por entregas.",
+    "opciones": [
+      {
+        "texto": "Buscar el final en la librería.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Todavía no salió.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar la entrega en la vidriera.",
+        "desenlace": "La ve y Mango gana monedas.",
+        "sinSuerte": "La vidriera está tapada.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la novela.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, avisos de La Gaceta Mercantil, p. 17",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-06",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Tratado en que España reconoce la independencia oriental",
+    "intro": "Uruguay y España, 26 de febrero de 1846. La cronología registra un tratado por el que España reconoce la independencia oriental.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo por el tratado.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al consulado.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del tratado.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 17 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-07",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ataque al convoy anglo-francés en el Quebracho",
+    "intro": "Quebracho, Paraná, 4 de junio de 1846. Las fuerzas de la Confederación atacan al convoy anglo-francés durante su regreso por el Paraná.",
+    "opciones": [
+      {
+        "texto": "Observar el ataque desde la orilla",
+        "desenlace": "Mango ve el humo y gana monedas.",
+        "sinSuerte": "Mango se aleja sin ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del puerto",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "El aviso no llega.",
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido",
+        "desenlace": "Mango espera a que termine y gana una moneda.",
+        "sinSuerte": "Mango no gana nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 136",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=136"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1846-08",
+    "decada": 1840,
+    "anio": 1846,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Abolición de la esclavitud en el Cerrito",
+    "intro": "Cerrito, Uruguay, 28 de octubre de 1846. El gobierno del Cerrito aprueba su propia abolición de la esclavitud durante la Guerra Grande.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo qué dice la ley.",
+        "desenlace": "Le explican el alcance. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a una familia del barrio.",
+        "desenlace": "La copia llega. La ley sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el puerto a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 17 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-01",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Anestesia con éter en Montevideo",
+    "intro": "Montevideo, 1847. Odicini aplica anestesia con éter en la ciudad.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el consultorio por la anestesia.",
+        "desenlace": "Le explican el procedimiento. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una botella de éter al médico.",
+        "desenlace": "El médico la recibe. El procedimiento sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la sala de espera.",
+        "desenlace": "Mango espera y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 17 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-02",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Negociación de los ranqueles con Buenos Aires",
+    "intro": "Territorio ranquel y Buenos Aires, 1847. Representantes ranqueles retoman negociaciones con Buenos Aires, sin acuerdo definitivo.",
+    "opciones": [
+      {
+        "texto": "Acercarse a escuchar la reunión.",
+        "desenlace": "Mango oye la conversación y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la frontera.",
+        "desenlace": "El mensaje llega. La negociación sigue sin acuerdo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el monte.",
+        "desenlace": "Mango se queda al margen.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Tesis de frontera, cuadro 1830–1852",
+        "url": "https://www.academia.edu/4146569/Estado_vecinos_e_ind%C3%ADgenas_en_la_conformaci%C3%B3n_del_espacio_fronterizo_Buenos_Aires_1810_1852_Tesis_doctoral_2004"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-03",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Desagüe del hospital hacia el río",
+    "intro": "Montevideo, 1847. La Sociedad de Caridad proyecta un desagüe del hospital hacia el río.",
+    "opciones": [
+      {
+        "texto": "Mirar la obra desde la vereda.",
+        "desenlace": "Mango ve el proyecto y gana monedas.",
+        "sinSuerte": "Está en obra.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plano al ingeniero.",
+        "desenlace": "Lo revisa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caños del proyecto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, nota 73",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=13"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-04",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Naufragio del Atlantic",
+    "intro": "Buenos Aires, 24 de julio de 1847. El Diario de la Tarde trae a sus lectores una noticia sobre el naufragio del Atlantic.",
+    "opciones": [
+      {
+        "texto": "Leer la noticia en el diario.",
+        "desenlace": "Mango lee lo que pasó y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a la gente del puerto.",
+        "desenlace": "Lo leen. El naufragio ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango no se acerca al agua.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde, p. 10",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=10"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-05",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Entregas de Viages de Fray Gerundio",
+    "intro": "Buenos Aires, 10 de abril de 1847. El Diario de la Tarde publica una de las entregas de Viages de Fray Gerundio, una bitácora enviada desde Francia.",
+    "opciones": [
+      {
+        "texto": "Leer la entrega en el diario.",
+        "desenlace": "Mango se ríe con el relato y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la entrega a un lector.",
+        "desenlace": "El lector la aprecia y Mango gana monedas.",
+        "sinSuerte": "Lo deja en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título del relato.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, publicaciones por entregas, p. 105",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=105"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-06",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Gran Bretaña levanta su bloqueo",
+    "intro": "Río de la Plata, 14 de julio de 1847. Gran Bretaña levanta su bloqueo después de las gestiones de Lord Howden.",
+    "opciones": [
+      {
+        "texto": "Mirar la rada desde el muelle.",
+        "desenlace": "Mango ve los barcos irse y gana monedas.",
+        "sinSuerte": "Hay niebla.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al capitán del puerto.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos que se van.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 162",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=162"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-07",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Guillermo Brown se embarca rumbo a Inglaterra e Irlanda",
+    "intro": "Buenos Aires, 23 de julio de 1847. Guillermo Brown se embarca rumbo a Inglaterra e Irlanda.",
+    "opciones": [
+      {
+        "texto": "Ver el barco zarpar desde el muelle.",
+        "desenlace": "Mango ve el barco irse y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al puerto.",
+        "desenlace": "La embarcan y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la partida.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 167",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=167"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1847-08",
+    "decada": 1840,
+    "anio": 1847,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Instituto de Instrucción Pública",
+    "intro": "Montevideo, 13 de septiembre de 1847. El gobierno de la Defensa crea el Instituto de Instrucción Pública.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el instituto por las clases.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro al instituto.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de creación.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 17 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-01",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Dos Dianas interrumpida en el Diario de la Tarde",
+    "intro": "Buenos Aires, 14 de diciembre de 1848. El Diario de la Tarde se dirige a sus suscriptores por la interrupción de Dos Dianas y anuncia otra novela, Doña Blanca de Navarra.",
+    "opciones": [
+      {
+        "texto": "Leer el aviso a los suscriptores.",
+        "desenlace": "Mango entiende el cambio y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el aviso a un suscriptor.",
+        "desenlace": "Lo lee y Mango gana monedas.",
+        "sinSuerte": "Lo deja en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la nueva novela.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, Diario de la Tarde, p. 15",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=15"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-02",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reglamentación de la enseñanza primaria",
+    "intro": "Montevideo, 26 de febrero de 1848. Se reglamenta la enseñanza primaria por decreto.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la escuela por el reglamento.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cuaderno a la escuela.",
+        "desenlace": "Lo usan en clase y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-03",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asesinato del periodista Florencio Varela",
+    "intro": "Montevideo, 20 de marzo de 1848. Asesinan al periodista y exiliado argentino Florencio Varela.",
+    "opciones": [
+      {
+        "texto": "Acercarse al lugar donde ocurrió.",
+        "desenlace": "Mango ve la calle en silencio y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la casa de la familia.",
+        "desenlace": "La flor queda en la puerta. Nada cambia el hecho.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-04",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cambio de nombres de calles porteñas",
+    "intro": "Buenos Aires, 30 de noviembre de 1848. Un aviso policial en La Gaceta Mercantil comunica el cambio de nombres de calles porteñas.",
+    "opciones": [
+      {
+        "texto": "Buscar la calle nueva en el plano.",
+        "desenlace": "Mango la encuentra y gana monedas.",
+        "sinSuerte": "No aparece.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la esquina.",
+        "desenlace": "Lo ven y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre nuevo.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNLP, La Gaceta Mercantil y la venta de libros, p. 9",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17309/pr.17309.pdf#page=9"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-05",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabra lechera en venta frente a la Capitanía del Puerto",
+    "intro": "Montevideo, 19 de mayo de 1848. El Conservador publica un aviso de venta de una cabra lechera con cría frente a la Capitanía del Puerto.",
+    "opciones": [
+      {
+        "texto": "Ir a ver la cabra en la Capitanía.",
+        "desenlace": "Mango la ve con su cría y gana monedas.",
+        "sinSuerte": "Ya se vendió.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde a la cabra.",
+        "desenlace": "La cabra bebe y Mango gana monedas.",
+        "sinSuerte": "El balde se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio del aviso.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alpini, prensa de Montevideo, p. 3",
+        "url": "https://repositorio.cfe.edu.uy/bitstream/handle/123456789/621/Alpini%2CA.Olores.pdf?isAllowed=y&sequence=2#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-06",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Armisticio entre Montevideo y el Cerrito",
+    "intro": "Montevideo y Cerrito, 27 de abril de 1848. El gobierno de la Defensa y el del Cerrito acuerdan un armisticio.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el Cabildo por el acuerdo.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la frontera.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del armisticio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-07",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto que aprueba la partitura del himno uruguayo",
+    "intro": "Montevideo, 26 de julio de 1848. Un decreto aprueba la partitura del himno uruguayo.",
+    "opciones": [
+      {
+        "texto": "Buscar la partitura en la tienda de música.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar el himno en la plaza.",
+        "desenlace": "Alguien lo acompaña y Mango gana monedas.",
+        "sinSuerte": "Nadie lo sigue.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar el título en la libreta.",
+        "desenlace": "Queda bien copiado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1848-08",
+    "decada": 1840,
+    "anio": 1848,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Nina Barbieri llena el Teatro de la Victoria",
+    "intro": "Buenos Aires, 1848. La cantante Nina Barbieri atrae una sala llena en el Teatro de la Victoria.",
+    "opciones": [
+      {
+        "texto": "Ir a la función de Barbieri.",
+        "desenlace": "Mango escucha el canto y gana monedas.",
+        "sinSuerte": "La sala está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la cantante.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la cantante.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Instituto Histórico de la Ciudad, Teatro y literatura, p. 20",
+        "url": "https://buenosaires.gob.ar/sites/default/files/media/document/2015/02/09/7d1e413a46349fc544ec12fbb1f0ded26fb2ced9.pdf#page=20"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-01",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Colección de Documentos para la Historia del Plata",
+    "intro": "Montevideo, 1849. Sale la Colección de Documentos para la Historia y Geografía de los Pueblos del Plata.",
+    "opciones": [
+      {
+        "texto": "Buscar la colección en la librería.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un documento viejo a un historiador.",
+        "desenlace": "Lo revisa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la colección.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-02",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración de la iglesia de la Inmaculada Concepción",
+    "intro": "Paso del Molino, Montevideo, 1849. Se inaugura la iglesia de la Inmaculada Concepción.",
+    "opciones": [
+      {
+        "texto": "Entrar a la misa de inauguración.",
+        "desenlace": "Mango oye el coro y gana monedas.",
+        "sinSuerte": "La iglesia está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela a la iglesia.",
+        "desenlace": "La encienden y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las naves de la iglesia.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Udelar, Cronología comparada, p. 18 del PDF",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15477/1/Cronologia%20comparada%20de%20la%20historia%20del%20Uruguay.pdf#page=18"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-03",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Venta de la continuación de una novela en La Gaceta Mercantil",
+    "intro": "Buenos Aires, 28 de abril de 1849. La Gaceta Mercantil anuncia la venta de la continuación de una novela difundida en folletín.",
+    "opciones": [
+      {
+        "texto": "Buscar la continuación en la librería.",
+        "desenlace": "Mango la consigue y gana monedas.",
+        "sinSuerte": "Está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Esperar la entrega en la vidriera.",
+        "desenlace": "La ve y Mango gana monedas.",
+        "sinSuerte": "La vidriera está tapada.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título de la novela.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, avisos de La Gaceta Mercantil, p. 17",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.17612/pr.17612.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-04",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Preocupación de Calfucurá por el avance sobre territorios indígenas",
+    "intro": "Salinas Grandes, mayo de 1849. Un registro historiográfico sitúa en mayo la preocupación de Calfucurá por el avance sobre territorios indígenas.",
+    "opciones": [
+      {
+        "texto": "Escuchar la conversación en el toldo.",
+        "desenlace": "Mango escucha la preocupación y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a una familia.",
+        "desenlace": "El mate se acepta. El avance sobre el territorio sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el monte.",
+        "desenlace": "Mango respeta el silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Tesis de frontera, cuadro 1830–1852",
+        "url": "https://www.academia.edu/4146569/Estado_vecinos_e_ind%C3%ADgenas_en_la_conformaci%C3%B3n_del_espacio_fronterizo_Buenos_Aires_1810_1852_Tesis_doctoral_2004"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-05",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Folletín La reina Margarita en el Diario de la Tarde",
+    "intro": "Buenos Aires, 8 de marzo de 1849. El Diario de la Tarde empieza a publicar La reina Margarita, de Alejandro Dumas, al pie de su primera plana.",
+    "opciones": [
+      {
+        "texto": "Leer el primer capítulo al pie de la plana.",
+        "desenlace": "Mango sigue la historia y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a un lector.",
+        "desenlace": "Lo lee y Mango gana monedas.",
+        "sinSuerte": "Lo deja en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el título del folletín.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Labra, catálogo de folletines, p. 326",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.1791/te.1791.pdf#page=326"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-06",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración de la Universidad Mayor de la República",
+    "intro": "Montevideo, 18 de julio de 1849. Se inaugura la Universidad Mayor de la República.",
+    "opciones": [
+      {
+        "texto": "Entrar al acto de inauguración.",
+        "desenlace": "Mango escucha el discurso y gana monedas.",
+        "sinSuerte": "La sala está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro a la universidad.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las aulas del edificio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivo General de la Udelar",
+        "url": "https://archivosdocumentales.udelar.edu.uy/index.php/facultad-de-derecho-2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-07",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llegada del vapor Carlota para venta al gobierno",
+    "intro": "Buenos Aires, 28 de octubre de 1849. Arriba el vapor brasileño Carlota, que se ofrece en venta al gobierno.",
+    "opciones": [
+      {
+        "texto": "Mirar el vapor desde el muelle.",
+        "desenlace": "Mango ve la chimenea y gana monedas.",
+        "sinSuerte": "Hay humo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al capitán del puerto.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos amarrados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 234",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=234"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1849-08",
+    "decada": 1840,
+    "anio": 1849,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Convención entre la Confederación y Gran Bretaña",
+    "intro": "Río de la Plata, 24 de noviembre de 1849. Enrique Southern firma el protocolo de la convención entre la Confederación y Gran Bretaña.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por el acuerdo.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al consulado.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la firma.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 254",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=254"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

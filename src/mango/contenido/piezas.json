@@ -1655,5 +1655,318 @@
       }
     },
     "icono": "a100-icono.png"
+  },
+  "a101": {
+    "nombre": "Escarapela blanca y celeste",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a101-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a101-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a101-icono.png"
+  },
+  "a102": {
+    "nombre": "Charretera de Granaderos",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a102-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a102-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a102-icono.png"
+  },
+  "a103": {
+    "nombre": "Tintero de escritorio",
+    "espacio": "ala",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a103-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a103-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a103-icono.png"
+  },
+  "a104": {
+    "nombre": "Peinetón rioplatense",
+    "espacio": "cabeza",
+    "destino": "1800-1849",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a104-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a104-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a104-icono.png"
+  },
+  "galera": {
+    "nombre": "Galera civil",
+    "espacio": "cabeza",
+    "destino": "1800-1849",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a105-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a105-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a105-icono.png"
+  },
+  "a106": {
+    "nombre": "Chaqueta corta de fusilero",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a106-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a106-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a106-icono.png"
+  },
+  "a107": {
+    "nombre": "Chal liso",
+    "espacio": "cuello",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a107-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a107-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a107-icono.png"
+  },
+  "a108": {
+    "nombre": "Moneda patria de 1813",
+    "espacio": "ala",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a108-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a108-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a108-icono.png"
+  },
+  "a109": {
+    "nombre": "Chifle de marcha",
+    "espacio": "espalda",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a109-frente-atras.png", "a109-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a109-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a109-icono.png"
+  },
+  "a110": {
+    "nombre": "Telégrafo Mercantil",
+    "espacio": "ala",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a110-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a110-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a110-icono.png"
+  },
+  "a111": {
+    "nombre": "Abanico plegable",
+    "espacio": "ala",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a111-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a111-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a111-icono.png"
+  },
+  "a112": {
+    "nombre": "Manto de paseo",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a112-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a112-perfil.png"],
+        "cubreAla": true
+      }
+    },
+    "icono": "a112-icono.png"
+  },
+  "a113": {
+    "nombre": "Canasto de vendedor",
+    "espacio": "espalda",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a113-frente-atras.png", "a113-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a113-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a113-icono.png"
+  },
+  "a114": {
+    "nombre": "Mate de calabaza",
+    "espacio": "ala",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a114-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a114-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a114-icono.png"
+  },
+  "a115": {
+    "nombre": "Poncho criollo de campaña",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a115-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a115-perfil.png"],
+        "cubreAla": true
+      }
+    },
+    "icono": "a115-icono.png"
+  },
+  "a116": {
+    "nombre": "Relojera de tela",
+    "espacio": "cuerpo",
+    "destino": "1800-1849",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a116-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a116-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a116-icono.png"
+  },
+  "a117": {
+    "nombre": "Mantilla",
+    "espacio": "cabeza",
+    "destino": "1800-1849",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a117-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a117-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a117-icono.png"
+  },
+  "a118": {
+    "nombre": "Marco «Estampa porteña»",
+    "espacio": "fondo",
+    "destino": "1800-1849",
+    "archivo": "a118-fondo.png",
+    "icono": "a118-icono.png"
   }
 }

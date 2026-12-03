@@ -4,6 +4,40 @@ import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
 
 const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
+/** Lo que un desenlace de batalla no puede decir: el resultado no es de Mango */
+const RESULTADO =
+  /\b(victoria|derrota|vencen?|vencid[oa]s?|triunf\w+|(gana|ganan|gan[óo]|pierde|pierden|perdi[óo]|rinde|rinden) (la|el) \w+)\b/i;
+
+/**
+ * Batallas: el azar solo decide lo que le pasa a Mango. El hecho histórico
+ * vive en la intro, que es una sola para todas las ramas; los desenlaces, con y
+ * sin suerte, cuentan qué le pasa a Mango y no dicen ni cambian el resultado
+ * ni las fechas.
+ */
+function validarAzarDeMango(
+  e: Evento,
+  en: string,
+  exigir: (ok: boolean, mensaje: string) => void,
+) {
+  exigir(
+    e.azar === "mango" && e.sensible && !e.sinAzar && e.tipo === "historico",
+    `${en}: "azar" de Mango es solo para historias históricas sensibles con azar`,
+  );
+  for (const [i, o] of e.opciones.entries()) {
+    const ramas = [o.desenlace, o.sinSuerte ?? ""];
+    const lugar = `${en}, opción ${i + 1}`;
+    exigir(
+      ramas.every(texto),
+      `${lugar}: faltan las dos ramas (con y sin suerte)`,
+    );
+    exigir(o.desenlace !== o.sinSuerte, `${lugar}: las dos ramas son iguales`);
+    exigir(
+      ramas.every((r) => !/\b\d{4}\b/.test(r) && !RESULTADO.test(r)),
+      `${lugar}: una rama cambia o repite el hecho histórico`,
+    );
+  }
+}
+
 export function validar(
   datos: Omit<Datos, "eventos" | "libreta"> & { eventos: Evento[] },
 ): string[] {
@@ -84,9 +118,10 @@ export function validar(
     );
     exigir(!e.sinAzar || e.sensible, `${en}: sin azar tiene que ser sensible`);
     exigir(
-      !e.publicable || !e.sensible || e.sinAzar,
+      !e.publicable || !e.sensible || e.sinAzar || e.azar === "mango",
       `${en}: un evento sensible no puede tener azar`,
     );
+    if (e.azar !== undefined && e.publicable) validarAzarDeMango(e, en, exigir);
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
       !e.publicable ||
@@ -140,6 +175,15 @@ export function validar(
       exigir(
         o.requiere === null || accesorios.has(o.requiere),
         `${en}: requiere un accesorio inexistente`,
+      );
+      for (const clave of ["desde", "hasta"] as const)
+        exigir(
+          o[clave] === undefined || Number.isInteger(o[clave]),
+          `${en}: "${clave}" tiene que ser un año`,
+        );
+      exigir(
+        o.desde === undefined || o.hasta === undefined || o.desde <= o.hasta,
+        `${en}: "desde" posterior a "hasta"`,
       );
     }
   }

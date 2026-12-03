@@ -8,6 +8,8 @@ const ARTE = "/mango/libreta/";
 
 interface Opciones {
   datos: Datos["libreta"];
+  /** Baja las páginas de las épocas que no vienen con la página */
+  cargarTodo: () => Promise<boolean>;
   estado: () => Estado;
   hora: () => number | null;
   abrir: () => void;
@@ -20,6 +22,7 @@ interface Opciones {
 
 export function crearLibreta({
   datos,
+  cargarTodo,
   estado,
   hora,
   abrir,
@@ -185,6 +188,12 @@ export function crearLibreta({
     $("gesto-texto").textContent = "";
     mostrar(false);
     abrir();
+    // Las páginas de las épocas lejanas llegan después: se repinta al bajarlas
+    void cargarTodo().then((ok) => {
+      if (!ok || !dialogo.open) return;
+      if ($("panel-animo").hidden) pintarPagina();
+      else pintarAnimo();
+    });
     void registrar({ tipo: "libreta" }).then(() => {
       $("sellos").textContent = String(estado().sellos);
     });

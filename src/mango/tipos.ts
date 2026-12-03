@@ -31,6 +31,11 @@ export interface Evento {
   sensible: boolean;
   /** Un solo desenlace por opción: ni suerte ni (cuando existan) monedas */
   sinAzar: boolean;
+  /**
+   * Batallas: es sensible y tiene azar, pero el azar decide solo lo que le pasa
+   * a Mango. El hecho histórico (la intro) es el mismo en todas las ramas.
+   */
+  azar?: "mango";
   /** Por qué no se publica, si hay texto y fuente pero está retenido */
   motivo?: string;
   /** `url` null: la cita completa está en el título */
@@ -168,6 +173,9 @@ export interface ObjetoEscena {
   reemplazaMango: boolean;
   /** Accesorio que tiene que estar puesto */
   requiere: string | null;
+  /** Años (inclusive) en los que se ve; sin esto, siempre */
+  desde?: number;
+  hasta?: number;
   /** Aparición al azar: de a una por vez */
   modo?: string;
   velocidad?: number;
@@ -180,8 +188,26 @@ export interface ObjetoEscena {
 export interface Manifiesto {
   /** Primer y último año jugables */
   zona: [number, number];
+  /** Los eventos de esta década en adelante se bajan por tramos, al hacer falta */
+  diferidos: number;
   /** Qué escena se ve en cada tramo de años (inclusive) */
   escenas: { id: string; lugar: string; desde: number; hasta: number }[];
+}
+
+/** Un pedazo de la historia que se baja solo cuando Mango llega a esos años */
+export interface Tramo {
+  decada: number;
+  /** Años (inclusive) en los que sus eventos pueden salir */
+  alcance: [number, number];
+  url: string;
+}
+
+export type EventoPublico = Datos["eventos"][number];
+
+/** Lo que baja cada tramo */
+export interface ContenidoTramo {
+  eventos: EventoPublico[];
+  paginas: PaginaLibreta[];
 }
 
 /** Lo que la página manda al navegador. */
@@ -200,7 +226,10 @@ export interface Datos {
     | "marca"
     | "sensible"
     | "sinAzar"
+    | "azar"
   >[];
+  /** Eventos y páginas de la libreta que no vienen en la página */
+  tramos: Tramo[];
   frases: Record<string, Frases>;
   accesorios: Accesorio[];
   tutorial: PasoTutorial[];

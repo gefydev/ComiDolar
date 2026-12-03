@@ -1,12 +1,22 @@
 /**
  * Atajos para revisar el juego (`?anio=1652&turno=20&evento=1813-01`): solo en
- * local y en las vistas previas. En el dominio real no existen.
+ * local y en las vistas previas. Los decide el build, no el host: el deploy de
+ * Production también responde en alias `*.vercel.app`, y ahí no existen.
  */
 const HOSTS_DE_PRUEBA =
   /^(localhost|127\.0\.0\.1)$|\.(trycloudflare\.com|vercel\.app)$/;
 
-export function parametrosDePrueba(hostname: string, busqueda: string) {
-  return HOSTS_DE_PRUEBA.test(hostname)
+/** ¿Este build lleva los atajos? Nunca el de Production ni el de lanzamiento */
+export const atajosHabilitados = (env: Record<string, string | undefined>) =>
+  env.VERCEL_ENV !== "production" && env.MANGO_HABILITADO !== "lanzamiento";
+
+export function parametrosDePrueba(
+  hostname: string,
+  busqueda: string,
+  /** Lo que decidió el build (`atajosHabilitados`); sin esto, nada */
+  habilitado: boolean | undefined,
+) {
+  return habilitado && HOSTS_DE_PRUEBA.test(hostname)
     ? new URLSearchParams(busqueda)
     : new URLSearchParams();
 }

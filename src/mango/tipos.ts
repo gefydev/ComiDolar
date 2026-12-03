@@ -212,6 +212,8 @@ export interface ContenidoTramo {
 
 /** Lo que la página manda al navegador. */
 export interface Datos {
+  /** Atajos de revisión (?anio, ?turno, ?evento): lo decide el build */
+  atajos?: boolean;
   manifiesto: Manifiesto;
   escenas: Escena[];
   eventos: Pick<

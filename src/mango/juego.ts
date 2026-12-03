@@ -228,7 +228,11 @@ export async function iniciar(datos: Datos) {
 
   // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20 y
   // ?evento=1813-01 (fuerza esa historia en el próximo turno)
-  const prueba = parametrosDePrueba(location.hostname, location.search);
+  const prueba = parametrosDePrueba(
+    location.hostname,
+    location.search,
+    datos.atajos,
+  );
   const idForzado = prueba.get("evento");
   if (idForzado) await tramos.cargarDe(idForzado);
   const forzado = idForzado

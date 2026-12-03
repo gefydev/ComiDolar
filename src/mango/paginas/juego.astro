@@ -4,11 +4,14 @@
 import AdSlot from "@/components/AdSlot.astro";
 import PostHog from "@/components/posthog.astro";
 import { datosPublicos } from "@/mango/datos";
+import { atajosHabilitados } from "@/mango/prueba";
 import { CASAS_MANGO, NOMBRES_MANGO } from "@/mango/guardado";
 import "@/styles/mango.css";
 
 const datos = datosPublicos();
-const json = JSON.stringify(datos).replace(/</g, "\\u003c");
+// Los atajos de revisión los decide el build: en Production no viajan encendidos
+const atajos = atajosHabilitados(process.env);
+const json = JSON.stringify({ ...datos, atajos }).replace(/</g, "\\u003c");
 const titulo = "Mango: viajá en el tiempo con el dólar | ComiDólar";
 const descripcion =
   "Mango es un hornero que viaja por la historia del Río de la Plata según la cotización del dólar: 1 peso es 1 año.";

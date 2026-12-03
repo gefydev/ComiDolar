@@ -4,6 +4,9 @@ import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
 
 const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
+/** Las batallas no pagan: ninguna rama habla de monedas ni de premios */
+const PAGO = /\b(monedas?|premios?|ganancias?)\b/i;
+
 /** Lo que un desenlace de batalla no puede decir: el resultado no es de Mango */
 const RESULTADO =
   /\b(victoria|derrota|vencen?|vencid[oa]s?|triunf\w+|(gana|ganan|gan[óo]|pierde|pierden|perdi[óo]|rinde|rinden) (la|el) \w+)\b/i;
@@ -12,7 +15,7 @@ const RESULTADO =
  * Batallas: el azar solo decide lo que le pasa a Mango. El hecho histórico
  * vive en la intro, que es una sola para todas las ramas; los desenlaces, con y
  * sin suerte, cuentan qué le pasa a Mango y no dicen ni cambian el resultado
- * ni las fechas.
+ * ni las fechas, ni hablan de monedas: una batalla no paga.
  */
 function validarAzarDeMango(
   e: Evento,
@@ -31,6 +34,10 @@ function validarAzarDeMango(
       `${lugar}: faltan las dos ramas (con y sin suerte)`,
     );
     exigir(o.desenlace !== o.sinSuerte, `${lugar}: las dos ramas son iguales`);
+    exigir(
+      ramas.every((r) => !PAGO.test(r)),
+      `${lugar}: una batalla no paga: ninguna rama habla de monedas ni de premio`,
+    );
     exigir(
       ramas.every((r) => !/\b\d{4}\b/.test(r) && !RESULTADO.test(r)),
       `${lugar}: una rama cambia o repite el hecho histórico`,

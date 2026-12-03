@@ -816,11 +816,9 @@ export async function iniciar(datos: Datos) {
     if (suerte === null) return [];
     const { evento, bono, racha } = monedas;
     const texto: (string | Node)[] = [
-      // Una batalla no se celebra: solo se dicen las monedas, si hubo
+      // Una batalla no paga ni se celebra: sin texto de suerte ni de monedas
       ...(sobrio
-        ? evento
-          ? ["Monedas: ", monto(`+${evento}`), "."]
-          : []
+        ? []
         : suerte
           ? evento
             ? ["Hubo suerte: ", monto(`+${evento}`), "."]

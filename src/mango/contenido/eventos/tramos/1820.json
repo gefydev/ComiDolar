@@ -10,20 +10,20 @@
     "opciones": [
       {
         "texto": "Observar la retirada desde el monte",
-        "desenlace": "Mango ve pasar a los grupos y gana monedas.",
-        "sinSuerte": "Mango ve solo el polvo y no gana nada.",
+        "desenlace": "Mango ve pasar a los grupos y queda a salvo.",
+        "sinSuerte": "Mango ve solo el polvo y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Llevar un aviso a un vecino del camino",
-        "desenlace": "El vecino lo recibe y Mango gana monedas.",
+        "desenlace": "El vecino lo recibe y Mango queda a salvo.",
         "sinSuerte": "El aviso no llega a tiempo.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía desde lo alto",
-        "desenlace": "Avisa a tiempo y gana monedas.",
-        "sinSuerte": "Nadie lo escucha. Vuelve sin premio.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Nadie lo escucha. Vuelve con miedo.",
         "creativa": true
       }
     ],
@@ -51,20 +51,20 @@
     "opciones": [
       {
         "texto": "Seguir las noticias desde la plaza",
-        "desenlace": "Mango escucha el anuncio entero y gana monedas.",
+        "desenlace": "Mango escucha el anuncio entero y queda a salvo.",
         "sinSuerte": "Mango no alcanza a oír el anuncio.",
         "creativa": false
       },
       {
         "texto": "Llevar un papel con la noticia a un vecino",
-        "desenlace": "El vecino lo lee y Mango gana monedas.",
+        "desenlace": "El vecino lo lee y Mango queda a salvo.",
         "sinSuerte": "El papel se moja.",
         "creativa": false
       },
       {
         "texto": "Quedarse en el nido",
-        "desenlace": "Mango espera tranquilo y gana una moneda.",
-        "sinSuerte": "Mango no gana nada.",
+        "desenlace": "Mango espera tranquilo y queda a salvo.",
+        "sinSuerte": "Mango se asusta un poco.",
         "creativa": false
       }
     ],
@@ -212,20 +212,20 @@
     "opciones": [
       {
         "texto": "Observar el combate desde la orilla",
-        "desenlace": "Mango cuenta los barcos y gana monedas.",
+        "desenlace": "Mango cuenta los barcos y queda a salvo.",
         "sinSuerte": "Mango ve solo el humo.",
         "creativa": false
       },
       {
         "texto": "Llevar un aviso a la costa",
-        "desenlace": "El aviso llega y Mango gana monedas.",
+        "desenlace": "El aviso llega y Mango queda a salvo.",
         "sinSuerte": "El aviso no llega.",
         "creativa": false
       },
       {
         "texto": "Quedarse en el nido",
-        "desenlace": "Mango espera y gana una moneda.",
-        "sinSuerte": "Mango no gana nada.",
+        "desenlace": "Mango espera y queda a salvo.",
+        "sinSuerte": "Mango se asusta un poco.",
         "creativa": false
       }
     ],
@@ -2013,20 +2013,20 @@
     "opciones": [
       {
         "texto": "Observar el ataque desde la barranca",
-        "desenlace": "Mango ve los barcos acercarse y gana monedas.",
+        "desenlace": "Mango ve los barcos acercarse y queda a salvo.",
         "sinSuerte": "Mango se aleja antes de ver.",
         "creativa": false
       },
       {
         "texto": "Llevar un aviso a la ciudad",
-        "desenlace": "El aviso llega y Mango gana monedas.",
+        "desenlace": "El aviso llega y Mango queda a salvo.",
         "sinSuerte": "El aviso no llega.",
         "creativa": false
       },
       {
         "texto": "Quedarse en el nido",
-        "desenlace": "Mango espera y gana una moneda.",
-        "sinSuerte": "Mango no gana nada.",
+        "desenlace": "Mango espera y queda a salvo.",
+        "sinSuerte": "Mango se asusta un poco.",
         "creativa": false
       }
     ],
@@ -2294,20 +2294,20 @@
     "opciones": [
       {
         "texto": "Observar el ataque desde la barranca",
-        "desenlace": "Mango ve el humo y gana monedas.",
+        "desenlace": "Mango ve el humo y queda a salvo.",
         "sinSuerte": "Mango se aleja sin ver nada.",
         "creativa": false
       },
       {
         "texto": "Llevar un aviso al puerto",
-        "desenlace": "El aviso llega y Mango gana monedas.",
+        "desenlace": "El aviso llega y Mango queda a salvo.",
         "sinSuerte": "El aviso no llega.",
         "creativa": false
       },
       {
         "texto": "Quedarse en el nido",
-        "desenlace": "Mango se queda a salvo y gana una moneda.",
-        "sinSuerte": "Mango no gana nada.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": "Mango se asusta un poco.",
         "creativa": false
       }
     ],

@@ -16,7 +16,7 @@ const datos = datosPublicos();
 const tramo = (d: number) => contenidoDeTramo(d)!;
 const todos = decadasDeTramos().flatMap((d) => tramo(d).eventos);
 const BATALLAS = (
-  "1810-08 1811-03 1811-04 1813-01 1813-06 1814-03 1814-04 1814-05 1819-08 " +
+  "1810-08 1810-09 1811-03 1811-04 1813-01 1813-06 1814-03 1814-04 1814-05 1819-08 " +
   "1820-01 1820-02 1820-06 1826-03 1827-02 1836-06 1838-05 1839-08 1841-09 " +
   "1842-06 1842-07 1845-05 1845-08 1846-02 1846-07"
 ).split(" ");
@@ -43,14 +43,14 @@ describe("1800-1849 en la página y por tramos", () => {
       );
       expect(t.alcance).toEqual([t.decada, t.decada + 9]);
     }
-    // 401 fichas del catálogo, una retenida hasta que Redacción la reescriba
-    expect(todos).toHaveLength(400);
-    const retenidas = contenido.eventos.filter(
-      (e) => /^18\d\d-\d\d$/.test(e.id) && !e.publicable,
-    );
-    expect(retenidas.map((e) => e.id)).toEqual(["1810-09"]);
+    // Las 401 fichas del catálogo, todas publicadas
+    expect(todos).toHaveLength(401);
+    expect(
+      contenido.eventos.filter(
+        (e) => /^18\d\d-\d\d$/.test(e.id) && !e.publicable,
+      ),
+    ).toEqual([]);
     const json = JSON.stringify([datos, ...decadasDeTramos().map(tramo)]);
-    expect(json).not.toContain('"id":"1810-09"');
     expect(json).not.toContain('fuentes":[]');
     // Cada tramo trae las páginas de su libreta, en el destino nuevo
     for (const d of decadasDeTramos()) {
@@ -66,7 +66,7 @@ describe("1800-1849 en la página y por tramos", () => {
     expect(datos.libreta.destinos).toContain("1800-1849");
   });
 
-  test("las batallas con azar son las 25 del catálogo (24 publicadas) y nada más", () => {
+  test("las batallas con azar son las 25 del catálogo y nada más", () => {
     const conAzar = todos.filter((e) => e.azar === "mango");
     expect(conAzar.map((e) => e.id).sort()).toEqual([...BATALLAS].sort());
     for (const e of conAzar) {
@@ -101,6 +101,12 @@ describe("1800-1849 en la página y por tramos", () => {
     const resultado = batalla();
     resultado.opciones[2].desenlace = "Gana la batalla y Mango gana monedas.";
     expect(errores(resultado)).toContain("repite el hecho histórico");
+    const paga = batalla();
+    paga.opciones[0].desenlace = "Mango llega a tiempo y gana monedas.";
+    expect(errores(paga)).toContain("una batalla no paga");
+    const premio = batalla();
+    premio.opciones[1].sinSuerte = "Mango vuelve sin premio.";
+    expect(errores(premio)).toContain("una batalla no paga");
     const falta = batalla();
     falta.opciones[0].sinSuerte = null;
     expect(errores(falta)).toContain("faltan las dos ramas");
@@ -110,7 +116,7 @@ describe("1800-1849 en la página y por tramos", () => {
     expect(errores(suelto)).toContain("un evento sensible no puede tener azar");
   });
 
-  test("jugar una batalla: el azar decide solo lo de Mango, sin pieza ni festejo", () => {
+  test("jugar una batalla: el azar decide solo lo de Mango y nada paga", () => {
     const evento = todos.find((e) => e.id === "1813-01")!;
     const hoy = Date.UTC(2027, 0, 5, 15);
     const jugada = (azar: number) => {
@@ -124,14 +130,19 @@ describe("1800-1849 en la página y por tramos", () => {
     };
     const [con, a] = jugada(0);
     const [sin, b] = jugada(0.99);
+    // La suerte sigue decidiendo qué rama se cuenta; ninguna paga ni da pieza
     expect(con).toMatchObject({ suerte: true, accesorio: null });
-    expect(con!.monedas.evento).toBeGreaterThan(0);
     expect(sin).toMatchObject({ suerte: false, accesorio: null });
-    expect(sin!.monedas.evento).toBe(0);
-    expect(a.historias).toContain("1813-01");
-    // Tras una batalla no hay minijuegos ese día
-    expect(a.sensibleDia).toBe(b.sensibleDia);
-    expect(a.sensibleDia).toBeGreaterThanOrEqual(0);
+    for (const [j, e] of [
+      [con, a],
+      [sin, b],
+    ] as const) {
+      expect(j!.monedas).toEqual({ evento: 0, bono: 0, racha: 0 });
+      expect([e.monedas, e.racha, e.hoy]).toEqual([0, null, null]);
+      expect(e.historias).toContain("1813-01");
+      // Tras una batalla no hay minijuegos ese día
+      expect(e.sensibleDia).toBeGreaterThanOrEqual(0);
+    }
   });
 });
 
@@ -197,7 +208,7 @@ describe("carga por tramos", () => {
     expect(await tramos.cargarDe("C1")).toBe(true);
     expect(await tramos.cargarTodo()).toBe(true);
     expect(pedidos).toHaveLength(5);
-    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(400);
+    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(401);
   });
 
   test("sin conexión no se pierde nada: se reintenta", async () => {

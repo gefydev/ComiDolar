@@ -290,20 +290,20 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos tropas.",
-        "desenlace": "Mango llega a tiempo y gana monedas.",
-        "sinSuerte": "El mensaje llega tarde, y Mango no gana nada.",
+        "desenlace": "Mango llega a tiempo y queda a salvo.",
+        "sinSuerte": "El mensaje llega tarde, y Mango se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar los caballos en la retaguardia.",
-        "desenlace": "Regresan con el ejército y Mango gana monedas.",
+        "desenlace": "Regresan con el ejército y Mango queda a salvo.",
         "sinSuerte": "Mango se queda un rato más con los caballos.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía desde lo alto.",
-        "desenlace": "Avisa a tiempo y gana monedas.",
-        "sinSuerte": "Avisa, pero nadie lo escucha. Vuelve sin premio.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Avisa, pero nadie lo escucha. Vuelve con miedo.",
         "creativa": true
       }
     ],
@@ -331,20 +331,20 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos tropas.",
-        "desenlace": "La victoria se consolida y Mango gana monedas.",
-        "sinSuerte": "El mensaje llega, la victoria igual se consolida, y Mango no gana nada.",
+        "desenlace": "El mensaje llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "El mensaje llega tarde y Mango se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar los caballos en la retaguardia.",
-        "desenlace": "Regresan con el ejército y Mango gana monedas.",
+        "desenlace": "Regresan con el ejército y Mango queda a salvo.",
         "sinSuerte": "Mango se queda un rato más con los caballos.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía desde lo alto.",
-        "desenlace": "Avisa a tiempo, no hay bajas de su lado y gana monedas.",
-        "sinSuerte": "Avisa, pero nadie lo escucha desde lo alto. Vuelve sin premio.",
+        "desenlace": "Avisa a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Avisa, pero nadie lo escucha desde lo alto. Vuelve con miedo.",
         "creativa": true
       }
     ],
@@ -358,9 +358,8 @@
         "url": "https://www.argentina.gob.ar/node/285004"
       }
     ],
-    "publicable": false,
-    "marca": null,
-    "motivo": "La opción 1 repite el resultado de Suipacha (\"victoria\") en las dos ramas"
+    "publicable": true,
+    "marca": null
   },
   {
     "id": "1811-01",
@@ -453,19 +452,19 @@
     "opciones": [
       {
         "texto": "Llevar un aviso de la orilla a la escuadrilla.",
-        "desenlace": "El aviso llega a tiempo y Mango gana monedas.",
-        "sinSuerte": "El aviso llega después del combate, y no gana nada.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "El aviso llega después del combate, y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar las cuerdas de un bote.",
-        "desenlace": "Las cuerdas aguantan y gana monedas.",
+        "desenlace": "Las cuerdas aguantan y queda a salvo.",
         "sinSuerte": "Una cuerda se corta.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía en la barranca.",
-        "desenlace": "Avisa a tiempo y gana monedas.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
         "sinSuerte": "Nadie lo escucha desde la barranca.",
         "creativa": true
       }
@@ -494,19 +493,19 @@
     "opciones": [
       {
         "texto": "Llevar la noticia al barrio.",
-        "desenlace": "Mango la cuenta bien y gana monedas.",
-        "sinSuerte": "La noticia llega deformada, y Mango no gana nada.",
+        "desenlace": "Mango la cuenta bien y queda a salvo.",
+        "sinSuerte": "La noticia llega deformada, y Mango se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar las mulas de un carrero.",
-        "desenlace": "Las mulas están bien y Mango gana monedas.",
+        "desenlace": "Las mulas están bien y Mango queda a salvo.",
         "sinSuerte": "Una mula se suelta.",
         "creativa": false
       },
       {
         "texto": "Mirar el camino desde un alero.",
-        "desenlace": "Ve llegar a un mensajero y gana monedas.",
+        "desenlace": "Ve llegar a un mensajero y queda a salvo.",
         "sinSuerte": "No pasa nadie.",
         "creativa": true
       }
@@ -1015,20 +1014,20 @@
     "opciones": [
       {
         "texto": "Observar la batalla desde lejos.",
-        "desenlace": "Mango ve el humo desde el monte y vuelve al nido sin novedad. Gana monedas.",
-        "sinSuerte": "Mango se asusta con el ruido y se esconde hasta que pasa todo. No gana nada.",
+        "desenlace": "Mango ve el humo desde el monte y vuelve al nido sin novedad.",
+        "sinSuerte": "Mango se asusta con el ruido y se esconde hasta que pasa todo. Se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Llevar un parte al pueblo.",
-        "desenlace": "El parte llega a tiempo. Mango gana monedas.",
-        "sinSuerte": "El parte llega cuando la batalla ya está decidida. Mango no gana nada.",
+        "desenlace": "El parte llega a tiempo. Mango queda a salvo.",
+        "sinSuerte": "El parte llega cuando la batalla ya está decidida. Mango se asusta un poco.",
         "creativa": true
       },
       {
         "texto": "Quedarse en el nido.",
-        "desenlace": "Mango espera tranquilo y encuentra una pluma caída. Gana una moneda.",
-        "sinSuerte": "Mango espera con miedo hasta que termina el combate. No gana nada.",
+        "desenlace": "Mango espera tranquilo y encuentra una pluma caída.",
+        "sinSuerte": "Mango espera con miedo hasta que termina el combate. Se asusta un poco.",
         "creativa": false
       }
     ],
@@ -1216,19 +1215,19 @@
     "opciones": [
       {
         "texto": "Llevar la noticia al barrio.",
-        "desenlace": "La noticia llega a tiempo y Mango gana monedas.",
-        "sinSuerte": "La noticia llega deformada y no gana nada.",
+        "desenlace": "La noticia llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "La noticia llega deformada y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar los caballos de un carrero.",
-        "desenlace": "Los caballos están bien y gana monedas.",
+        "desenlace": "Los caballos están bien y queda a salvo.",
         "sinSuerte": "Uno se suelta.",
         "creativa": false
       },
       {
         "texto": "Mirar el camino desde un alero.",
-        "desenlace": "Ve llegar a un mensajero y gana monedas.",
+        "desenlace": "Ve llegar a un mensajero y queda a salvo.",
         "sinSuerte": "No pasa nadie.",
         "creativa": true
       }
@@ -1417,19 +1416,19 @@
     "opciones": [
       {
         "texto": "Llevar un aviso de la orilla a la escuadra.",
-        "desenlace": "El aviso llega a tiempo y Mango gana monedas.",
-        "sinSuerte": "Llega tarde y no gana nada.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar las cuerdas de un bote.",
-        "desenlace": "Aguantan y gana monedas.",
+        "desenlace": "Aguantan y queda a salvo.",
         "sinSuerte": "Una se corta.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía en la barranca.",
-        "desenlace": "Avisa a tiempo y gana monedas.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
         "sinSuerte": "Nadie lo escucha.",
         "creativa": true
       }
@@ -1458,19 +1457,19 @@
     "opciones": [
       {
         "texto": "Llevar un aviso a la orilla.",
-        "desenlace": "El aviso llega a tiempo y Mango gana monedas.",
-        "sinSuerte": "Llega después y no gana nada.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega después y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar un bote en la orilla.",
-        "desenlace": "El bote queda seguro y gana monedas.",
+        "desenlace": "El bote queda seguro y queda a salvo.",
         "sinSuerte": "Se va con la corriente.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía desde la barranca.",
-        "desenlace": "Avisa a tiempo y gana monedas.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
         "sinSuerte": "Nadie lo escucha.",
         "creativa": true
       }
@@ -1499,19 +1498,19 @@
     "opciones": [
       {
         "texto": "Llevar un mensaje entre dos barcos.",
-        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "desenlace": "El mensaje llega y Mango queda a salvo.",
         "sinSuerte": "Llega tarde.",
         "creativa": false
       },
       {
         "texto": "Cuidar los remos de un bote.",
-        "desenlace": "Los remos están bien y gana monedas.",
+        "desenlace": "Los remos están bien y queda a salvo.",
         "sinSuerte": "Uno se rompe.",
         "creativa": false
       },
       {
         "texto": "Mirar el combate desde la costa.",
-        "desenlace": "Mango cuenta los barcos y gana una moneda.",
+        "desenlace": "Mango cuenta los barcos y queda a salvo.",
         "sinSuerte": "El humo no deja ver.",
         "creativa": true
       }
@@ -3220,19 +3219,19 @@
     "opciones": [
       {
         "texto": "Llevar un aviso de la orilla a la escuadrilla.",
-        "desenlace": "El aviso llega a tiempo y Mango gana monedas.",
-        "sinSuerte": "Llega tarde y no gana nada.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde y se asusta un poco.",
         "creativa": false
       },
       {
         "texto": "Cuidar las cuerdas de un bote.",
-        "desenlace": "Aguantan y gana monedas.",
+        "desenlace": "Aguantan y queda a salvo.",
         "sinSuerte": "Una se corta.",
         "creativa": false
       },
       {
         "texto": "Hacer de vigía en la barranca.",
-        "desenlace": "Avisa a tiempo y gana monedas.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
         "sinSuerte": "Nadie lo escucha.",
         "creativa": true
       }

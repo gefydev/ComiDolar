@@ -84,6 +84,7 @@ import {
 } from "./travesia";
 import { crearTravesia } from "./travesia-ui";
 import { crearTramos, decadaDeId } from "./tramos";
+import { anioDeId, parametrosDePrueba } from "./prueba";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -225,14 +226,18 @@ export async function iniciar(datos: Datos) {
   const tramos = crearTramos(datos);
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20
-  const prueba =
-    /^(localhost|127\.0\.0\.1)$|\.(trycloudflare\.com|vercel\.app)$/.test(
-      location.hostname,
-    )
-      ? new URLSearchParams(location.search)
-      : new URLSearchParams();
-  const anioPrueba = Number(prueba.get("anio")) || null;
+  // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20 y
+  // ?evento=1813-01 (fuerza esa historia en el próximo turno)
+  const prueba = parametrosDePrueba(location.hostname, location.search);
+  const idForzado = prueba.get("evento");
+  if (idForzado) await tramos.cargarDe(idForzado);
+  const forzado = idForzado
+    ? datos.eventos.find((e) => e.id === idForzado)
+    : undefined;
+  let forzadoPuesto = false;
+  const anioPrueba =
+    Number(prueba.get("anio")) ||
+    (forzado ? (anioDeId(forzado.id) ?? forzado.rango?.[0] ?? null) : null);
   const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
 
   let cotizaciones: Cotizaciones | null = null;
@@ -574,6 +579,12 @@ export async function iniciar(datos: Datos) {
     if ($<HTMLDialogElement>("evento").open) return;
     const estado = almacen.leer();
     if (estado.travesia) return;
+    // Revisión: la historia pedida con ?evento= pasa a ser la del turno
+    if (forzado && !forzadoPuesto && estado.tutorial && !estado.pendiente) {
+      forzadoPuesto = true;
+      almacen.cambiar((e) => (e.pendiente = { id: forzado.id, anio: anio! }));
+      return pintarEstado();
+    }
     const pasado = Date.now() - estado.ultimo;
     if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;
     const avance = almacen.cambiar((e) =>

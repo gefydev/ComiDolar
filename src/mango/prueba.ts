@@ -26,3 +26,35 @@ export function anioDeId(id: string) {
   const anio = /^(\d{4})-/.exec(id)?.[1];
   return anio ? Number(anio) : null;
 }
+
+type Pendiente = { id: string; anio: number } | null;
+
+/**
+ * `?evento=` gana siempre: esa historia pasa a ser la pendiente aunque haya
+ * otra (de una visita anterior o sorteada antes). Devuelve si cambió algo.
+ */
+export function fijarEvento(
+  estado: { pendiente: Pendiente },
+  id: string,
+  anio: number,
+) {
+  if (estado.pendiente?.id === id) return false;
+  estado.pendiente = { id, anio };
+  return true;
+}
+
+/**
+ * Mientras la historia pedida siga sin resolverse, ningún turno nuevo la pisa
+ * (el sorteo reemplaza al evento que nunca se abrió): se corre la cuenta de
+ * turnos. Devuelve si la historia sigue pendiente.
+ */
+export function sostenerEvento(
+  estado: { pendiente: Pendiente; ultimo: number },
+  id: string,
+  ahora: number,
+  cada: number,
+) {
+  if (estado.pendiente?.id !== id) return false;
+  if (ahora - estado.ultimo >= cada) estado.ultimo = ahora;
+  return true;
+}

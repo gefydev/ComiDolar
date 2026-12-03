@@ -84,7 +84,12 @@ import {
 } from "./travesia";
 import { crearTravesia } from "./travesia-ui";
 import { crearTramos, decadaDeId } from "./tramos";
-import { anioDeId, parametrosDePrueba } from "./prueba";
+import {
+  anioDeId,
+  fijarEvento,
+  parametrosDePrueba,
+  sostenerEvento,
+} from "./prueba";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -584,10 +589,17 @@ export async function iniciar(datos: Datos) {
     const estado = almacen.leer();
     if (estado.travesia) return;
     // Revisión: la historia pedida con ?evento= pasa a ser la del turno
-    if (forzado && !forzadoPuesto && estado.tutorial && !estado.pendiente) {
-      forzadoPuesto = true;
-      almacen.cambiar((e) => (e.pendiente = { id: forzado.id, anio: anio! }));
-      return pintarEstado();
+    // y gana siempre: pisa a un evento pendiente y ningún turno la reemplaza
+    if (forzado && estado.tutorial) {
+      if (!forzadoPuesto) {
+        forzadoPuesto = true;
+        if (almacen.cambiar((e) => fijarEvento(e, forzado.id, anio!)))
+          return pintarEstado();
+      }
+      if (
+        almacen.cambiar((e) => sostenerEvento(e, forzado.id, Date.now(), cada))
+      )
+        return;
     }
     const pasado = Date.now() - estado.ultimo;
     if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;

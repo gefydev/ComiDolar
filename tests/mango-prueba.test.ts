@@ -3,8 +3,13 @@ import { readFileSync } from "node:fs";
 import {
   anioDeId,
   atajosHabilitados,
+  fijarEvento,
   parametrosDePrueba,
+  sostenerEvento,
 } from "../src/mango/prueba";
+import { datosPublicos } from "../src/mango/datos";
+import { avanzar } from "../src/mango/logica";
+import { nuevo } from "../src/mango/guardado";
 
 const URL_DE_PRUEBA = "?anio=1813&turno=1&evento=1813-01";
 
@@ -101,5 +106,65 @@ describe("atajos de revisión (?anio, ?turno, ?evento)", () => {
       1650,
       null,
     ]);
+  });
+});
+
+describe("?evento= gana siempre", () => {
+  const datos = datosPublicos();
+  const eventos = datos.eventos;
+  const T0 = Date.UTC(2027, 0, 5, 15);
+  const CADA = 2000;
+  const opciones = (azar: () => number) => ({
+    eventos,
+    zona: datos.manifiesto.zona,
+    desde: 1650,
+    hasta: 1650,
+    cada: CADA,
+    azar,
+  });
+
+  test("pisa a un evento pendiente de antes", () => {
+    const e = { ...nuevo(), pendiente: { id: "C1", anio: 1650 } };
+    expect(fijarEvento(e, "1650-A", 1650)).toBe(true);
+    expect(e.pendiente).toEqual({ id: "1650-A", anio: 1650 });
+    // Si ya es esa, no cambia nada
+    expect(fijarEvento(e, "1650-A", 1650)).toBe(false);
+  });
+
+  test("ningún turno nuevo la reemplaza hasta que se resuelve", () => {
+    const e = { ...nuevo(), tutorial: true, ultimo: T0 };
+    // Con el turno corto, sin sostenerla el sorteo la pisaría
+    const sinSostener = structuredClone(e);
+    fijarEvento(sinSostener, "1650-A", 1650);
+    avanzar(
+      sinSostener,
+      T0 + CADA,
+      opciones(() => 0.9),
+    );
+    expect(sinSostener.pendiente?.id).not.toBe("1650-A");
+
+    fijarEvento(e, "1650-A", 1650);
+    for (let i = 1; i <= 20; i++) {
+      const ahora = T0 + i * CADA;
+      if (!sostenerEvento(e, "1650-A", ahora, CADA))
+        avanzar(
+          e,
+          ahora,
+          opciones(() => 0.9),
+        );
+    }
+    expect(e.pendiente).toEqual({ id: "1650-A", anio: 1650 });
+    expect(e.acumulados).toBe(0);
+    // Resuelta, los turnos siguen como siempre
+    e.pendiente = null;
+    const ahora = T0 + 21 * CADA;
+    expect(sostenerEvento(e, "1650-A", ahora, CADA)).toBe(false);
+    avanzar(
+      e,
+      ahora,
+      opciones(() => 0.9),
+    );
+    expect(e.pendiente).not.toBeNull();
+    expect(e.pendiente!.id).not.toBe("1650-A");
   });
 });

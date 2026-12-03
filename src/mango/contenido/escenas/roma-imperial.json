@@ -1,0 +1,36 @@
+{
+  "id": "roma-imperial",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#2f78c0",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "roma-imperial/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "roma-imperial/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "roma-imperial/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "roma-imperial/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

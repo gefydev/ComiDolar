@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ROM-313",
+    "decada": 310,
+    "anio": 313,
+    "tipo": "historico",
+    "rango": [313, 313],
+    "titulo": "Libertad religiosa",
+    "intro": "Milán, año 313. Constantino y Licinio acuerdan el reconocimiento de la libertad religiosa, incluida la práctica cristiana.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza qué significa el acuerdo.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un vecino.",
+        "desenlace": "La lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de los emperadores.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-330",
+    "decada": 330,
+    "anio": 330,
+    "tipo": "historico",
+    "rango": [330, 330],
+    "titulo": "Inauguración de Constantinopla",
+    "intro": "Constantinopla, año 330. Constantino inaugura Constantinopla.",
+    "opciones": [
+      {
+        "texto": "Caminar por el fondo de la ciudad nueva.",
+        "desenlace": "Mango ve la ciudad habilitada y gana monedas.",
+        "sinSuerte": "Hay obras por todos lados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al albañil.",
+        "desenlace": "La usan en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos de la calle principal.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-395",
+    "decada": 390,
+    "anio": 395,
+    "tipo": "historico",
+    "rango": [395, 395],
+    "titulo": "Hijos de Teodosio al frente del imperio",
+    "intro": "Roma y Constantinopla, año 395. Tras la muerte de Teodosio, sus hijos quedan al frente de las dos partes del imperio.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el foro por el reparto.",
+        "desenlace": "Le explican el reparto y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota al despacho.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar los nombres de los hijos.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

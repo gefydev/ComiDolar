@@ -1,7 +1,79 @@
 {
-  "zona": [1580, 1849],
+  "zona": [1, 1849],
   "diferidos": 1800,
   "escenas": [
+    {
+      "id": "roma-imperial",
+      "lugar": "Roma imperial",
+      "desde": 1,
+      "hasta": 400
+    },
+    {
+      "id": "ravena-425",
+      "lugar": "Rávena y Classe",
+      "desde": 401,
+      "hasta": 700
+    },
+    {
+      "id": "aquisgran-800",
+      "lugar": "Aquisgrán y región franca",
+      "desde": 701,
+      "hasta": 900
+    },
+    {
+      "id": "cordoba-califal-950",
+      "lugar": "Córdoba califal",
+      "desde": 901,
+      "hasta": 1000
+    },
+    {
+      "id": "toledo-1075",
+      "lugar": "Toledo",
+      "desde": 1001,
+      "hasta": 1100
+    },
+    {
+      "id": "paris-1163",
+      "lugar": "París",
+      "desde": 1101,
+      "hasta": 1200
+    },
+    {
+      "id": "ruan-1250",
+      "lugar": "Ruan",
+      "desde": 1201,
+      "hasta": 1300
+    },
+    {
+      "id": "paris-1348",
+      "lugar": "París",
+      "desde": 1301,
+      "hasta": 1400
+    },
+    {
+      "id": "florencia-1450",
+      "lugar": "Florencia",
+      "desde": 1401,
+      "hasta": 1500
+    },
+    {
+      "id": "sevilla-1503",
+      "lugar": "Sevilla",
+      "desde": 1501,
+      "hasta": 1514
+    },
+    {
+      "id": "sanlucar-1510",
+      "lugar": "Sanlúcar de Barrameda",
+      "desde": 1515,
+      "hasta": 1516
+    },
+    {
+      "id": "rio-plata-antes-1580",
+      "lugar": "Río de la Plata",
+      "desde": 1517,
+      "hasta": 1579
+    },
     {
       "id": "pampa-1650",
       "lugar": "Pampa bonaerense",
@@ -20,5 +92,6 @@
       "desde": 1800,
       "hasta": 1849
     }
-  ]
+  ],
+  "diferidosAntes": 1580
 }

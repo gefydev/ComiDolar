@@ -1,15 +1,15 @@
-/** Un tramo de historias (una década de las épocas lejanas), como archivo estático */
+/** Un tramo de historias (de las épocas lejanas) como archivo estático */
 import type { APIRoute, GetStaticPaths } from "astro";
-import { contenidoDeTramo, decadasDeTramos } from "@/mango/datos";
+import { contenidoDeTramo, idsDeTramos } from "@/mango/datos";
 
 export const prerender = true;
 
 export const getStaticPaths = (() =>
-  decadasDeTramos().map((decada) => ({
-    params: { decada: String(decada) },
+  idsDeTramos().map((id) => ({
+    params: { id },
   }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ params }) =>
-  new Response(JSON.stringify(contenidoDeTramo(Number(params.decada))), {
+  new Response(JSON.stringify(contenidoDeTramo(params.id!)), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });

@@ -1,0 +1,69 @@
+{
+  "id": "cordoba-califal-950",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#3f86c8",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "cordoba-califal-950/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "cordoba-califal-950/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "cordoba-califal-950/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "cordoba-califal-950/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [
+    {
+      "id": "minarete",
+      "png": "cordoba-califal-950/obj-minarete.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 952
+    },
+    {
+      "id": "medina-azahara",
+      "png": "cordoba-califal-950/obj-medina-azahara-lejos.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "lejos",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 936
+    }
+  ],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

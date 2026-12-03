@@ -1,0 +1,518 @@
+[
+  {
+    "id": "ROM-agua",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Ir a una fuente pública",
+    "intro": "Roma, entre el año 1 y el 400. Mango va a una fuente pública a llenar su vasija.",
+    "opciones": [
+      {
+        "texto": "Llenar la vasija en el surtidor.",
+        "desenlace": "Mango llena la vasija y gana monedas.",
+        "sinSuerte": "El chorro se corta antes de terminar.",
+        "creativa": false
+      },
+      {
+        "texto": "Seguir el conducto que trae el agua.",
+        "desenlace": "Mango entiende el recorrido y gana monedas.",
+        "sinSuerte": "Se pierde entre los caños.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los surtidores de la calle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Digital Augustan Rome, red augustea",
+        "url": "https://www.digitalaugustanrome.org/records/aqueducts-water-supply-and-population-density/"
+      },
+      {
+        "titulo": "Frontino, De aquaeductu, libro II; Universidad de Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Rodgers/2%2A%2A.html"
+      },
+      {
+        "titulo": "Bruun, arqueología del suministro de agua tardorromano",
+        "url": "https://journals.uio.no/acta/article/view/5696"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-grano",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Seguir el grano hacia los almacenes",
+    "intro": "Ostia y puertos de Roma, entre el año 1 y el 400. Mango sigue el grano desde el puerto hacia los almacenes.",
+    "opciones": [
+      {
+        "texto": "Acompañar la carga por el muelle.",
+        "desenlace": "Mango llega al almacén y gana monedas.",
+        "sinSuerte": "La fila de carros no avanza.",
+        "creativa": false
+      },
+      {
+        "texto": "Seguir una bolsa de grano a pie.",
+        "desenlace": "Mango no pierde la bolsa y gana monedas.",
+        "sinSuerte": "Se abre un agujero y el grano se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los sacos de un carro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Parque Arqueológico de Ostia, grano y pan",
+        "url": "https://ostiaantica.cultura.gov.it/en/trails/grain-and-bread/"
+      },
+      {
+        "titulo": "Investigación del Portus Romae, Antiquity",
+        "url": "https://www.cambridge.org/core/journals/antiquity/article/living-and-dying-at-the-portus-romae/45826A65DFBB57264740D4B6CE9A8A27"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-letrero",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Leer una inscripción pública",
+    "intro": "Roma, entre el año 1 y el 400. Mango distingue una inscripción pública grabada en piedra.",
+    "opciones": [
+      {
+        "texto": "Leer el nombre de quien hizo la dedicación.",
+        "desenlace": "Mango lo lee completo y gana monedas.",
+        "sinSuerte": "Las letras están gastadas.",
+        "creativa": false
+      },
+      {
+        "texto": "Calcar la inscripción en la libreta.",
+        "desenlace": "El calco queda bien y Mango gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las líneas de la piedra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Nazionale Romano, comunicación escrita",
+        "url": "https://museonazionaleromano.it/en/baths-of-diocletian/the-museum-of-written-communication-in-the-roman-world/"
+      },
+      {
+        "titulo": "Met, inscripciones romanas",
+        "url": "https://www.metmuseum.org/it/essays/roman-inscriptions"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-luz",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Encender una lucerna",
+    "intro": "Roma y entorno itálico, entre el año 1 y el 400. Mango enciende una lucerna de aceite doméstica.",
+    "opciones": [
+      {
+        "texto": "Encender la mecha con cuidado.",
+        "desenlace": "La llama queda firme y Mango gana monedas.",
+        "sinSuerte": "La mecha se apaga.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la lucerna a la mesa.",
+        "desenlace": "Alumbra la comida y Mango gana monedas.",
+        "sinSuerte": "Se vuelca el aceite.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las lucernas del estante.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Nacional de Arte Romano, lucerna",
+        "url": "https://www.cultura.gob.es/mnromano/en/colecciones/nuestras-colecciones/seleccion-piezas/lucerna.html"
+      },
+      {
+        "titulo": "Catálogo de lucernas africanas del Museo Nazionale Romano, CNRS",
+        "url": "https://bha-test.inist.fr/vibad/index.php?action=getRecordDetail&idt=oba_0129881&lang=en"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-memoria",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Leer un nombre funerario",
+    "intro": "Roma, entre el año 1 y el 400. Mango lee el nombre familiar de una persona en una inscripción funeraria.",
+    "opciones": [
+      {
+        "texto": "Leer el nombre en la lápida.",
+        "desenlace": "Mango lo lee y gana monedas.",
+        "sinSuerte": "La piedra está gastada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la tumba.",
+        "desenlace": "La flor queda en su lugar y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las lápidas de la fila.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Musei Capitolini, galería epigráfica",
+        "url": "https://museicapitolini.org/en/collezioni/percorsi_per_sale/galleria_lapidaria2"
+      },
+      {
+        "titulo": "Met, inscripciones romanas",
+        "url": "https://www.metmuseum.org/it/essays/roman-inscriptions"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-monedas",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Pagar con monedas",
+    "intro": "Roma y Ostia, entre el año 1 y el 400. Mango cuenta monedas para una compra pequeña.",
+    "opciones": [
+      {
+        "texto": "Contar las monedas en el mostrador.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Una se cae al piso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al cambista.",
+        "desenlace": "Se la cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio de la compra.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "British Museum, galería de moneda, p. 25",
+        "url": "https://www.britishmuseum.org/sites/default/files/2021-05/Money_Gallery_LPG_2020_Room_68.pdf#page=25"
+      },
+      {
+        "titulo": "Ostia Forum Project, estratigrafía monetaria",
+        "url": "https://ostiaforumproject.com/2017-2020-chapter-3-first-data-from-the-coins-in-tdv/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-tabernas",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Entrar a una taberna",
+    "intro": "Roma y Ostia, entre el año 1 y el 400. Mango recorre un local de planta baja que abre a la calle.",
+    "opciones": [
+      {
+        "texto": "Entrar al mostrador de la calle.",
+        "desenlace": "Mango come algo y gana monedas.",
+        "sinSuerte": "El mostrador está lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un jarro al tabernero.",
+        "desenlace": "Lo llena y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los mostradores de la calle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio topográfico de tabernas, Universidad de Exeter, p. 20",
+        "url": "https://sites.exeter.ac.uk/pegasus/wp-content/uploads/sites/609/2013/06/Issue-56-2013.pdf#page=20"
+      },
+      {
+        "titulo": "Parque Arqueológico de Ostia, barrio de los mercados",
+        "url": "https://ostiaantica.cultura.gov.it/pannelli-didattici-e-mappe/il-quartiere-dei-mercati/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-termas",
+    "decada": 0,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1, 400],
+    "titulo": "Pasar por unas termas",
+    "intro": "Roma, entre el año 1 y el 400. Mango pasa por unas termas durante la jornada.",
+    "opciones": [
+      {
+        "texto": "Entrar a la sala de agua tibia.",
+        "desenlace": "Mango se relaja y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una toalla a las termas.",
+        "desenlace": "La toalla sirve y Mango gana monedas.",
+        "sinSuerte": "Se moja de más.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las salas del edificio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Kontokosta, termas de Agripa, American Journal of Archaeology",
+        "url": "https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf"
+      },
+      {
+        "titulo": "Bruun, arqueología del suministro de agua tardorromano",
+        "url": "https://journals.uio.no/acta/article/view/5696"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-pan",
+    "decada": 70,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [75, 350],
+    "titulo": "Moler grano y cocer pan",
+    "intro": "Ostia, barrio de las panaderías, entre el año 75 y el 350. Mango sigue el trabajo de moler grano y cocer pan.",
+    "opciones": [
+      {
+        "texto": "Mirar el molino girar.",
+        "desenlace": "Mango ve el grano molido y gana monedas.",
+        "sinSuerte": "El molino está parado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bolsa de harina al horno.",
+        "desenlace": "El panadero la usa y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los panes del horno.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Parque Arqueológico de Ostia, grano y pan",
+        "url": "https://ostiaantica.cultura.gov.it/en/trails/grain-and-bread/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-14",
+    "decada": 10,
+    "anio": 14,
+    "tipo": "historico",
+    "rango": [14, 14],
+    "titulo": "Muere Augusto",
+    "intro": "Roma, año 14. Muere Augusto y Tiberio le sucede como emperador.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el foro qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al palacio.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cambio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-79",
+    "decada": 70,
+    "anio": 79,
+    "tipo": "historico",
+    "rango": [79, 79],
+    "titulo": "Erupción del Vesubio",
+    "intro": "Pompeya y Herculano, año 79. La erupción del Vesubio sepulta ambas ciudades.",
+    "opciones": [
+      {
+        "texto": "Observar la nube desde la costa.",
+        "desenlace": "Mango ve la columna de humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la ciudad.",
+        "desenlace": "El aviso llega. La erupción sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROM-80",
+    "decada": 80,
+    "anio": 80,
+    "tipo": "historico",
+    "rango": [80, 80],
+    "titulo": "Se inaugura el anfiteatro Flavio",
+    "intro": "Roma, año 80. Se inaugura el anfiteatro Flavio, conocido más tarde como Coliseo.",
+    "opciones": [
+      {
+        "texto": "Mirar el edificio desde la calle.",
+        "desenlace": "Mango ve los arcos y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la entrada.",
+        "desenlace": "Lo ponen en el umbral y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los arcos de la fachada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -1,0 +1,718 @@
+[
+  {
+    "id": "FLO-bottega",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Bottega de oficio en Florencia",
+    "intro": "Florencia, calles de comercio, entre el año 1401 y el 1500. Mango entra a una bottega donde se trabaja y se atiende al público.",
+    "opciones": [
+      {
+        "texto": "Entrar a la bottega y mirar el trabajo.",
+        "desenlace": "Mango ve el oficio y gana monedas.",
+        "sinSuerte": "El maestro está ocupado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta al maestro.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los clientes de la mañana.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Florencia, estudio de comercios históricos, p. 98",
+        "url": "https://flore.unifi.it/retrieve/e398c380-d32f-179a-e053-3705fe0a4cff/tesi%20dottorato_federico%20cioli.pdf#page=98"
+      },
+      {
+        "titulo": "Universidad de Exeter, Hidden Florence, tiendas y oficios del XV",
+        "url": "https://hiddenflorence.org/stories/politics-and-people/5-merchants-and-workers/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-dinero",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Comparar monedas en la cuenta",
+    "intro": "Florencia, entre el año 1401 y el 1500. Mango observa a un comerciante comparar monedas o apuntar una cuenta.",
+    "opciones": [
+      {
+        "texto": "Mirar al comerciante contar las monedas.",
+        "desenlace": "Mango ve la cuenta exacta y gana monedas.",
+        "sinSuerte": "Se mezclan las monedas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al mostrador.",
+        "desenlace": "Se la aceptan y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la cuenta en la libreta.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "De Roover, estudio del banco de los Médici 1397–1494",
+        "url": "https://gwern.net/doc/history/medici/1963-deroover-theriseanddeclineofthemedicibank.pdf"
+      },
+      {
+        "titulo": "Roper, antología de fuentes florentinas del XV",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Select_extracts_illustrating_Florentine_life_on_the_fifteenth_century_%28IA_selectextractsil00roperich%29.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-fiesta",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Preparativos de la fiesta de San Juan",
+    "intro": "Florencia, entre el año 1401 y el 1500. Mango oye los preparativos de la fiesta de San Juan.",
+    "opciones": [
+      {
+        "texto": "Seguir el ruido de los preparativos.",
+        "desenlace": "Mango llega a la plaza y gana monedas.",
+        "sinSuerte": "Hay tanto ruido que se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una guirnalda a la plaza.",
+        "desenlace": "La cuelgan y Mango gana monedas.",
+        "sinSuerte": "Se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las calles adornadas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Roper, antología de fuentes florentinas del XV",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Select_extracts_illustrating_Florentine_life_on_the_fifteenth_century_%28IA_selectextractsil00roperich%29.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-lana",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Preparar la lana antes de tejer",
+    "intro": "Florencia, entre el año 1401 y el 1500. Mango observa la preparación de la lana antes de tejer.",
+    "opciones": [
+      {
+        "texto": "Mirar cómo se cardan las fibras.",
+        "desenlace": "Mango ve la lana suave y gana monedas.",
+        "sinSuerte": "La lana se pega a las manos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vellón al taller.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se ensucia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vellones del taller.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Galileo, historia del tejido en Florencia y su llanura",
+        "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/FlorenceAndItsPlainTheWeavingArt.html"
+      },
+      {
+        "titulo": "Universidad de Exeter, Hidden Florence, tiendas y oficios del XV",
+        "url": "https://hiddenflorence.org/stories/politics-and-people/5-merchants-and-workers/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-mercato",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Abastecimiento del mercado",
+    "intro": "Florencia, mercado urbano, entre el año 1401 y el 1500. Mango sigue el abastecimiento cotidiano del mercado con productos del entorno.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos de productos del campo.",
+        "desenlace": "Mango encuentra algo bueno y gana monedas.",
+        "sinSuerte": "Ya se vendió todo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta al vendedor.",
+        "desenlace": "La llena y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos del mercado.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Smurra, Universidad de Bolonia, mercados y comercio",
+        "url": "https://cris.unibo.it/retrieve/handle/11585/928298/f5b67956-6007-4f80-a710-8c2a2c4960c8/002_Smurra_Markets%20and%20Trade_for%20approval.pdf"
+      },
+      {
+        "titulo": "Universidad de Florencia, estudio de comercios históricos, p. 98",
+        "url": "https://flore.unifi.it/retrieve/e398c380-d32f-179a-e053-3705fe0a4cff/tesi%20dottorato_federico%20cioli.pdf#page=98"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-seda",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Pieza de seda en elaboración",
+    "intro": "Florencia, entre el año 1401 y el 1500. Mango ve una pieza de seda en elaboración o en venta.",
+    "opciones": [
+      {
+        "texto": "Mirar la tela en el telar.",
+        "desenlace": "Mango ve el brillo de la seda y gana monedas.",
+        "sinSuerte": "El telar está parado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un hilo al tejedor.",
+        "desenlace": "Lo usa y Mango gana monedas.",
+        "sinSuerte": "Se corta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los hilos de la trama.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Galileo, historia del tejido en Florencia y su llanura",
+        "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/FlorenceAndItsPlainTheWeavingArt.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-taller-arte",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Taller de pintura por encargo",
+    "intro": "Florencia, entre el año 1401 y el 1500. Mango visita un taller de pintura donde se trabaja una obra por encargo.",
+    "opciones": [
+      {
+        "texto": "Mirar al pintor preparar el color.",
+        "desenlace": "Mango ve la mezcla y gana monedas.",
+        "sinSuerte": "El pincel está seco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pincel al taller.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los encargos colgados en la pared.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Roper, antología de fuentes florentinas del XV",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Select_extracts_illustrating_Florentine_life_on_the_fifteenth_century_%28IA_selectextractsil00roperich%29.pdf"
+      },
+      {
+        "titulo": "Universidad de Exeter, Hidden Florence, tiendas y oficios del XV",
+        "url": "https://hiddenflorence.org/stories/politics-and-people/5-merchants-and-workers/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-tinte",
+    "decada": 1400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1401, 1500],
+    "titulo": "Barrio de tintoreros",
+    "intro": "Florencia, barrios de trabajo textil, entre el año 1401 y el 1500. Mango pasa por manos de quienes tiñen las telas.",
+    "opciones": [
+      {
+        "texto": "Mirar las telas en las tinas.",
+        "desenlace": "Mango ve los colores y gana monedas.",
+        "sinSuerte": "El olor lo marea.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paño al tintorero.",
+        "desenlace": "Lo tiñe y Mango gana monedas.",
+        "sinSuerte": "Se mancha.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las tinas del barrio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Galileo, historia del tejido en Florencia y su llanura",
+        "url": "https://brunelleschi.imss.fi.it/itineraries/itinerary/FlorenceAndItsPlainTheWeavingArt.html"
+      },
+      {
+        "titulo": "Universidad de Exeter, Hidden Florence, tiendas y oficios del XV",
+        "url": "https://hiddenflorence.org/stories/politics-and-people/5-merchants-and-workers/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-TAMBO",
+    "decada": 1410,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1412, 1515],
+    "titulo": "Recintos en el Tambo de Angastaco",
+    "intro": "Mientras tanto, en el noroeste. Tambo de Angastaco, valle Calchaquí medio, entre el año 1412 y el 1515, aproximadamente. Mango observa recintos y circulación en un sitio de arquitectura inca.",
+    "opciones": [
+      {
+        "texto": "Recorrer los recintos por el camino.",
+        "desenlace": "Mango ve la circulación del sitio y gana monedas.",
+        "sinSuerte": "El camino está cortado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al pie del muro.",
+        "desenlace": "Queda bien puesta y Mango gana monedas.",
+        "sinSuerte": "Rueda.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los recintos visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Williams y Castellanos, arqueología del valle Calchaquí medio",
+        "url": "https://www.scielo.cl/scielo.php?pid=S0719-26812016000100026&script=sci_arttext"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-obra",
+    "decada": 1420,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1420, 1436],
+    "titulo": "Ver trabajar en la cúpula",
+    "intro": "Florencia, Duomo, entre el año 1420 y el 1436. Mango ve trabajar en la gran cúpula.",
+    "opciones": [
+      {
+        "texto": "Mirar a los obreros desde el andamio.",
+        "desenlace": "Mango ve la cúpula crecer y gana monedas.",
+        "sinSuerte": "Hay tanto polvo que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta al capataz.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los arcos de la obra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Opera del Duomo, cúpula de Brunelleschi",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-1436",
+    "decada": 1430,
+    "anio": 1436,
+    "tipo": "historico",
+    "rango": [1436, 1436],
+    "titulo": "Concluyen los trabajos de la cúpula",
+    "intro": "Florencia, año 1436. Concluyen los trabajos de la cúpula de Brunelleschi.",
+    "opciones": [
+      {
+        "texto": "Mirar la cúpula desde la plaza.",
+        "desenlace": "Mango ve la obra terminada y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la plaza.",
+        "desenlace": "Lo ponen en la fiesta y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la conclusión.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Opera del Duomo, cúpula de Brunelleschi",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-1445",
+    "decada": 1440,
+    "anio": 1445,
+    "tipo": "historico",
+    "rango": [1445, 1445],
+    "titulo": "Primera niña en el Ospedale degli Innocenti",
+    "intro": "Florencia, Ospedale degli Innocenti, año 1445. La institución recibe a su primera niña.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la puerta qué hace la institución.",
+        "desenlace": "Le explican el cuidado de los niños. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una manta a la casa.",
+        "desenlace": "La manta queda en la puerta. El cuidado sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango mira desde lejos y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Museo degli Innocenti, historia de la institución",
+        "url": "https://www.museodeglinnocenti.it/en/museo/storia/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-linterna",
+    "decada": 1440,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1446, 1465],
+    "titulo": "Linterna de la cúpula en obra",
+    "intro": "Florencia, Duomo, entre el año 1446 y el 1465. Mango ve la cúpula terminada con la linterna en obra.",
+    "opciones": [
+      {
+        "texto": "Mirar la linterna desde la plaza.",
+        "desenlace": "Mango ve la estructura y gana monedas.",
+        "sinSuerte": "Hay andamios que tapan.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un clavo al capataz.",
+        "desenlace": "Lo usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas de la linterna.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Opera del Duomo, inicio de la linterna",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/4707/l-11-agosto-1446-michelozzo-avviava-la-costruzione-della-lanterna-della-cupola"
+      },
+      {
+        "titulo": "Opera del Duomo, cúpula de Brunelleschi",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      },
+      {
+        "titulo": "Opera del Duomo, esfera de Verrocchio",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/9712/la-palla-d-oro-del-verrocchio"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-1446",
+    "decada": 1440,
+    "anio": 1446,
+    "tipo": "historico",
+    "rango": [1446, 1446],
+    "titulo": "Empieza la linterna de la cúpula",
+    "intro": "Florencia, Duomo, año 1446. Empieza la construcción de la linterna de la cúpula.",
+    "opciones": [
+      {
+        "texto": "Preguntar a los obreros por el inicio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al taller.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del inicio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Opera del Duomo, inicio de la linterna",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/4707/l-11-agosto-1446-michelozzo-avviava-la-costruzione-della-lanterna-della-cupola"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-ARB",
+    "decada": 1450,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1452, 1515],
+    "titulo": "Paisaje insular de El Arbolito",
+    "intro": "Mientras tanto, en el Río de la Plata. El Arbolito, isla Martín García, entre el año 1452 y el 1515, aproximadamente. Mango muestra el paisaje insular donde se documentaron materiales arqueológicos.",
+    "opciones": [
+      {
+        "texto": "Caminar por la costa de la isla.",
+        "desenlace": "Mango ve el paisaje y gana monedas.",
+        "sinSuerte": "El viento le tira arena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un fragmento de cerámica al investigador.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las playas de la isla.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Loponte y Acosta, rangos calibrados del delta y Martín García, tabla 1 p. 31",
+        "url": "https://www.fundacionazara.org.ar/img/libros/100-anos-de-arqueologia-en-la-isla-martin-garcia.pdf#page=31"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-FRED-T",
+    "decada": 1450,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1453, 1515],
+    "titulo": "Otra fase del arroyo Fredes",
+    "intro": "Mientras tanto, en el Río de la Plata. Arroyo Fredes, delta inferior del Paraná, entre el año 1453 y el 1515, aproximadamente. Mango ve otra fase documentada del sitio.",
+    "opciones": [
+      {
+        "texto": "Recorrer la orilla del arroyo.",
+        "desenlace": "Mango ve el paisaje de otra fase y gana monedas.",
+        "sinSuerte": "La crecida tapa el camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un fragmento al investigador.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puntos de hallazgo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Loponte y Acosta, rangos calibrados del delta y Martín García, tabla 1 p. 31",
+        "url": "https://www.fundacionazara.org.ar/img/libros/100-anos-de-arqueologia-en-la-isla-martin-garcia.pdf#page=31"
+      },
+      {
+        "titulo": "Loponte y Acosta, publicación sobre Arroyo Fredes y sus conjuntos",
+        "url": "https://bicyt.conicet.gov.ar/fichas/produccion/1376395"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FLO-1471",
+    "decada": 1470,
+    "anio": 1471,
+    "tipo": "historico",
+    "rango": [1471, 1471],
+    "titulo": "Esfera de Verrocchio sobre la linterna",
+    "intro": "Florencia, Duomo, año 1471. Se instala la esfera de Verrocchio sobre la linterna.",
+    "opciones": [
+      {
+        "texto": "Mirar la esfera desde la plaza.",
+        "desenlace": "Mango ve el brillo de la esfera y gana monedas.",
+        "sinSuerte": "El sol le da en los ojos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al taller.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la instalación.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Opera del Duomo, esfera de Verrocchio",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/9712/la-palla-d-oro-del-verrocchio"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

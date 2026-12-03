@@ -1,0 +1,86 @@
+[
+  {
+    "id": "RAV-666",
+    "decada": 660,
+    "anio": 666,
+    "tipo": "historico",
+    "rango": [666, 666],
+    "titulo": "Privilegio de autonomía para la Iglesia de Rávena",
+    "intro": "Rávena, año 666. El emperador Constante II concede a la Iglesia de Rávena un privilegio de autonomía eclesiástica.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el obispado por el privilegio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pergamino al notario.",
+        "desenlace": "Lo copia y Mango gana monedas.",
+        "sinSuerte": "Se rasga.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el año del privilegio.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Escribe mal el número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Londres, estudio de la Iglesia de Rávena, p. 194",
+        "url": "https://books.uolpress.co.uk/10.14296/917.9781909646728.pdf#page=194"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-GUI1",
+    "decada": 660,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [664, 1049],
+    "titulo": "Actividades junto al río",
+    "intro": "Mientras tanto, en el Río de la Plata. Junto al bajo Salado bonaerense, entre el año 664 y el 1049, aproximadamente. Mango ve actividades cerca del río con materiales locales.",
+    "opciones": [
+      {
+        "texto": "Observar el trabajo cerca de la orilla.",
+        "desenlace": "Mango ve el fogón y gana monedas.",
+        "sinSuerte": "El humo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua al grupo.",
+        "desenlace": "Lo aceptan y Mango gana monedas.",
+        "sinSuerte": "El recipiente se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los fogones del sitio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Politis y cols., tabla de dataciones calibradas de región pampeana",
+        "url": "https://api.naturalis.fcnym.unlp.edu.ar/server/api/core/bitstreams/8a88f8de-38b8-4e80-95c5-2cce5c6deedd/content#page=6"
+      },
+      {
+        "titulo": "González y Frère, estudios de alfareros, cazadores y pescadores del Salado",
+        "url": "https://saantropologia.com.ar/wp-content/uploads/2023/11/Arqueologia-de-alfareros-cazadores-y-pescadores-pampeanos.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

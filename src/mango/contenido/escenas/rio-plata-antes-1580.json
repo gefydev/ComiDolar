@@ -1,0 +1,36 @@
+{
+  "id": "rio-plata-antes-1580",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#4d8dc4",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "rio-plata-antes-1580/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "rio-plata-antes-1580/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "rio-plata-antes-1580/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "rio-plata-antes-1580/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

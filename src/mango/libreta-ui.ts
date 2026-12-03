@@ -5,6 +5,7 @@ import type { Hecho } from "./misiones";
 import type { Datos } from "./tipos";
 
 const ARTE = "/mango/libreta/";
+const REINTENTO_MS = 4000;
 
 interface Opciones {
   datos: Datos["libreta"];
@@ -188,12 +189,24 @@ export function crearLibreta({
     $("gesto-texto").textContent = "";
     mostrar(false);
     abrir();
-    // Las páginas de las épocas lejanas llegan después: se repinta al bajarlas
-    void cargarTodo().then((ok) => {
-      if (!ok || !dialogo.open) return;
-      if ($("panel-animo").hidden) pintarPagina();
-      else pintarAnimo();
-    });
+    // Las páginas de las épocas lejanas llegan después: se repinta al bajarlas.
+    // Sin conexión se reintenta mientras la libreta siga abierta
+    const mia = sesion;
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const traer = () => {
+      clearTimeout(espera);
+      void cargarTodo().then((ok) => {
+        if (!dialogo.open || mia !== sesion) return;
+        if (!ok) {
+          espera = setTimeout(traer, REINTENTO_MS);
+          return;
+        }
+        if ($("panel-animo").hidden) pintarPagina();
+        else pintarAnimo();
+      });
+    };
+    traer();
+    window.addEventListener("online", traer, { once: true });
     void registrar({ tipo: "libreta" }).then(() => {
       $("sellos").textContent = String(estado().sellos);
     });

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "ROU-bodega",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Bajar al sótano de una casa de piedra",
+    "intro": "Ruan, entre el año 1201 y el 1300. Mango baja a un espacio de almacenamiento de una casa de piedra.",
+    "opciones": [
+      {
+        "texto": "Bajar la escalera hasta el sótano.",
+        "desenlace": "Mango ve los estantes y gana monedas.",
+        "sinSuerte": "Está oscuro y no ve nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol al sótano.",
+        "desenlace": "Alumbra y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los escalones de la bajada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pitte, arquitectura civil románica de Ruan, Persée",
+        "url": "https://www.persee.fr/doc/arcme_0153-9337_1994_num_24_1_1048?pageId=T1_252"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-carga",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Carga entre el atraque y la ribera",
+    "intro": "Ruan, orillas del Sena, entre el año 1201 y el 1300. Mango acompaña una carga entre un atraque y la ribera.",
+    "opciones": [
+      {
+        "texto": "Caminar junto a la carga hasta la ribera.",
+        "desenlace": "Mango llega con la carga y gana monedas.",
+        "sinSuerte": "El muelle está ocupado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una soga al estibador.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se corta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bultos de la carga.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Bottin y Mollat, trabajo sobre el puerto medieval de Ruan, Persée",
+        "url": "https://www.persee.fr/doc/shmes_1261-9078_2005_act_35_1_1878"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia medieval",
+        "url": "https://www.rouen.fr/fr/moyen-age"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-cat",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Entorno de la catedral en reconstrucción",
+    "intro": "Ruan, entorno de la catedral, entre el año 1201 y el 1300. Mango entra al entorno de la catedral durante la reconstrucción posterior al incendio de 1200.",
+    "opciones": [
+      {
+        "texto": "Mirar a los obreros en la obra.",
+        "desenlace": "Mango ve los muros subir y gana monedas.",
+        "sinSuerte": "Hay andamios que tapan la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al cantero.",
+        "desenlace": "La usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los contrafuertes visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ciudad de Ruan, historia medieval",
+        "url": "https://www.rouen.fr/fr/moyen-age"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-entramado",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Calle de madera estructural",
+    "intro": "Ruan, entre el año 1201 y el 1300. Mango pasa por una calle con madera estructural en parte de los edificios.",
+    "opciones": [
+      {
+        "texto": "Caminar por la calle de frentes de madera.",
+        "desenlace": "Mango ve las vigas y gana monedas.",
+        "sinSuerte": "Un carro bloquea el paso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una viga pequeña al carpintero.",
+        "desenlace": "La usa en un arreglo y Mango gana monedas.",
+        "sinSuerte": "Se astilla.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas de entramado.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ciudad de Ruan, historia del urbanismo, p. 55",
+        "url": "https://rouen.fr/sites/default/files/enquete-plu-2018/plu-2018-rapport-presentation.pdf#page=55"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia medieval",
+        "url": "https://www.rouen.fr/fr/moyen-age"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-escrito",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Volumen manuscrito en un ámbito eclesiástico",
+    "intro": "Ruan, entorno eclesiástico, entre el año 1201 y el 1300. Mango sigue el uso cotidiano de un volumen manuscrito.",
+    "opciones": [
+      {
+        "texto": "Mirar la hoja abierta sobre el atril.",
+        "desenlace": "Mango lee un renglón y gana monedas.",
+        "sinSuerte": "La letra es muy chica.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela al atril.",
+        "desenlace": "Alumbra la página y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las hojas del ejemplar.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "IRHT–CNRS, manuscritos de Ruan",
+        "url": "https://arca.irht.cnrs.fr/collection/2573/manuscripts"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia medieval",
+        "url": "https://www.rouen.fr/fr/moyen-age"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-piedra",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Casa o local de piedra",
+    "intro": "Ruan, entre el año 1201 y el 1300. Mango observa una casa o local construido en piedra.",
+    "opciones": [
+      {
+        "texto": "Mirar el muro de piedra de cerca.",
+        "desenlace": "Mango ve las juntas y gana monedas.",
+        "sinSuerte": "El polvo le molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al albañil.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas de piedra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pitte, arquitectura civil románica de Ruan, Persée",
+        "url": "https://www.persee.fr/doc/arcme_0153-9337_1994_num_24_1_1048?pageId=T1_252"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia del urbanismo, p. 55",
+        "url": "https://rouen.fr/sites/default/files/enquete-plu-2018/plu-2018-rapport-presentation.pdf#page=55"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-tejido",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Fabricación de un paño",
+    "intro": "Ruan y entorno normando, entre el año 1201 y el 1300. Mango sigue la fabricación de un paño antes de que llegue a la venta.",
+    "opciones": [
+      {
+        "texto": "Mirar el telar del taller.",
+        "desenlace": "Mango ve el tejido crecer y gana monedas.",
+        "sinSuerte": "El hilo se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar lana al tejedor.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se ensucia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los hilos de la urdimbre.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Bottin y Roussel, estudio del espacio textil entre Ruan y París",
+        "url": "https://www.academia.edu/12169663/Autour_de_Rouen_et_Paris_modalite_s_d_inte_gration_d_un_espace_drapier_XIIIe_XVIe_sie_cles_in_Revue_dHistoire_Moderne_et_Contemporaine_48_2_3_avril_septembre_2001_p_162_191_avec_Jacques_Bottin_CNRS_IHMC_"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia del urbanismo, p. 55",
+        "url": "https://rouen.fr/sites/default/files/enquete-plu-2018/plu-2018-rapport-presentation.pdf#page=55"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-venta",
+    "decada": 1200,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1201, 1300],
+    "titulo": "Comerciante de paños",
+    "intro": "Ruan, entre el año 1201 y el 1300. Mango encuentra un comerciante de paños y reconoce un tejido ofrecido por pieza.",
+    "opciones": [
+      {
+        "texto": "Preguntar el precio de la pieza.",
+        "desenlace": "Le responden y Mango gana monedas.",
+        "sinSuerte": "El precio no le cierra.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un retazo al comerciante.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del tejido.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Bottin y Roussel, estudio del espacio textil entre Ruan y París",
+        "url": "https://www.academia.edu/12169663/Autour_de_Rouen_et_Paris_modalite_s_d_inte_gration_d_un_espace_drapier_XIIIe_XVIe_sie_cles_in_Revue_dHistoire_Moderne_et_Contemporaine_48_2_3_avril_septembre_2001_p_162_191_avec_Jacques_Bottin_CNRS_IHMC_"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia del urbanismo, p. 55",
+        "url": "https://rouen.fr/sites/default/files/enquete-plu-2018/plu-2018-rapport-presentation.pdf#page=55"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROU-1204",
+    "decada": 1200,
+    "anio": 1204,
+    "tipo": "historico",
+    "rango": [1204, 1204],
+    "titulo": "Ruan pasa al rey Felipe Augusto",
+    "intro": "Ruan, año 1204. Ruan pasa al dominio del rey Felipe Augusto junto con la incorporación de Normandía continental.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza por el cambio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al ayuntamiento.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cambio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ciudad de Ruan, historia medieval",
+        "url": "https://www.rouen.fr/fr/moyen-age"
+      },
+      {
+        "titulo": "Ciudad de Ruan, historia del urbanismo, p. 55",
+        "url": "https://rouen.fr/sites/default/files/enquete-plu-2018/plu-2018-rapport-presentation.pdf#page=55"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-FRED",
+    "decada": 1260,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1262, 1421],
+    "titulo": "Asentamiento insular del arroyo Fredes",
+    "intro": "Mientras tanto, en el Río de la Plata. Arroyo Fredes, delta inferior del Paraná, entre el año 1262 y el 1421, aproximadamente. Mango reconoce un asentamiento insular y perfiles de cerámica del registro local.",
+    "opciones": [
+      {
+        "texto": "Recorrer la isla por la orilla.",
+        "desenlace": "Mango encuentra un fragmento lindo y gana monedas.",
+        "sinSuerte": "El barro está resbaloso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un fragmento de cerámica al investigador.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los perfiles de cerámica visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Loponte y Acosta, rangos calibrados del delta y Martín García, tabla 1 p. 31",
+        "url": "https://www.fundacionazara.org.ar/img/libros/100-anos-de-arqueologia-en-la-isla-martin-garcia.pdf#page=31"
+      },
+      {
+        "titulo": "Loponte y Acosta, publicación sobre Arroyo Fredes y sus conjuntos",
+        "url": "https://bicyt.conicet.gov.ar/fichas/produccion/1376395"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

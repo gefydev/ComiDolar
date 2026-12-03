@@ -1,0 +1,1914 @@
+[
+  {
+    "id": "SEV-antepuerto",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Encuentro en el acceso estuarino",
+    "intro": "Sanlúcar de Barrameda, entre el año 1501 y el 1515. Mango observa el encuentro de marineros y mercaderes en el acceso estuarino.",
+    "opciones": [
+      {
+        "texto": "Mirar a los marineros en el muelle.",
+        "desenlace": "Mango ve la llegada de una nave y gana monedas.",
+        "sinSuerte": "Están todos ocupados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un mercader.",
+        "desenlace": "La lee y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las naves del antepuerto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Investigación de la organización portuaria del Bajo Guadalquivir, Universidad de Granada",
+        "url": "https://revistaseug.ugr.es/index.php/cnova/it/article/view/7672"
+      },
+      {
+        "titulo": "Salas, Hacienda de los Medina Sidonia a comienzos del XVI, p. 157",
+        "url": "https://archivohispalense.dipusevilla.es/1972/1972_168-168.pdf#page=157"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-azulejo",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Taller de azulejos en Triana",
+    "intro": "Triana, Sevilla, entre el año 1501 y el 1515. Mango observa el trabajo decorativo de un ceramista.",
+    "opciones": [
+      {
+        "texto": "Mirar al ceramista pintar el azulejo.",
+        "desenlace": "Mango ve el dibujo tomar forma y gana monedas.",
+        "sinSuerte": "El color se corre.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pincel al taller.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los azulejos secándose.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Almería, investigación sobre Niculoso Pisano",
+        "url": "https://www2.ual.es/ideimand/niculoso-francisco-el-pisano-mediados-del-siglo-xv-1529/"
+      },
+      {
+        "titulo": "Centro Cerámica Triana, estudios publicados por el Ayuntamiento, p. 124",
+        "url": "https://www.sevilla.org/patrimonium-hispalense/historia-y-patrimonio/historia-y-patrimonio-i-estudios/historia-y-patrimonio-i-estudios-vol-1-p-h-6.pdf#page=124"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-embarcacion",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Embarque en el Guadalquivir",
+    "intro": "Sevilla, Guadalquivir, entre el año 1501 y el 1515. Mango sigue un embarque en la ribera.",
+    "opciones": [
+      {
+        "texto": "Mirar la carga subir a la nave.",
+        "desenlace": "Mango ve el embarque completo y gana monedas.",
+        "sinSuerte": "La pasarela está ocupada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una soga al marinero.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se corta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bultos del embarque.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Investigación de la organización portuaria del Bajo Guadalquivir, Universidad de Granada",
+        "url": "https://revistaseug.ugr.es/index.php/cnova/it/article/view/7672"
+      },
+      {
+        "titulo": "IAPH, Guía de paisaje histórico urbano de Sevilla, p. 187",
+        "url": "https://repositorio.iaph.es/bitstream/11532/326327/1/GPHUS_guia_paisaje_urbano_sevilla_Volumen_1.pdf#page=187"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-imprenta",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Página impresa en Sevilla",
+    "intro": "Sevilla, taller de impresión, entre el año 1501 y el 1515. Mango sigue cómo se prepara una página impresa.",
+    "opciones": [
+      {
+        "texto": "Mirar la prensa del taller.",
+        "desenlace": "Mango ve la hoja salir y gana monedas.",
+        "sinSuerte": "La tinta mancha.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al impresor.",
+        "desenlace": "Lo usa y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las hojas impresas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Sevilla, investigación sobre imprenta e impresores",
+        "url": "https://grupo.us.es/encrucijada/imprenta-e-impresores-en-andalucia-siglo-xvi/"
+      },
+      {
+        "titulo": "Biblioteca Histórica de Salamanca, edición sevillana de 1502",
+        "url": "https://bibliotecahistorica.usal.es/una-edicion-desconocida-de-estanislao-polono-sevilla-1502/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-loza",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Entorno de un taller de cerámica",
+    "intro": "Triana, Sevilla, entre el año 1501 y el 1515. Mango recorre el entorno de un taller de cerámica.",
+    "opciones": [
+      {
+        "texto": "Mirar los hornos del taller.",
+        "desenlace": "Mango ve el fuego y gana monedas.",
+        "sinSuerte": "El humo le molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plato al alfarero.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los platos del estante.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Centro Cerámica Triana, estudios publicados por el Ayuntamiento, p. 124",
+        "url": "https://www.sevilla.org/patrimonium-hispalense/historia-y-patrimonio/historia-y-patrimonio-i-estudios/historia-y-patrimonio-i-estudios-vol-1-p-h-6.pdf#page=124"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-pesca",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Llegada del pescado",
+    "intro": "Bajo Guadalquivir y litoral andaluz, entre el año 1501 y el 1515. Mango sigue la llegada de pescado y su reparto.",
+    "opciones": [
+      {
+        "texto": "Mirar la barca llegar al muelle.",
+        "desenlace": "Mango ve la captura y gana monedas.",
+        "sinSuerte": "El mar está picado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una canasta al pescadero.",
+        "desenlace": "La llena y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los pescados de la captura.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Almería, investigación sobre pesca a comienzos de la Edad Moderna",
+        "url": "https://www2.ual.es/ideimand/la-pesca-de-altura-a-comienzos-de-la-edad-moderna/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-puerto-comercio",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Punto de comercio para navegantes",
+    "intro": "Sanlúcar y Bajo Guadalquivir, entre el año 1501 y el 1515. Mango recorre un punto de comercio y abastecimiento para navegantes.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos del muelle.",
+        "desenlace": "Mango encuentra algo útil y gana monedas.",
+        "sinSuerte": "Ya no queda nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo al mercader.",
+        "desenlace": "Lo acepta y Mango gana monedas.",
+        "sinSuerte": "Lo rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos del muelle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Salas, Hacienda de los Medina Sidonia a comienzos del XVI, p. 157",
+        "url": "https://archivohispalense.dipusevilla.es/1972/1972_168-168.pdf#page=157"
+      },
+      {
+        "titulo": "Investigación de la organización portuaria del Bajo Guadalquivir, Universidad de Granada",
+        "url": "https://revistaseug.ugr.es/index.php/cnova/it/article/view/7672"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-sal",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1501, 1515],
+    "titulo": "Sal para conservar pescado",
+    "intro": "Litoral del señorío de Medina Sidonia, entre el año 1501 y el 1515. Mango ve la sal como provisión para conservar pescado.",
+    "opciones": [
+      {
+        "texto": "Mirar los montones de sal en la costa.",
+        "desenlace": "Mango ve la sal secarse y gana monedas.",
+        "sinSuerte": "Llueve y se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saco de sal a la almadraba.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los sacos del depósito.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "González Cruz, estudio del abastecimiento de sal a las almadrabas",
+        "url": "https://www.academia.edu/39728705/Sal_para_la_almadrabas_del_duque_de_Medina_Sidonia_El_abastecimiento_de_las_pesquer%C3%ADas_de_at%C3%BAn_de_Conil_y_Zahara_en_la_primera_mitad_del_siglo_XVI"
+      },
+      {
+        "titulo": "Salas, Hacienda de los Medina Sidonia a comienzos del XVI, p. 157",
+        "url": "https://archivohispalense.dipusevilla.es/1972/1972_168-168.pdf#page=157"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-casa-contrato",
+    "decada": 1500,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1503, 1515],
+    "titulo": "Registro de la Casa de la Contratación",
+    "intro": "Sevilla, Casa de la Contratación, entre el año 1503 y el 1515. Mango ve el trabajo de registro ligado a las expediciones.",
+    "opciones": [
+      {
+        "texto": "Mirar al escribano anotar la expedición.",
+        "desenlace": "Mango ve el registro completo y gana monedas.",
+        "sinSuerte": "La tinta se seca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una hoja al escribano.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las entradas del registro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "PARES, provisión sobre la Casa de la Contratación de Sevilla",
+        "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/126744"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-1502",
+    "decada": 1500,
+    "anio": 1502,
+    "tipo": "historico",
+    "rango": [1502, 1502],
+    "titulo": "Edición sevillana de Estanislao Polono",
+    "intro": "Sevilla, año 1502. Se imprime una edición atribuida a Estanislao Polono que conserva la Biblioteca Histórica de Salamanca.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el taller por la edición.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al impresor.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el año de la edición.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Escribe mal el número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Histórica de Salamanca, edición sevillana de 1502",
+        "url": "https://bibliotecahistorica.usal.es/una-edicion-desconocida-de-estanislao-polono-sevilla-1502/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEV-1503",
+    "decada": 1500,
+    "anio": 1503,
+    "tipo": "historico",
+    "rango": [1503, 1503],
+    "titulo": "Real provisión para la Casa de la Contratación",
+    "intro": "Sevilla, año 1503. Una real provisión establece la Casa de la Contratación de Sevilla.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el despacho por la provisión.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota al escribano.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la provisión.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "PARES, provisión sobre la Casa de la Contratación de Sevilla",
+        "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/126744"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-1516",
+    "decada": 1510,
+    "anio": 1516,
+    "tipo": "historico",
+    "rango": [1516, 1516],
+    "titulo": "Solís llega al estuario",
+    "intro": "Estuario del Río de la Plata, 1516 según la cronología habitual. La expedición de Juan Díaz de Solís llega al estuario.",
+    "opciones": [
+      {
+        "texto": "Observar a los barcos desde la costa.",
+        "desenlace": "Mango ve las velas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la orilla.",
+        "desenlace": "El aviso llega. La llegada ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Gentile y Natenzon, estudio histórico, p. 2",
+        "url": "https://www.argentina.gob.ar/sites/default/files/062_ot_gentile_natenzon_1998.pdf#page=2"
+      },
+      {
+        "titulo": "PARES, referencia retrospectiva a la expedición",
+        "url": "https://pares.cultura.gob.es/BicentenarioIndependencias/catalogo/description/6501742"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GUA-roza",
+    "decada": 1510,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1517, 1579],
+    "titulo": "Desmontar una parcela para sembrar",
+    "intro": "Paraná medio y Paraguay, entre 1517 y 1579. Mango ve una parcela de bosque desmontada para sembrar. Los guaraníes rotaban las parcelas cada cierto tiempo.",
+    "opciones": [
+      {
+        "texto": "Mirar cómo se corta el monte.",
+        "desenlace": "Mango entiende el trabajo y gana monedas.",
+        "sinSuerte": "El humo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta al claro.",
+        "desenlace": "Ayuda a sembrar y Mango gana monedas.",
+        "sinSuerte": "La hoja se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las parcelas del claro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Perusset, agricultura de roza guaraní",
+        "url": "https://digibug.ugr.es/bitstream/handle/10481/7048/G23_12Macarena_Perusset.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GUA-cultivo",
+    "decada": 1510,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1517, 1579],
+    "titulo": "Maíz y mandioca en la aldea",
+    "intro": "Aldea guaraní del Paraná, entre 1517 y 1579. Mango ve el maíz y la mandioca que sostienen la alimentación del pueblo.",
+    "opciones": [
+      {
+        "texto": "Probar la comida de la olla común.",
+        "desenlace": "Mango come bien y gana monedas.",
+        "sinSuerte": "La olla ya está vacía.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta de granos al depósito.",
+        "desenlace": "La cesta llega y Mango gana monedas.",
+        "sinSuerte": "Se vuelca un poco de maíz.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las cestas del depósito.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Perusset, agricultura guaraní",
+        "url": "https://digibug.ugr.es/bitstream/handle/10481/7048/G23_12Macarena_Perusset.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-maiz",
+    "decada": 1510,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1517, 1579],
+    "titulo": "Sembrar maíz y cazabi",
+    "intro": "Pueblo guaraní del Paraná, entre 1517 y 1579. Mango ve labradores que siembran maíz dos veces al año y cazabi, con gallinas y patos alrededor de las casas.",
+    "opciones": [
+      {
+        "texto": "Acompañar la siembra del maíz.",
+        "desenlace": "Mango ayuda y gana monedas.",
+        "sinSuerte": "La semilla se pierde en el surco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un manojo de cazabi a la casa.",
+        "desenlace": "Llega entero y Mango gana monedas.",
+        "sinSuerte": "Se cae en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las gallinas del corral.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 167",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-pesca",
+    "decada": 1510,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1517, 1579],
+    "titulo": "Ribera de un río de buen pescado",
+    "intro": "Río Iguatu, ribera guaraní, entre 1517 y 1579. Mango ve un pueblo junto a un río de buen pescado y arboledas, que siembra maíz y cazabi.",
+    "opciones": [
+      {
+        "texto": "Mirar a los pescadores desde la orilla.",
+        "desenlace": "Mango ve bien la pesca y gana monedas.",
+        "sinSuerte": "El agua está turbia.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una red a la orilla.",
+        "desenlace": "La red queda bien tendida y Mango gana monedas.",
+        "sinSuerte": "Se enreda en las ramas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las canoas amarradas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 177",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      },
+      {
+        "titulo": "Loponte y Acosta, rangos calibrados del delta y Martín García, tabla 1 p. 31",
+        "url": "https://www.fundacionazara.org.ar/img/libros/100-anos-de-arqueologia-en-la-isla-martin-garcia.pdf#page=31"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CAB-1526",
+    "decada": 1520,
+    "anio": 1526,
+    "tipo": "historico",
+    "rango": [1526, 1526],
+    "titulo": "Sale la expedición de Caboto",
+    "intro": "Océano Atlántico, 1526 según la cronología habitual. Sale la expedición de Caboto.",
+    "opciones": [
+      {
+        "texto": "Ver zarpar a los barcos desde el muelle.",
+        "desenlace": "Mango ve las velas y gana monedas.",
+        "sinSuerte": "Sopla viento de frente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bolsa de provisiones al puerto.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se queda en el muelle.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de partida.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Última Hora, Caboto",
+        "url": "https://www.ultimahora.com/caboto-21-06-26"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CAB-paraná",
+    "decada": 1520,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1526, 1530],
+    "titulo": "Navegar el Paraná con Caboto",
+    "intro": "Río Paraná, entre 1526 y 1530. La expedición de Caboto navega el río y la flota se divide.",
+    "opciones": [
+      {
+        "texto": "Seguir a una embarcación por la costa.",
+        "desenlace": "Mango no pierde el rumbo y gana monedas.",
+        "sinSuerte": "La corriente la aleja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de un barco al otro.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las islas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos que siguen juntos.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "El Litoral, fuerte Sancti Spiritu",
+        "url": "https://www.ellitoral.com/regionales/cientificos-revelan-nuevos-detalles-fuerte-sancti-spiritu-primer-asentamiento-europeo-argentina_0_V8Ejq0HE5X.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DGAR-navegacion",
+    "decada": 1520,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1527, 1530],
+    "titulo": "Derrotero de Diego García por el Paraná",
+    "intro": "Río Paraná, entre 1527 y 1530. Mango acompaña el derrotero de Diego García, que navega en busca de plata con Francisco de Torres.",
+    "opciones": [
+      {
+        "texto": "Mirar el mapa que dibuja el piloto.",
+        "desenlace": "Mango entiende el recorrido y gana monedas.",
+        "sinSuerte": "La tinta se corre.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la sonda a la proa.",
+        "desenlace": "La sonda marca bien y Mango gana monedas.",
+        "sinSuerte": "La cuerda se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las millas del día.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "RAH, Diego García de Moguer",
+        "url": "https://dbe.rah.es/biografias/14222/diego-garcia-de-moguer"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SANC-1527",
+    "decada": 1520,
+    "anio": 1527,
+    "tipo": "historico",
+    "rango": [1527, 1527],
+    "titulo": "Caboto funda el fuerte Sancti Spiritus",
+    "intro": "Carcarañá, Paraná, 1527 según la cronología habitual. Caboto funda el fuerte Sancti Spiritus.",
+    "opciones": [
+      {
+        "texto": "Observar la obra desde la barranca.",
+        "desenlace": "Mango ve bien el fuerte y gana monedas.",
+        "sinSuerte": "El polvo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra a los constructores.",
+        "desenlace": "La piedra sirve y Mango gana monedas.",
+        "sinSuerte": "Se rueda al agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los postes de la empalizada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "El Litoral, fuerte Sancti Spiritu",
+        "url": "https://www.ellitoral.com/regionales/cientificos-revelan-nuevos-detalles-fuerte-sancti-spiritu-primer-asentamiento-europeo-argentina_0_V8Ejq0HE5X.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DGAR-1527",
+    "decada": 1520,
+    "anio": 1527,
+    "tipo": "historico",
+    "rango": [1527, 1527],
+    "titulo": "Vuelta al Río de la Plata",
+    "intro": "Río de la Plata, 1527 según la cronología habitual. Diego García y Francisco de Torres vuelven al Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Ver llegar los barcos desde la costa.",
+        "desenlace": "Mango ve las velas y gana monedas.",
+        "sinSuerte": "La niebla tapa el horizonte.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puerto.",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de los barcos.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se escribe mal.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "RAH, Diego García de Moguer",
+        "url": "https://dbe.rah.es/biografias/14222/diego-garcia-de-moguer"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SANC-1529",
+    "decada": 1520,
+    "anio": 1529,
+    "tipo": "historico",
+    "rango": [1529, 1529],
+    "titulo": "El fuerte es destruido",
+    "intro": "Sancti Spiritus, 1529 según la cronología habitual. La población indígena local destruye el fuerte.",
+    "opciones": [
+      {
+        "texto": "Observar el fuerte desde la barranca.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los del fuerte.",
+        "desenlace": "El aviso llega. El ataque ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "La Capital, Sancti Spiritu",
+        "url": "https://www.lacapital.com.ar/la-region/puerto-gaboto-y-el-fuerte-sancti-spiritu-el-dia-los-municipios-n10018095.html/amp"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BSAS-1536",
+    "decada": 1530,
+    "anio": 1536,
+    "tipo": "historico",
+    "rango": [1536, 1536],
+    "titulo": "Pedro de Mendoza funda Buenos Aires",
+    "intro": "Buenos Aires, 1536. Pedro de Mendoza funda la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar la traza de las calles desde el barranco.",
+        "desenlace": "Mango ve el trazado y gana monedas.",
+        "sinSuerte": "Hay demasiado barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al campamento.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se moja y no se lee.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas levantadas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Oxford University Press, Buenos Aires fundada",
+        "url": "https://blog.oup.com/2012/02/buenos-aires-founded/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-canoas",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1579],
+    "titulo": "Llevar las canoas por tierra en el salto",
+    "intro": "Río Iguazú, entre 1537 y 1579. Mango ve cómo las canoas se llevan por tierra una legua para salvar un salto del río.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los que cargan las canoas.",
+        "desenlace": "Mango ayuda y gana monedas.",
+        "sinSuerte": "La carga pesa demasiado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una soga para sujetar la canoa.",
+        "desenlace": "La soga aguanta y Mango gana monedas.",
+        "sinSuerte": "Se corta en la bajada.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las leguas de camino.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 179",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-recibo",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1579],
+    "titulo": "Recibimiento en el pueblo del camino",
+    "intro": "Pueblo guaraní del camino a Asunción, entre 1537 y 1579. Mango ve un recibimiento con miel, patos y gallinas.",
+    "opciones": [
+      {
+        "texto": "Probar la miel que ofrecen.",
+        "desenlace": "Mango come y gana monedas.",
+        "sinSuerte": "Está pegajosa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pato al fuego.",
+        "desenlace": "Se cocina bien y Mango gana monedas.",
+        "sinSuerte": "Se quema un poco.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los platos de la mesa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 169",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-caza",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1579],
+    "titulo": "Caza y pesca en el monte",
+    "intro": "Pueblos guaraníes y su entorno de caza, entre 1537 y 1579. Mango ve la caza de venados, puercos monteses, dantas y perdices, junto a la pesca del río.",
+    "opciones": [
+      {
+        "texto": "Seguir a los cazadores por el monte.",
+        "desenlace": "Mango sigue el rastro y gana monedas.",
+        "sinSuerte": "Se pierde en el monte.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una red de perdices.",
+        "desenlace": "La red atrapa y Mango gana monedas.",
+        "sinSuerte": "Las perdices escapan.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las aves del corral.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 179",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-ascension",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1541],
+    "titulo": "Llegar a la ciudad de la Asunción",
+    "intro": "Ciudad de la Asunción, entre 1537 y 1541. Mango llega a una ciudad fundada en amistad con una generación de caríos, a 350 leguas por el río de Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Caminar por la calle principal.",
+        "desenlace": "Mango ve la ciudad y gana monedas.",
+        "sinSuerte": "Hay mucho barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo a la plaza.",
+        "desenlace": "El saludo es bien recibido y Mango gana monedas.",
+        "sinSuerte": "Nadie lo escucha.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las leguas del río.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 161",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BSAS-huida",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1541],
+    "titulo": "Nueve cristianos huyen de Buenos Aires",
+    "intro": "Puerto de Buenos Aires, entre 1537 y 1541. Nueve cristianos huyen del pueblo por los malos tratos de los capitanes.",
+    "opciones": [
+      {
+        "texto": "Observar la salida desde el muelle.",
+        "desenlace": "Mango ve a los nueve y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al pueblo.",
+        "desenlace": "El aviso llega. La huida ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 159",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUER-contacto",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1536, 1541],
+    "titulo": "Hostilidad de los querandíes frente a Mendoza",
+    "intro": "Costa del Río de la Plata, junto a Buenos Aires, entre 1536 y 1541. Mango ve la hostilidad de los querandíes frente al asentamiento de Mendoza.",
+    "opciones": [
+      {
+        "texto": "Observar el conflicto desde la costa.",
+        "desenlace": "Mango ve la tensión y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al asentamiento.",
+        "desenlace": "El aviso llega. El conflicto sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Pedro de Mendoza",
+        "url": "https://en.wikipedia.org/wiki/Pedro_de_Mendoza"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MEND-1537",
+    "decada": 1530,
+    "anio": 1537,
+    "tipo": "historico",
+    "rango": [1537, 1537],
+    "titulo": "Muere Pedro de Mendoza en el mar",
+    "intro": "Mar Atlántico, 1537. Muere Pedro de Mendoza en el viaje de regreso a España.",
+    "opciones": [
+      {
+        "texto": "Ver el barco desde la cubierta.",
+        "desenlace": "Mango ve el mar en calma y gana monedas.",
+        "sinSuerte": "El viento sube.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela de repuesto.",
+        "desenlace": "La vela sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del viaje.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Britannica, Pedro de Mendoza",
+        "url": "https://britannica.com/biography/Pedro-de-Mendoza"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ASU-1537",
+    "decada": 1530,
+    "anio": 1537,
+    "tipo": "historico",
+    "rango": [1537, 1537],
+    "titulo": "Fundación de Asunción",
+    "intro": "Asunción, 1537. Se funda la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar la plaza nueva desde el fuerte.",
+        "desenlace": "Mango ve la ciudad y gana monedas.",
+        "sinSuerte": "El sol molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta a los constructores.",
+        "desenlace": "La herramienta sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas en la plaza.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación Paraguay, fundación de Asunción",
+        "url": "https://www.lanacion.com.py/pais/2024/08/15/asuncion-madre-de-ciudades-celebra-487-anos-de-fundacion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BSAS-1541",
+    "decada": 1540,
+    "anio": 1541,
+    "tipo": "historico",
+    "rango": [1541, 1541],
+    "titulo": "Irala ordena abandonar Buenos Aires",
+    "intro": "Buenos Aires, 1541 según la cronología habitual. Irala ordena abandonar la ciudad.",
+    "opciones": [
+      {
+        "texto": "Ver a la gente partir por el camino.",
+        "desenlace": "Mango ve la salida y gana monedas.",
+        "sinSuerte": "El camino está cortado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la orden a la gente del puerto.",
+        "desenlace": "La orden llega y Mango gana monedas.",
+        "sinSuerte": "Nadie la escucha.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las carretas que salen.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Domingo Martínez de Irala",
+        "url": "https://en.wikipedia.org/wiki/Domingo_Mart%C3%ADnez_de_Irala"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CABV-1542",
+    "decada": 1540,
+    "anio": 1542,
+    "tipo": "historico",
+    "rango": [1542, 1542],
+    "titulo": "Cabeza de Vaca llega a Asunción por tierra",
+    "intro": "Asunción, 1542. Cabeza de Vaca llega a la ciudad por tierra.",
+    "opciones": [
+      {
+        "texto": "Esperar en la plaza.",
+        "desenlace": "Mango ve llegar la comitiva y gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo al camino.",
+        "desenlace": "El saludo llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los carros.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los que llegan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "SJSU, Cabeza de Vaca",
+        "url": "https://sjsu.edu/faculty/watkins/cabeza3.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CABV-julio-1542",
+    "decada": 1540,
+    "anio": 1542,
+    "tipo": "historico",
+    "rango": [1542, 1542],
+    "titulo": "Cabeza de Vaca parte de Asunción",
+    "intro": "Asunción, julio de 1542. Cabeza de Vaca parte de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar la partida desde el muelle.",
+        "desenlace": "Mango ve salir la comitiva y gana monedas.",
+        "sinSuerte": "El río está bajo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un bulto de provisiones.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el día de partida.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 205",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ASU-fuerte",
+    "decada": 1530,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1537, 1579],
+    "titulo": "Vida en el fuerte de Asunción",
+    "intro": "Asunción, entre 1537 y 1579. Mango ve la vida en el fuerte y la guarnición de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Acompañar la guardia del fuerte.",
+        "desenlace": "Mango hace la ronda y gana monedas.",
+        "sinSuerte": "Se queda dormido en el puesto.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al capitán.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Se extravía en el patio.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los soldados de la guardia.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación Paraguay, fundación de Asunción",
+        "url": "https://www.lanacion.com.py/pais/2024/08/15/asuncion-madre-de-ciudades-celebra-487-anos-de-fundacion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GUA-encomienda",
+    "decada": 1550,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1556, 1579],
+    "titulo": "Trabajo en encomienda",
+    "intro": "Asunción y su entorno, entre 1556 y 1579. Mango ve el trabajo en encomienda: huidas y caída de la población desde la instauración de 1556.",
+    "opciones": [
+      {
+        "texto": "Observar la fila de trabajo desde el camino.",
+        "desenlace": "Mango ve el trabajo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del lugar.",
+        "desenlace": "El aviso llega. El trabajo sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Perusset, encomiendas en Asunción",
+        "url": "https://digibug.ugr.es/bitstream/handle/10481/7048/G23_12Macarena_Perusset.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ENC-1556",
+    "decada": 1550,
+    "anio": 1556,
+    "tipo": "historico",
+    "rango": [1556, 1556],
+    "titulo": "Irala instaura las encomiendas",
+    "intro": "Asunción, 1556. Irala instaura el régimen de encomiendas.",
+    "opciones": [
+      {
+        "texto": "Observar el despacho desde la puerta.",
+        "desenlace": "Mango ve el papel y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. El régimen ya está en marcha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Perusset, encomiendas en Asunción",
+        "url": "https://digibug.ugr.es/bitstream/handle/10481/7048/G23_12Macarena_Perusset.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SGO-vida",
+    "decada": 1550,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1553, 1579],
+    "titulo": "Vecinos de Santiago del Estero",
+    "intro": "Santiago del Estero, entre 1553 y 1579. Mango ve la vida de los vecinos de la ciudad recién fundada.",
+    "opciones": [
+      {
+        "texto": "Recorrer el mercado de la plaza.",
+        "desenlace": "Mango ve los puestos y gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo a una casa vecina.",
+        "desenlace": "El encargo llega y Mango gana monedas.",
+        "sinSuerte": "La puerta está cerrada.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Santiago del Estero",
+        "url": "https://www.wikipedia.com/wiki/Santiago_del_estero"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SGO-1553",
+    "decada": 1550,
+    "anio": 1553,
+    "tipo": "historico",
+    "rango": [1553, 1553],
+    "titulo": "Fundación de Santiago del Estero",
+    "intro": "Santiago del Estero, 1553 según la cronología habitual. Francisco de Aguirre funda la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar la traza desde el campo.",
+        "desenlace": "Mango ve la ciudad y gana monedas.",
+        "sinSuerte": "El polvo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta a los trabajadores.",
+        "desenlace": "La herramienta sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas levantadas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Santiago del Estero",
+        "url": "https://www.wikipedia.com/wiki/Santiago_del_estero"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TUC-ibatin",
+    "decada": 1560,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1565, 1579],
+    "titulo": "Ibatín y su traslado",
+    "intro": "Ibatín, Tucumán, entre 1565 y 1579. Mango ve la ciudad de Ibatín y su traslado a San Miguel de Tucumán.",
+    "opciones": [
+      {
+        "texto": "Seguir la carreta del traslado.",
+        "desenlace": "Mango llega con la carga y gana monedas.",
+        "sinSuerte": "Se atasca en el barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de bienes al escribano.",
+        "desenlace": "La lista se entrega y Mango gana monedas.",
+        "sinSuerte": "Se pierde una hoja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las carretas del convoy.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Gaceta, primeros años de Ibatín",
+        "url": "https://www.lagaceta.com.ar/nota/668173/sociedad/primeros-anos-ibatin.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TUC-1565",
+    "decada": 1560,
+    "anio": 1565,
+    "tipo": "historico",
+    "rango": [1565, 1565],
+    "titulo": "Fundación de San Miguel de Tucumán",
+    "intro": "Ibatín, Tucumán, 1565. Diego de Villarroel funda San Miguel de Tucumán.",
+    "opciones": [
+      {
+        "texto": "Mirar la nueva traza desde el cerro.",
+        "desenlace": "Mango ve el trazado y gana monedas.",
+        "sinSuerte": "El viento levanta polvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la instrucción al pueblo.",
+        "desenlace": "La instrucción llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la instrucción.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Gaceta, primeros años de Ibatín",
+        "url": "https://www.lagaceta.com.ar/nota/668173/sociedad/primeros-anos-ibatin.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CBA-ciudad",
+    "decada": 1570,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1573, 1579],
+    "titulo": "Trazado de Córdoba",
+    "intro": "Córdoba de la Nueva Andalucía, entre 1573 y 1579. Mango ve el trazado inicial de la ciudad fundada por Cabrera.",
+    "opciones": [
+      {
+        "texto": "Caminar por las calles marcadas.",
+        "desenlace": "Mango ve el trazado y gana monedas.",
+        "sinSuerte": "Las marcas se borran.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cuerda de medir.",
+        "desenlace": "La cuerda sirve y Mango gana monedas.",
+        "sinSuerte": "Se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las cuadras marcadas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Perfil, fundación de Córdoba",
+        "url": "https://www.perfil.com/noticias/efemerides/jeronimo-luis-de-cabrera-el-militar-andaluz-que-desafio-las-ordenes-reales-para-fundar-cordoba-a50.phtml"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CBA-1573",
+    "decada": 1570,
+    "anio": 1573,
+    "tipo": "historico",
+    "rango": [1573, 1573],
+    "titulo": "Fundación de Córdoba",
+    "intro": "Córdoba, 1573. Jerónimo Luis de Cabrera funda Córdoba de la Nueva Andalucía.",
+    "opciones": [
+      {
+        "texto": "Mirar la fundación desde la loma.",
+        "desenlace": "Mango ve la ceremonia y gana monedas.",
+        "sinSuerte": "Llueve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el acta a la plaza.",
+        "desenlace": "El acta llega y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los presentes.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Perfil, fundación de Córdoba",
+        "url": "https://www.perfil.com/noticias/efemerides/jeronimo-luis-de-cabrera-el-militar-andaluz-que-desafio-las-ordenes-reales-para-fundar-cordoba-a50.phtml"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SFE-puerto",
+    "decada": 1570,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1573, 1579],
+    "titulo": "Puerto y ciudad nueva de Santa Fe",
+    "intro": "Santa Fe, sobre el Paraná, entre 1573 y 1579. Mango ve el puerto y la ciudad nueva de Garay.",
+    "opciones": [
+      {
+        "texto": "Recorrer el muelle del puerto.",
+        "desenlace": "Mango ve las cargas y gana monedas.",
+        "sinSuerte": "El muelle está lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carga a la bodega.",
+        "desenlace": "La carga llega y Mango gana monedas.",
+        "sinSuerte": "Se cae al agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos amarrados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación, Santa Fe 1573",
+        "url": "https://www.lanacion.com.ar/ideas/hace-450-anos-santa-fe-nacia-como-preludio-a-buenos-aires-nid18112023/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SFE-1573",
+    "decada": 1570,
+    "anio": 1573,
+    "tipo": "historico",
+    "rango": [1573, 1573],
+    "titulo": "Garay funda Santa Fe",
+    "intro": "Santa Fe, 1573 según la cronología habitual. Juan de Garay funda la ciudad.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde la barranca.",
+        "desenlace": "Mango ve la fundación y gana monedas.",
+        "sinSuerte": "El sol molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el acta a los vecinos.",
+        "desenlace": "El acta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas del trazado.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación, Santa Fe 1573",
+        "url": "https://www.lanacion.com.ar/ideas/hace-450-anos-santa-fe-nacia-como-preludio-a-buenos-aires-nid18112023/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BSAS-ruinas",
+    "decada": 1540,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1541, 1579],
+    "titulo": "Ruinas de Buenos Aires",
+    "intro": "Buenos Aires, entre 1541 y 1579. La ciudad está despoblada y quedan ruinas del asentamiento de Mendoza.",
+    "opciones": [
+      {
+        "texto": "Caminar entre las ruinas.",
+        "desenlace": "Mango ve los restos y gana monedas.",
+        "sinSuerte": "Hay barro y espinas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra a la orilla.",
+        "desenlace": "La piedra queda en su lugar y Mango gana monedas.",
+        "sinSuerte": "Se hunde en el barro.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los muros que quedan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Canal 26, dónde fue la refundación de Buenos Aires",
+        "url": "https://www.canal26.com/historia/2026/06/11/11-de-junio-de-1580-donde-fue-la-refundacion-de-buenos-aires-y-que-hay-hoy-en-ese-lugar/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRON-chaco",
+    "decada": 1540,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1541, 1579],
+    "titulo": "Vivir de caza, pesca y miel",
+    "intro": "Chaco, entre los ríos Paraguay y Paraná, entre 1541 y 1579. Mango ve un pueblo que vive de caza, pesca y miel, sin cultivos.",
+    "opciones": [
+      {
+        "texto": "Observar el campamento desde lejos.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del campamento.",
+        "desenlace": "El aviso llega. El cautiverio sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cabeza de Vaca, Naufragios y Comentarios (ed. Calpe), p. 199",
+        "url": "https://archive.org/stream/naufragioscomen00nbudrich/naufragioscomen00nbudrich_djvu.txt"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

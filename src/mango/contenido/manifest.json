@@ -6,12 +6,18 @@
       "id": "roma-imperial",
       "lugar": "Roma imperial",
       "desde": 1,
-      "hasta": 400
+      "hasta": 329
+    },
+    {
+      "id": "constantinopla-330",
+      "lugar": "Constantinopla",
+      "desde": 330,
+      "hasta": 399
     },
     {
       "id": "ravena-425",
       "lugar": "Rávena y Classe",
-      "desde": 401,
+      "desde": 400,
       "hasta": 700
     },
     {

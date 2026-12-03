@@ -8,6 +8,7 @@ import tutorial from "./contenido/tutorial.json";
 import logros from "./contenido/logros.json";
 import marcas from "./contenido/marcas.json";
 import eroma_imperial from "./contenido/escenas/roma-imperial.json";
+import econstantinopla_330 from "./contenido/escenas/constantinopla-330.json";
 import eravena_425 from "./contenido/escenas/ravena-425.json";
 import eaquisgran_800 from "./contenido/escenas/aquisgran-800.json";
 import ecordoba_califal_950 from "./contenido/escenas/cordoba-califal-950.json";
@@ -66,6 +67,7 @@ export const contenido = {
   marcas,
   escenas: [
     eroma_imperial,
+    econstantinopla_330,
     eravena_425,
     eaquisgran_800,
     ecordoba_califal_950,

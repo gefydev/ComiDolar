@@ -163,10 +163,14 @@ describe("1–1579: escenas y libreta", () => {
     const de = (a: number) =>
       datos.manifiesto.escenas.find((s) => a >= s.desde && a <= s.hasta)!.id;
     expect(
-      [1, 400, 401, 700, 701, 900, 901, 1000, 1001, 1100, 1101, 1200].map(de),
+      [
+        1, 329, 330, 399, 400, 700, 701, 900, 901, 1000, 1001, 1100, 1101, 1200,
+      ].map(de),
     ).toEqual([
       "roma-imperial",
       "roma-imperial",
+      "constantinopla-330",
+      "constantinopla-330",
       "ravena-425",
       "ravena-425",
       "aquisgran-800",

@@ -244,7 +244,7 @@ export async function iniciar(datos: Datos) {
   const forzado = idForzado
     ? datos.eventos.find((e) => e.id === idForzado)
     : undefined;
-  let forzadoPuesto = false;
+  let estadoForzado: "por poner" | "pendiente" | "agotado" = "por poner";
   const anioPrueba =
     Number(prueba.get("anio")) ||
     (forzado ? (anioDeId(forzado.id) ?? forzado.rango?.[0] ?? null) : null);
@@ -591,9 +591,14 @@ export async function iniciar(datos: Datos) {
     if (estado.travesia) return;
     // Revisión: la historia pedida con ?evento= pasa a ser la del turno
     // si puede salir en el año actual. En ese caso, ningún turno la reemplaza.
-    if (forzado && estado.tutorial && pool([forzado], actual, zona).length) {
-      if (!forzadoPuesto) {
-        forzadoPuesto = true;
+    if (
+      forzado &&
+      estadoForzado !== "agotado" &&
+      estado.tutorial &&
+      pool([forzado], actual, zona).length
+    ) {
+      if (estadoForzado === "por poner") {
+        estadoForzado = "pendiente";
         if (almacen.cambiar((e) => fijarEvento(e, forzado.id, actual)))
           return pintarEstado();
       }
@@ -604,6 +609,8 @@ export async function iniciar(datos: Datos) {
       )
         return;
     }
+    // El primer sorteo normal puede volver a elegir la misma ficha.
+    if (estadoForzado === "pendiente") estadoForzado = "agotado";
     const pasado = Date.now() - estado.ultimo;
     if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;
     const avance = almacen.cambiar((e) =>

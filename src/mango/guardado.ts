@@ -4,6 +4,7 @@ import { ECONOMIA, type Fuente } from "./economia";
 import { ESPACIOS, type Ropa } from "./ropero";
 import { JUEGOS, type Juego } from "./minijuegos";
 import { MAXIMO_PENDIENTES, esFecha, type Pronostico } from "./subebaja";
+import { sonTipos, type TipoAviso } from "./avisos/reglas";
 import { sinMisiones, type Cofre, type Misiones } from "./misiones";
 import type { Travesia } from "./travesia";
 import { normalizarCodigo } from "./respaldo/codigo";
@@ -145,6 +146,10 @@ export interface Estado {
   /** Nivel del nido, de 0 (sin nido) a 6 */
   nido: number;
   mateDia: number;
+  /** Avisos al celular que pidió en este dispositivo; vacío: apagados */
+  avisos: TipoAviso[];
+  /** Ya se le ofrecieron los avisos (una sola vez) */
+  avisosOfrecidos: boolean;
   /** Efemérides ya mostradas, «id-año»: una vez por fiesta y por año */
   efemerideVista: string[];
   /** Último día (número) en que se mostró el mensaje de una fecha sensible */
@@ -230,6 +235,8 @@ export const nuevo = (): Estado => ({
   sinMate: false,
   nido: 0,
   mateDia: -1,
+  avisos: [],
+  avisosOfrecidos: false,
   efemerideVista: [],
   efemerideSensible: -1,
   dichas: {},
@@ -532,6 +539,8 @@ export function interpretar(crudo: string | null): Estado {
       d.mateDia >= 0
         ? d.mateDia
         : -1,
+    avisos: sonTipos(d.avisos),
+    avisosOfrecidos: d.avisosOfrecidos === true,
     efemerideVista: [
       ...new Set(
         textos(d.efemerideVista).filter((v) => /^[a-z0-9-]{1,32}$/.test(v)),

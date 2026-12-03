@@ -17,6 +17,18 @@ export interface Almacen {
   borrar(clave: string): Promise<void>;
   /** Suma 1 y devuelve el total; vence `ttl` segundos después del primero */
   contar(clave: string, ttl: number): Promise<number>;
+  /** Guarda o reemplaza sin condiciones */
+  poner(clave: string, valor: string, ttl: number): Promise<void>;
+  /** Conjuntos (la lista de suscripciones de avisos) */
+  agregarAlConjunto(clave: string, miembro: string): Promise<void>;
+  quitarDelConjunto(clave: string, miembro: string): Promise<void>;
+  miembros(clave: string): Promise<string[]>;
+  /** Saca del conjunto solo si la clave del registro no existe (en un solo paso) */
+  quitarSiAusente(
+    conjunto: string,
+    miembro: string,
+    registro: string,
+  ): Promise<void>;
 }
 
 export function almacenEnMemoria(ahora = () => Date.now()): Almacen {
@@ -28,6 +40,7 @@ export function almacenEnMemoria(ahora = () => Date.now()): Almacen {
   };
   const poner = (clave: string, valor: string, ttl: number) =>
     datos.set(clave, { valor, vence: ahora() + ttl * 1000 });
+  const conjuntos = new Map<string, Set<string>>();
 
   return {
     async leer(clave) {
@@ -61,6 +74,21 @@ export function almacenEnMemoria(ahora = () => Date.now()): Almacen {
       d.valor = String(Number(d.valor) + 1);
       return Number(d.valor);
     },
+    async poner(clave, valor, ttl) {
+      poner(clave, valor, ttl);
+    },
+    async agregarAlConjunto(clave, miembro) {
+      conjuntos.set(clave, (conjuntos.get(clave) ?? new Set()).add(miembro));
+    },
+    async quitarDelConjunto(clave, miembro) {
+      conjuntos.get(clave)?.delete(miembro);
+    },
+    async quitarSiAusente(conjunto, miembro, registro) {
+      if (!vivo(registro)) conjuntos.get(conjunto)?.delete(miembro);
+    },
+    async miembros(clave) {
+      return [...(conjuntos.get(clave) ?? [])];
+    },
   };
 }
 
@@ -69,6 +97,10 @@ const REEMPLAZAR = `local v = redis.call('GET', KEYS[1])
 if not v then return -1 end
 if cjson.decode(v).rev ~= tonumber(ARGV[1]) then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3])
+return 1`;
+const QUITAR_SI_AUSENTE = `if redis.call('EXISTS', KEYS[2]) == 0 then
+  redis.call('SREM', KEYS[1], ARGV[1])
+end
 return 1`;
 const CONTAR = `local n = redis.call('INCR', KEYS[1])
 if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
@@ -109,6 +141,21 @@ export function almacenUpstash(
     },
     contar: async (clave, ttl) =>
       Number(await comando("EVAL", CONTAR, 1, clave, ttl)),
+    async poner(clave, valor, ttl) {
+      await comando("SET", clave, valor, "EX", ttl);
+    },
+    async agregarAlConjunto(clave, miembro) {
+      await comando("SADD", clave, miembro);
+    },
+    async quitarDelConjunto(clave, miembro) {
+      await comando("SREM", clave, miembro);
+    },
+    async quitarSiAusente(conjunto, miembro, registro) {
+      await comando("EVAL", QUITAR_SI_AUSENTE, 2, conjunto, registro, miembro);
+    },
+    async miembros(clave) {
+      return ((await comando("SMEMBERS", clave)) as string[] | null) ?? [];
+    },
   };
 }
 

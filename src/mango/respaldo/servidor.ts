@@ -36,7 +36,11 @@ export const LIMITES = {
   } satisfies Record<Accion, number>,
 };
 
-const respuesta = (estado: number, cuerpo: object, extra?: HeadersInit) =>
+export const respuesta = (
+  estado: number,
+  cuerpo: object,
+  extra?: HeadersInit,
+) =>
   new Response(JSON.stringify(cuerpo), {
     status: estado,
     headers: {
@@ -53,7 +57,7 @@ const resumir = async (texto: string) =>
   hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto)));
 
 /** Con clave secreta: con la base sola no se pueden probar códigos */
-async function firmar(texto: string, secreto: string) {
+export async function firmar(texto: string, secreto: string) {
   const bytes = (t: string) => new TextEncoder().encode(t);
   const clave = await crypto.subtle.importKey(
     "raw",
@@ -66,7 +70,7 @@ async function firmar(texto: string, secreto: string) {
 }
 
 /** Solo pedidos JSON del propio sitio: corta formularios y scripts de afuera */
-function deLaPagina(pedido: Request) {
+export function deLaPagina(pedido: Request) {
   if (!pedido.headers.get("content-type")?.startsWith("application/json"))
     return false;
   const origen = pedido.headers.get("origin");

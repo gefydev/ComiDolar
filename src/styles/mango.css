@@ -2086,3 +2086,23 @@ ul.mj-juegos {
     padding: 2px 18px;
   }
 }
+
+/* Avisos al celular (Ajustes y oferta) */
+#m-avisos {
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  margin: 12px 0;
+  padding: 8px 12px 12px;
+}
+#m-avisos legend {
+  font-weight: 800;
+  padding-inline: 6px;
+}
+#m-avisos-tipos {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+#m-avisos-prueba {
+  margin-top: 8px;
+}

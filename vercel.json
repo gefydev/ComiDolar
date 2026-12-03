@@ -59,5 +59,11 @@
       "destination": "/og/:nombre.png",
       "statusCode": 301
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/mango/avisos/enviar",
+      "schedule": "0 15 * * *"
+    }
   ]
 }

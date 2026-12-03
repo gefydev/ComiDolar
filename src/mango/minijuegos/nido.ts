@@ -18,7 +18,14 @@ export async function nido(
   el: HTMLElement,
   { reducido, semilla, alFin }: Opciones,
 ): Promise<Partida> {
-  const [fondo, barro] = await Promise.all([del("fondo-lluvia"), del("barro")]);
+  const [fondo, barro, palo, capas, cresta, marca] = await Promise.all([
+    del("fondo-nido"),
+    del("barro"),
+    del("nido-palo"),
+    del("nido-capas"),
+    del("nido-cresta"),
+    del("nido-marca"),
+  ]);
   const { g, campo, velo, fin } = prepararLienzo(el);
   const { s, paso, soltar } = nucleoNido(reducido, semilla);
   const barra = el.querySelector<HTMLElement>(".mj-barra i")!;
@@ -32,23 +39,23 @@ export async function nido(
     g.drawImage(fondo, 0, 0);
     const tope = SUELO - PALO - alto(s.pts);
     // Palo
-    g.fillStyle = "#5b3a1c";
-    g.fillRect(CENTRO - 3, SUELO - PALO, 6, PALO);
-    // Nido: capas de barro, cada una un poco más angosta que la de abajo
+    g.drawImage(palo, CENTRO - 3, SUELO - PALO);
+    // Nido: capas de barro, cada una un poco más angosta que la de abajo; se
+    // dibujan en tres partes (casquete, medio, casquete) del ancho que toque
     const n = Math.max(1, Math.round(alto(s.pts) / 3));
     for (let i = 0; i < n; i++) {
       const y = SUELO - PALO - (i + 1) * 3;
-      const ancho = Math.round(34 - (i / n) * 12 + (i % 2));
-      const tuerce = s.capas[i] ? Math.sign(s.capas[i]) : 0;
-      g.fillStyle = i % 2 ? "#8a5a2b" : "#a06a35";
-      g.fillRect(CENTRO - ancho / 2 + tuerce, y, ancho, 3);
-      g.fillStyle = "#5b3a1c";
-      g.fillRect(CENTRO - ancho / 2 + tuerce, y + 2, ancho, 1);
+      const w = Math.round(34 - (i / n) * 12 + (i % 2));
+      const x = CENTRO - w / 2 + (s.capas[i] ? Math.sign(s.capas[i]) : 0);
+      const f = (i % 2) * 3;
+      g.drawImage(capas, 0, f, 4, 3, x, y, 4, 3);
+      g.drawImage(capas, 4, f, w - 8, 3, x + 4, y, w - 8, 3);
+      g.drawImage(capas, 36, f, 4, 3, x + w - 4, y, 4, 3);
     }
+    g.drawImage(cresta, CENTRO - 12, SUELO - PALO - n * 3 - 7);
     // La zona donde cuenta: dos marcas sobre el nido
-    g.fillStyle = "#fff";
     for (const dx of [-TOLERANCIA, TOLERANCIA])
-      g.fillRect(CENTRO + dx - 1, tope - 14, 2, 4);
+      g.drawImage(marca, CENTRO + dx - 3, tope - 16);
     // Bolita
     let y = Y_BOLITA;
     let x = s.x;

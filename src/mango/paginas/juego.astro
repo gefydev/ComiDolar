@@ -547,7 +547,7 @@ const url = "https://comidolar.com.ar/mango";
           <div class="mj-velo">
             <p>¡Levantá el nido!</p>
             <span>
-              Tocá para soltar la bolita justo arriba del nido, entre las marcas.
+              Tocá o apretá Espacio para soltar la bolita justo arriba del nido, entre las marcas.
             </span>
             <button id="m-nido-empezar" class="boton verde" type="button">
               Empezar
@@ -578,6 +578,8 @@ const url = "https://comidolar.com.ar/mango";
           </b>
         </div>
         <div class="mj-vt">
+          <span class="mj-vt-cli" role="img" aria-label="Cliente"></span>
+          <div class="mj-vt-mostrador" aria-hidden="true"></div>
           <p class="mj-vt-cuenta" aria-live="polite"></p>
           <span class="mj-vt-espera" aria-hidden="true">
             <i></i>
@@ -613,9 +615,8 @@ const url = "https://comidolar.com.ar/mango";
           <div class="mj-velo">
             <p>¡Dale el vuelto justo!</p>
             <span>
-              Restá lo que cuesta a lo que paga el cliente y dale ese vuelto
-              con monedas de 1, 5 y 10. Si te pasás, o se cansa de esperar, se
-              va sin que pierdas nada. Con teclado: 1, 5 y 0.
+              Restá la cuenta a lo que paga y dale ese vuelto con monedas de 1,
+              5 y 10 (teclas 1, 5 y 0). Si te pasás o tardás, se va.
             </span>
             <button id="m-vuelto-empezar" class="boton verde" type="button">
               Empezar
@@ -641,9 +642,9 @@ const url = "https://comidolar.com.ar/mango";
             <span class="mj-seg">90</span> s
           </b>
           <span class="mj-plumas" role="img" aria-label="Plumas: 3 de 3">
-            <i></i>
-            <i></i>
-            <i></i>
+            <img src="/mango/minijuegos/pluma.png" alt="" />
+            <img src="/mango/minijuegos/pluma.png" alt="" />
+            <img src="/mango/minijuegos/pluma.png" alt="" />
           </span>
           <b class="mj-puntos">
             <span class="mj-pts">0</span>
@@ -654,7 +655,7 @@ const url = "https://comidolar.com.ar/mango";
           <div class="mj-velo">
             <p>¡Pasá entre las ramas!</p>
             <span>
-              Tocá para aletear. Chocar cuesta una pluma; con tres, se acaba.
+              Tocá o apretá Espacio para aletear. Chocar cuesta una pluma; con tres, se acaba.
             </span>
             <button id="m-vuelo-empezar" class="boton verde" type="button">
               Empezar

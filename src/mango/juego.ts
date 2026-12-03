@@ -582,22 +582,25 @@ export async function iniciar(datos: Datos) {
   const eventoDe = (id: string) => datos.eventos.find((e) => e.id === id);
 
   function turnos(desde: number) {
-    if (!listo || anio === null || document.visibilityState === "hidden")
+    const actual = anio;
+    if (!listo || actual === null || document.visibilityState === "hidden")
       return;
     // Con un evento abierto no se corre el turno: se pisaría lo que elegís
     if ($<HTMLDialogElement>("evento").open) return;
     const estado = almacen.leer();
     if (estado.travesia) return;
     // Revisión: la historia pedida con ?evento= pasa a ser la del turno
-    // y gana siempre: pisa a un evento pendiente y ningún turno la reemplaza
-    if (forzado && estado.tutorial) {
+    // si puede salir en el año actual. En ese caso, ningún turno la reemplaza.
+    if (forzado && estado.tutorial && pool([forzado], actual, zona).length) {
       if (!forzadoPuesto) {
         forzadoPuesto = true;
-        if (almacen.cambiar((e) => fijarEvento(e, forzado.id, anio!)))
+        if (almacen.cambiar((e) => fijarEvento(e, forzado.id, actual)))
           return pintarEstado();
       }
       if (
-        almacen.cambiar((e) => sostenerEvento(e, forzado.id, Date.now(), cada))
+        almacen.cambiar((e) =>
+          sostenerEvento(e, forzado.id, actual, Date.now(), cada),
+        )
       )
         return;
     }
@@ -608,7 +611,7 @@ export async function iniciar(datos: Datos) {
         eventos: datos.eventos,
         zona,
         desde,
-        hasta: anio!,
+        hasta: actual,
         cada,
         cobro: ahoraReal(),
       }),

@@ -30,7 +30,7 @@ export function anioDeId(id: string) {
 type Pendiente = { id: string; anio: number } | null;
 
 /**
- * `?evento=` gana siempre: esa historia pasa a ser la pendiente aunque haya
+ * La historia de `?evento=`, ya validada para el año, queda pendiente aunque haya
  * otra (de una visita anterior o sorteada antes). Devuelve si cambió algo.
  */
 export function fijarEvento(
@@ -38,7 +38,8 @@ export function fijarEvento(
   id: string,
   anio: number,
 ) {
-  if (estado.pendiente?.id === id) return false;
+  if (estado.pendiente?.id === id && estado.pendiente.anio === anio)
+    return false;
   estado.pendiente = { id, anio };
   return true;
 }
@@ -51,10 +52,12 @@ export function fijarEvento(
 export function sostenerEvento(
   estado: { pendiente: Pendiente; ultimo: number },
   id: string,
+  anio: number,
   ahora: number,
   cada: number,
 ) {
-  if (estado.pendiente?.id !== id) return false;
+  if (estado.pendiente?.id !== id || estado.pendiente.anio !== anio)
+    return false;
   if (ahora - estado.ultimo >= cada) estado.ultimo = ahora;
   return true;
 }

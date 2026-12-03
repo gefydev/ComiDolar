@@ -131,6 +131,18 @@ describe("?evento= gana siempre", () => {
     expect(fijarEvento(e, "1650-A", 1650)).toBe(false);
   });
 
+  test("el mismo id pendiente se guarda con el año de la nueva visita", () => {
+    const e = {
+      ...nuevo(),
+      pendiente: { id: "AM-TAMBO", anio: 1480 },
+      ultimo: T0,
+    };
+    expect(fijarEvento(e, "AM-TAMBO", 1490)).toBe(true);
+    expect(e.pendiente).toEqual({ id: "AM-TAMBO", anio: 1490 });
+    expect(sostenerEvento(e, "AM-TAMBO", 1480, T0 + CADA, CADA)).toBe(false);
+    expect(e.ultimo).toBe(T0);
+  });
+
   test("ningún turno nuevo la reemplaza hasta que se resuelve", () => {
     const e = { ...nuevo(), tutorial: true, ultimo: T0 };
     // Con el turno corto, sin sostenerla el sorteo la pisaría
@@ -146,7 +158,7 @@ describe("?evento= gana siempre", () => {
     fijarEvento(e, "1650-A", 1650);
     for (let i = 1; i <= 20; i++) {
       const ahora = T0 + i * CADA;
-      if (!sostenerEvento(e, "1650-A", ahora, CADA))
+      if (!sostenerEvento(e, "1650-A", 1650, ahora, CADA))
         avanzar(
           e,
           ahora,
@@ -158,7 +170,7 @@ describe("?evento= gana siempre", () => {
     // Resuelta, los turnos siguen como siempre
     e.pendiente = null;
     const ahora = T0 + 21 * CADA;
-    expect(sostenerEvento(e, "1650-A", ahora, CADA)).toBe(false);
+    expect(sostenerEvento(e, "1650-A", 1650, ahora, CADA)).toBe(false);
     avanzar(
       e,
       ahora,

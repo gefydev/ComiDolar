@@ -9,9 +9,15 @@ import logros from "./contenido/logros.json";
 import marcas from "./contenido/marcas.json";
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
+import buenosAires from "./contenido/escenas/buenos-aires-1810.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
+import t1800 from "./contenido/eventos/tramos/1800.json";
+import t1810 from "./contenido/eventos/tramos/1810.json";
+import t1820 from "./contenido/eventos/tramos/1820.json";
+import t1830 from "./contenido/eventos/tramos/1830.json";
+import t1840 from "./contenido/eventos/tramos/1840.json";
 import chanta from "./contenido/frases/chanta.json";
 import tanguero from "./contenido/frases/tanguero.json";
 import gaucho from "./contenido/frases/gaucho.json";
@@ -21,7 +27,8 @@ import optimista from "./contenido/frases/optimista.json";
 import turro from "./contenido/frases/turro.json";
 import cheto from "./contenido/frases/cheto.json";
 import diseno from "./contenido/libreta.json";
-import type { Datos, Evento } from "./tipos";
+import { createHash } from "node:crypto";
+import type { ContenidoTramo, Datos, Evento } from "./tipos";
 import { validar } from "./validar";
 
 export const contenido = {
@@ -30,8 +37,17 @@ export const contenido = {
   tutorial,
   logros,
   marcas,
-  escenas: [pampa, estancia],
-  eventos: [...mvp, ...e1810, ...e1976],
+  escenas: [pampa, estancia, buenosAires],
+  eventos: [
+    ...mvp,
+    ...e1810,
+    ...e1976,
+    ...t1800,
+    ...t1810,
+    ...t1820,
+    ...t1830,
+    ...t1840,
+  ],
   frases: {
     chanta,
     tanguero,
@@ -42,36 +58,97 @@ export const contenido = {
     turro,
     cheto,
   },
-} as unknown as Omit<Datos, "eventos" | "libreta"> & { eventos: Evento[] };
+} as unknown as Omit<Datos, "eventos" | "libreta" | "tramos"> & {
+  eventos: Evento[];
+};
 
-export function datosPublicos(): Datos {
+const publico = (e: Evento): Datos["eventos"][number] => ({
+  id: e.id,
+  decada: e.decada,
+  rango: e.rango,
+  titulo: e.titulo,
+  intro: e.intro,
+  opciones: e.opciones,
+  accesorio: e.accesorio,
+  marca: e.marca,
+  sensible: e.sensible,
+  sinAzar: e.sinAzar,
+  ...(e.azar ? { azar: e.azar } : {}),
+});
+
+/** Un solo armado por build: la página y los archivos de los tramos salen de acá */
+let armado: {
+  datos: Datos;
+  tramos: Map<number, ContenidoTramo>;
+} | null = null;
+
+function armar() {
+  if (armado) return armado;
   const errores = validar(contenido);
   if (errores.length)
     throw new Error(`Contenido de Mango inválido:\n${errores.join("\n")}`);
 
-  const [desde, hasta] = contenido.manifiesto.zona;
+  const { zona, diferidos } = contenido.manifiesto;
+  const [desde, hasta] = zona;
   const enZona = (e: Evento) => {
     const [a, b] = e.rango ?? [e.decada, e.decada + 9];
     return a <= hasta && b >= desde;
   };
   const eventos = contenido.eventos.filter((e) => e.publicable && enZona(e));
-  return {
-    ...contenido,
-    libreta: prepararLibreta(eventos),
-    eventos: eventos.map((e) => ({
-      id: e.id,
-      decada: e.decada,
-      rango: e.rango,
-      titulo: e.titulo,
-      intro: e.intro,
-      opciones: e.opciones,
-      accesorio: e.accesorio,
-      marca: e.marca,
-      sensible: e.sensible,
-      sinAzar: e.sinAzar,
-    })),
+  const libreta = prepararLibreta(eventos);
+  const diferido = (e: Evento) => e.decada >= diferidos;
+  const lejos = new Set(eventos.filter(diferido).map((e) => e.id));
+
+  const tramos = new Map<number, ContenidoTramo>();
+  for (const e of eventos.filter(diferido)) {
+    const t = tramos.get(e.decada) ?? { eventos: [], paginas: [] };
+    t.eventos.push(publico(e));
+    tramos.set(e.decada, t);
+  }
+  for (const pagina of libreta.paginas.filter((p) => lejos.has(p.id))) {
+    const e = eventos.find((x) => x.id === pagina.id)!;
+    tramos.get(e.decada)!.paginas.push(pagina);
+  }
+  const lista = [...tramos.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([decada, t]) => {
+      const rangos = eventos
+        .filter((e) => e.decada === decada && diferido(e))
+        .map((e) => e.rango ?? [e.decada, e.decada + 9]);
+      const hash = createHash("sha1")
+        .update(JSON.stringify(t))
+        .digest("hex")
+        .slice(0, 10);
+      return {
+        decada,
+        alcance: [
+          Math.min(...rangos.map((r) => r[0])),
+          Math.max(...rangos.map((r) => r[1])),
+        ] as [number, number],
+        url: `/mango/tramos/${decada}.json?v=${hash}`,
+      };
+    });
+
+  armado = {
+    tramos,
+    datos: {
+      ...contenido,
+      libreta: {
+        ...libreta,
+        paginas: libreta.paginas.filter((p) => !lejos.has(p.id)),
+      },
+      eventos: eventos.filter((e) => !diferido(e)).map(publico),
+      tramos: lista,
+    },
   };
+  return armado;
 }
+
+export const datosPublicos = (): Datos => armar().datos;
+
+/** Lo que baja el navegador cuando Mango llega a esa década */
+export const contenidoDeTramo = (decada: number) => armar().tramos.get(decada);
+export const decadasDeTramos = () => [...armar().tramos.keys()];
 
 function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
   const ids = new Set(eventos.map((e) => e.id));

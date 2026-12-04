@@ -1,5 +1,6 @@
 {
-  "zona": [1580, 1799],
+  "zona": [1580, 1849],
+  "diferidos": 1800,
   "escenas": [
     {
       "id": "pampa-1650",
@@ -12,6 +13,12 @@
       "lugar": "Estancia en la campaña",
       "desde": 1700,
       "hasta": 1799
+    },
+    {
+      "id": "buenos-aires-1810",
+      "lugar": "Buenos Aires",
+      "desde": 1800,
+      "hasta": 1849
     }
   ]
 }

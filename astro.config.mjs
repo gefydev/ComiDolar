@@ -11,14 +11,23 @@ import { juegoHabilitado } from "./src/mango/acceso.ts";
 const mango = {
   name: "mango",
   hooks: {
-    "astro:config:setup": ({ injectRoute }) =>
+    "astro:config:setup": ({ injectRoute }) => {
+      const habilitado = juegoHabilitado(process.env);
       injectRoute({
         pattern: "/mango",
-        entrypoint: juegoHabilitado(process.env)
+        entrypoint: habilitado
           ? "./src/mango/paginas/juego.astro"
           : "./src/mango/paginas/proximamente.astro",
         prerender: true,
-      }),
+      });
+      // Las historias de las épocas lejanas: solo existen con el juego abierto
+      if (habilitado)
+        injectRoute({
+          pattern: "/mango/tramos/[decada].json",
+          entrypoint: "./src/mango/paginas/tramo.json.ts",
+          prerender: true,
+        });
+    },
   },
 };
 

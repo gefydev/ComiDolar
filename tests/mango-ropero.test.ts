@@ -1,7 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { PIEZAS } from "../src/mango/vestir";
-import { datosPublicos } from "../src/mango/datos";
+import {
+  contenidoDeTramo,
+  datosPublicos,
+  decadasDeTramos,
+} from "../src/mango/datos";
 import { ECONOMIA, cobrar, corregirFechas } from "../src/mango/economia";
 import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
 import { jugar, type EventoPublico } from "../src/mango/logica";
@@ -22,6 +26,11 @@ import {
 
 const datos = datosPublicos();
 const todas = datos.accesorios;
+/** Las de la página y las que bajan por tramos */
+const historias = [
+  ...datos.eventos,
+  ...decadasDeTramos().flatMap((d) => contenidoDeTramo(d)!.eventos),
+];
 const pieza = (id: string) => todas.find((a) => a.id === id)!;
 const DIA = 86_400_000;
 /** Lunes 4/1/2027, mediodía de Buenos Aires */
@@ -34,16 +43,27 @@ const con = (cambios: Partial<Estado> = {}): Estado => ({
 });
 
 describe("catálogo", () => {
-  test("100 piezas de la lista, más galera y casco", () => {
-    expect(todas).toHaveLength(102);
-    expect(new Set(todas.map((a) => a.id)).size).toBe(102);
-    expect(todas.filter((a) => ESPACIOS.includes(a.espacio))).toHaveLength(102);
+  test("100 piezas de la lista, 17 de 1800-1849 (la galera ya estaba), galera y casco", () => {
+    expect(todas).toHaveLength(119);
+    expect(new Set(todas.map((a) => a.id)).size).toBe(119);
+    expect(todas.filter((a) => ESPACIOS.includes(a.espacio))).toHaveLength(119);
     // El canje de 1580-1799: 12 comunes, 24 de época y 4 especiales
     const canje = todas.filter((a) => a.precio && a.destino);
-    const cuantas = (r: string) => canje.filter((a) => a.rareza === r).length;
-    expect([cuantas("comun"), cuantas("epoca"), cuantas("especial")]).toEqual([
-      12, 24, 4,
-    ]);
+    const cuantas = (r: string, lista = canje) =>
+      lista.filter((a) => a.rareza === r).length;
+    const viejas = canje.filter((a) => a.destino![0] < 1800);
+    expect([
+      cuantas("comun", viejas),
+      cuantas("epoca", viejas),
+      cuantas("especial", viejas),
+    ]).toEqual([12, 24, 4]);
+    // 1800-1849: 7 comunes, la galera y 5 más de época, y el marco
+    const nuevas = canje.filter((a) => a.destino![0] === 1800);
+    expect([
+      cuantas("comun", nuevas),
+      cuantas("epoca", nuevas),
+      cuantas("especial", nuevas),
+    ]).toEqual([7, 6, 1]);
     for (const a of todas)
       if (a.precio)
         expect(a.precio).toBe(ECONOMIA.precios[a.rareza as "comun"]);
@@ -51,7 +71,7 @@ describe("catálogo", () => {
 
   test("cada historia que da una pieza puede salir en su destino", () => {
     for (const a of todas.filter((x) => x.evento)) {
-      const e = datos.eventos.find((x) => x.id === a.evento);
+      const e = historias.find((x) => x.id === a.evento);
       expect([a.id, e?.sensible]).toEqual([a.id, false]);
       const [desde, hasta] = e!.rango ?? [e!.decada, e!.decada + 9];
       expect([a.id, desde <= a.destino![1] && hasta >= a.destino![0]]).toEqual([

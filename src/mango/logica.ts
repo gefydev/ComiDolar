@@ -181,6 +181,8 @@ export function jugar(
   // Sin azar: no cuenta para monedas, bono, racha ni logros
   if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
 
+  // Batallas: el azar decide solo lo que le pasa a Mango; nada paga monedas
+  const sinPago = evento.azar === "mango";
   estado.jugados += 1;
   const suerte = azar() < SUERTE;
   estado.voces[estado.personalidad] =
@@ -195,6 +197,12 @@ export function jugar(
   const fecha = new Date(ahora - 3 * 3_600_000).toISOString().slice(5, 10);
   if (fecha === "06-11" && FUNDACIONES.includes(evento.id))
     anotar(estado, "madrugador-del-cabildo");
+  if (sinPago) {
+    if (!estado.historias.includes(evento.id)) estado.historias.push(evento.id);
+    const siglo = Math.floor(anio / 100);
+    if (!estado.siglos.includes(siglo)) estado.siglos.push(siglo);
+    return { suerte, accesorio: null, monedas };
+  }
   // Primero lo fijo: bono del primer evento del día y racha
   const hoy = hoyDe(estado, ahora);
   const previa = estado.racha;

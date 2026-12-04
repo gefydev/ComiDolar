@@ -13,6 +13,14 @@ const ANCHO_TIRA = 960;
 const ALTO = 317;
 export const xDeAnio = (anio: number) => anio * PX_ANIO + PX_ANIO / 2;
 
+/** ¿Está el objeto en ese año? Sin `desde` ni `hasta`: siempre */
+export const vigente = (
+  o: Pick<ObjetoEscena, "desde" | "hasta">,
+  anio: number,
+) =>
+  (o.desde === undefined || anio >= o.desde) &&
+  (o.hasta === undefined || anio <= o.hasta);
+
 export const tramoDe = (datos: Datos, anio: number) =>
   datos.manifiesto.escenas.find((s) => anio >= s.desde && anio <= s.hasta);
 
@@ -131,7 +139,12 @@ export function crearEscena(
   let deEscena: string | undefined;
   let antes = 0;
 
-  function mover(escena: Escena | null, t: number, quieta: boolean) {
+  function mover(
+    escena: Escena | null,
+    t: number,
+    quieta: boolean,
+    anioVista: number,
+  ) {
     const paso = Math.min(t - antes, 100) / 1000;
     antes = t;
     if (quieta || escena?.id !== deEscena) {
@@ -147,7 +160,9 @@ export function crearEscena(
     }
     if (!proxima) {
       const posibles =
-        escena?.objetos.filter((o) => o.modo === "disparo") ?? [];
+        escena?.objetos.filter(
+          (o) => o.modo === "disparo" && vigente(o, anioVista),
+        ) ?? [];
       const o = posibles[Math.floor(Math.random() * posibles.length)];
       if (!o) return;
       const { minS, maxS } = o.azar!;
@@ -173,7 +188,9 @@ export function crearEscena(
     );
     ctx.fillStyle = base.cielo;
     ctx.fillRect(0, 0, ancho, alto);
-    mover(escenaDe(v.camara), t, v.quieta);
+    // Lo que existe depende del año que se está mirando
+    const anioVista = Math.floor(v.camara / PX_ANIO);
+    mover(escenaDe(v.camara), t, v.quieta, anioVista);
     // Si se subió la escena, abajo sigue el campo
     if (y0 + ALTO < alto) {
       ctx.fillStyle = "#5b6b2c";
@@ -216,6 +233,7 @@ export function crearEscena(
           for (const o of escena.objetos) {
             if (o.capa !== capa.id || o.relativoA !== "escena") continue;
             if (delante !== null && o.delante !== delante) continue;
+            if (!vigente(o, anioVista)) continue;
             for (const [dx, dy, desfase] of o.instancias ?? [
               [o.dx, o.dy, o.desfaseMs ?? 0],
             ]) {
@@ -280,6 +298,7 @@ export function crearEscena(
     const suyos = (quieto ? (escena?.objetos ?? []) : []).filter(
       (o) =>
         o.relativoA === "mango" &&
+        vigente(o, Math.floor(v.mango / PX_ANIO)) &&
         (o.requiere === null || o.requiere === v.ropa.cabeza),
     );
     const dibujar = (delante: boolean) => {

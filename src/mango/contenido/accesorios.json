@@ -1105,10 +1105,10 @@
     "espacio": "cabeza",
     "rareza": "epoca",
     "vias": ["canje"],
-    "destino": null,
+    "destino": [1800, 1849],
     "precio": 450,
     "evento": null,
-    "sprite": "galera-1810"
+    "sprite": null
   },
   {
     "id": "casco",
@@ -1120,5 +1120,192 @@
     "precio": 1200,
     "evento": null,
     "sprite": "casco-2300"
+  },
+  {
+    "id": "a101",
+    "nombre": "Escarapela blanca y celeste",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["evento"],
+    "destino": [1800, 1849],
+    "precio": null,
+    "evento": "1812-03",
+    "sprite": null
+  },
+  {
+    "id": "a102",
+    "nombre": "Charretera de Granaderos",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["evento"],
+    "destino": [1800, 1849],
+    "precio": null,
+    "evento": "1812-01",
+    "sprite": null
+  },
+  {
+    "id": "a103",
+    "nombre": "Tintero de escritorio",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["evento"],
+    "destino": [1800, 1849],
+    "precio": null,
+    "evento": "1810-05",
+    "sprite": null
+  },
+  {
+    "id": "a104",
+    "nombre": "Peinetón rioplatense",
+    "espacio": "cabeza",
+    "rareza": "epoca",
+    "vias": ["evento"],
+    "destino": [1800, 1849],
+    "precio": null,
+    "evento": "1834-01",
+    "sprite": null
+  },
+  {
+    "id": "a106",
+    "nombre": "Chaqueta corta de fusilero",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a107",
+    "nombre": "Chal liso",
+    "espacio": "cuello",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a108",
+    "nombre": "Moneda patria de 1813",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a109",
+    "nombre": "Chifle de marcha",
+    "espacio": "espalda",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a110",
+    "nombre": "Telégrafo Mercantil",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a111",
+    "nombre": "Abanico plegable",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a112",
+    "nombre": "Manto de paseo",
+    "espacio": "cuerpo",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a113",
+    "nombre": "Canasto de vendedor",
+    "espacio": "espalda",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a114",
+    "nombre": "Mate de calabaza",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a115",
+    "nombre": "Poncho criollo de campaña",
+    "espacio": "cuerpo",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a116",
+    "nombre": "Relojera de tela",
+    "espacio": "cuerpo",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a117",
+    "nombre": "Mantilla",
+    "espacio": "cabeza",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a118",
+    "nombre": "Marco «Estampa porteña»",
+    "espacio": "fondo",
+    "rareza": "especial",
+    "vias": ["canje"],
+    "destino": [1800, 1849],
+    "precio": 1200,
+    "evento": null,
+    "sprite": null
   }
 ]

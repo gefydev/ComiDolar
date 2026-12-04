@@ -1,0 +1,3252 @@
+[
+  {
+    "id": "1810-01",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer número del Correo de Comercio",
+    "intro": "Buenos Aires, 3 de marzo de 1810. Aparece el primer número del Correo de Comercio, con textos iniciales de Belgrano.",
+    "opciones": [
+      {
+        "texto": "Leer el primer número en la plaza.",
+        "desenlace": "Mango entiende el artículo y gana monedas.",
+        "sinSuerte": "La hoja se moja con la llovizna.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el número a la casa de un comerciante.",
+        "desenlace": "El comerciante lo lee con gusto y Mango gana monedas.",
+        "sinSuerte": "Lo usa para envolver un paquete.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar el título en la libreta.",
+        "desenlace": "Queda bien copiado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-02",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabildo abierto sobre la continuidad del mando de Cisneros",
+    "intro": "Buenos Aires, 22 de mayo de 1810. El Cabildo Abierto trata la continuidad del mando de Cisneros.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje de la campana del Cabildo al barrio.",
+        "desenlace": "La gente se junta a tiempo y Mango gana monedas.",
+        "sinSuerte": "El mensaje llega cuando ya terminó la votación.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar la votación desde una ventana.",
+        "desenlace": "Se lleva una copia de la convocatoria y gana una moneda.",
+        "sinSuerte": "Olvida la copia en la ventana.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar el sombrero de un vecino en la plaza.",
+        "desenlace": "El sombrero vuelve limpio y el vecino le da monedas.",
+        "sinSuerte": "El sombrero vuelve con un poco de barro. El vecino se ríe, y Mango también.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "MHN, símbolos de la Revolución",
+        "url": "https://museohistoriconacional.cultura.gob.ar/noticia/simbolos-recorrido-autonomo-tiempo-de-revolucion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-03",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se constituye la Primera Junta",
+    "intro": "Buenos Aires, 25 de mayo de 1810. Se constituye la Primera Junta.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la plaza a escuchar el anuncio.",
+        "desenlace": "Mango oye el anuncio completo y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no alcanza a oír.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los vecinos que esperan.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "El vaso se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha en la libreta.",
+        "desenlace": "La fecha queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "MHN, Tiempo de Revolución",
+        "url": "https://museohistoriconacional.cultura.gob.ar/exhibicion/apertura-tiempo-de-revolucion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-04",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Habilitación del puerto de Ensenada",
+    "intro": "Ensenada, 29 de mayo de 1810. Se habilita el puerto para recibir los barcos que arriban a ese fondeadero.",
+    "opciones": [
+      {
+        "texto": "Contar los barcos que llegan al fondeadero.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se confunde con dos barcos parecidos.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a amarrar una lancha.",
+        "desenlace": "El nudo aguanta y Mango gana monedas.",
+        "sinSuerte": "El nudo se afloja con la marea.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el puerto desde la barranca.",
+        "desenlace": "Mango ve bien la entrada y gana una moneda.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 131",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=131"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-05",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer número de la Gazeta de Buenos Ayres",
+    "intro": "Buenos Aires, 7 de junio de 1810. Se publica el primer número de la Gazeta de Buenos Ayres.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número en la imprenta.",
+        "desenlace": "Mango consigue una copia y gana monedas.",
+        "sinSuerte": "Ya se agotaron.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer la gaceta en la vereda.",
+        "desenlace": "Mango lee la noticia principal y gana monedas.",
+        "sinSuerte": "El viento se la lleva.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la gaceta a la plaza para repartir.",
+        "desenlace": "La reparte toda y gana monedas.",
+        "sinSuerte": "Llueve y se moja la mitad.",
+        "creativa": true
+      }
+    ],
+    "accesorio": "a103",
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Argentina.gob.ar, Gazeta",
+        "url": "https://www.argentina.gob.ar/noticias/por-que-se-conmemora-hoy-el-dia-del-periodista-y-de-la-periodista"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-06",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cuarentena para barcos del tráfico esclavista",
+    "intro": "Carmen de Patagones, 9 de agosto de 1810. La Junta ordena una cuarentena para embarcaciones del tráfico esclavista que entren al puerto.",
+    "opciones": [
+      {
+        "texto": "Observar la cuarentena desde el muelle.",
+        "desenlace": "Mango ve a los guardias en su puesto y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota al puerto.",
+        "desenlace": "La nota llega. La orden sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 184",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=184"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-07",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escuela de Matemáticas de Sentenach",
+    "intro": "Buenos Aires, 19 de agosto de 1810. La Junta funda una Escuela de Matemáticas dirigida por Felipe Sentenach.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la puerta de la escuela.",
+        "desenlace": "Le explican el horario y Mango gana monedas.",
+        "sinSuerte": "Nadie responde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una regla a la primera clase.",
+        "desenlace": "La regla sirve y Mango gana monedas.",
+        "sinSuerte": "Se parte.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bancos del aula.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde en la última fila.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 191",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=191"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-08",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de Cotagaita, noticia en Buenos Aires",
+    "intro": "Buenos Aires, 27 de octubre de 1810. La expedición enviada por la Junta retrocede después del combate de Cotagaita, en el Alto Perú. La escena de Mango transcurre en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos tropas.",
+        "desenlace": "Mango llega a tiempo y queda a salvo.",
+        "sinSuerte": "El mensaje llega tarde, y Mango se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos en la retaguardia.",
+        "desenlace": "Regresan con el ejército y Mango queda a salvo.",
+        "sinSuerte": "Mango se queda un rato más con los caballos.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía desde lo alto.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Avisa, pero nadie lo escucha. Vuelve con miedo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Defensa, Cotagaita y Suipacha",
+        "url": "https://www.argentina.gob.ar/node/285004"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1810-09",
+    "decada": 1810,
+    "anio": 1810,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de Suipacha, noticia en Buenos Aires",
+    "intro": "Buenos Aires, 7 de noviembre de 1810. La expedición enviada por la Junta gana el combate de Suipacha, en el Alto Perú. La escena de Mango transcurre en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos tropas.",
+        "desenlace": "El mensaje llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "El mensaje llega tarde y Mango se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos en la retaguardia.",
+        "desenlace": "Regresan con el ejército y Mango queda a salvo.",
+        "sinSuerte": "Mango se queda un rato más con los caballos.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía desde lo alto.",
+        "desenlace": "Avisa a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Avisa, pero nadie lo escucha desde lo alto. Vuelve con miedo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Defensa, Cotagaita y Suipacha",
+        "url": "https://www.argentina.gob.ar/node/285004"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-01",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Oficina de contabilidad de Marina en las Cajas Reales",
+    "intro": "Buenos Aires, 12 de enero de 1811. Las Cajas Reales del Fuerte alojan la nueva oficina de contabilidad de Marina.",
+    "opciones": [
+      {
+        "texto": "Ayudar a llevar libros a la oficina.",
+        "desenlace": "Los libros llegan sin daño y Mango gana monedas.",
+        "sinSuerte": "Uno se cae en la escalera.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar las ventanas del edificio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde en el patio.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar los papeles desde la puerta.",
+        "desenlace": "Mango entiende lo principal y gana monedas.",
+        "sinSuerte": "Hay tanto papel que no se ve nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 17",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-02",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Abandono de las Malvinas por la guarnición española",
+    "intro": "Islas Malvinas, 13 de febrero de 1811. La guarnición española abandona las islas por orden del Apostadero de Montevideo.",
+    "opciones": [
+      {
+        "texto": "Observar la partida desde la costa.",
+        "desenlace": "Mango ve los barcos alejarse y se queda en la orilla.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un marinero.",
+        "desenlace": "La carta llega. La decisión la toma el Apostadero.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 45",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=45"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-03",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escuadrilla de Azopardo en el Paraná",
+    "intro": "San Nicolás de los Arroyos, 2 de marzo de 1811. La escuadrilla de Azopardo se enfrenta a las fuerzas españolas en el Paraná.",
+    "opciones": [
+      {
+        "texto": "Llevar un aviso de la orilla a la escuadrilla.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "El aviso llega después del combate, y se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las cuerdas de un bote.",
+        "desenlace": "Las cuerdas aguantan y queda a salvo.",
+        "sinSuerte": "Una cuerda se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía en la barranca.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Nadie lo escucha desde la barranca.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 62",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=62"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-04",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de Tacuarí, noticia en Buenos Aires",
+    "intro": "Buenos Aires, 9 de marzo de 1811. En la expedición enviada desde el Río de la Plata, las fuerzas de Belgrano combaten en Tacuarí, Paraguay. La escena de Mango transcurre en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "Mango la cuenta bien y queda a salvo.",
+        "sinSuerte": "La noticia llega deformada, y Mango se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las mulas de un carrero.",
+        "desenlace": "Las mulas están bien y Mango queda a salvo.",
+        "sinSuerte": "Una mula se suelta.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el camino desde un alero.",
+        "desenlace": "Ve llegar a un mensajero y queda a salvo.",
+        "sinSuerte": "No pasa nadie.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Instituto Nacional Belgraniano, Tacuarí",
+        "url": "https://www.argentina.gob.ar/node/189592"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-05",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Variantes de chaqueta para granaderos y fusileros",
+    "intro": "Buenos Aires, 22 de mayo de 1811. La Plana Mayor de Patricios establece variantes de chaqueta para granaderos y fusileros.",
+    "opciones": [
+      {
+        "texto": "Mirar las chaquetas en el taller.",
+        "desenlace": "Mango distingue las dos variantes y gana monedas.",
+        "sinSuerte": "Se confunden en la fila.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una aguja al sastre.",
+        "desenlace": "El sastre la usa y Mango gana monedas.",
+        "sinSuerte": "La aguja se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar la chaqueta corta en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se borra el cuello.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Instituto Nacional Belgraniano, p. 72",
+        "url": "https://inbelgraniano.cultura.gob.ar/media/uploads/site-40/multimedia/documentos_para_la_historia_-_tomo_iv_-_2022-comprimido.pdf#page=72"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-06",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración del obelisco de la Pirámide de Mayo",
+    "intro": "Plaza de la Victoria, Buenos Aires, 25 de mayo de 1811. Se inaugura el obelisco de la Pirámide de Mayo para el primer aniversario de la Revolución.",
+    "opciones": [
+      {
+        "texto": "Acercarse al obelisco durante la ceremonia.",
+        "desenlace": "Mango ve la inauguración completa y gana monedas.",
+        "sinSuerte": "La multitud no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al pie del obelisco.",
+        "desenlace": "La flor queda bien puesta y gana monedas.",
+        "sinSuerte": "Se cae con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los escalones de la base.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se pierde al llegar al último.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Comisión Nacional de Monumentos, Pirámide de Mayo",
+        "url": "https://www.argentina.gob.ar/node/439906"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-07",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bombardeo de Buenos Aires desde Montevideo",
+    "intro": "Buenos Aires, 15 de julio de 1811. Una escuadrilla enviada desde Montevideo bombardea Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Ponerse a resguardo en un sótano.",
+        "desenlace": "Mango se queda a salvo hasta que termina el bombardeo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a los vecinos del puerto.",
+        "desenlace": "El mensaje llega. El daño ya está hecho.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 162",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=162"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1811-08",
+    "decada": 1810,
+    "anio": 1811,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Entrevista de Quinteleu con Chiclana y el Triunvirato",
+    "intro": "Buenos Aires, 7 de octubre de 1811. Quinteleu se entrevista con Chiclana y el Triunvirato.",
+    "opciones": [
+      {
+        "texto": "Esperar la entrevista en la puerta.",
+        "desenlace": "Mango ve salir a Quinteleu y gana monedas.",
+        "sinSuerte": "Se queda esperando toda la tarde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a la antesala.",
+        "desenlace": "El mate gusta y Mango gana monedas.",
+        "sinSuerte": "Se enfría.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la entrevista.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-01",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "San Martín crea los Granaderos a Caballo",
+    "intro": "Buenos Aires, 1812. San Martín crea la unidad de Granaderos a Caballo.",
+    "opciones": [
+      {
+        "texto": "Acercarse al cuartel mientras se forma la unidad.",
+        "desenlace": "Mango ve la primera formación y gana monedas.",
+        "sinSuerte": "Hay tanto ruido que no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cepillo para los caballos.",
+        "desenlace": "Los caballos quedan brillantes y gana monedas.",
+        "sinSuerte": "El cepillo se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los sables de la primera formación.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde en la fila de atrás.",
+        "creativa": false
+      }
+    ],
+    "accesorio": "a102",
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "MHN, Granaderos",
+        "url": "https://museohistoriconacional.cultura.gob.ar/media/uploads/site-6/catalogo_mhn_tiempo_de_revolucion-tiempo_de_provincias_baja.pdf#page=116"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-02",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Presentación de Epumor y Seiman al Cabildo",
+    "intro": "Buenos Aires, 17 de enero de 1812. Epumor y Seiman son presentados al Cabildo.",
+    "opciones": [
+      {
+        "texto": "Acompañar a la comitiva hasta el Cabildo.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan por el barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos del grupo.",
+        "desenlace": "Están bien y Mango gana monedas.",
+        "sinSuerte": "Uno se escapa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo al Cabildo.",
+        "desenlace": "El saludo se recibe bien y gana monedas.",
+        "sinSuerte": "El secretario no lo oye.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-03",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escarapela blanca y azul celeste",
+    "intro": "Buenos Aires, 18 de febrero de 1812. El Primer Triunvirato dispone usar la escarapela blanca y azul celeste.",
+    "opciones": [
+      {
+        "texto": "Pedir una escarapela en la tienda.",
+        "desenlace": "La tienda la tiene y Mango gana monedas.",
+        "sinSuerte": "Se agotaron.",
+        "creativa": false
+      },
+      {
+        "texto": "Coser una escarapela en la chaqueta.",
+        "desenlace": "Queda bien prendida y gana monedas.",
+        "sinSuerte": "Se desprende con el primer viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar la escarapela en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corren los colores.",
+        "creativa": false
+      }
+    ],
+    "accesorio": "a101",
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AGN, circular de 1812",
+        "url": "https://www.argentina.gob.ar/sites/default/files/libronacional_0.pdf#page=46"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-04",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bandera izada en Rosario",
+    "intro": "Rosario, 27 de febrero de 1812. Belgrano iza una bandera a orillas del Paraná e informa por carta lo ocurrido al Triunvirato.",
+    "opciones": [
+      {
+        "texto": "Mirar la bandera desde la barranca.",
+        "desenlace": "Mango ve la bandera bien alta y gana monedas.",
+        "sinSuerte": "El viento la dobla y no se ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la carta de Belgrano al correo.",
+        "desenlace": "La carta sale y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Atar una cinta al mástil.",
+        "desenlace": "La cinta queda firme y gana monedas.",
+        "sinSuerte": "Se suelta.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Casa Rosada, carta de Belgrano",
+        "url": "https://www.argentina.gob.ar/secretariageneral/museo-casa-rosada/creacion-y-enarbolamiento-de-la-bandera-en-rosario"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-05",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Apertura de la Biblioteca Pública",
+    "intro": "Buenos Aires, 16 de marzo de 1812. La Biblioteca Pública abre sus puertas a los lectores.",
+    "opciones": [
+      {
+        "texto": "Entrar a la biblioteca con los primeros lectores.",
+        "desenlace": "Mango encuentra un libro y gana monedas.",
+        "sinSuerte": "Están todos prestados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro de vuelta.",
+        "desenlace": "El bibliotecario lo agradece y gana monedas.",
+        "sinSuerte": "Lo devuelve con una hoja doblada.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer un título en la puerta.",
+        "desenlace": "Lo lee completo y gana una moneda.",
+        "sinSuerte": "La tinta está borrosa.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional, apertura de la Biblioteca Pública",
+        "url": "https://www.bn.gov.ar/noticias/16-de-marzo-de-1812-abre-sus-puertas-la-biblioteca-publica-de-buenos-aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-06",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Motín de prisioneros españoles en Carmen de Patagones",
+    "intro": "Carmen de Patagones, 15 de mayo de 1812. Prisioneros españoles se amotinan y ocupan la población.",
+    "opciones": [
+      {
+        "texto": "Observar el motín desde lejos.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la guardia.",
+        "desenlace": "El aviso llega. El motín sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 118",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=118"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-07",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Quinteláu y la instalación de nuevas poblaciones",
+    "intro": "Frontera bonaerense, 29 de mayo de 1812. Quinteláu discute con las autoridades la instalación de nuevas poblaciones.",
+    "opciones": [
+      {
+        "texto": "Acompañar a la comitiva en la reunión.",
+        "desenlace": "Mango acompaña. La decisión la toman las autoridades.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la guardia.",
+        "desenlace": "El mensaje llega. La discusión sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la frontera a escuchar.",
+        "desenlace": "Mango escucha y no interviene.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1812-08",
+    "decada": 1810,
+    "anio": 1812,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fin del recargo porteño del 3 % sobre los pesos fuertes",
+    "intro": "Buenos Aires, 18 de septiembre de 1812. El gobierno elimina el recargo porteño del 3 % sobre los pesos fuertes para uniformar su valor en el territorio.",
+    "opciones": [
+      {
+        "texto": "Contar las monedas de la caja de un comerciante.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Una moneda se rueda por el piso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al comerciante.",
+        "desenlace": "Lo recibe y Mango gana una moneda.",
+        "sinSuerte": "El comerciante no lo escucha.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la cifra del 3 % en la libreta.",
+        "desenlace": "La anota bien y gana monedas.",
+        "sinSuerte": "Se equivoca de cifra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 1 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201812.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-01",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Salta",
+    "intro": "Salta, 20 de febrero de 1813. El Ejército del Norte gana la batalla de Salta.",
+    "opciones": [
+      {
+        "texto": "Observar la batalla desde lejos.",
+        "desenlace": "Mango ve el humo desde el monte y vuelve al nido sin novedad.",
+        "sinSuerte": "Mango se asusta con el ruido y se esconde hasta que pasa todo. Se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un parte al pueblo.",
+        "desenlace": "El parte llega a tiempo. Mango queda a salvo.",
+        "sinSuerte": "El parte llega cuando la batalla ya está decidida. Mango se asusta un poco.",
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera tranquilo y encuentra una pluma caída.",
+        "sinSuerte": "Mango espera con miedo hasta que termina el combate. Se asusta un poco.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Ejército, trayectoria de Belgrano",
+        "url": "https://www.argentina.gob.ar/noticias/20-de-junio-paso-la-inmortalidad-del-general-manuel-belgrano"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-02",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estatuto de la Asamblea",
+    "intro": "Buenos Aires, 27 de febrero de 1813. La Asamblea sanciona un estatuto para regular funciones del Triunvirato.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura del estatuto en la plaza.",
+        "desenlace": "Mango entiende lo principal y gana monedas.",
+        "sinSuerte": "Hay tanto ruido que no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un vecino.",
+        "desenlace": "El vecino la lee y gana monedas.",
+        "sinSuerte": "La copia se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar un artículo en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AGN, Estatuto, p. 35",
+        "url": "https://www.argentina.gob.ar/sites/default/files/libronacional1.pdf#page=35"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-03",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reglamento de uniformes e insignias militares",
+    "intro": "Buenos Aires, 6 de abril de 1813. La Asamblea reglamenta quién puede usar uniformes e insignias militares.",
+    "opciones": [
+      {
+        "texto": "Mirar a los militares que pasan por la calle.",
+        "desenlace": "Mango reconoce los uniformes y gana monedas.",
+        "sinSuerte": "Se confunden las insignias.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una insignia al cuartel.",
+        "desenlace": "La insignia se usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar una insignia en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre el dibujo.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 91",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=91"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-04",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de acuñación de oro y plata",
+    "intro": "Buenos Aires, 13 de abril de 1813. Ley sobre acuñación de monedas de oro y plata.",
+    "opciones": [
+      {
+        "texto": "Mirar la moneda nueva en una vitrina.",
+        "desenlace": "Mango la ve bien y gana monedas.",
+        "sinSuerte": "El vidrio refleja y no se distingue.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda a un comerciante.",
+        "desenlace": "El comerciante la acepta y Mango gana monedas.",
+        "sinSuerte": "La rechaza por el peso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las monedas de una bolsa.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Una se cae.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 1 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201813.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-05",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Quinteleú ofrece sus servicios",
+    "intro": "Buenos Aires y frontera sur, 14 de septiembre de 1813. Quinteleú ofrece sus servicios a Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Acompañar a la comitiva hasta la casa del gobierno.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota de ofrecimiento.",
+        "desenlace": "La nota llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-06",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Vilcapugio, noticia en Buenos Aires",
+    "intro": "Buenos Aires, 1 de octubre de 1813. El Ejército del Norte, en su campaña al Alto Perú, pierde la batalla de Vilcapugio. La escena de Mango transcurre en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "La noticia llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "La noticia llega deformada y se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos de un carrero.",
+        "desenlace": "Los caballos están bien y queda a salvo.",
+        "sinSuerte": "Uno se suelta.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el camino desde un alero.",
+        "desenlace": "Ve llegar a un mensajero y queda a salvo.",
+        "sinSuerte": "No pasa nadie.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "MHN, símbolos de la Revolución",
+        "url": "https://museohistoriconacional.cultura.gob.ar/noticia/simbolos-recorrido-autonomo-tiempo-de-revolucion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-07",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fiestas Mayas en la Plaza de la Victoria",
+    "intro": "Plaza de la Victoria, Buenos Aires, mayo de 1813. Se celebran las Fiestas Mayas en la plaza, con juegos y adornos para el aniversario.",
+    "opciones": [
+      {
+        "texto": "Jugar en los juegos de la plaza.",
+        "desenlace": "Mango gana el juego y gana monedas.",
+        "sinSuerte": "Pierde la partida.",
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar a colgar los adornos.",
+        "desenlace": "Los adornos quedan bien y gana monedas.",
+        "sinSuerte": "Una guirnalda se cae.",
+        "creativa": true
+      },
+      {
+        "texto": "Mirar la fiesta desde el alero.",
+        "desenlace": "Mango ve todo y gana una moneda.",
+        "sinSuerte": "Llueve y se corta la fiesta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, fiestas y diversiones, p. 170",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=170"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1813-08",
+    "decada": 1810,
+    "anio": 1813,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Contratación de Guillermo Pío White",
+    "intro": "Buenos Aires, 28 de diciembre de 1813. El gobierno contrata a Guillermo Pío White para alistar una escuadra.",
+    "opciones": [
+      {
+        "texto": "Acercarse al puerto a ver la escuadra.",
+        "desenlace": "Mango cuenta los barcos y gana monedas.",
+        "sinSuerte": "Hay demasiados y se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con la lista de barcos.",
+        "desenlace": "La lista sirve y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Preguntar a un marinero por White.",
+        "desenlace": "El marinero lo conoce y gana una moneda.",
+        "sinSuerte": "Nadie lo conoce.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 276",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=276"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-01",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Equipamiento médico de los buques",
+    "intro": "Buenos Aires, 16 de febrero de 1814. El cirujano Francisco de Paula Rivero propone el equipamiento médico de los buques.",
+    "opciones": [
+      {
+        "texto": "Ayudar a ordenar los botiquines.",
+        "desenlace": "Todo queda ordenado y Mango gana monedas.",
+        "sinSuerte": "Un frasco se rompe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de materiales al cirujano.",
+        "desenlace": "La lista sirve y gana monedas.",
+        "sinSuerte": "Se pierde en el muelle.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vendas de un cajón.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Faltan dos.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 48",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=48"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-02",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Brown comandante de Marina",
+    "intro": "Buenos Aires, 1 de marzo de 1814. El Director Supremo nombra a Guillermo Brown comandante de Marina.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la casa de gobierno a ver el nombramiento.",
+        "desenlace": "Mango oye el anuncio y gana monedas.",
+        "sinSuerte": "No se oye desde la vereda.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta de felicitación al puerto.",
+        "desenlace": "Brown la recibe y Mango gana monedas.",
+        "sinSuerte": "La carta no llega.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del nuevo comandante.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 60",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=60"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-03",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Toma de la isla Martín García tras el combate naval",
+    "intro": "Isla Martín García, 15 de marzo de 1814. Las fuerzas dirigidas por Brown toman Martín García tras el combate naval.",
+    "opciones": [
+      {
+        "texto": "Llevar un aviso de la orilla a la escuadra.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde y se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las cuerdas de un bote.",
+        "desenlace": "Aguantan y queda a salvo.",
+        "sinSuerte": "Una se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía en la barranca.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Nadie lo escucha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 71",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=71"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-04",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate de Arroyo de la China",
+    "intro": "Arroyo de la China, Entre Ríos, 28 de marzo de 1814. Se enfrentan fuerzas navales revolucionarias y realistas cerca de la actual Concepción del Uruguay.",
+    "opciones": [
+      {
+        "texto": "Llevar un aviso a la orilla.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega después y se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar un bote en la orilla.",
+        "desenlace": "El bote queda seguro y queda a salvo.",
+        "sinSuerte": "Se va con la corriente.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía desde la barranca.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Nadie lo escucha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 77",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=77"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-05",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate naval frente a Montevideo",
+    "intro": "Montevideo, 14 de mayo de 1814. Comienza el combate naval de varios días en aguas de Montevideo.",
+    "opciones": [
+      {
+        "texto": "Llevar un mensaje entre dos barcos.",
+        "desenlace": "El mensaje llega y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los remos de un bote.",
+        "desenlace": "Los remos están bien y queda a salvo.",
+        "sinSuerte": "Uno se rompe.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el combate desde la costa.",
+        "desenlace": "Mango cuenta los barcos y queda a salvo.",
+        "sinSuerte": "El humo no deja ver.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 117",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=117"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-06",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Rendición de la plaza de Montevideo",
+    "intro": "Montevideo, 23 de junio de 1814. La plaza de Montevideo se rinde.",
+    "opciones": [
+      {
+        "texto": "Observar la entrega de la plaza desde la muralla.",
+        "desenlace": "Mango ve la bandera bajar y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del puerto.",
+        "desenlace": "El aviso llega. La rendición ya está firmada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que se calme todo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 152",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=152"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-07",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cambio del circuito de la imprenta montevideana",
+    "intro": "Montevideo, 1814. Tras la capitulación española cambia el circuito de la imprenta montevideana, que empieza a difundir publicaciones vinculadas a las corrientes revolucionarias.",
+    "opciones": [
+      {
+        "texto": "Buscar una publicación nueva en la imprenta.",
+        "desenlace": "Mango consigue un ejemplar y gana monedas.",
+        "sinSuerte": "Ya se vendió.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a un librero.",
+        "desenlace": "El librero lo exhibe y gana monedas.",
+        "sinSuerte": "Lo guarda en un cajón.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer el título en la vidriera.",
+        "desenlace": "Lo lee completo y gana una moneda.",
+        "sinSuerte": "Está tapado por un cartel.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "González Demuro, historia de la prensa de Montevideo, p. 17",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/76038/1/WGD_prensa_de_Montevideo.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1814-08",
+    "decada": 1810,
+    "anio": 1814,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje comercial del bergantín Palomo hacia Calcuta",
+    "intro": "Buenos Aires, 10 de septiembre de 1814. El bergantín Palomo inicia un viaje comercial hacia Calcuta.",
+    "opciones": [
+      {
+        "texto": "Acompañar la carga del bergantín.",
+        "desenlace": "La carga sale bien y Mango gana monedas.",
+        "sinSuerte": "Un cajón se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la partida desde el muelle.",
+        "desenlace": "Mango ve la vela izada y gana una moneda.",
+        "sinSuerte": "Hay niebla y no se ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar un mate para la tripulación.",
+        "desenlace": "El mate gusta y Mango gana monedas.",
+        "sinSuerte": "Se derrama.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 202",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=202"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-01",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Oficina de fondos, ropa y víveres de la Marina",
+    "intro": "Buenos Aires, 1 de enero de 1815. Cambia la organización de la oficina que provee fondos, ropa y víveres a la Marina.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acomodar los papeles en la oficina.",
+        "desenlace": "Todo queda en orden y Mango gana monedas.",
+        "sinSuerte": "Una carpeta se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cuaderno nuevo a la oficina.",
+        "desenlace": "Lo usan y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los cajones de víveres.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde en el depósito.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 8",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-02",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Apoyo de Quinteleu a la causa revolucionaria",
+    "intro": "Buenos Aires y frontera sur, 28 de febrero de 1815. Quinteleu comunica su apoyo a la causa revolucionaria.",
+    "opciones": [
+      {
+        "texto": "Acompañar a la comitiva hasta la casa del gobierno.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota de apoyo.",
+        "desenlace": "La nota llega y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-03",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estatuto Provisional de las secretarías",
+    "intro": "Buenos Aires, 5 de mayo de 1815. El Estatuto Provisional organiza las secretarías de Gobierno, Hacienda y Guerra.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura del estatuto en la plaza.",
+        "desenlace": "Mango entiende lo principal y gana monedas.",
+        "sinSuerte": "Hay ruido y no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un vecino.",
+        "desenlace": "El vecino la lee y gana monedas.",
+        "sinSuerte": "La copia se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar las tres secretarías.",
+        "desenlace": "Las anota bien y gana una moneda.",
+        "sinSuerte": "Se olvida una.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 114",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=114"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-04",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comisiones para abastecer en caso de invasión",
+    "intro": "Buenos Aires, 22 de mayo de 1815. Se crean comisiones para abastecer al ejército y las familias si hay una invasión.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la comisión del barrio.",
+        "desenlace": "Mango se entera del reparto y se queda cerca.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un listado de vecinos.",
+        "desenlace": "El listado llega. La comisión decide el reparto.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 1 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201815.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-05",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sociedad Filantrópica",
+    "intro": "Buenos Aires, 1815. Se constituye la Sociedad Filantrópica, una de las asociaciones de sociabilidad del Directorio.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la puerta de la sociedad.",
+        "desenlace": "Le explican el fin y Mango gana monedas.",
+        "sinSuerte": "Nadie responde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un libro a la sede.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la sociedad.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se confunde una palabra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Investigación UNLP, sociabilidad y circulación de libros",
+        "url": "https://portal.amelica.org/ameli/journal/76/765506007/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-06",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Patente de corso al capitán Taylor",
+    "intro": "Buenos Aires, 17 de junio de 1815. Las autoridades expiden una patente de corso al capitán Tomás Taylor.",
+    "opciones": [
+      {
+        "texto": "Mirar la patente en el puerto.",
+        "desenlace": "Mango ve el papel y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al capitán.",
+        "desenlace": "El papel llega. La patente ya está firmada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 144",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=144"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-07",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reglamento artiguista sobre tierras y poblamiento",
+    "intro": "Provincia Oriental, 10 de septiembre de 1815. El reglamento artiguista establece condiciones para repartir tierras y poblar la campaña.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el pueblo cómo se reparten las tierras.",
+        "desenlace": "Le explican las condiciones. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un poblador.",
+        "desenlace": "La carta llega. El reparto sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la campaña a escuchar.",
+        "desenlace": "Mango escucha y no decide nada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio del Interior, fuentes uruguayas",
+        "url": "https://www.gub.uy/ministerio-interior/sites/ministerio-interior/files/2026-11/Temario%20F%C3%ADsico%20y%20Cultural.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1815-08",
+    "decada": 1810,
+    "anio": 1815,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Expedición de corso de Brown hacia el Pacífico",
+    "intro": "Ensenada, 21 de octubre de 1815. Parte la expedición de corso de Brown hacia el Pacífico.",
+    "opciones": [
+      {
+        "texto": "Ayudar a cargar los cajones de la expedición.",
+        "desenlace": "Mango ayuda y la carga sale a tiempo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la partida desde el muelle.",
+        "desenlace": "Mango ve las velas alejarse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 229",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=229"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-01",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Lotería a beneficio de la Hermandad de Beneficencia",
+    "intro": "Buenos Aires, 1816. Se autoriza una lotería a beneficio de la Hermandad de Beneficencia. El sorteo previsto usa dos ruedas guardadas bajo sello en el Cabildo.",
+    "opciones": [
+      {
+        "texto": "Mirar el sorteo desde la puerta del Cabildo.",
+        "desenlace": "Mango ve la rueda girar y gana monedas.",
+        "sinSuerte": "No alcanza a ver el número.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un número de la lotería al vecino.",
+        "desenlace": "El vecino le da una moneda.",
+        "sinSuerte": "El número no sale.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del sorteo.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, fiestas y diversiones, p. 170",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=170"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-02",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Escuela militar de matemáticas de Senillosa",
+    "intro": "Buenos Aires, 20 de enero de 1816. Un decreto establece la escuela militar de matemáticas que dirige Felipe Senillosa.",
+    "opciones": [
+      {
+        "texto": "Preguntar por el horario de la escuela.",
+        "desenlace": "Le dicen el horario y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una regla al aula.",
+        "desenlace": "La regla sirve y Mango gana monedas.",
+        "sinSuerte": "Se parte.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bancos.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde en la fila de atrás.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 23",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=23"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-03",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Compañía de artillería para el servicio naval",
+    "intro": "Buenos Aires, 5 de febrero de 1816. Se organiza una compañía de artillería para el servicio naval.",
+    "opciones": [
+      {
+        "texto": "Mirar los cañones en el muelle.",
+        "desenlace": "Mango cuenta los cañones y gana monedas.",
+        "sinSuerte": "Hay humo y no se ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de cañones al cuartel.",
+        "desenlace": "La lista sirve y gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Preguntar a un artillero por el servicio.",
+        "desenlace": "Le explica bien y gana una moneda.",
+        "sinSuerte": "Está ocupado.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 37",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=37"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-04",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primeras calles pavimentadas de Montevideo",
+    "intro": "Montevideo, 1816. Se pavimentan las primeras calles de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Caminar por la calle recién pavimentada.",
+        "desenlace": "Mango llega sin resbalar y gana monedas.",
+        "sinSuerte": "Pisa un charco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al albañil.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las cuadras pavimentadas.",
+        "desenlace": "La cuenta cierra y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 5",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-05",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Declaración de la Independencia en Tucumán",
+    "intro": "Tucumán, 9 de julio de 1816. El Congreso declara la Independencia de las Provincias Unidas.",
+    "opciones": [
+      {
+        "texto": "Escuchar la proclamación desde la plaza.",
+        "desenlace": "Mango oye la declaración y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta celeste y blanca a la plaza.",
+        "desenlace": "La cinta queda bien y Mango gana monedas.",
+        "sinSuerte": "El viento se la lleva.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la declaración.",
+        "desenlace": "Queda bien escrita y gana una moneda.",
+        "sinSuerte": "Escribe mal el mes.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología, Ministerio de Trabajo",
+        "url": "https://www.argentina.gob.ar/sites/default/files/150205_formsindical_revista_1.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-06",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Licencias de pulpería en la campaña",
+    "intro": "Campaña bonaerense, 1816. El libro de licencias de pulpería registra 560 permisos en la campaña, con cerca de cincuenta negocios en Las Conchas y San Isidro.",
+    "opciones": [
+      {
+        "texto": "Contar las pulperías del camino.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el tercer camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a la pulpería.",
+        "desenlace": "El pulpero lo agradece y gana monedas.",
+        "sinSuerte": "El mate se enfría.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de una pulpería.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Carrera, licencias de pulperías, p. 96",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.338/te.338.pdf#page=96"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-07",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Astas para chifles del Ejército de los Andes",
+    "intro": "Mendoza, diciembre de 1816. Se reúnen astas de carnicería para fabricar chifles para el Ejército de los Andes.",
+    "opciones": [
+      {
+        "texto": "Ayudar a juntar las astas en la carnicería.",
+        "desenlace": "Junta bien y Mango gana monedas.",
+        "sinSuerte": "Una se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un chifle al cuartel.",
+        "desenlace": "El cuartel lo recibe y gana monedas.",
+        "sinSuerte": "Se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las astas del depósito.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde una.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "MHN, chifles",
+        "url": "https://museohistoriconacional.cultura.gob.ar/media/uploads/site-6/catalogo_mhn_tiempo_de_revolucion-tiempo_de_provincias_baja.pdf#page=122"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1816-08",
+    "decada": 1810,
+    "anio": 1816,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Entrega de personas esclavizadas por españoles europeos",
+    "intro": "Buenos Aires, 9 de diciembre de 1816. Un decreto exige a españoles europeos de Buenos Aires entregar personas esclavizadas para sostener la guerra o pagar su equivalente.",
+    "opciones": [
+      {
+        "texto": "Observar la entrega desde la calle.",
+        "desenlace": "Mango ve pasar a las personas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al cuartel.",
+        "desenlace": "El aviso llega. La orden sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 13 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201816.pdf#page=13"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-01",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Marcha del Ejército de los Andes desde Cuyo",
+    "intro": "Mendoza y cordillera de los Andes, enero de 1817. Comienza la marcha del Ejército de los Andes desde Cuyo hacia Chile.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los carros hasta la primera cuesta.",
+        "desenlace": "Llegan bien y Mango gana monedas.",
+        "sinSuerte": "Se atasca un carro.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las mulas en el campamento.",
+        "desenlace": "Están bien y gana monedas.",
+        "sinSuerte": "Una se escapa.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la columna desde la loma.",
+        "desenlace": "Ve bien la columna y gana una moneda.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ejército, inicio del cruce",
+        "url": "https://www.argentina.gob.ar/noticias/17-de-agosto-paso-la-inmortalidad-del-general-jose-de-san-martin-2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-02",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Amortización de créditos y supresión de la alcabala de reventa",
+    "intro": "Buenos Aires, 29 de marzo de 1817. Un decreto dispone amortizar créditos y suprimir la alcabala de reventa y ciertas contribuciones comerciales.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el mercado cómo cambia el precio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de precios.",
+        "desenlace": "La lista se usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 1 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201817.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-03",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reglamento de corso marítimo",
+    "intro": "Buenos Aires, 15 de mayo de 1817. El gobierno dicta un reglamento de corso marítimo.",
+    "opciones": [
+      {
+        "texto": "Leer el reglamento en el puerto.",
+        "desenlace": "Mango lee lo principal y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un capitán.",
+        "desenlace": "La copia llega. El reglamento sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 118",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=118"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-04",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Reducción de derechos a la yerba y el tabaco del Paraguay",
+    "intro": "Buenos Aires, 19 de junio de 1817. Se reducen los derechos porteños para el ingreso por tierra de yerba y tabaco procedentes del Paraguay.",
+    "opciones": [
+      {
+        "texto": "Contar los fardos que entran por tierra.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el tercer carro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate de yerba a la aduana.",
+        "desenlace": "El aduanero lo prueba y Mango gana monedas.",
+        "sinSuerte": "El mate se derrama.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio de la yerba.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 4 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201817.pdf#page=4"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-05",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Zarpa La Argentina, de Bouchard",
+    "intro": "Ensenada de Barragán, 9 de julio de 1817. Zarpa La Argentina, al mando de Bouchard, con patente de corso.",
+    "opciones": [
+      {
+        "texto": "Mirar la partida desde el muelle.",
+        "desenlace": "Mango ve las velas alejarse.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al capitán.",
+        "desenlace": "El mensaje llega. La partida ya está decidida.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 160",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=160"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-06",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Proyecto de faro en la isla de Flores",
+    "intro": "Isla de Flores, Río de la Plata, 1817. Se retoma el proyecto de un faro para reducir los naufragios en las cercanías de la isla.",
+    "opciones": [
+      {
+        "texto": "Mirar la isla desde la orilla.",
+        "desenlace": "Mango ve la luz de un barco y gana monedas.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela al muelle.",
+        "desenlace": "La vela ayuda a un barco y Mango gana monedas.",
+        "sinSuerte": "La vela se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los naufragios que cuenta la gente.",
+        "desenlace": "La cuenta cierra y gana una moneda.",
+        "sinSuerte": "Nadie se acuerda.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Luces en el territorio, estudio UGR, p. 8",
+        "url": "https://revistaseug.ugr.es/index.php/caug/article/download/5420/5081/11904#page=8"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-07",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Registro fiscal de 535 pulperías en la campaña",
+    "intro": "Campaña bonaerense, 1817. El registro fiscal de la campaña reúne 535 pulperías.",
+    "opciones": [
+      {
+        "texto": "Contar las pulperías del camino.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate a una pulpería.",
+        "desenlace": "El pulpero lo agradece y gana monedas.",
+        "sinSuerte": "El mate se enfría.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el número de pulperías de la zona.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Carrera, registros de pulperías, p. 91",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/tesis/te.338/te.338.pdf#page=91"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1817-08",
+    "decada": 1810,
+    "anio": 1817,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Casa de Ana Riglos y Miguel de Irigoyen",
+    "intro": "Buenos Aires, 1817. La casa de Ana Riglos y Miguel de Irigoyen reúne a artistas, músicos y poetas de la Sociedad del Buen Gusto.",
+    "opciones": [
+      {
+        "texto": "Escuchar la música desde la ventana.",
+        "desenlace": "Mango oye una canción entera y gana monedas.",
+        "sinSuerte": "La música se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la casa.",
+        "desenlace": "Lo ponen en la mesa y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de un poeta.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se confunde una letra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Casa Rosada, Ana Riglos de Irigoyen",
+        "url": "https://www.argentina.gob.ar/secretariageneral/museo-casa-rosada/medallas-de-las-patricias-argentina/ana-riglos-de-irigoyen"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-01",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Permiso para un establecimiento de comercio marítimo",
+    "intro": "Buenos Aires, 18 de febrero de 1818. Juan Pedro Aguirre pide permiso para abrir un establecimiento vinculado al comercio marítimo.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la oficina del permiso.",
+        "desenlace": "Mango ve la respuesta y gana monedas.",
+        "sinSuerte": "La oficina está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al puerto.",
+        "desenlace": "El papel llega y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos del puerto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 48",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=48"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-02",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Empréstito forzoso en Tucumán",
+    "intro": "Tucumán, 2 de marzo de 1818. Se resuelve sobre un empréstito forzoso levantado en Tucumán para el Ejército del Norte.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la oficina de la recaudación.",
+        "desenlace": "Mango ve la fila y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota de un vecino.",
+        "desenlace": "La nota llega. La resolución ya está tomada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 2 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201818.pdf#page=2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-03",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llega James Thompson con la enseñanza lancasteriana",
+    "intro": "Buenos Aires, 1818. James Thompson llega para difundir la enseñanza lancasteriana, en la que alumnos monitores ayudan al maestro con sus compañeros.",
+    "opciones": [
+      {
+        "texto": "Asistir a la primera clase lancasteriana.",
+        "desenlace": "Mango entiende el método y gana monedas.",
+        "sinSuerte": "Hay tanto ruido que no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pizarra al aula.",
+        "desenlace": "Sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Repetir en voz baja lo que dice el maestro.",
+        "desenlace": "Lo recuerda y gana una moneda.",
+        "sinSuerte": "Se confunde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, historia de la enseñanza, p. 136",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=136"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-04",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Recoger e inutilizar la moneda falsa",
+    "intro": "Buenos Aires, 11 de abril de 1818. Se ordena recoger e inutilizar toda la moneda falsa, cortada o de cordón, de oro o de plata.",
+    "opciones": [
+      {
+        "texto": "Ayudar a juntar las monedas en la oficina.",
+        "desenlace": "Junta bien y Mango gana monedas.",
+        "sinSuerte": "Una se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda dudosa al cambista.",
+        "desenlace": "El cambista la revisa y Mango gana monedas.",
+        "sinSuerte": "La rechaza.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las monedas de una bolsa.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Una se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201818.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-05",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Empieza El Abogado Nacional",
+    "intro": "Buenos Aires, 1818. Empieza a publicarse El Abogado Nacional, periódico de Buenos Aires que conserva la Biblioteca Nacional.",
+    "opciones": [
+      {
+        "texto": "Buscar el primer número en la imprenta.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el sumario en la vereda.",
+        "desenlace": "Mango entiende y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el periódico a una biblioteca.",
+        "desenlace": "Lo guardan y Mango gana una moneda.",
+        "sinSuerte": "No hay lugar.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional, ficha de El Abogado Nacional",
+        "url": "https://www.archivo.ar/item/hemeroteca-bn-000035115/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-06",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Empréstito del Cabildo de Córdoba",
+    "intro": "Córdoba, 2 de octubre de 1818. Se aprueba un empréstito levantado por el Cabildo de Córdoba.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la sala del Cabildo.",
+        "desenlace": "Mango oye la aprobación y gana monedas.",
+        "sinSuerte": "No se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de vecinos.",
+        "desenlace": "La lista se usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los papeles del expediente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Una hoja se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 6 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201818.pdf#page=6"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-07",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Brown detenido a su vuelta del Pacífico",
+    "intro": "Buenos Aires, 23 de octubre de 1818. Guillermo Brown vuelve del Pacífico y queda detenido, sujeto a proceso.",
+    "opciones": [
+      {
+        "texto": "Acercarse al puerto a ver el barco.",
+        "desenlace": "Mango ve el barco atracar. La detención sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la casa de Brown.",
+        "desenlace": "La carta llega. La situación sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 230",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=230"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1818-08",
+    "decada": 1810,
+    "anio": 1818,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Banco de rescate, fundición y casa de moneda",
+    "intro": "Buenos Aires, 27 de noviembre de 1818. Se autoriza establecer un banco de rescate, una fundición y una casa de moneda.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la fundición a ver el trabajo.",
+        "desenlace": "Mango ve el metal derretirse y gana monedas.",
+        "sinSuerte": "Hay humo y no se ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un lingote de prueba.",
+        "desenlace": "El lingote sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las monedas del banco.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Una se cae.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 10 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201818.pdf#page=10"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-01",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Manual de agricultura de Tomás Grigera",
+    "intro": "Buenos Aires, 1819. La Imprenta de la Independencia publica el Manual de agricultura de Tomás Grigera.",
+    "opciones": [
+      {
+        "texto": "Buscar el manual en la imprenta.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el manual a un labrador.",
+        "desenlace": "El labrador lo lee y gana monedas.",
+        "sinSuerte": "Lo usa de calzo.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer el índice en la vereda.",
+        "desenlace": "Mango entiende y gana una moneda.",
+        "sinSuerte": "Se moja.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ficha del impreso por Grigera de 1819",
+        "url": "https://www.archivo.ar/item/hathitrust-hvd-hn3rnk/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-02",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Condiciones para patentes de navegación",
+    "intro": "Río de la Plata, 21 de abril de 1819. Se dictan condiciones para expedir patentes de navegación.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto cómo se pide una patente.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al despacho.",
+        "desenlace": "El papel llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la resolución.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 100",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=100"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-03",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fomento de las minas de Famatina",
+    "intro": "Famatina, La Rioja, 21 de mayo de 1819. Resolución sobre fomento de las minas de Famatina.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el pueblo por las minas.",
+        "desenlace": "Le cuentan y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe bien.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mineral de muestra.",
+        "desenlace": "El muestreo sirve y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vagonetas del camino.",
+        "desenlace": "La cuenta cierra y gana una moneda.",
+        "sinSuerte": "Se pierde una.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Registro transcripto, p. 3 del PDF",
+        "url": "https://argentina1810-1910.com/Pdfs/1811_1828/A%C3%B1o%201819.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-04",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Incendio de la majada de merinos de Halsey",
+    "intro": "Chacra al sudoeste de Buenos Aires, 1819. Un incendio acaba con casi toda la majada de merinos que Thomas Halsey había traído de Lisboa seis años antes.",
+    "opciones": [
+      {
+        "texto": "Ayudar a juntar las ovejas que quedaron.",
+        "desenlace": "Junta varias y Mango gana monedas.",
+        "sinSuerte": "Se escapan al monte.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua al galpón.",
+        "desenlace": "El agua ayuda y gana monedas.",
+        "sinSuerte": "Se derrama.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ovejas que quedan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, cría de merinos, p. 144",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=144"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-05",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto contra el cabotaje en puertos enemigos",
+    "intro": "Río de la Plata, 14 de julio de 1819. Un decreto impide a los barcos de cabotaje atracar en puertos controlados por fuerzas enemigas.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el muelle por el decreto.",
+        "desenlace": "Le explican el decreto. Mango anota la fecha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a un barquero.",
+        "desenlace": "El aviso llega. El decreto sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 162",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=162"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-06",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Constitución de 1819 con dos cámaras",
+    "intro": "Buenos Aires, 22 de abril de 1819. El Congreso sanciona la Constitución de 1819, que crea un poder legislativo de dos cámaras.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura de la Constitución en la plaza.",
+        "desenlace": "Mango oye lo principal y gana monedas.",
+        "sinSuerte": "Hay ruido y no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a un vecino.",
+        "desenlace": "El vecino la lee y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar las dos cámaras.",
+        "desenlace": "Las anota bien y gana una moneda.",
+        "sinSuerte": "Se confunde una.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivo General de la Nación, Constitución de 1819, p. 41",
+        "url": "https://www.argentina.gob.ar/sites/default/files/libronacional_0.pdf#page=41"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-07",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Recova Nueva de la Plaza de la Victoria",
+    "intro": "Plaza de la Victoria, Buenos Aires, 1819. Se construye la Recova Nueva en el lado sur de la plaza, con locales comerciales.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acarrear materiales.",
+        "desenlace": "Lleva bien los materiales y gana monedas.",
+        "sinSuerte": "Una bolsa se rompe.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar los locales nuevos desde la vereda.",
+        "desenlace": "Mango cuenta los locales y gana una moneda.",
+        "sinSuerte": "Hay polvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar una marca de barro en una columna.",
+        "desenlace": "La marca queda y gana monedas.",
+        "sinSuerte": "La lluvia la borra.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Moreno, mercados, p. 160",
+        "url": "https://www.argentina.gob.ar/sites/default/files/apuntes_sobre_el_nacimiento_de_la_patria_-_c.moreno.pdf#page=160"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1819-08",
+    "decada": 1810,
+    "anio": 1819,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate en la desembocadura del Colastiné",
+    "intro": "Río Colastiné, Santa Fe, 26 de diciembre de 1819. Una escuadrilla de Buenos Aires combate en la desembocadura del Colastiné.",
+    "opciones": [
+      {
+        "texto": "Llevar un aviso de la orilla a la escuadrilla.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde y se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar las cuerdas de un bote.",
+        "desenlace": "Aguantan y queda a salvo.",
+        "sinSuerte": "Una se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Hacer de vigía en la barranca.",
+        "desenlace": "Avisa a tiempo y queda a salvo.",
+        "sinSuerte": "Nadie lo escucha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 275",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=275"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

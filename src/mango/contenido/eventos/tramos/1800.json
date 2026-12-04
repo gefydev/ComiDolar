@@ -1,0 +1,3202 @@
+[
+  {
+    "id": "1800-01",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Prospecto del Telégrafo Mercantil",
+    "intro": "Buenos Aires, 1800. Cabello y Mesa imprime un prospecto sobre el proyecto del Telégrafo Mercantil.",
+    "opciones": [
+      {
+        "texto": "Leer el prospecto en voz alta en la plaza.",
+        "desenlace": "Alguien se detiene a escuchar y Mango gana monedas.",
+        "sinSuerte": "Nadie se detiene. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el prospecto a un comerciante del puerto.",
+        "desenlace": "El comerciante lo guarda para leerlo después y Mango gana monedas.",
+        "sinSuerte": "Lo usa para envolver un paquete. Mango se ríe por lo bajo.",
+        "creativa": false
+      },
+      {
+        "texto": "Pegar una copia en la puerta de una pulpería.",
+        "desenlace": "Un vecino se la lleva y Mango gana una moneda.",
+        "sinSuerte": "La lluvia la borra antes de que la lea nadie.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "John Carter Brown Library, ficha del impreso",
+        "url": "https://www.archivo.ar/colecciones/colecciones-ia-impresos-argentinos-de-la-john-carter-brown-library/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-02",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Encargo de un poblado en la campaña",
+    "intro": "Banda Oriental, enero de 1800. Avilés encarga a Jorge Pacheco establecer un poblado en la campaña. De ese encargo surgirá Belén.",
+    "opciones": [
+      {
+        "texto": "Acompañar a Pacheco en la recorrida del terreno.",
+        "desenlace": "Mango observa y vuelve al nido sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar desde lejos cómo empiezan a levantarse las primeras casas.",
+        "desenlace": "Mango mira. Las decisiones las toman otros.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje entre dos capataces.",
+        "desenlace": "El mensaje llega. Mango no decide nada.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Junta Departamental de Montevideo, sesión de 2011",
+        "url": "https://www.juntamvd.gub.uy/viejo/data/actas/741/acta24022011.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-03",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Exención de trabajos comunales en Yapeyú",
+    "intro": "Yapeyú, enero de 1800. Una disposición de Avilés exime al corregidor Santiago Samandú de los trabajos comunales.",
+    "opciones": [
+      {
+        "texto": "Preguntar por qué el corregidor queda eximido.",
+        "desenlace": "Nadie le responde. Mango anota la fecha en su libreta.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Ayudar en el trabajo comunal de ese día.",
+        "desenlace": "El trabajo sigue igual, sin cambios para nadie.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar la plaza desde un alero.",
+        "desenlace": "Mango ve pasar a la gente y sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "IBRAM, Dossiê Missões, p. 92",
+        "url": "https://www.gov.br/museus/pt-br/centrais-de-conteudo/publicacoes/livros/dossie-missoes-volume-3_as-ruinas#page=92"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-04",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Exención a José Cheverrí",
+    "intro": "San Francisco, Misiones, enero de 1800. La exención de los trabajos comunales se concede también a José Cheverrí por una medida separada.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la misión qué significa esa medida.",
+        "desenlace": "Le explican que es otra disposición. Mango sigue sin entender del todo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Acompañar a Cheverrí hasta el galpón.",
+        "desenlace": "Mango lo acompaña. Nada cambia en el trabajo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Dibujar el sello de la misión en una hoja.",
+        "desenlace": "El dibujo queda guardado. No hay premio.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "IBRAM, Dossiê Missões, p. 92",
+        "url": "https://www.gov.br/museus/pt-br/centrais-de-conteudo/publicacoes/livros/dossie-missoes-volume-3_as-ruinas#page=92"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-05",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Informe sobre los treinta pueblos guaraníes",
+    "intro": "Buenos Aires, marzo de 1800. Avilés envía a la Corona un informe sobre el gobierno de los treinta pueblos guaraníes.",
+    "opciones": [
+      {
+        "texto": "Llevar la carta del informe a la oficina del correo.",
+        "desenlace": "La carta sale. Mango no sabe qué dice.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Leer el encabezado del informe desde la ventana.",
+        "desenlace": "Mango lee lo que alcanza. El resto queda en el papel.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete a un funcionario.",
+        "desenlace": "El paquete llega a su destino.",
+        "sinSuerte": null,
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "IIGHI/CONICET, Folia Histórica, p. 23",
+        "url": "https://iighi.conicet.gov.ar/wp-content/uploads/sites/29/2018/05/FH21.pdf#page=23"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-06",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano sobre un aula de comercio",
+    "intro": "Buenos Aires, 16 de junio de 1800. Belgrano lee una memoria en el Consulado sobre abrir un aula de comercio.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura desde la puerta del Consulado.",
+        "desenlace": "Belgrano termina con una frase que Mango alcanza a anotar. Gana monedas.",
+        "sinSuerte": "Hay tanta gente que Mango no ve nada. Se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vaso de agua a los oyentes.",
+        "desenlace": "Un oyente le da una moneda por la atención.",
+        "sinSuerte": "El vaso se vuelca en el piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Hacer un borrador del tema en la libreta.",
+        "desenlace": "El borrador queda bien, y Mango gana monedas.",
+        "sinSuerte": "Se mancha con tinta. Mango lo guarda igual.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-07",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Nace Tomás Espora",
+    "intro": "Buenos Aires, 19 de septiembre de 1800. Nace Tomás Espora, que más adelante será oficial de marina.",
+    "opciones": [
+      {
+        "texto": "Mirar el nacimiento desde la ventana de la casa.",
+        "desenlace": "Mango se queda hasta el final y gana monedas.",
+        "sinSuerte": "Se queda pocos minutos y no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la puerta.",
+        "desenlace": "La familia la recibe con agradecimiento. Mango gana monedas.",
+        "sinSuerte": "La flor se cae antes de llegar.",
+        "creativa": true
+      },
+      {
+        "texto": "Tocar el timbre y salir corriendo.",
+        "desenlace": "Nadie se entera. Mango gana una moneda.",
+        "sinSuerte": "Lo ven. Mango no gana nada.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Armada, Efemérides, p. 207",
+        "url": "https://www.argentina.gob.ar/sites/default/files/efemerides_navales.pdf#page=207"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1800-08",
+    "decada": 1800,
+    "anio": 1800,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cabildo indígena de Itatí y el envío de reses",
+    "intro": "Itatí, Corrientes, 16 de octubre de 1800. El Cabildo indígena manda a su procurador a Corrientes con cincuenta reses para vender.",
+    "opciones": [
+      {
+        "texto": "Acompañar al procurador en el camino.",
+        "desenlace": "Llegan sin contratiempos y Mango gana monedas.",
+        "sinSuerte": "Una res se separa del grupo. Mango la vuelve a juntar, y no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar las reses desde un árbol.",
+        "desenlace": "Cuenta bien y gana monedas.",
+        "sinSuerte": "Se pierde la cuenta. Mango empieza de nuevo.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar una señal para el procurador en el camino.",
+        "desenlace": "El procurador la ve y Mango gana monedas.",
+        "sinSuerte": "La señal se la lleva el viento.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos de Itatí, estudio UNNE/CONICET",
+        "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/e3909ca9-950c-436a-a187-c5caa79c2e7c/content#page=19"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-01",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ocupación portuguesa de los pueblos misioneros orientales",
+    "intro": "Misiones Orientales, 1801. Fuerzas portuguesas ocupan los pueblos misioneros orientales.",
+    "opciones": [
+      {
+        "texto": "Llevar una carta de los pobladores a su familia.",
+        "desenlace": "La carta llega. La ocupación sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Observar desde el monte cómo llegan las tropas.",
+        "desenlace": "Mango mira en silencio y se aleja cuando pasan.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido hasta que termine el movimiento.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Jornadas de Historia del Derecho Canónico Indiano",
+        "url": "https://www.academia.edu/37874795/IV_Jornadas_de_Estudio_de_Derecho_Can%C3%B3nico_Indiano_Actas_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-02",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Azara sobre rendimiento agrícola y ganadero",
+    "intro": "Campaña bonaerense, 1801. Félix de Azara compara el rendimiento agrícola y ganadero en una memoria.",
+    "opciones": [
+      {
+        "texto": "Contar las vacas de un potrero para comparar.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Una vaca se mueve y la cuenta se arruina.",
+        "creativa": false
+      },
+      {
+        "texto": "Medir el largo de un surco de trigo.",
+        "desenlace": "El dato sirve y Mango gana una moneda.",
+        "sinSuerte": "El surco es torcido. No sirve.",
+        "creativa": true
+      },
+      {
+        "texto": "Escuchar a un peón explicar el trabajo del campo.",
+        "desenlace": "Mango aprende y gana monedas.",
+        "sinSuerte": "El peón habla demasiado y Mango se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Garavaglia, Cambridge",
+        "url": "https://www.cambridge.org/core/journals/revista-de-historia-economica-journal-of-iberian-and-latin-american-economic-history/article/abs/diezmos-y-produccion-agraria-buenos-aires-17501800/81C84E85F326B1985305E3C9B41A2624"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-03",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de Belén",
+    "intro": "Belén, Banda Oriental, 14 de marzo de 1801. Se funda la población de Belén en la ribera oriental del río Uruguay.",
+    "opciones": [
+      {
+        "texto": "Ayudar a clavar la primera estaca.",
+        "desenlace": "La estaca queda derecha y Mango gana monedas.",
+        "sinSuerte": "La estaca se tuerce. Mango la acomoda, y no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el río desde la orilla.",
+        "desenlace": "Mango ve un barco pasar y gana monedas.",
+        "sinSuerte": "No pasa nada que valga la pena.",
+        "creativa": false
+      },
+      {
+        "texto": "Plantar un árbol chico en la plaza.",
+        "desenlace": "El árbol prende. Mango gana monedas.",
+        "sinSuerte": "Se seca la primera semana.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Junta Departamental de Salto",
+        "url": "https://www.salto.gub.uy/sites/default/files/2026-01/decreto-7711-2025-declarese-de-interes-departamental-la-fiesta-aniversario-de-pueblo-belen-exp-2025-43677.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-04",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer número del Telégrafo Mercantil",
+    "intro": "Buenos Aires, 1 de abril de 1801. Sale el primer número del Telégrafo Mercantil, impreso en la Real Imprenta de Niños Expósitos.",
+    "opciones": [
+      {
+        "texto": "Comprar el primer número en la imprenta.",
+        "desenlace": "Mango consigue una copia y gana monedas.",
+        "sinSuerte": "Se acabaron. Mango vuelve otro día.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el número en la vereda.",
+        "desenlace": "Mango lee un aviso completo y gana monedas.",
+        "sinSuerte": "La tinta se corre con la llovizna.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevarlo a la plaza para repartir.",
+        "desenlace": "Lo reparte todo y gana monedas.",
+        "sinSuerte": "El viento se lleva la mitad.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AGN, Telégrafo Mercantil",
+        "url": "https://koha-agn.mininterior.gob.ar/cgi-bin/koha/opac-detail.pl?biblionumber=20042"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-05",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Aviso de un cupé en el Telégrafo",
+    "intro": "Buenos Aires, 6 de mayo de 1801. Un aviso del Telégrafo ofrece un cupé por 600 pesos.",
+    "opciones": [
+      {
+        "texto": "Mirar el aviso junto a un vecino.",
+        "desenlace": "Comentan el precio y Mango gana monedas.",
+        "sinSuerte": "El vecino no quiere comprar. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el aviso a un taller de carruajes.",
+        "desenlace": "El maestro le da una moneda por la idea.",
+        "sinSuerte": "El maestro no tiene tiempo.",
+        "creativa": true
+      },
+      {
+        "texto": "Usar el aviso para hacerse un sombrero de papel.",
+        "desenlace": "El sombrero queda bien y gana monedas.",
+        "sinSuerte": "Se deshace con la primera gota.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Martese, USAL, aviso citado en nota 126",
+        "url": "https://www.academia.edu/92772639/Aspectos_del_Buenos_Aires_virreinal_a_trav%C3%A9s_de_los_avisos_del_Tel%C3%A9grafo_Mercantil_1801_1802_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-06",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estatutos de la sociedad literaria y económica",
+    "intro": "Buenos Aires, 30 de mayo de 1801. El Consulado encarga a Belgrano y Cabello y Mesa los estatutos de una sociedad literaria y económica.",
+    "opciones": [
+      {
+        "texto": "Ordenar los papeles del encargo.",
+        "desenlace": "Todo queda en orden y Mango gana monedas.",
+        "sinSuerte": "Una hoja se pierde. Mango la busca un rato.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar una tinta limpia sobre el escritorio.",
+        "desenlace": "La tinta llega justo y gana monedas.",
+        "sinSuerte": "Se derrama sobre la hoja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar las fechas de las reuniones.",
+        "desenlace": "Mango no se equivoca y gana una moneda.",
+        "sinSuerte": "Se equivoca de día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-07",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Lectura de la memoria anual de Belgrano",
+    "intro": "Buenos Aires, 15 de junio de 1801. El Consulado registra la lectura de la memoria anual de Belgrano. Su contenido sigue sin identificar.",
+    "opciones": [
+      {
+        "texto": "Quedarse a escuchar la lectura.",
+        "desenlace": "Mango entiende la idea general y gana monedas.",
+        "sinSuerte": "No se entiende nada. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los lectores.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "Se olvida el vaso en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Escribir en la libreta el título de la memoria.",
+        "desenlace": "Lo escribe bien y gana una moneda.",
+        "sinSuerte": "El título queda borroso.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1801-08",
+    "decada": 1800,
+    "anio": 1801,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Paso del cacique Turunán hacia Buenos Aires",
+    "intro": "Luján, frontera bonaerense, 18 a 22 de diciembre de 1801. La guardia registra el paso de Turunán, que iba a comerciar y a presentarse ante el virrey.",
+    "opciones": [
+      {
+        "texto": "Ofrecer agua a la comitiva en la guardia.",
+        "desenlace": "La comitiva lo agradece y Mango gana monedas.",
+        "sinSuerte": "El agua se derrama. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta es correcta y gana monedas.",
+        "sinSuerte": "Se pierde la cuenta en la mitad.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje de la guardia a la casa del comandante.",
+        "desenlace": "El mensaje llega rápido. Mango gana monedas.",
+        "sinSuerte": "El comandante no está.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-01",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración de la plaza de toros del Retiro",
+    "intro": "Retiro, Buenos Aires, 1802. Se inaugura la plaza de toros del Retiro.",
+    "opciones": [
+      {
+        "texto": "Mirar la inauguración desde la barrera.",
+        "desenlace": "Mango mira. La función sigue sin sorpresas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta para el palco.",
+        "desenlace": "La cinta llega al palco. Nadie la nota.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse lejos del ruido.",
+        "desenlace": "Mango se queda en el árbol y espera a que pase todo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "GCBA, Invasión, Reconquista y Defensa, p. 115",
+        "url": "https://buenosaires.gob.ar/areas/cultura/cpphc/archivos/libros/Invasiones_Inglesas.pdf#page=115"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-02",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cargamento de cueros en la lancha Nuestra Señora del Pilar",
+    "intro": "Itatí, Corrientes, 22 de febrero de 1802. El Cabildo asienta un cargamento de cueros que parte en la lancha Nuestra Señora del Pilar.",
+    "opciones": [
+      {
+        "texto": "Ayudar a contar los cueros del cargamento.",
+        "desenlace": "La cuenta cierra y Mango gana monedas.",
+        "sinSuerte": "Un cuero se cae al agua. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la lancha desde la orilla.",
+        "desenlace": "Mango ve partir la lancha y gana una moneda.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Atar una cinta en la proa.",
+        "desenlace": "La cinta llega a destino y Mango gana monedas.",
+        "sinSuerte": "La cinta se suelta en el primer tramo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio con transcripción del acta",
+        "url": "https://www.academia.edu/143436940/La_visita_del_general_Manuel_Belgrano_a_Corrientes"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-03",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano sobre curtiembres",
+    "intro": "Buenos Aires, 14 de junio de 1802. Belgrano presenta al Consulado una memoria sobre establecer curtiembres.",
+    "opciones": [
+      {
+        "texto": "Escuchar la presentación desde la puerta.",
+        "desenlace": "Mango capta la idea y gana monedas.",
+        "sinSuerte": "Se pierde en los detalles técnicos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una muestra de cuero al Consulado.",
+        "desenlace": "La muestra se admira y Mango gana monedas.",
+        "sinSuerte": "El cuero huele mal y nadie lo quiere.",
+        "creativa": true
+      },
+      {
+        "texto": "Apuntar las preguntas que hace el público.",
+        "desenlace": "Las apuntes son útiles y gana una moneda.",
+        "sinSuerte": "No alcanza a escribirlas.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-04",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Aviso de muebles y espejos",
+    "intro": "Buenos Aires, 11 de julio de 1802. Un aviso ofrece muebles y espejos con el precio de cada lote.",
+    "opciones": [
+      {
+        "texto": "Mirar los espejos en la vidriera.",
+        "desenlace": "Mango se ve bien y gana monedas.",
+        "sinSuerte": "Se ve despeinado. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer el aviso en voz alta.",
+        "desenlace": "Alguien se detiene y gana monedas.",
+        "sinSuerte": "Nadie se para.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los lotes del aviso.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se equivoca de lote.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Martese, USAL, aviso citado en nota 129",
+        "url": "https://www.academia.edu/92772639/Aspectos_del_Buenos_Aires_virreinal_a_trav%C3%A9s_de_los_avisos_del_Tel%C3%A9grafo_Mercantil_1801_1802_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-05",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Catemillan para reclamar regalos",
+    "intro": "Guardia del Monte, 4 a 7 de agosto de 1802. Catemillan viaja para reclamar al virrey regalos pendientes.",
+    "opciones": [
+      {
+        "texto": "Acompañar al grupo hasta la guardia.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan por la lluvia.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos del grupo.",
+        "desenlace": "Están bien y Mango gana monedas.",
+        "sinSuerte": "Uno se escapa y Mango lo busca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo a la guardia.",
+        "desenlace": "El saludo se recibe bien y gana monedas.",
+        "sinSuerte": "El encargado no lo escucha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-06",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ingreso de productos brasileños en el Telégrafo",
+    "intro": "Buenos Aires y Brasil, 22 de agosto de 1802. El Telégrafo registra el ingreso de productos brasileños como café, azúcar y maderas.",
+    "opciones": [
+      {
+        "texto": "Ayudar a descargar un cajón de café.",
+        "desenlace": "El cajón llega entero y gana monedas.",
+        "sinSuerte": "Se cae un saco. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los cajones del muelle.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde entre los cajones.",
+        "creativa": false
+      },
+      {
+        "texto": "Oler una caja de madera.",
+        "desenlace": "Huele bien y Mango gana una moneda.",
+        "sinSuerte": "Huele a humo.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Martese, USAL, aviso citado en nota 91",
+        "url": "https://www.academia.edu/92772639/Aspectos_del_Buenos_Aires_virreinal_a_trav%C3%A9s_de_los_avisos_del_Tel%C3%A9grafo_Mercantil_1801_1802_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-07",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer número del Semanario de Vieytes",
+    "intro": "Buenos Aires, 1 de septiembre de 1802. Circula el primer número del Semanario de Agricultura, Industria y Comercio de Vieytes.",
+    "opciones": [
+      {
+        "texto": "Leer el primer número en la plaza.",
+        "desenlace": "Mango lee un artículo entero y gana monedas.",
+        "sinSuerte": "Se mancha con tinta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el número a la casa de un labrador.",
+        "desenlace": "El labrador lo lee y gana monedas.",
+        "sinSuerte": "Lo usa para encender el fuego.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar el encabezado en la libreta.",
+        "desenlace": "Queda lindo y gana una moneda.",
+        "sinSuerte": "Se borra con el agua.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNLP, portada reproducida",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/trab_eventos/ev.14294/ev.14294.pdf#page=13"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1802-08",
+    "decada": 1800,
+    "anio": 1802,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fin de la edición del Telégrafo Mercantil",
+    "intro": "Buenos Aires, 17 de octubre de 1802. Deja de editarse el Telégrafo Mercantil.",
+    "opciones": [
+      {
+        "texto": "Buscar el último número en la imprenta.",
+        "desenlace": "Mango consigue el último número y gana monedas.",
+        "sinSuerte": "Ya no queda ninguno.",
+        "creativa": false
+      },
+      {
+        "texto": "Guardar los números que quedan en un cajón.",
+        "desenlace": "El cajón queda ordenado y gana monedas.",
+        "sinSuerte": "Se moja y las hojas se pegan.",
+        "creativa": true
+      },
+      {
+        "texto": "Preguntar por qué dejó de salir.",
+        "desenlace": "Alguien le explica y gana una moneda.",
+        "sinSuerte": "Nadie responde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Instituto Nacional Belgraniano, guía",
+        "url": "https://inbelgraniano.cultura.gob.ar/media/uploads/site-40/manuel_belgrano_-_guias_didacticas.pdf#page=33"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-01",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Guía de forasteros del virreinato",
+    "intro": "Buenos Aires, 1803. Sale una Guía de forasteros del virreinato preparada con autorización del gobierno.",
+    "opciones": [
+      {
+        "texto": "Buscar un ejemplar en la librería.",
+        "desenlace": "Mango lo encuentra y gana monedas.",
+        "sinSuerte": "Está agotado.",
+        "creativa": false
+      },
+      {
+        "texto": "Mostrarle la guía a un forastero.",
+        "desenlace": "El forastero le da una moneda por la ayuda.",
+        "sinSuerte": "El forastero ya tiene una.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer el índice en voz alta.",
+        "desenlace": "La gente se ríe del índice y Mango gana monedas.",
+        "sinSuerte": "Se traba con los nombres.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "John Carter Brown Library, ficha del impreso",
+        "url": "https://www.archivo.ar/colecciones/colecciones-ia-impresos-argentinos-de-la-john-carter-brown-library/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-02",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Obra de la Recova Vieja",
+    "intro": "Buenos Aires, 1803. Comienza la obra de la Recova Vieja, mercado que dividirá la actual Plaza de Mayo.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acarrear piedras.",
+        "desenlace": "Mango lleva bien las piedras y gana monedas.",
+        "sinSuerte": "Una piedra se cae. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar cómo se trazan los cimientos.",
+        "desenlace": "Mango entiende el trazado y gana monedas.",
+        "sinSuerte": "El polvo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar una marca de barro en la base de una columna.",
+        "desenlace": "La marca queda visible y Mango gana una moneda.",
+        "sinSuerte": "La lluvia la borra.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Colegio de Escribanos, Recovas de Buenos Aires",
+        "url": "https://www.colegio-escribanos.org.ar/biblioteca/cgi-bin/ESCRI/ARTICULOS/39272.pdf#page=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-03",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Acuerdo del Cabildo indígena de Itatí",
+    "intro": "Itatí, Corrientes, 12 de febrero de 1803. En un acuerdo del Cabildo indígena, el corregidor Roque Canindeyú firma por integrantes que no saben firmar.",
+    "opciones": [
+      {
+        "texto": "Acompañar al corregidor a la reunión.",
+        "desenlace": "La reunión termina bien y Mango gana monedas.",
+        "sinSuerte": "La reunión se alarga y Mango se duerme.",
+        "creativa": false
+      },
+      {
+        "texto": "Observar las firmas desde la puerta.",
+        "desenlace": "Mango ve cómo se hacen y gana monedas.",
+        "sinSuerte": "No alcanza a ver nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pluma al escritorio.",
+        "desenlace": "La pluma sirve y gana una moneda.",
+        "sinSuerte": "La pluma se parte.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos de Itatí, estudio UNNE/CONICET",
+        "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/e3909ca9-950c-436a-a187-c5caa79c2e7c/content#page=19"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-04",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Licencia de Casanovas para extraer harina",
+    "intro": "Buenos Aires, 30 de marzo de 1803. El Cabildo trata la licencia solicitada por Pablo Casanovas para extraer harina.",
+    "opciones": [
+      {
+        "texto": "Acompañar a Casanovas al Cabildo.",
+        "desenlace": "La licencia se trata bien y Mango gana monedas.",
+        "sinSuerte": "Se demora la sesión.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los sacos de harina del depósito.",
+        "desenlace": "La cuenta es correcta y gana monedas.",
+        "sinSuerte": "Un saco tiene un agujero.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la solicitud al escribano.",
+        "desenlace": "El escribano la recibe y gana una moneda.",
+        "sinSuerte": "El escribano no está.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pelozatto Reilly, actas capitulares",
+        "url": "https://www.scielo.cl/article_plus.php?lng=en&pid=S0719-82132024000200113&tlng=es"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-05",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Prohibición de aguardiente en Semana Santa",
+    "intro": "Itatí, Corrientes, 2 de abril de 1803. El administrador pide a los cabildantes que impidan la entrada de aguardiente en Semana Santa.",
+    "opciones": [
+      {
+        "texto": "Ayudar a vigilar la entrada del camino.",
+        "desenlace": "No pasa nada y Mango gana monedas.",
+        "sinSuerte": "Un carro se cuela. Mango no gana nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje del administrador al Cabildo.",
+        "desenlace": "El mensaje llega a tiempo y gana monedas.",
+        "sinSuerte": "Llega después de la procesión.",
+        "creativa": true
+      },
+      {
+        "texto": "Preparar mate para los cabildantes.",
+        "desenlace": "El mate gusta y gana monedas.",
+        "sinSuerte": "El agua se enfría.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos de Itatí, estudio UNNE/CONICET",
+        "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/e3909ca9-950c-436a-a187-c5caa79c2e7c/content#page=19"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-06",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano sobre boyas",
+    "intro": "Buenos Aires y Río de la Plata, 6 de junio de 1803. El Consulado escucha una memoria de Belgrano sobre boyas para facilitar la navegación.",
+    "opciones": [
+      {
+        "texto": "Escuchar la memoria desde el muelle.",
+        "desenlace": "Mango entiende la idea y gana monedas.",
+        "sinSuerte": "El viento se lleva las palabras.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar las boyas que hay en el río.",
+        "desenlace": "La cuenta es correcta y gana monedas.",
+        "sinSuerte": "Una boya se hunde.",
+        "creativa": false
+      },
+      {
+        "texto": "Dibujar una boya en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se borra con la humedad.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-07",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Catrumillán para entrevistarse con el virrey",
+    "intro": "Chascomús y Buenos Aires, 18 a 24 de junio de 1803. La guardia registra el viaje de Catrumillán para una entrevista con el virrey.",
+    "opciones": [
+      {
+        "texto": "Acompañar al grupo hasta la guardia.",
+        "desenlace": "Llegan sin contratiempos y Mango gana monedas.",
+        "sinSuerte": "Se pierde un caballo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recado a la guardia.",
+        "desenlace": "El recado llega y gana monedas.",
+        "sinSuerte": "El encargado no lo lee.",
+        "creativa": true
+      },
+      {
+        "texto": "Preparar el agua para el viaje.",
+        "desenlace": "El agua alcanza y gana una moneda.",
+        "sinSuerte": "Se derrama en el camino.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1803-08",
+    "decada": 1800,
+    "anio": 1803,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Crítica del Semanario a la prohibición de exportar trigo",
+    "intro": "Buenos Aires, 30 de noviembre de 1803. El Semanario critica la prohibición de exportar trigo aprobada por el virrey.",
+    "opciones": [
+      {
+        "texto": "Leer la crítica en la plaza.",
+        "desenlace": "Mango entiende el argumento y gana monedas.",
+        "sinSuerte": "Hay mucho viento y la hoja se vuela.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el Semanario a un labrador.",
+        "desenlace": "El labrador lo lee y gana monedas.",
+        "sinSuerte": "Lo usa para tapar una grieta.",
+        "creativa": true
+      },
+      {
+        "texto": "Escribir un comentario corto en el margen.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Alarcón, estudio del número 63",
+        "url": "https://www.academia.edu/45250701/El_pensamiento_econ%C3%B3mico_de_Juan_Hip%C3%B3lito_Vieytes"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-01",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pronóstico de buena cosecha y precio del trigo",
+    "intro": "Buenos Aires, 29 de febrero de 1804. El síndico prevé buena cosecha tras lluvias abundantes y pide intervenir ante el precio del trigo en la plaza.",
+    "opciones": [
+      {
+        "texto": "Mirar el cielo y contar nubes.",
+        "desenlace": "Acierta el pronóstico y gana monedas.",
+        "sinSuerte": "Se nubla de golpe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una espiga al Cabildo.",
+        "desenlace": "La espiga se admira y Mango gana monedas.",
+        "sinSuerte": "La espiga se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Medir el agua de un charco.",
+        "desenlace": "La medida es buena y gana una moneda.",
+        "sinSuerte": "El charco se seca.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Pelozatto Reilly, actas capitulares",
+        "url": "https://www.scielo.cl/article_plus.php?lng=en&pid=S0719-82132024000200113&tlng=es"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-02",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noticia del nombramiento de Sobremonte",
+    "intro": "Buenos Aires, 13 de abril de 1804. El Cabildo recibe noticia del nombramiento de Sobremonte tras la muerte del virrey Del Pino.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la puerta del Cabildo.",
+        "desenlace": "Mango oye la noticia completa y gana monedas.",
+        "sinSuerte": "No se oye nada desde afuera.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "La gente se alegra y Mango gana monedas.",
+        "sinSuerte": "Nadie le cree.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha en la libreta.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el mes.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Academia Nacional de la Historia, Actas del Cabildo, p. 120",
+        "url": "https://repositorio.anh.org.ar/bitstream/anh/509/1/BaANH50664%20Investigaciones%20y%20ensayos%2055%20-%20Academia%20Nacional%20de%20la%20Historia.pdf#page=120"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-03",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Idea de un viaje de relevamiento topográfico",
+    "intro": "Buenos Aires, 6 de junio de 1804. Belgrano presenta al Consulado la idea de un viaje de relevamiento topográfico por el virreinato.",
+    "opciones": [
+      {
+        "texto": "Escuchar la presentación desde la puerta.",
+        "desenlace": "La idea queda clara y gana monedas.",
+        "sinSuerte": "Se corta por un ruido.",
+        "creativa": false
+      },
+      {
+        "texto": "Medir la distancia entre dos postes.",
+        "desenlace": "La medida es buena y gana monedas.",
+        "sinSuerte": "Se pierde la cinta.",
+        "creativa": true
+      },
+      {
+        "texto": "Hacer un mapa de la plaza.",
+        "desenlace": "El mapa queda bien y gana una moneda.",
+        "sinSuerte": "Se olvida una calle.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-04",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Lecciones de química aplicada de Vieytes",
+    "intro": "Buenos Aires, 5 de septiembre de 1804. Vieytes empieza una serie de lecciones de química aplicada a los oficios y el campo.",
+    "opciones": [
+      {
+        "texto": "Asistir a la primera lección.",
+        "desenlace": "Mango entiende el experimento y gana monedas.",
+        "sinSuerte": "El frasco se rompe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un frasco limpio a la clase.",
+        "desenlace": "El frasco sirve y gana monedas.",
+        "sinSuerte": "Se queda sin agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar las palabras nuevas de la lección.",
+        "desenlace": "Las escribe bien y gana una moneda.",
+        "sinSuerte": "Se confunde con una palabra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Mundo Agrario, números del Semanario",
+        "url": "https://www.mundoagrario.unlp.edu.ar/article/download/v09n18a03/832/1182"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-05",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Turiñáun para vender sus bienes",
+    "intro": "Luján, frontera bonaerense, 19 a 22 de septiembre de 1804. La guardia registra el viaje de Turiñáun para vender sus bienes y presentarse ante el virrey.",
+    "opciones": [
+      {
+        "texto": "Ofrecer ayuda para cargar los bienes.",
+        "desenlace": "La carga sale bien y Mango gana monedas.",
+        "sinSuerte": "Un bulto se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los bienes del grupo.",
+        "desenlace": "La cuenta cierra y gana monedas.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recado a la guardia.",
+        "desenlace": "El recado llega y gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-06",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Modificación del recorrido del estandarte real",
+    "intro": "Buenos Aires, 11 de noviembre de 1804. Un testimonio registra una modificación del recorrido del estandarte real en la fiesta patronal.",
+    "opciones": [
+      {
+        "texto": "Seguir el estandarte desde la vereda.",
+        "desenlace": "Mango lo sigue hasta el final y gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela para la procesión.",
+        "desenlace": "La vela llega encendida y gana monedas.",
+        "sinSuerte": "La vela se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar el recorrido en el piso con tiza.",
+        "desenlace": "El dibujo se entiende y gana una moneda.",
+        "sinSuerte": "Llueve y se borra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional, fuente transcripta, p. 138 del PDF",
+        "url": "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/cd19569d38e3007587688f351fecc274.pdf#page=138"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-07",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Recomendación de moderar el alcohol en Navidad",
+    "intro": "Itatí, Corrientes, diciembre de 1804. El Cabildo registra una recomendación de moderar el consumo de alcohol en las fiestas navideñas.",
+    "opciones": [
+      {
+        "texto": "Ayudar a repartir agua en la fiesta.",
+        "desenlace": "Todos toman agua y Mango gana monedas.",
+        "sinSuerte": "Se acaba el agua.",
+        "creativa": false
+      },
+      {
+        "texto": "Cantar una canción corta para los vecinos.",
+        "desenlace": "Los vecinos se ríen y Mango gana monedas.",
+        "sinSuerte": "Nadie lo escucha.",
+        "creativa": true
+      },
+      {
+        "texto": "Preparar mate para la familia.",
+        "desenlace": "El mate gusta y gana una moneda.",
+        "sinSuerte": "El agua está fría.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Acuerdos de Itatí, estudio UNNE/CONICET",
+        "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/e3909ca9-950c-436a-a187-c5caa79c2e7c/content#page=19"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1804-08",
+    "decada": 1800,
+    "anio": 1804,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Xainam para hablar con el virrey",
+    "intro": "Chascomús y Buenos Aires, 26 a 31 de diciembre de 1804. La guardia registra el viaje de Xainam, también escrito Xaiman, para hablar con el virrey.",
+    "opciones": [
+      {
+        "texto": "Acompañar al grupo hasta la guardia.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan por el barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos durante el viaje.",
+        "desenlace": "Llegan bien y Mango gana monedas.",
+        "sinSuerte": "Uno se pierde en el monte.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar un saludo en la guardia.",
+        "desenlace": "El encargado lo recibe y gana monedas.",
+        "sinSuerte": "El encargado está ocupado.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-01",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Instrucciones sobre la cesárea",
+    "intro": "Buenos Aires, 1805. Circula un impreso de instrucciones sobre la cesárea tras la muerte de la madre.",
+    "opciones": [
+      {
+        "texto": "Leer el impreso en la puerta de la botica.",
+        "desenlace": "Mango lee lo que alcanza y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el impreso a una partera.",
+        "desenlace": "La partera lo recibe. Mango no decide nada sobre el caso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda tranquilo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "John Carter Brown Library, ficha del impreso",
+        "url": "https://www.archivo.ar/colecciones/colecciones-ia-impresos-argentinos-de-la-john-carter-brown-library/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-02",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Instrucciones de la Congregación del Alumbrado y Vela",
+    "intro": "Buenos Aires, 1805. La Congregación del Alumbrado y Vela imprime instrucciones para sus integrantes.",
+    "opciones": [
+      {
+        "texto": "Leer las instrucciones en la iglesia.",
+        "desenlace": "Mango entiende la regla y gana monedas.",
+        "sinSuerte": "Se confunde con una frase.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar velas a la congregación.",
+        "desenlace": "Las velas se usan y Mango gana monedas.",
+        "sinSuerte": "Una vela se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar la regla en la libreta.",
+        "desenlace": "Queda bien copiada y gana una moneda.",
+        "sinSuerte": "Se tacha una palabra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "John Carter Brown Library, ficha del impreso",
+        "url": "https://www.archivo.ar/colecciones/colecciones-ia-impresos-argentinos-de-la-john-carter-brown-library/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-03",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Paso de Epomur y Nerupuentru ante el virrey",
+    "intro": "Luján, frontera bonaerense, 4 de marzo de 1805. La guardia registra el paso de Epomur y Nerupuentru para presentarse ante el virrey.",
+    "opciones": [
+      {
+        "texto": "Ofrecer agua a la comitiva.",
+        "desenlace": "La comitiva lo agradece y Mango gana monedas.",
+        "sinSuerte": "El agua se derrama.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta cierra y gana monedas.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la guardia.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-04",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noticias oficiales de la guerra entre España y Gran Bretaña",
+    "intro": "Buenos Aires, 3 de abril de 1805. El Semanario publica las noticias oficiales de la guerra entre España y Gran Bretaña y anuncia que dará seguimiento al conflicto.",
+    "opciones": [
+      {
+        "texto": "Leer las noticias en la vereda.",
+        "desenlace": "Mango entiende la noticia y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el Semanario al puerto.",
+        "desenlace": "Un marinero lo lee y gana monedas.",
+        "sinSuerte": "El marinero no sabe leer bien.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el anuncio de seguimiento.",
+        "desenlace": "Queda anotado y gana una moneda.",
+        "sinSuerte": "Se pierde la página.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Mundo Agrario, números del Semanario",
+        "url": "https://www.mundoagrario.unlp.edu.ar/article/download/v09n18a03/832/1182"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-05",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano sobre el crecimiento de la población",
+    "intro": "Buenos Aires, 14 de junio de 1805. Belgrano lee en el Consulado una memoria sobre cómo aumentar la población del virreinato. Se conoce el tema, sin el texto completo.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura desde la puerta.",
+        "desenlace": "Mango capta el tema y gana monedas.",
+        "sinSuerte": "Se pierde en la mitad.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vaso de agua a los oyentes.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Escribir el tema en la libreta.",
+        "desenlace": "Queda bien escrito y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-06",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Orden sobre la jurisdicción del Cabildo en el teatro",
+    "intro": "Buenos Aires y Madrid, 8 de julio de 1805. La Corona emite una orden sobre la jurisdicción del Cabildo porteño en el teatro y el Coliseo.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la puerta del teatro.",
+        "desenlace": "Le explican la orden y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe bien.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada al encargado.",
+        "desenlace": "El encargado lo deja pasar y gana monedas.",
+        "sinSuerte": "La entrada no sirve.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas del Coliseo.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se pierde en la fila de atrás.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Mitre, inventario del documento 631, p. 10",
+        "url": "https://museomitre.cultura.gob.ar/media/uploads/site-10/multimedia/documentos_del_archivo_colonial.pdf#page=10"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-07",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Conservatorio de vacuna humana",
+    "intro": "Buenos Aires, 30 de julio de 1805. Saturnino Segurola queda al frente del conservatorio de vacuna humana creado por Sobremonte.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la puerta del conservatorio.",
+        "desenlace": "Mango ve pasar a los encargados y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota a Segurola.",
+        "desenlace": "La nota llega. La decisión la toma el conservatorio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse afuera a esperar.",
+        "desenlace": "Mango espera un rato y vuelve al nido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Academia Nacional de la Historia, Conservatorio",
+        "url": "https://repositorio.anh.org.ar/bitstream/anh/471/1/BaANH50588%20Investigaciones%20y%20ensayos%2022%20-%20Academia%20Nacional%20de%20la%20Historia.pdf#page=281"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1805-08",
+    "decada": 1800,
+    "anio": 1805,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Manifiesto de Durán sobre el puerto",
+    "intro": "Buenos Aires, 13 de agosto de 1805. Baltasar Durán firma un manifiesto sobre el puerto conservado en el Museo Mitre.",
+    "opciones": [
+      {
+        "texto": "Leer el manifiesto en el muelle.",
+        "desenlace": "Mango lo entiende y gana monedas.",
+        "sinSuerte": "Se traba en las firmas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela al puerto.",
+        "desenlace": "La vela ilumina el muelle y gana monedas.",
+        "sinSuerte": "La vela se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos del puerto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde al tercer barco.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Mitre, inventario del documento 632, p. 10",
+        "url": "https://museomitre.cultura.gob.ar/media/uploads/site-10/multimedia/documentos_del_archivo_colonial.pdf#page=10"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-01",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Defensa de la utilidad de las matemáticas",
+    "intro": "Buenos Aires, 28 de enero de 1806. En un certamen de Náutica, Belgrano defiende ante Sobremonte la utilidad práctica de las matemáticas.",
+    "opciones": [
+      {
+        "texto": "Escuchar el debate desde el fondo de la sala.",
+        "desenlace": "Mango entiende el argumento y gana monedas.",
+        "sinSuerte": "Se pierde entre los números.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una regla de madera al certamen.",
+        "desenlace": "La regla se usa y Mango gana monedas.",
+        "sinSuerte": "Se parte antes de medir.",
+        "creativa": true
+      },
+      {
+        "texto": "Hacer una cuenta corta en la libreta.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Hay un error de suma.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-02",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Retoman las lecciones de química del Semanario",
+    "intro": "Buenos Aires, 29 de enero de 1806. El Semanario retoma sus lecciones de química luego de recibir pedidos de lectores.",
+    "opciones": [
+      {
+        "texto": "Leer la lección nueva en voz alta.",
+        "desenlace": "La gente escucha y Mango gana monedas.",
+        "sinSuerte": "Se corta por la lluvia.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta de pedido al editor.",
+        "desenlace": "El editor la lee y Mango gana monedas.",
+        "sinSuerte": "La carta se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Probar un experimento sencillo con agua.",
+        "desenlace": "Sale bien y gana una moneda.",
+        "sinSuerte": "Se derrama.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Mundo Agrario, números del Semanario",
+        "url": "https://www.mundoagrario.unlp.edu.ar/article/download/v09n18a03/832/1182"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-03",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Paso de Quidulef y Quinteleuf",
+    "intro": "Luján, frontera bonaerense, 28 de marzo a 2 de abril de 1806. Se registra el paso de Quidulef y Quinteleuf para presentarse ante el virrey.",
+    "opciones": [
+      {
+        "texto": "Ofrecer agua a la comitiva.",
+        "desenlace": "La comitiva lo agradece y Mango gana monedas.",
+        "sinSuerte": "El agua se derrama.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta cierra y gana monedas.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la guardia.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-04",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Desembarco de Beresford en Quilmes",
+    "intro": "Quilmes, 25 de junio de 1806. Desembarcan las fuerzas al mando de Beresford.",
+    "opciones": [
+      {
+        "texto": "Observar el desembarco desde la barranca.",
+        "desenlace": "Mango ve las tropas y se aleja hacia el monte.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la guardia de Quilmes.",
+        "desenlace": "El aviso llega. Las tropas avanzan igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AGN, Reconquista",
+        "url": "https://www.argentina.gob.ar/node/167779"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-05",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Rendición de Beresford",
+    "intro": "Buenos Aires, 12 de agosto de 1806. Las fuerzas de la Reconquista consiguen la rendición de Beresford.",
+    "opciones": [
+      {
+        "texto": "Mirar la rendición desde la plaza.",
+        "desenlace": "Mango ve la rendición y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un parte a la guardia.",
+        "desenlace": "El parte llega. El resultado no cambia.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el árbol de la plaza.",
+        "desenlace": "Mango espera a que todo se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AGN, Reconquista",
+        "url": "https://www.argentina.gob.ar/node/167779"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-06",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Catemilla ofrece personas y caballos",
+    "intro": "Buenos Aires y frontera sur, 15 de septiembre de 1806. Catemilla ofrece personas y caballos ante la amenaza británica.",
+    "opciones": [
+      {
+        "texto": "Acompañar a la comitiva hasta la guardia.",
+        "desenlace": "Mango acompaña. La oferta sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Preguntar por qué se ofrecen esos caballos.",
+        "desenlace": "Nadie responde del todo. Mango anota la fecha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la guardia.",
+        "desenlace": "El mensaje llega. Las decisiones son de otros.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-07",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Vuelve a circular el Semanario de Vieytes",
+    "intro": "Buenos Aires, 24 de septiembre de 1806. Vuelve a circular el Semanario de Vieytes tras la Reconquista.",
+    "opciones": [
+      {
+        "texto": "Buscar el primer número de la vuelta.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Está agotado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el Semanario a un labrador.",
+        "desenlace": "El labrador lo lee y gana monedas.",
+        "sinSuerte": "Lo usa para encender el fuego.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer el sumario en la vereda.",
+        "desenlace": "Mango entiende y gana una moneda.",
+        "sinSuerte": "Se moja la hoja.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Mundo Agrario, números del Semanario",
+        "url": "https://www.mundoagrario.unlp.edu.ar/article/download/v09n18a03/832/1182"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1806-08",
+    "decada": 1800,
+    "anio": 1806,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Apoyo armado de Epugner y Turunãmqui",
+    "intro": "Buenos Aires y frontera sur, 29 de diciembre de 1806. Epugner Errepuento y Turunãmqui ofrecen apoyo armado en el Cabildo.",
+    "opciones": [
+      {
+        "texto": "Acompañar al grupo hasta el Cabildo.",
+        "desenlace": "Mango acompaña. La decisión la toma el Cabildo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la sala del Cabildo.",
+        "desenlace": "El mensaje llega. No cambia la oferta.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse afuera del Cabildo.",
+        "desenlace": "Mango se queda a un lado y mira.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-01",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Donativos en el Cabildo de Córdoba",
+    "intro": "Córdoba y Buenos Aires, 1807. El Cabildo cordobés trata donativos en el contexto de la segunda invasión británica.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la puerta del Cabildo.",
+        "desenlace": "Mango oye el tema y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una canasta de pan a la sala.",
+        "desenlace": "El pan se reparte y Mango gana monedas.",
+        "sinSuerte": "La canasta se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la lista de donativos en la libreta.",
+        "desenlace": "Queda ordenada y gana una moneda.",
+        "sinSuerte": "Una línea queda borrosa.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Prohistoria, estudio de las actas capitulares",
+        "url": "https://ojs.rosario-conicet.gov.ar/index.php/prohistoria/article/download/1164/1292?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-02",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Intimación británica a Montevideo",
+    "intro": "Montevideo, 1807. Los mandos británicos intiman a la plaza a rendirse y reciben una contestación por escrito.",
+    "opciones": [
+      {
+        "texto": "Llevar la carta de intimación a la plaza.",
+        "desenlace": "La carta llega. La respuesta la escriben los mandos de la plaza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar la respuesta desde la muralla.",
+        "desenlace": "Mango mira y se aleja antes del cañoneo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional de Uruguay, impreso de 1807",
+        "url": "https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/47211/simple-search?filtername=dateIssued&filterquery=%5B1805+TO+1809%5D&filtertype=equals"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-03",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Edición de La Estrella del Sur",
+    "intro": "Montevideo, 1807. Se edita La Estrella del Sur, periódico de la ocupación británica.",
+    "opciones": [
+      {
+        "texto": "Buscar un ejemplar en la imprenta.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Ya se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Leer las noticias en la plaza.",
+        "desenlace": "Mango entiende lo principal y gana monedas.",
+        "sinSuerte": "Hay viento y la hoja se vuela.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el periódico a un vecino.",
+        "desenlace": "El vecino lo lee y gana una moneda.",
+        "sinSuerte": "El vecino no lo quiere.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca del Parlamento, ejemplar de 1807",
+        "url": "https://pmb.parlamento.gub.uy/pmb/opac_css/index.php?id=47300&lvl=notice_display"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-04",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Toma de Montevideo por la expedición británica",
+    "intro": "Montevideo, 1807. Una expedición británica toma Montevideo antes de marchar sobre Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Observar la toma desde lejos.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los vecinos.",
+        "desenlace": "El aviso llega. La plaza ya está tomada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que pase la tormenta.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Museo Casa Rosada, invasiones británicas",
+        "url": "https://www.argentina.gob.ar/secretariageneral/museo-casa-rosada/las-invasiones-britanicas"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-05",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Junta de guerra y mando de Liniers",
+    "intro": "Buenos Aires, 1807. Una junta de guerra convoca la salida de Sobremonte y Liniers termina en el mando virreinal.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la plaza mientras se reúne la junta.",
+        "desenlace": "Mango oye el anuncio y gana monedas.",
+        "sinSuerte": "No se oye nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a Liniers.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Liniers está ocupado.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la junta en la libreta.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Casa Rosada, invasiones británicas",
+        "url": "https://www.argentina.gob.ar/secretariageneral/museo-casa-rosada/las-invasiones-britanicas"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-06",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se interrumpe la edición del Semanario",
+    "intro": "Buenos Aires, febrero de 1807. Se interrumpe la edición del Semanario de Vieytes durante la segunda invasión.",
+    "opciones": [
+      {
+        "texto": "Buscar el último número en la imprenta.",
+        "desenlace": "Mango lo consigue y gana monedas.",
+        "sinSuerte": "Está cerrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el número a la casa de un vecino.",
+        "desenlace": "El vecino lo lee y gana monedas.",
+        "sinSuerte": "Se olvida en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Guardar un ejemplar en el cajón.",
+        "desenlace": "Queda guardado y gana una moneda.",
+        "sinSuerte": "Se moja.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Mundo Agrario, números del Semanario",
+        "url": "https://www.mundoagrario.unlp.edu.ar/article/download/v09n18a03/832/1182"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-07",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano sobre comercio interior",
+    "intro": "Buenos Aires, 12 de junio de 1807. Belgrano lee una memoria sobre comercio interior en el Consulado.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura desde la puerta.",
+        "desenlace": "Mango entiende y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los oyentes.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "Se derrama.",
+        "creativa": true
+      },
+      {
+        "texto": "Escribir el tema en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1807-08",
+    "decada": 1800,
+    "anio": 1807,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Defensa de Buenos Aires contra el segundo intento británico",
+    "intro": "Buenos Aires, 5 a 7 de julio de 1807. Los defensores rechazan el segundo intento británico de tomar la ciudad.",
+    "opciones": [
+      {
+        "texto": "Observar la defensa desde una azotea.",
+        "desenlace": "Mango ve el combate y se queda quieto hasta el final.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la plaza.",
+        "desenlace": "El aviso llega. La defensa sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Defensa, 5 de julio",
+        "url": "https://www.argentina.gob.ar/noticias/5-de-julio-la-defensa-de-buenos-aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-01",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sassenay en el Río de la Plata",
+    "intro": "Río de la Plata, 1808. Napoleón envía a Sassenay al Río de la Plata en medio de la crisis de la monarquía.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el puerto por el barco de Sassenay.",
+        "desenlace": "Alguien responde y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta del puerto a la casa de un comerciante.",
+        "desenlace": "La carta llega y gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Mirar los barcos llegar al muelle.",
+        "desenlace": "Mango cuenta el número y gana una moneda.",
+        "sinSuerte": "Hay demasiados barcos.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología, Ministerio de Trabajo",
+        "url": "https://www.argentina.gob.ar/sites/default/files/150205_formsindical_revista_1.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-02",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Memoria de Belgrano en las actas consulares",
+    "intro": "Buenos Aires, 20 de junio de 1808. Las actas consulares registran la memoria de Belgrano, cuyo asunto exacto queda sin verificar.",
+    "opciones": [
+      {
+        "texto": "Acercarse al Consulado para escuchar.",
+        "desenlace": "Mango oye un fragmento y gana monedas.",
+        "sinSuerte": "No se oye nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel en blanco a la sala.",
+        "desenlace": "El papel sirve y gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la lectura.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el mes.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-03",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Llega la real cédula que ordena jurar a Fernando VII",
+    "intro": "Montevideo, 25 de julio de 1808. Llega un buque con la real cédula que ordena jurar a Fernando VII.",
+    "opciones": [
+      {
+        "texto": "Acompañar al buque hasta el muelle.",
+        "desenlace": "El buque atraca y Mango gana monedas.",
+        "sinSuerte": "Hay tanto movimiento que no se ve nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pluma al escribano del puerto.",
+        "desenlace": "El escribano la usa y Mango gana monedas.",
+        "sinSuerte": "La pluma se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los marineros del buque.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Prohistoria, n. 161",
+        "url": "https://ojs.rosario-conicet.gov.ar/index.php/prohistoria/article/download/1164/1292?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-04",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Medalla de la jura de Fernando VII",
+    "intro": "Montevideo, 12 de agosto de 1808. La jura de Fernando VII da lugar a una medalla con el escudo usado por el Cabildo.",
+    "opciones": [
+      {
+        "texto": "Mirar la medalla en la vitrina.",
+        "desenlace": "Mango la ve bien y gana monedas.",
+        "sinSuerte": "Hay un reflejo y no se distingue.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una medalla de prueba a la plaza.",
+        "desenlace": "Un vecino la compra y Mango gana monedas.",
+        "sinSuerte": "Se cae y se raya.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar el escudo en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre el trazo.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Parlamento de Uruguay, estudio de la medalla, p. 22",
+        "url": "https://pmb.parlamento.gub.uy/pmb/opac_css/doc_num.php?explnum_id=354#page=22"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-05",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Carta a Carlota Joaquina",
+    "intro": "Buenos Aires y Río de Janeiro, 20 de septiembre de 1808. Castelli, Vieytes, Beruti, Rodríguez Peña y Belgrano se dirigen por escrito a Carlota Joaquina.",
+    "opciones": [
+      {
+        "texto": "Llevar la carta al correo.",
+        "desenlace": "La carta sale y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar los sellos de la carta.",
+        "desenlace": "Mango ve un sello claro y gana una moneda.",
+        "sinSuerte": "Están borrosos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate al despacho.",
+        "desenlace": "El mate gusta y Mango gana monedas.",
+        "sinSuerte": "Se enfría.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-06",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Junta de Montevideo en el conflicto con Liniers",
+    "intro": "Montevideo, 21 de septiembre de 1808. Un cabildo abierto forma la Junta de Montevideo en el conflicto de autoridad con Liniers.",
+    "opciones": [
+      {
+        "texto": "Asistir al cabildo abierto desde la plaza.",
+        "desenlace": "Mango oye la votación y gana monedas.",
+        "sinSuerte": "Hay mucha gente y no se oye.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de los presentes.",
+        "desenlace": "La lista se usa y Mango gana monedas.",
+        "sinSuerte": "Se pierde una hoja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los votos desde la puerta.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se confunde con un voto.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Junta Departamental de Montevideo",
+        "url": "https://www.juntamvd.gub.uy/viejo/data/actas/488/actae20080918.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-07",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Números en las puertas de las casas",
+    "intro": "Montevideo, 1808. La ciudad incorpora números en las puertas de las casas.",
+    "opciones": [
+      {
+        "texto": "Buscar el número de una casa.",
+        "desenlace": "Mango lo encuentra y gana monedas.",
+        "sinSuerte": "El número se cayó.",
+        "creativa": false
+      },
+      {
+        "texto": "Pintar el número de una puerta.",
+        "desenlace": "Queda claro y Mango gana monedas.",
+        "sinSuerte": "La pintura se corre.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas de una cuadra.",
+        "desenlace": "La cuenta cierra y gana una moneda.",
+        "sinSuerte": "Se pierde en la esquina.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 5",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1808-08",
+    "decada": 1800,
+    "anio": 1808,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Instrucciones a José Raimundo Guerra",
+    "intro": "Montevideo, 26 de octubre de 1808. El Cabildo y la Junta dan instrucciones a José Raimundo Guerra para actuar como su apoderado en España.",
+    "opciones": [
+      {
+        "texto": "Acompañar a Guerra hasta el barco.",
+        "desenlace": "Llega a tiempo y Mango gana monedas.",
+        "sinSuerte": "Pierde el barco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar las instrucciones al escribano.",
+        "desenlace": "El escribano las lee y gana monedas.",
+        "sinSuerte": "Se olvida en la mesa.",
+        "creativa": true
+      },
+      {
+        "texto": "Copiar una frase de las instrucciones.",
+        "desenlace": "Queda bien copiada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Parlamento de Uruguay, instrucciones citadas, p. 22",
+        "url": "https://pmb.parlamento.gub.uy/pmb/opac_css/doc_num.php?explnum_id=354#page=22"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-01",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asunción de Hidalgo de Cisneros",
+    "intro": "Buenos Aires, 1809. Baltasar Hidalgo de Cisneros asume el virreinato.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde la plaza.",
+        "desenlace": "Mango ve bien y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al palacio.",
+        "desenlace": "La flor se recibe y gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos de la escolta.",
+        "desenlace": "La cuenta es correcta y gana una moneda.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología, Ministerio de Trabajo",
+        "url": "https://www.argentina.gob.ar/sites/default/files/150205_formsindical_revista_1.pdf#page=3"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-02",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Movimiento de Álzaga para desplazar a Liniers",
+    "intro": "Buenos Aires, 1 de enero de 1809. El movimiento dirigido por Álzaga intenta desplazar a Liniers.",
+    "opciones": [
+      {
+        "texto": "Escuchar los rumores desde la plaza.",
+        "desenlace": "Mango oye algo, pero no sabe quién tiene razón.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la casa de un vecino.",
+        "desenlace": "La carta llega. El movimiento sigue su curso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido.",
+        "desenlace": "Mango se queda a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-03",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Obras de la Fortaleza del Cerro",
+    "intro": "Montevideo, 1809. Empiezan las obras de la Fortaleza del Cerro.",
+    "opciones": [
+      {
+        "texto": "Ayudar a acarrear piedras.",
+        "desenlace": "Mango lleva bien las piedras y gana monedas.",
+        "sinSuerte": "Una piedra se cae.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el trazado desde el cerro.",
+        "desenlace": "Mango ve bien el trazado y gana monedas.",
+        "sinSuerte": "La niebla no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Dejar una marca de barro en una piedra.",
+        "desenlace": "La marca queda y Mango gana una moneda.",
+        "sinSuerte": "La lluvia la borra.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología de Montevideo, Intendencia, p. 5",
+        "url": "https://anaforas.fic.edu.uy/jspui/bitstream/123456789/15476/1/Cronologia%20de%20Montevideo.pdf#page=5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-04",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Informe de dos enviados de caciques",
+    "intro": "Chascomús, 30 de mayo de 1809. Dos enviados de caciques informan a la guardia sobre movimientos de otros grupos.",
+    "opciones": [
+      {
+        "texto": "Escuchar el informe desde la guardia.",
+        "desenlace": "Mango entiende y gana monedas.",
+        "sinSuerte": "Se pierde una parte.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los enviados.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "El agua se derrama.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del informe.",
+        "desenlace": "La fecha es correcta y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-05",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Epugner y Quintelen para presentar a sus hijos",
+    "intro": "Luján, frontera bonaerense, 5 a 18 de junio de 1809. Epugner y Quintelen viajan para presentar a sus hijos al virrey.",
+    "opciones": [
+      {
+        "texto": "Ofrecer agua a la comitiva.",
+        "desenlace": "La comitiva lo agradece y Mango gana monedas.",
+        "sinSuerte": "El agua se derrama.",
+        "creativa": false
+      },
+      {
+        "texto": "Contar los caballos del grupo.",
+        "desenlace": "La cuenta cierra y gana monedas.",
+        "sinSuerte": "Se pierde un número.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la guardia.",
+        "desenlace": "El mensaje llega y gana monedas.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-06",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Última memoria consular de Belgrano",
+    "intro": "Buenos Aires, 16 de junio de 1809. La última memoria consular de Belgrano aborda el comercio exterior y el contrabando.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura desde la puerta.",
+        "desenlace": "Mango entiende y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a los oyentes.",
+        "desenlace": "Lo agradecen y Mango gana monedas.",
+        "sinSuerte": "Se derrama.",
+        "creativa": true
+      },
+      {
+        "texto": "Escribir el tema en la libreta.",
+        "desenlace": "Queda bien y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-07",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Carta de Belgrano a Carlota Joaquina",
+    "intro": "Buenos Aires y Río de Janeiro, 14 de julio de 1809. Belgrano escribe a Carlota Joaquina sobre su pretensión de representar a la Corona española.",
+    "opciones": [
+      {
+        "texto": "Llevar la carta al correo.",
+        "desenlace": "La carta sale y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": false
+      },
+      {
+        "texto": "Mirar los sellos de la carta.",
+        "desenlace": "Mango ve un sello claro y gana una moneda.",
+        "sinSuerte": "Están borrosos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate al despacho.",
+        "desenlace": "El mate gusta y Mango gana monedas.",
+        "sinSuerte": "Se enfría.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cronología consular, CENDIE",
+        "url": "https://cendie.abc.gob.ar/revistas/index.php/revistaanales/article/download/12/553?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "1809-09",
+    "decada": 1800,
+    "anio": 1809,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Viaje de Catrumillán para ajustar la paz",
+    "intro": "Guardia del Monte, 4 a 9 de septiembre de 1809. Catrumillán viaja para ajustar condiciones de paz con el virrey.",
+    "opciones": [
+      {
+        "texto": "Acompañar al grupo hasta la guardia.",
+        "desenlace": "Llegan a tiempo y Mango gana monedas.",
+        "sinSuerte": "Se atrasan por la lluvia.",
+        "creativa": false
+      },
+      {
+        "texto": "Cuidar los caballos del grupo.",
+        "desenlace": "Están bien y Mango gana monedas.",
+        "sinSuerte": "Uno se escapa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo a la guardia.",
+        "desenlace": "El saludo se recibe y gana monedas.",
+        "sinSuerte": "El encargado no lo escucha.",
+        "creativa": true
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Nacuzzi y Tourres, cuadro 2.1",
+        "url": "https://www.ides.org.ar/sites/default/files/docs/2020/librosdelides-2018-nacuzzi-comprimido.pdf#page=73"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

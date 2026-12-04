@@ -43,11 +43,11 @@
   {
     "id": "UCR-1892",
     "decada": 1890,
-    "anio": 1892,
+    "anio": 1891,
     "tipo": "historico",
     "rango": null,
     "titulo": "Fundación de la Unión Cívica Radical",
-    "intro": "Buenos Aires, 1892. Leandro N. Alem funda la Unión Cívica Radical tras la ruptura de la Unión Cívica.",
+    "intro": "Buenos Aires, 1891. Leandro N. Alem funda la Unión Cívica Radical tras la ruptura de la Unión Cívica.",
     "opciones": [
       {
         "texto": "Escuchar el discurso en el club.",
@@ -73,8 +73,12 @@
     "sinAzar": false,
     "fuentes": [
       {
-        "titulo": "Wikipedia, Revolution of the Park",
-        "url": "https://en.wikipedia.org/wiki/Revolution_of_the_Park"
+        "titulo": "Wikipedia, Unión Cívica Radical",
+        "url": "https://es.wikipedia.org/wiki/Uni%C3%B3n_C%C3%ADvica_Radical"
+      },
+      {
+        "titulo": "Wikipedia, Radical Civic Union",
+        "url": "https://en.wikipedia.org/wiki/Radical_Civic_Union"
       }
     ],
     "publicable": true,

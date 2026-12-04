@@ -128,23 +128,23 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Noticia de la batalla de Curupayty",
-    "intro": "Buenos Aires, 1866. Llega la noticia de Curupayty, en Paraguay: el ataque aliado, en su mayoría argentino, fue rechazado.",
+    "intro": "Buenos Aires, 1866. Llega la noticia de Curupayty, en Paraguay: el ataque aliado, de tropas argentinas, brasileñas y uruguayas, fue rechazado.",
     "opciones": [
       {
         "texto": "Escuchar la noticia leída a la puerta del diario.",
-        "desenlace": "Mango escucha la noticia y queda a salvo.",
+        "desenlace": "Mango escucha la noticia completa.",
         "sinSuerte": "La multitud no deja oír.",
         "creativa": false
       },
       {
         "texto": "Llevar el diario a una familia que espera noticias.",
-        "desenlace": "El diario llega y Mango queda a salvo.",
+        "desenlace": "El diario llega a la familia.",
         "sinSuerte": "Se pierde en el camino.",
         "creativa": true
       },
       {
         "texto": "Contar los ejemplares del diario en la esquina.",
-        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "desenlace": "La cuenta es exacta.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -173,19 +173,19 @@
     "opciones": [
       {
         "texto": "Escuchar la noticia leída a la puerta del diario.",
-        "desenlace": "Mango escucha la noticia y queda a salvo.",
+        "desenlace": "Mango escucha la noticia completa.",
         "sinSuerte": "La multitud no deja oír.",
         "creativa": false
       },
       {
         "texto": "Llevar el diario a una familia que espera noticias.",
-        "desenlace": "El diario llega y Mango queda a salvo.",
+        "desenlace": "El diario llega a la familia.",
         "sinSuerte": "Se pierde en el camino.",
         "creativa": true
       },
       {
         "texto": "Contar los ejemplares del diario en la esquina.",
-        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "desenlace": "La cuenta es exacta.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -330,7 +330,7 @@
     "tipo": "cotidiano",
     "rango": [1869, 1899],
     "titulo": "Lectura de La Prensa",
-    "intro": "Buenos Aires, entre 1869 y 1899. Mango lee La Prensa, que empieza a circular en octubre de 1869. Desde 1898, la escena puede situarse en su sede de Avenida de Mayo.",
+    "intro": "Buenos Aires, entre 1869 y 1899. Mango lee La Prensa, que empieza a circular en octubre de 1869. Desde 1898 tiene su sede en la Avenida de Mayo.",
     "opciones": [
       {
         "texto": "Abrir el diario en una mesa.",

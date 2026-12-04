@@ -194,7 +194,7 @@
     "fuentes": [
       {
         "titulo": "EcuRed, Esperanza",
-        "url": "https://www.ecured.cu/Esperanza_(Argentina"
+        "url": "https://www.ecured.cu/Esperanza_(Argentina)"
       }
     ],
     "publicable": true,
@@ -288,7 +288,7 @@
     "tipo": "cotidiano",
     "rango": [1850, 1869],
     "titulo": "El trabajo de los aguateros",
-    "intro": "Buenos Aires, entre 1850 y 1869. Un aguatero recoge agua del Río de la Plata y la lleva en un tonel sobre un carro tirado por bueyes. En las casas también se usan pozos y aljibes. Las primeras aguas corrientes empiezan a llegar en 1869; la ficha no fija cuándo cesa el oficio.",
+    "intro": "Buenos Aires, entre 1850 y 1869. Un aguatero recoge agua del Río de la Plata y la lleva en un tonel sobre un carro tirado por bueyes. En las casas también se usan pozos y aljibes. Las primeras aguas corrientes empiezan a llegar en 1869.",
     "opciones": [
       {
         "texto": "Mirar cómo carga el tonel junto a la ribera.",
@@ -455,8 +455,8 @@
     "anio": null,
     "tipo": "cotidiano",
     "rango": [1850, 1852],
-    "titulo": "La Gaceta Mercantil en el kiosco",
-    "intro": "Buenos Aires, entre 1850 y 1852. Mango lee La Gaceta Mercantil, que reúne noticias comerciales, políticas y literarias. En 1852, la escena corresponde a los meses en que todavía circula.",
+    "titulo": "La Gaceta Mercantil",
+    "intro": "Buenos Aires, entre 1850 y 1852. Mango lee La Gaceta Mercantil, que reúne noticias comerciales, políticas y literarias. En 1852 todavía circula durante algunos meses.",
     "opciones": [
       {
         "texto": "Abrir el diario sobre el mostrador.",
@@ -509,7 +509,7 @@
         "creativa": false
       },
       {
-        "texto": "Llevar una lamparita al fondo de la casa.",
+        "texto": "Llevar una lámpara al fondo de la casa.",
         "desenlace": "Alumbra bien y Mango gana monedas.",
         "sinSuerte": "Se vuelca el gas.",
         "creativa": true
@@ -580,7 +580,7 @@
     "tipo": "cotidiano",
     "rango": [1850, 1899],
     "titulo": "Lavanderas en la ribera",
-    "intro": "Buenos Aires, entre 1850 y 1899. Las lavanderas trabajan junto a la ribera y en lavaderos públicos. En 1872 se restringe el lavado en algunos sectores de la costa y se proyectan lavaderos por parroquia. La escena muestra el oficio como trabajo remunerado.",
+    "intro": "Buenos Aires, entre 1850 y 1899. Las lavanderas trabajan junto a la ribera y en lavaderos públicos. En 1872 se restringe el lavado en algunos sectores de la costa y se proyectan lavaderos por parroquia. Es un trabajo remunerado.",
     "opciones": [
       {
         "texto": "Observar el trabajo junto al río.",
@@ -744,7 +744,7 @@
     "tipo": "cotidiano",
     "rango": [1859, 1899],
     "titulo": "Trabajo en el saladero de Fray Bentos",
-    "intro": "Fray Bentos, Uruguay, entre 1859 y 1899. El complejo industrial nace de una fábrica de salazones fundada en 1859. Desde 1865 se pueden mostrar el envasado y el despacho del extracto de carne y de la carne en conserva de Liebig.",
+    "intro": "Fray Bentos, Uruguay, entre 1859 y 1899. El complejo industrial nace de una fábrica de salazones fundada en 1859. Desde 1865 el complejo envasa y despacha el extracto de carne y la carne en conserva de Liebig.",
     "opciones": [
       {
         "texto": "Mirar el movimiento junto al río Uruguay.",
@@ -824,7 +824,7 @@
     "tipo": "cotidiano",
     "rango": [1850, 1860],
     "titulo": "Viaje en vapor por el Plata",
-    "intro": "Estuario del Plata y ríos Paraná y Uruguay, entre 1850 y 1860. Mango viaja en un vapor de pasajeros o de carga, según el barco y el año. El registro consigna vapores de pasajeros en el estuario en 1850 y al Buenos Aires en 1855.",
+    "intro": "Estuario del Plata y ríos Paraná y Uruguay, entre 1850 y 1860. Mango viaja en un vapor de pasajeros o de carga, según el barco y el año. El registro menciona vapores de pasajeros en el estuario en 1850 y el vapor Buenos Aires en 1855.",
     "opciones": [
       {
         "texto": "Mirar la costa desde cubierta.",

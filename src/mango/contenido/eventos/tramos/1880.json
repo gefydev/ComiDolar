@@ -46,7 +46,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Ley 1420 de Educación Común",
-    "intro": "Buenos Aires, 26 de junio de 1884. Se sanciona la Ley 1420 de Educación Común.",
+    "intro": "Buenos Aires, 1884. Se sanciona la Ley 1420 de Educación Común, que se promulga el 8 de julio.",
     "opciones": [
       {
         "texto": "Leer el texto en la puerta de la escuela.",
@@ -72,8 +72,8 @@
     "sinAzar": false,
     "fuentes": [
       {
-        "titulo": "Biblioteca Nacional de Maestros, Ley 1420",
-        "url": "https://bnm.me.gov.ar/proyectos/medar/historia_investigacion/1880_1910/politicas_educativas/ley_1420.php"
+        "titulo": "Wikipedia, Ley N.º 1420 (Argentina)",
+        "url": "https://es.wikipedia.org/wiki/Ley_N.%C2%BA_1420_(Argentina)"
       }
     ],
     "publicable": true,

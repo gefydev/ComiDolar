@@ -247,7 +247,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Tropas en la confluencia de los ríos Limay y Neuquén",
-    "intro": "Confluencia de los ríos Limay y Neuquén, 1879. Las tropas del Ejército llegan durante la Conquista del Desierto.",
+    "intro": "Confluencia de los ríos Limay y Neuquén, 11 de junio de 1879. Las tropas del Ejército llegan durante la Conquista del Desierto, la campaña contra los pueblos mapuche y tehuelche del Neuquén y la Patagonia norte, con caciques como Purrán y Sayhueque en la región.",
     "opciones": [
       {
         "texto": "Observar el campamento desde la barranca.",
@@ -275,6 +275,14 @@
       {
         "titulo": "CONICET, estudio sobre la Conquista del Desierto",
         "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/65379/CONICET_Digital_Nro.5c7b920e-a1e4-40f7-bdab-9b84ad8add47_A.pdf?sequence=2"
+      },
+      {
+        "titulo": "Wikipedia (es), Conquista del Desierto",
+        "url": "https://es.wikipedia.org/wiki/Conquista_del_Desierto"
+      },
+      {
+        "titulo": "El Historiador, campos de concentración de la «conquista del desierto»",
+        "url": "https://elhistoriador.com.ar/los-campos-de-concentracion-de-la-conquista-del-desierto/"
       }
     ],
     "publicable": true,

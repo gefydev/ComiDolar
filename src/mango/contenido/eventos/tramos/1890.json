@@ -1,0 +1,123 @@
+[
+  {
+    "id": "PARQUE-1890",
+    "decada": 1890,
+    "anio": 1890,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Revolución del Parque",
+    "intro": "Buenos Aires, Parque de Artillería, 26 de julio de 1890 según la cronología habitual. La Unión Cívica se levanta contra Juárez Celman.",
+    "opciones": [
+      {
+        "texto": "Seguir el combate desde la esquina.",
+        "desenlace": "Mango ve el movimiento de las tropas y queda a salvo.",
+        "sinSuerte": "El humo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje entre dos grupos.",
+        "desenlace": "El mensaje llega y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los disparos de la mañana.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Infobae, la Revolución del Parque",
+        "url": "https://www.infobae.com/2015/07/25/1743695-que-fue-la-revolucion-del-parque-y-como-altero-el-curso-la-politica-argentina/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "UCR-1892",
+    "decada": 1890,
+    "anio": 1892,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de la Unión Cívica Radical",
+    "intro": "Buenos Aires, 1892. Leandro N. Alem funda la Unión Cívica Radical tras la ruptura de la Unión Cívica.",
+    "opciones": [
+      {
+        "texto": "Escuchar el discurso en el club.",
+        "desenlace": "Mango entiende el programa y gana monedas.",
+        "sinSuerte": "Hay mucho ruido.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un volante a la calle.",
+        "desenlace": "El volante se reparte y Mango gana monedas.",
+        "sinSuerte": "Se pierde con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los socios que se anotan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Revolution of the Park",
+        "url": "https://en.wikipedia.org/wiki/Revolution_of_the_Park"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-ELEC-1897",
+    "decada": 1890,
+    "anio": 1897,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estreno del tranvía eléctrico",
+    "intro": "Buenos Aires, 22 de abril de 1897. Estrena el primer tranvía eléctrico porteño, que reemplaza la tracción a caballo.",
+    "opciones": [
+      {
+        "texto": "Subir al primer tranvía eléctrico.",
+        "desenlace": "Mango llega al centro y gana monedas.",
+        "sinSuerte": "La gente no le deja lugar.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al conductor.",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "Se cae de la plataforma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vagones de la línea.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Canal 26, el tranvía eléctrico de 1897",
+        "url": "https://www.canal26.com/historia/2026/04/23/cuando-el-tranvia-electrico-salio-a-la-calle-y-desato-miedo-el-dia-en-que-la-modernidad-avanzo-a-30-km-por-hora/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -1,0 +1,403 @@
+[
+  {
+    "id": "CENTRAL-1870",
+    "decada": 1870,
+    "anio": 1870,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración del Ferrocarril Central Argentino",
+    "intro": "Córdoba, 1870. Se inaugura el Ferrocarril Central Argentino, con el ministro del Interior Vélez Sarsfield.",
+    "opciones": [
+      {
+        "texto": "Ver la llegada del primer tren.",
+        "desenlace": "Mango ve la ceremonia y gana monedas.",
+        "sinSuerte": "La gente tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo a la estación.",
+        "desenlace": "El ramo llega y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vagones del convoy.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Reggini, Ferrocarril Central Argentino",
+        "url": "https://ancefn.org.ar/user/FILES/PUBLICACIONES/CC2015_HoracioC.Reggini.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LANAC-1870",
+    "decada": 1870,
+    "anio": 1870,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer número de La Nación",
+    "intro": "Buenos Aires, 4 de enero de 1870. Sale el primer número de La Nación, fundada por Bartolomé Mitre.",
+    "opciones": [
+      {
+        "texto": "Leer el primer número en la vereda.",
+        "desenlace": "Mango entiende la portada y gana monedas.",
+        "sinSuerte": "La tinta se corre.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a la imprenta.",
+        "desenlace": "El ejemplar llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las pilas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los ejemplares del puesto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación, 145 años",
+        "url": "https://www.lanacion.com.ar/sociedad/la-nacion-cumple-145-anos-nid1757340"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIEBRE-1871",
+    "decada": 1870,
+    "anio": 1871,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primeros casos de fiebre amarilla",
+    "intro": "Buenos Aires, 22 de enero de 1871. Aparecen los primeros casos de fiebre amarilla en conventillos del barrio sur.",
+    "opciones": [
+      {
+        "texto": "Observar el movimiento de la calle desde la esquina.",
+        "desenlace": "Mango ve el ajetreo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del conventillo.",
+        "desenlace": "El aviso llega. La epidemia ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Yellow fever in Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Yellow_fever_in_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIEBRE-1871-ABR",
+    "decada": 1870,
+    "anio": 1871,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pico de la fiebre amarilla",
+    "intro": "Buenos Aires, abril de 1871. Llega el pico de la epidemia de fiebre amarilla, con muchas muertes.",
+    "opciones": [
+      {
+        "texto": "Observar desde lejos los carros del cementerio.",
+        "desenlace": "Mango ve el movimiento y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El pico ya llegó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Yellow fever in Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Yellow_fever_in_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LAVERDE-1874",
+    "decada": 1870,
+    "anio": 1874,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de La Verde",
+    "intro": "La Verde, Buenos Aires, 26 de noviembre de 1874. Las fuerzas nacionales vencen a los revolucionarios, y la revolución de 1874 llega a su fin en Buenos Aires.",
+    "opciones": [
+      {
+        "texto": "Seguir la retirada desde el alambrado.",
+        "desenlace": "Mango ve el movimiento de las fuerzas y queda a salvo.",
+        "sinSuerte": "El polvo no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una orden entre dos jefes.",
+        "desenlace": "La orden llega y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las lanzas del campamento.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "La Gaceta, Batalla de La Verde",
+        "url": "https://www.lagaceta.com.ar/nota/877923/actualidad/batalla-verde-guerra-olvidada-monumentos-reivindican.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LEY817-1876",
+    "decada": 1870,
+    "anio": 1876,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de Inmigración y Colonización",
+    "intro": "Buenos Aires, 6 de octubre de 1876. Se sanciona la Ley 817 de Inmigración y Colonización.",
+    "opciones": [
+      {
+        "texto": "Leer el texto de la ley en la plaza.",
+        "desenlace": "Mango entiende los artículos y gana monedas.",
+        "sinSuerte": "Hay mucho viento.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a una colonia.",
+        "desenlace": "La copia llega y Mango gana monedas.",
+        "sinSuerte": "Se moja en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los artículos de la ley.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Texto de la Ley 817, 1876 (traducción)",
+        "url": "https://www.kehilalinks.jewishgen.org/basavilbaso/pdf/1876ImmigrationLawSpanish.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONQ-1879",
+    "decada": 1870,
+    "anio": 1879,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Tropas en la confluencia de los ríos Limay y Neuquén",
+    "intro": "Confluencia de los ríos Limay y Neuquén, 1879. Las tropas del Ejército llegan durante la Conquista del Desierto.",
+    "opciones": [
+      {
+        "texto": "Observar el campamento desde la barranca.",
+        "desenlace": "Mango ve las carpas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la orilla.",
+        "desenlace": "El aviso llega. La campaña ya avanzó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "CONICET, estudio sobre la Conquista del Desierto",
+        "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/65379/CONICET_Digital_Nro.5c7b920e-a1e4-40f7-bdab-9b84ad8add47_A.pdf?sequence=2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONV-vida",
+    "decada": 1870,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1870, 1899],
+    "titulo": "Conventillos de La Boca y Barracas",
+    "intro": "La Boca y Barracas, conventillos, entre 1870 y 1899. Mango ve el hacinamiento y la vida de los migrantes.",
+    "opciones": [
+      {
+        "texto": "Recorrer el patio común.",
+        "desenlace": "Mango ve la vida del lugar y gana monedas.",
+        "sinSuerte": "Hay mucho ruido.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una olla de comida a una familia.",
+        "desenlace": "La comida llega y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las puertas del pasillo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Geograficando, mujeres migrantes y conventillos 1870–1915",
+        "url": "https://geograficando.fahce.unlp.edu.ar/article/download/geoe098/14965/39947"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INMIG-ley",
+    "decada": 1870,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1876, 1899],
+    "titulo": "Colonos bajo la Ley 817",
+    "intro": "Territorio nacional, entre 1876 y 1899. Mango ve a los colonos europeos con tierras de la ley, y la dificultad para hacerse de la propiedad.",
+    "opciones": [
+      {
+        "texto": "Acompañar a un colono a revisar su lote.",
+        "desenlace": "Mango ve el terreno y gana monedas.",
+        "sinSuerte": "El lote está en disputa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel a la oficina de tierras.",
+        "desenlace": "El papel llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los expedientes.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los lotes marcados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Texto de la Ley 817, 1876 (traducción)",
+        "url": "https://www.kehilalinks.jewishgen.org/basavilbaso/pdf/1876ImmigrationLawSpanish.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INMIG-rotonda",
+    "decada": 1870,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1877, 1899],
+    "titulo": "Inmigrantes en La Rotonda de Retiro",
+    "intro": "Buenos Aires, Retiro, entre 1877 y 1899. Mango ve a los inmigrantes que se alojan en La Rotonda.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una familia a la entrada.",
+        "desenlace": "Mango llega con ella y gana monedas.",
+        "sinSuerte": "La fila no avanza.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la oficina.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bultos de la llegada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo de la Inmigración, El Hotel",
+        "url": "https://www.argentina.gob.ar/migraciones/museo-de-la-inmigracion/el-hotel"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "FED-1880",
+    "decada": 1880,
+    "anio": 1880,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Federalización de Buenos Aires",
+    "intro": "Buenos Aires, 21 de septiembre de 1880. La ley 1029 de capitalización federaliza la ciudad y la convierte en Capital de la República.",
+    "opciones": [
+      {
+        "texto": "Ver la noticia en la vereda del Congreso.",
+        "desenlace": "Mango entiende el cambio y gana monedas.",
+        "sinSuerte": "Nadie sabe qué pasó.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del texto a la plaza.",
+        "desenlace": "La gente la lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el día de la sanción.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikisource, Ley de Federalización de Buenos Aires N.° 1029",
+        "url": "https://es.wikisource.org/wiki/Ley_de_Federalizaci%C3%B3n_de_Buenos_Aires_N.%C2%B0_1029"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LEY1420-1884",
+    "decada": 1880,
+    "anio": 1884,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley 1420 de Educación Común",
+    "intro": "Buenos Aires, 26 de junio de 1884. Se sanciona la Ley 1420 de Educación Común.",
+    "opciones": [
+      {
+        "texto": "Leer el texto en la puerta de la escuela.",
+        "desenlace": "Mango entiende la ley y gana monedas.",
+        "sinSuerte": "Está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de alumnos al maestro.",
+        "desenlace": "La lista llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el pasillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bancos del aula.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional de Maestros, Ley 1420",
+        "url": "https://bnm.me.gov.ar/proyectos/medar/historia_investigacion/1880_1910/politicas_educativas/ley_1420.php"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUERTO-1887",
+    "decada": 1880,
+    "anio": 1887,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inicio de las obras del puerto",
+    "intro": "Puerto Madero, Buenos Aires, 1887. Comienzan las obras del puerto, con el proyecto de Eduardo Madero.",
+    "opciones": [
+      {
+        "texto": "Mirar la primera excavación desde la orilla.",
+        "desenlace": "Mango ve el trabajo y gana monedas.",
+        "sinSuerte": "El barro frena la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta a los obreros.",
+        "desenlace": "La herramienta llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las grúas del muelle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Port of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Port_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUERTO-1889",
+    "decada": 1880,
+    "anio": 1889,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración del primer dique",
+    "intro": "Puerto Madero, Buenos Aires, 28 de enero de 1889. Se inaugura el primer dique del puerto, presidido por el vicepresidente Pellegrini.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde el muelle.",
+        "desenlace": "Mango ve el acto y gana monedas.",
+        "sinSuerte": "Hay mucha gente adelante.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo al palco.",
+        "desenlace": "El ramo llega y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos del dique.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Port of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Port_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUERTO-obra",
+    "decada": 1880,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1887, 1898],
+    "titulo": "Trabajo de la obra del puerto",
+    "intro": "Puerto Madero, entre 1887 y 1898. Mango ve el trabajo de la obra, con ingenieros británicos.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una cuadrilla de obreros.",
+        "desenlace": "Mango ayuda y gana monedas.",
+        "sinSuerte": "La soga se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plano al ingeniero.",
+        "desenlace": "El plano llega y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vigas del muelle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Port of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Port_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

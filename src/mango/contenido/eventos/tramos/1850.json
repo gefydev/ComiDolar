@@ -1,0 +1,860 @@
+[
+  {
+    "id": "PRONUN-1851",
+    "decada": 1850,
+    "anio": 1851,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pronunciamiento de Urquiza",
+    "intro": "Entre Ríos, 1851 según la cronología habitual. Urquiza se pronuncia y recupera las relaciones exteriores de la Confederación.",
+    "opciones": [
+      {
+        "texto": "Escuchar la proclama en la plaza.",
+        "desenlace": "Mango entiende el mensaje y gana monedas.",
+        "sinSuerte": "Nadie la lee en voz alta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia al correo.",
+        "desenlace": "La copia sale y Mango gana monedas.",
+        "sinSuerte": "Se moja en la lluvia.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del documento.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikisource, Pronunciamiento de Urquiza",
+        "url": "https://es.wikisource.org/wiki/Pronunciamiento_de_Urquiza"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CASEROS-1852",
+    "decada": 1850,
+    "anio": 1852,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Caseros",
+    "intro": "El Palomar, Buenos Aires, 1852. Urquiza y la coalición vencen a Rosas en Caseros. Rosas renuncia y se exilia.",
+    "opciones": [
+      {
+        "texto": "Seguir el movimiento de la caballería.",
+        "desenlace": "Mango ve el resultado desde lo alto y queda a salvo.",
+        "sinSuerte": "El polvo tapa el campo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje entre dos jefes.",
+        "desenlace": "El mensaje llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las banderas en el campo.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Britannica, Battle of Caseros",
+        "url": "https://www.britannica.com/topic/Battle-of-Caseros"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SANNIC-1852",
+    "decada": 1850,
+    "anio": 1852,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Acuerdo de San Nicolás",
+    "intro": "San Nicolás de los Arroyos, 1852. Urquiza convoca a una asamblea constituyente.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los delegados a la sala.",
+        "desenlace": "Mango ve la reunión y gana monedas.",
+        "sinSuerte": "No lo dejan pasar.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la convocatoria a la plaza.",
+        "desenlace": "La gente la lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la multitud.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los firmantes del acta.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Gobierno de Entre Ríos, Acuerdo de San Nicolás",
+        "url": "https://www.entrerios.gov.ar/cultura/?p=9900"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONST-1853",
+    "decada": 1850,
+    "anio": 1853,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Congreso de Santa Fe sanciona la Constitución",
+    "intro": "Santa Fe, 1853 según la cronología habitual. El Congreso sanciona la Constitución Nacional.",
+    "opciones": [
+      {
+        "texto": "Esperar en la puerta del Congreso.",
+        "desenlace": "Mango ve salir a los diputados y gana monedas.",
+        "sinSuerte": "La puerta ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del texto a la plaza.",
+        "desenlace": "Alguien la lee y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los artículos del texto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Educ.ar, Constitución de 1853",
+        "url": "https://www.educ.ar/recursos/128648/constitucion-de-la-nacion-argentina-1853"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ESPER-1856",
+    "decada": 1850,
+    "anio": 1856,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de la colonia de Esperanza",
+    "intro": "Esperanza, Santa Fe, 1856 según la cronología habitual. Se funda oficialmente la colonia.",
+    "opciones": [
+      {
+        "texto": "Recorrer el terreno de la colonia.",
+        "desenlace": "Mango ve los lotes y gana monedas.",
+        "sinSuerte": "Llueve y el camino se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la administración.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los lotes marcados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "EcuRed, Esperanza",
+        "url": "https://www.ecured.cu/Esperanza_(Argentina)"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FERRO-1857",
+    "decada": 1850,
+    "anio": 1857,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Inauguración del Ferrocarril del Oeste",
+    "intro": "Buenos Aires, 1857 según la cronología habitual. Se inaugura el Ferrocarril del Oeste.",
+    "opciones": [
+      {
+        "texto": "Mirar la locomotora desde el andén.",
+        "desenlace": "Mango ve la partida y gana monedas.",
+        "sinSuerte": "El humo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el boleto a la boletería.",
+        "desenlace": "El boleto se acepta y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la fila.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vagones del tren.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Billiken, La Porteña y el primer viaje en tren",
+        "url": "https://billiken.lat/mi-pais/la-portena-se-cumplen-167-anos-del-primer-viaje-en-tren-de-argentina/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CEPEDA-1859",
+    "decada": 1850,
+    "anio": 1859,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Cepeda",
+    "intro": "Cepeda, Entre Ríos, 1859. Urquiza derrota a Mitre, y Buenos Aires debe integrarse a la Confederación.",
+    "opciones": [
+      {
+        "texto": "Observar la línea de batalla desde la loma.",
+        "desenlace": "Mango ve el avance y queda a salvo.",
+        "sinSuerte": "El polvo tapa el campo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso entre dos jefes.",
+        "desenlace": "El aviso llega y Mango queda a salvo.",
+        "sinSuerte": "Llega tarde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos del campamento.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Britannica, Battles of Cepeda",
+        "url": "https://britannica.com/event/battles-of-Cepeda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AGUAT-1850-69",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1869],
+    "titulo": "El trabajo de los aguateros",
+    "intro": "Buenos Aires, entre 1850 y 1869. Un aguatero recoge agua del Río de la Plata y la lleva en un tonel sobre un carro tirado por bueyes. En las casas también se usan pozos y aljibes. Las primeras aguas corrientes empiezan a llegar en 1869.",
+    "opciones": [
+      {
+        "texto": "Mirar cómo carga el tonel junto a la ribera.",
+        "desenlace": "Mango encuentra un lugar seco y gana monedas.",
+        "sinSuerte": "Salpica agua en sus plumas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde hasta una casa.",
+        "desenlace": "El balde llega y Mango gana monedas.",
+        "sinSuerte": "El camino está embarrado.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los aljibes de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio histórico sobre agua y epidemias en Buenos Aires",
+        "url": "https://portal.amelica.org/ameli/journal/619/6193344010/movil/"
+      },
+      {
+        "titulo": "Dirección de Educación bonaerense, el oficio de aguatero",
+        "url": "https://continuemosestudiando.abc.gob.ar/contenido/vida-cotidiana-en-la-buenos-aires-de-principios-del-siglo-xix/"
+      },
+      {
+        "titulo": "AySA, cronología del agua corriente",
+        "url": "https://www.aysa.com.ar/Quienes-Somos/nuestra_historia"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARRETA-1850",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1880],
+    "titulo": "Carretas y galeras en los caminos",
+    "intro": "Buenos Aires, caminos al norte y al oeste, entre 1850 y 1880. Mango ve las carretas y galeras de la campaña, con sus yuntas de bueyes.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una carreta por el camino.",
+        "desenlace": "Mango llega con la carga y gana monedas.",
+        "sinSuerte": "Se atasca en el barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo a un carretero.",
+        "desenlace": "El encargo llega y Mango gana monedas.",
+        "sinSuerte": "El carretero ya partió.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las yuntas de bueyes.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Educ.ar, relato sobre las carretas y galeras del siglo XIX",
+        "url": "https://www.educ.ar/recursos/128640/relato-sobre-las-carretas-y-galeras-en-el-siglo-xix"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ESCUELA-1852-62",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1852, 1862],
+    "titulo": "Una clase en la escuela de niñas",
+    "intro": "Buenos Aires, entre 1852 y 1862. En una escuela de la Sociedad de Beneficencia, las niñas reciben instrucción y aprenden labores de costura. Las actas documentan separaciones por origen racial.",
+    "opciones": [
+      {
+        "texto": "Observar la clase desde la puerta.",
+        "desenlace": "Mango guarda silencio ante la exclusión que organiza la escuela.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar materiales de costura al aula.",
+        "desenlace": "Los materiales llegan a la clase.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Esperar en el patio.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Estudio con actas de la Sociedad de Beneficencia y testimonios del Buenos Aires postrosista",
+        "url": "https://portal.amelica.org/ameli/jatsRepo/241/2411015007/html/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FERRO-vida",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1857, 1899],
+    "titulo": "Viajeros de la línea del Oeste",
+    "intro": "Buenos Aires, línea del Oeste, entre 1857 y 1899. Mango viaja con los pasajeros del recorrido público desde la estación Del Parque hacia La Floresta.",
+    "opciones": [
+      {
+        "texto": "Subir al último vagón con los pasajeros.",
+        "desenlace": "Mango llega a La Floresta y gana monedas.",
+        "sinSuerte": "El tren sale sin él.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete a un pasajero.",
+        "desenlace": "El paquete llega y Mango gana monedas.",
+        "sinSuerte": "Se cae en el andén.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las paradas del recorrido.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Billiken, La Porteña y el primer viaje en tren",
+        "url": "https://billiken.lat/mi-pais/la-portena-se-cumplen-167-anos-del-primer-viaje-en-tren-de-argentina/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GACETA-1850-52",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1852],
+    "titulo": "La Gaceta Mercantil",
+    "intro": "Buenos Aires, entre 1850 y 1852. Mango lee La Gaceta Mercantil, que reúne noticias comerciales, políticas y literarias. En 1852 todavía circula durante algunos meses.",
+    "opciones": [
+      {
+        "texto": "Abrir el diario sobre el mostrador.",
+        "desenlace": "Mango encuentra una noticia y gana monedas.",
+        "sinSuerte": "Una ráfaga le da vuelta las páginas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a un vecino.",
+        "desenlace": "El diario llega y Mango gana monedas.",
+        "sinSuerte": "Se moja en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas de la página.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional, colección con ejemplares de 1850–1852",
+        "url": "https://hemerotecadigital.bn.gob.ar/collection/001196977/gaceta-mercantil/"
+      },
+      {
+        "titulo": "Hemeroteca de la Legislatura, historia del diario",
+        "url": "https://hemeroteca.legislatura.gob.ar/Home/Articulo/Comienza-a-circular-en-Buenos-Aires-la-Gaceta-Mercantil"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GAS-alumbrado",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1854, 1899],
+    "titulo": "Alumbrado a gas en las calles",
+    "intro": "Buenos Aires, calles y plazas, entre 1854 y 1899. Mango ve el alumbrado a gas de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar el farol encendido desde la vereda.",
+        "desenlace": "La luz es firme y Mango gana monedas.",
+        "sinSuerte": "El farol se apaga.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lámpara al fondo de la casa.",
+        "desenlace": "Alumbra bien y Mango gana monedas.",
+        "sinSuerte": "Se vuelca el gas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los faroles de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Compañía Primitiva de Gas de Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Compa%C3%B1%C3%ADa_Primitiva_de_Gas_de_Buenos_Aires_Ltda."
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INMIG-colonia",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1856, 1899],
+    "titulo": "Colonos europeos en Esperanza",
+    "intro": "Esperanza, Santa Fe, entre 1856 y 1899. Mango ve a los colonos europeos, en su mayoría suizos y alemanes.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una familia a su chacra.",
+        "desenlace": "Mango llega bien y gana monedas.",
+        "sinSuerte": "El arado se rompe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo a la escuela de la colonia.",
+        "desenlace": "El saludo es bien recibido y Mango gana monedas.",
+        "sinSuerte": "Nadie entiende el idioma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las familias del camino.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Esperanza, Santa Fe",
+        "url": "https://en.wikipedia.org/wiki/Esperanza,_Santa_Fe"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LAVANDERAS-1850-99",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1899],
+    "titulo": "Lavanderas en la ribera",
+    "intro": "Buenos Aires, entre 1850 y 1899. Las lavanderas trabajan junto a la ribera y en lavaderos públicos. En 1872 se restringe el lavado en algunos sectores de la costa y se proyectan lavaderos por parroquia. Es un trabajo remunerado.",
+    "opciones": [
+      {
+        "texto": "Observar el trabajo junto al río.",
+        "desenlace": "Mango encuentra un sitio al reparo y gana monedas.",
+        "sinSuerte": "El viento le salpica las plumas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pieza de ropa al lavadero.",
+        "desenlace": "La ropa llega y Mango gana monedas.",
+        "sinSuerte": "La cuerda se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las bateas del lavadero.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Viviana Bartucci, estudio sobre las lavanderas y memorias municipales",
+        "url": "https://interescuelasmardelplata.wordpress.com/wp-content/uploads/2017/09/13-bartucci.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUERTO-DESEMB-1850-80",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1880],
+    "titulo": "Desembarco en la costa del Río de la Plata",
+    "intro": "Buenos Aires, entre 1850 y 1880, antes de las dársenas de Puerto Madero. En la costa de poca profundidad, una chalupa y carros que se internan en el agua permiten llegar a tierra. Desde 1855, en el lugar donde funciona, el Muelle de Pasajeros permite pasar del lanchón directamente al muelle.",
+    "opciones": [
+      {
+        "texto": "Mirar la chalupa acercarse a la costa.",
+        "desenlace": "Mango llega a tierra y gana monedas.",
+        "sinSuerte": "Una ola le moja las plumas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete desde el lanchón.",
+        "desenlace": "El paquete llega y Mango gana monedas.",
+        "sinSuerte": "El barro le frena el paso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los carros junto a la orilla.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Xavier Marmier, testimonio de 1850 transcrito",
+        "url": "https://www.buenosairesmequiere.com/2012/05/una-mirada-al-rio.html"
+      },
+      {
+        "titulo": "Junta de Estudios Históricos del Puerto, Muelle de Pasajeros",
+        "url": "https://buenosaireshistoria.org/juntas/junta-puerto-madero/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PULP-1850-70",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1870],
+    "titulo": "Pulperías y almacenes de barrio",
+    "intro": "Buenos Aires, entre 1850 y 1870. Mango entra a un comercio de barrio que vende alimentos y bebidas al menudeo. En 1851 hay pulperías incluso en las parroquias céntricas; hacia 1870 se concentran más en algunos barrios y crecen los almacenes y bodegones.",
+    "opciones": [
+      {
+        "texto": "Mirar los productos detrás del mostrador.",
+        "desenlace": "Mango encuentra lo que busca y gana monedas.",
+        "sinSuerte": "La bolsa se desata.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista a la pulpería.",
+        "desenlace": "El pedido llega y Mango gana monedas.",
+        "sinSuerte": "La lista se mancha.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los frascos del estante.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Julián Carrera, estudio y registros de patentes de 1851 y 1870",
+        "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.5913/pr.5913.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SAL-tasajo",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1899],
+    "titulo": "Peones de los saladeros de Barracas",
+    "intro": "Barracas, saladeros, entre 1850 y 1899. Mango ve a los peones de una industria que procesa tasajo y cuero.",
+    "opciones": [
+      {
+        "texto": "Observar el trabajo desde la cerca.",
+        "desenlace": "Mango entiende el proceso y gana monedas.",
+        "sinSuerte": "El olor no deja pensar.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cuchilla al puesto de faena.",
+        "desenlace": "La cuchilla se entrega y Mango gana monedas.",
+        "sinSuerte": "Se cae en la sangre.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los cueros del galpón.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "La Nación, saladeros y tasajo",
+        "url": "https://www.lanacion.com.ar/economia/campo/carne-salada-tasajo-cuero-y-pezunas-la-riqueza-que-generaban-los-saladeros-nid14122024/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SALADERO-FRAY-1859-99",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1859, 1899],
+    "titulo": "Trabajo en el saladero de Fray Bentos",
+    "intro": "Fray Bentos, Uruguay, entre 1859 y 1899. El complejo industrial nace de una fábrica de salazones fundada en 1859. Desde 1865 el complejo envasa y despacha el extracto de carne y la carne en conserva de Liebig.",
+    "opciones": [
+      {
+        "texto": "Mirar el movimiento junto al río Uruguay.",
+        "desenlace": "Mango encuentra un rincón tranquilo y gana monedas.",
+        "sinSuerte": "El ruido le hace perder el hilo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota hasta el galpón.",
+        "desenlace": "La nota llega y Mango gana monedas.",
+        "sinSuerte": "Se traspapela.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los cajones preparados para despacho.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Educación y Cultura de Uruguay, paisaje industrial de Fray Bentos",
+        "url": "https://www.mna.gub.uy/mecweb/imprimir.jsp?channel=mecweb&contentid=71668&site=14"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TEATRO-VICTORIA-1850-51",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1851],
+    "titulo": "Avisos de ópera en el Teatro de la Victoria",
+    "intro": "Buenos Aires, entre 1850 y 1851. En el Teatro de la Victoria se anuncian funciones de ópera italiana. Los periódicos comentan los estrenos, la orquesta y los coros; La Sonnambula se estrena en 1850 y Don Pasquale en 1851.",
+    "opciones": [
+      {
+        "texto": "Leer el aviso de la función.",
+        "desenlace": "Mango encuentra el título de la ópera y gana monedas.",
+        "sinSuerte": "La tinta está corrida.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa hasta la entrada.",
+        "desenlace": "El programa llega y Mango gana monedas.",
+        "sinSuerte": "Se dobla en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los avisos de la cartelera.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Vera Wolkowicz, ópera italiana porteña, repositorio de la UCA",
+        "url": "https://repositorio.uca.edu.ar/handle/123456789/1119"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "VAPOR-1850-60",
+    "decada": 1850,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1850, 1860],
+    "titulo": "Viaje en vapor por el Plata",
+    "intro": "Estuario del Plata y ríos Paraná y Uruguay, entre 1850 y 1860. Mango viaja en un vapor de pasajeros o de carga, según el barco y el año. El registro menciona vapores de pasajeros en el estuario en 1850 y el vapor Buenos Aires en 1855.",
+    "opciones": [
+      {
+        "texto": "Mirar la costa desde cubierta.",
+        "desenlace": "Mango distingue la orilla y gana monedas.",
+        "sinSuerte": "El humo le tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recado al otro lado de la cubierta.",
+        "desenlace": "El recado llega y Mango gana monedas.",
+        "sinSuerte": "El viento se lo lleva.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas del vapor.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "HISTARMAR, registro de vapores de la región del Plata",
+        "url": "https://www.histarmar.com.ar/archivo/BuquesMercantesArgAnt/NavVapor-Barcoschistoria.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

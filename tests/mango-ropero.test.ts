@@ -43,10 +43,10 @@ const con = (cambios: Partial<Estado> = {}): Estado => ({
 });
 
 describe("catálogo", () => {
-  test("100 piezas de la lista, 17 de 1800-1849 (la galera ya estaba), galera y casco", () => {
-    expect(todas).toHaveLength(119);
-    expect(new Set(todas.map((a) => a.id)).size).toBe(119);
-    expect(todas.filter((a) => ESPACIOS.includes(a.espacio))).toHaveLength(119);
+  test("100 piezas de la lista, 17 de 1800-1849 (la galera ya estaba), 18 de 1850-1899, galera y casco", () => {
+    expect(todas).toHaveLength(137);
+    expect(new Set(todas.map((a) => a.id)).size).toBe(137);
+    expect(todas.filter((a) => ESPACIOS.includes(a.espacio))).toHaveLength(137);
     // El canje de 1580-1799: 12 comunes, 24 de época y 4 especiales
     const canje = todas.filter((a) => a.precio && a.destino);
     const cuantas = (r: string, lista = canje) =>

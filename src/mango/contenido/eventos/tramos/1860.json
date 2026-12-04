@@ -1,0 +1,458 @@
+[
+  {
+    "id": "PAVON-1861",
+    "decada": 1860,
+    "anio": 1861,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Batalla de Pavón",
+    "intro": "Pavón, Santa Fe, 1861 según la cronología habitual. Urquiza se retira del campo y Buenos Aires impone su liderazgo.",
+    "opciones": [
+      {
+        "texto": "Seguir la retirada desde la costa del arroyo.",
+        "desenlace": "Mango ve el movimiento y queda a salvo.",
+        "sinSuerte": "El barro frena el paso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una orden entre dos jefes.",
+        "desenlace": "La orden llega y Mango queda a salvo.",
+        "sinSuerte": "Se pierde entre los carros.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los carros que se retiran.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Battle of Pavón",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Pav%C3%B3n"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "UNIF-1862",
+    "decada": 1860,
+    "anio": 1862,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mitre asume la presidencia",
+    "intro": "Buenos Aires, octubre de 1862. Mitre asume la presidencia de la Nación ya unificada, tras Pavón.",
+    "opciones": [
+      {
+        "texto": "Mirar la ceremonia desde la plaza.",
+        "desenlace": "Mango ve el desfile y gana monedas.",
+        "sinSuerte": "La multitud no deja pasar.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al palco.",
+        "desenlace": "La flor llega y Mango gana monedas.",
+        "sinSuerte": "Se marchita en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los jinetes de la escolta.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ternium, Historia viva. La unión nacional",
+        "url": "https://ar.ternium.com/media/xppcitdc/historiaviva-la_union_nacional-miguel_angel_de_marco.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RIACH-1865",
+    "decada": 1860,
+    "anio": 1865,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Combate naval del Riachuelo",
+    "intro": "Corrientes, río Paraná, 11 de junio de 1865. Frente a la ciudad, las escuadras de Brasil y de Paraguay combaten semanas después de la invasión paraguaya de Corrientes.",
+    "opciones": [
+      {
+        "texto": "Seguir el combate desde la orilla.",
+        "desenlace": "Mango ve las naves y queda a salvo.",
+        "sinSuerte": "El humo tapa el río.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la costa.",
+        "desenlace": "El aviso llega y Mango queda a salvo.",
+        "sinSuerte": "Se moja en la corriente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos que salen.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Revista de Historia Naval, La batalla del Riachuelo",
+        "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2023/160/4art.labatalladelriachuelo.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CURUPAY-1866",
+    "decada": 1860,
+    "anio": 1866,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noticia de la batalla de Curupayty",
+    "intro": "Buenos Aires, 1866. Llega la noticia de Curupayty, en Paraguay: el ataque aliado, de tropas argentinas, brasileñas y uruguayas, fue rechazado.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia leída a la puerta del diario.",
+        "desenlace": "Mango escucha la noticia completa.",
+        "sinSuerte": "La multitud no deja oír.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a una familia que espera noticias.",
+        "desenlace": "El diario llega a la familia.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los ejemplares del diario en la esquina.",
+        "desenlace": "La cuenta es exacta.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Battle of Curupayty",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Curupayty"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TUYUTI-1866",
+    "decada": 1860,
+    "anio": 1866,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noticia de la batalla de Tuyutí",
+    "intro": "Buenos Aires, 1866. Llega la noticia de Tuyutí, en Paraguay: el ejército aliado, al mando del argentino Bartolomé Mitre, rechaza el ataque paraguayo.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia leída a la puerta del diario.",
+        "desenlace": "Mango escucha la noticia completa.",
+        "sinSuerte": "La multitud no deja oír.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a una familia que espera noticias.",
+        "desenlace": "El diario llega a la familia.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los ejemplares del diario en la esquina.",
+        "desenlace": "La cuenta es exacta.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Battle of Tuyutí",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Tuy%C3%BA_Cu%C3%A9"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CHOL-1867",
+    "decada": 1860,
+    "anio": 1867,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Epidemia de cólera en Buenos Aires",
+    "intro": "Buenos Aires, 1867. Hacia diciembre, la epidemia de cólera deja muchas muertes en la ciudad.",
+    "opciones": [
+      {
+        "texto": "Observar las calles vacías desde la ventana.",
+        "desenlace": "Mango ve el movimiento de los carros y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la comisión del barrio.",
+        "desenlace": "El aviso llega. La epidemia sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Fiquepron, epidemias y comisiones de vecinos, Quinto Sol 2017",
+        "url": "https://biblat.unam.mx/hevila/Quintosol/2017/vol21/no3/1.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LEY554-1868",
+    "decada": 1860,
+    "anio": 1868,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de tranvías en la Capital",
+    "intro": "Buenos Aires, 1868. La Ley 554 de la Provincia autoriza tranvías en la Capital.",
+    "opciones": [
+      {
+        "texto": "Leer el texto de la ley en el diario.",
+        "desenlace": "Mango entiende la autorización y gana monedas.",
+        "sinSuerte": "Las letras son muy chicas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia al concejo barrial.",
+        "desenlace": "La copia llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el número de la ley.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Normas de la Provincia, Ley 554",
+        "url": "https://normas.gba.gob.ar/documentos/B3GQXT7B.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CENSO-1869",
+    "decada": 1860,
+    "anio": 1869,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Censo nacional de 1869",
+    "intro": "Argentina, 15 al 17 de septiembre de 1869. Se levanta el censo nacional.",
+    "opciones": [
+      {
+        "texto": "Ver al censista tocar la puerta.",
+        "desenlace": "Mango ve el trabajo y gana monedas.",
+        "sinSuerte": "Nadie abre.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la planilla a la oficina.",
+        "desenlace": "La planilla se entrega y Mango gana monedas.",
+        "sinSuerte": "Se cae en el charco.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las casas del barrio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Censo nacional 1869, UCA",
+        "url": "https://repositorio.uca.edu.ar/bitstream/123456789/14948/1/censo-nacional-1869.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LAPRENSA-1869-99",
+    "decada": 1860,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1869, 1899],
+    "titulo": "Lectura de La Prensa",
+    "intro": "Buenos Aires, entre 1869 y 1899. Mango lee La Prensa, que empieza a circular en octubre de 1869. Desde 1898 tiene su sede en la Avenida de Mayo.",
+    "opciones": [
+      {
+        "texto": "Abrir el diario en una mesa.",
+        "desenlace": "Mango encuentra una noticia y gana monedas.",
+        "sinSuerte": "Una página se desprende.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a un vecino.",
+        "desenlace": "El diario llega y Mango gana monedas.",
+        "sinSuerte": "Se vuela una hoja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los avisos de la página.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Hemeroteca de la Legislatura, fundación y circulación de La Prensa",
+        "url": "https://hemeroteca.legislatura.gob.ar/Articulo?id=Aparece-el-Diario-La-Prensa"
+      },
+      {
+        "titulo": "Patrimonio, edificio inaugurado en 1898",
+        "url": "https://www.argentina.gob.ar/node/436897"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PARAG-CONTEXTO-1865-70",
+    "decada": 1860,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1865, 1870],
+    "titulo": "Noticias de la Guerra del Paraguay",
+    "intro": "Buenos Aires y el litoral rioplatense, entre 1865 y 1870. La prensa sigue la participación argentina en la Guerra del Paraguay. En las casas, las familias esperan noticias y conversan sobre el conflicto; los periódicos sostienen posiciones distintas.",
+    "opciones": [
+      {
+        "texto": "Escuchar la lectura del diario en una casa.",
+        "desenlace": "Mango escucha la noticia y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el periódico a una familia.",
+        "desenlace": "El diario llega a la casa.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse junto a la ventana.",
+        "desenlace": "Mango espera nuevas noticias.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Estudio comparativo de la prensa argentina y paraguaya durante la Guerra de la Triple Alianza",
+        "url": "https://www.scielo.cl/scielo.php?pid=S0718-23762012000200007&script=sci_arttext"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-caballo",
+    "decada": 1860,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1863, 1897],
+    "titulo": "Tranvía de tracción a caballo",
+    "intro": "Buenos Aires, calles de la ciudad, entre 1863 y 1897. Mango viaja en el tranvía de tracción a caballo.",
+    "opciones": [
+      {
+        "texto": "Subir al tranvía con los pasajeros.",
+        "desenlace": "Mango llega al centro y gana monedas.",
+        "sinSuerte": "El caballo se detiene en la cuesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al conductor.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Se cae de la plataforma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las paradas de la línea.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Trams in Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Trams_in_Buenos_Aires"
+      },
+      {
+        "titulo": "Billiken, ¿En qué año circuló el primer tranvía de Buenos Aires?",
+        "url": "https://billiken.lat/interesante/en-que-ano-circulo-el-primer-tranvia-de-buenos-aires/"
+      },
+      {
+        "titulo": "Ley 554, 1868",
+        "url": "https://normas.gba.gob.ar/documentos/B3GQXT7B.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

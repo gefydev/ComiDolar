@@ -24,6 +24,7 @@ import erio_plata_antes_1580 from "./contenido/escenas/rio-plata-antes-1580.json
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
 import buenosAires from "./contenido/escenas/buenos-aires-1810.json";
+import buenosAires1850 from "./contenido/escenas/buenos-aires-1850.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
@@ -47,6 +48,11 @@ import t1810 from "./contenido/eventos/tramos/1810.json";
 import t1820 from "./contenido/eventos/tramos/1820.json";
 import t1830 from "./contenido/eventos/tramos/1830.json";
 import t1840 from "./contenido/eventos/tramos/1840.json";
+import t1850 from "./contenido/eventos/tramos/1850.json";
+import t1860 from "./contenido/eventos/tramos/1860.json";
+import t1870 from "./contenido/eventos/tramos/1870.json";
+import t1880 from "./contenido/eventos/tramos/1880.json";
+import t1890 from "./contenido/eventos/tramos/1890.json";
 import chanta from "./contenido/frases/chanta.json";
 import tanguero from "./contenido/frases/tanguero.json";
 import gaucho from "./contenido/frases/gaucho.json";
@@ -84,6 +90,7 @@ export const contenido = {
     pampa,
     estancia,
     buenosAires,
+    buenosAires1850,
   ],
   eventos: [
     ...mvp,
@@ -109,6 +116,11 @@ export const contenido = {
     ...t1820,
     ...t1830,
     ...t1840,
+    ...t1850,
+    ...t1860,
+    ...t1870,
+    ...t1880,
+    ...t1890,
   ],
   frases: {
     chanta,

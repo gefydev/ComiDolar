@@ -26,7 +26,7 @@ const idsDe = (anio: number) => pool(lejos, anio, zona).map((e) => e.id);
 
 describe("1–1579: la historia viene por tramos", () => {
   test("165 historias publicadas, ninguna en la página, y la zona arranca en el año 1", () => {
-    expect(zona).toEqual([1, 1849]);
+    expect(zona).toEqual([1, 1899]);
     expect(datos.eventos.every((e) => e.decada >= 1580)).toBe(true);
     expect(todos).toHaveLength(165);
     expect(new Set(todos.map((e) => e.id)).size).toBe(165);

@@ -1307,5 +1307,203 @@
     "precio": 1200,
     "evento": null,
     "sprite": null
+  },
+  {
+    "id": "a119",
+    "nombre": "Chiripá",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a120",
+    "nombre": "Bombacha",
+    "espacio": "pies",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1880, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a121",
+    "nombre": "Bota de potro",
+    "espacio": "pies",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a122",
+    "nombre": "Facón",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a123",
+    "nombre": "Rebenque con remate de plata",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a124",
+    "nombre": "Tirador",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a125",
+    "nombre": "Espuelas de rodaja de varias puntas",
+    "espacio": "pies",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a126",
+    "nombre": "Boleadoras de tres bolas",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a127",
+    "nombre": "Calzoncillos blancos de encaje",
+    "espacio": "pies",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a128",
+    "nombre": "Miriñaque",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1860, 1879],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a129",
+    "nombre": "Polisón",
+    "espacio": "espalda",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1870, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a130",
+    "nombre": "Reloj de bolsillo con cadena",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1857, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a131",
+    "nombre": "Sombrero de copa",
+    "espacio": "cabeza",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a132",
+    "nombre": "Bombín",
+    "espacio": "cabeza",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1850, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a133",
+    "nombre": "Sombrero canotier",
+    "espacio": "cabeza",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1880, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a134",
+    "nombre": "Delantal de peto",
+    "espacio": "cuerpo",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1880, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a135",
+    "nombre": "Sombrilla",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [1852, 1899],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a136",
+    "nombre": "Quepí",
+    "espacio": "cabeza",
+    "rareza": "epoca",
+    "vias": ["canje"],
+    "destino": [1852, 1899],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
   }
 ]

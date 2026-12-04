@@ -1968,5 +1968,329 @@
     "destino": "1800-1849",
     "archivo": "a118-fondo.png",
     "icono": "a118-icono.png"
+  },
+  "a119": {
+    "nombre": "Chiripá",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a119-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a119-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a119-icono.png"
+  },
+  "a120": {
+    "nombre": "Bombacha",
+    "espacio": "pies",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a120-frente-1.png", "a120-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a120-perfil-1.png", "a120-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a120-icono.png"
+  },
+  "a121": {
+    "nombre": "Bota de potro",
+    "espacio": "pies",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a121-frente-1.png", "a121-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a121-perfil-1.png", "a121-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a121-icono.png"
+  },
+  "a122": {
+    "nombre": "Facón",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a122-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a122-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a122-icono.png"
+  },
+  "a123": {
+    "nombre": "Rebenque con remate de plata",
+    "espacio": "ala",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a123-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a123-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a123-icono.png"
+  },
+  "a124": {
+    "nombre": "Tirador",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a124-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a124-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a124-icono.png"
+  },
+  "a125": {
+    "nombre": "Espuelas de rodaja de varias puntas",
+    "espacio": "pies",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a125-frente-1.png", "a125-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a125-perfil-1.png", "a125-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a125-icono.png"
+  },
+  "a126": {
+    "nombre": "Boleadoras de tres bolas",
+    "espacio": "ala",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a126-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a126-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a126-icono.png"
+  },
+  "a127": {
+    "nombre": "Calzoncillos blancos de encaje",
+    "espacio": "pies",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a127-frente-1.png", "a127-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a127-perfil-1.png", "a127-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a127-icono.png"
+  },
+  "a128": {
+    "nombre": "Miriñaque",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a128-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a128-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a128-icono.png"
+  },
+  "a129": {
+    "nombre": "Polisón",
+    "espacio": "espalda",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a129-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a129-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a129-icono.png"
+  },
+  "a130": {
+    "nombre": "Reloj de bolsillo con cadena",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a130-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a130-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a130-icono.png"
+  },
+  "a131": {
+    "nombre": "Sombrero de copa",
+    "espacio": "cabeza",
+    "destino": "1850-1899",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a131-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a131-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a131-icono.png"
+  },
+  "a132": {
+    "nombre": "Bombín",
+    "espacio": "cabeza",
+    "destino": "1850-1899",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a132-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a132-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a132-icono.png"
+  },
+  "a133": {
+    "nombre": "Sombrero canotier",
+    "espacio": "cabeza",
+    "destino": "1850-1899",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a133-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a133-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a133-icono.png"
+  },
+  "a134": {
+    "nombre": "Delantal de peto",
+    "espacio": "cuerpo",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a134-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a134-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a134-icono.png"
+  },
+  "a135": {
+    "nombre": "Sombrilla",
+    "espacio": "ala",
+    "destino": "1850-1899",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a135-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a135-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a135-icono.png"
+  },
+  "a136": {
+    "nombre": "Quepí",
+    "espacio": "cabeza",
+    "destino": "1850-1899",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a136-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a136-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a136-icono.png"
   }
 }

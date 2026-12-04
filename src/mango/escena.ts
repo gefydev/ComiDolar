@@ -7,6 +7,14 @@ import type { Ropa } from "./ropero";
 import { dibujarMango } from "./vestir";
 import type { Datos, Escena, ObjetoEscena } from "./tipos";
 import { enZona } from "./logica";
+import {
+  BORDE,
+  FUNDIDO,
+  MITAD,
+  fundirUnion,
+  tiraFuera,
+  type Lado,
+} from "./uniones";
 
 export const PX_ANIO = 96;
 const ANCHO_TIRA = 960;
@@ -92,6 +100,80 @@ export function crearEscena(
     lienzo.style.height = `${(alto * escala) / dpr}px`;
     tapado = Math.ceil((reserva * dpr) / escala);
     ctx.imageSmoothingEnabled = false;
+  };
+
+  // --- Uniones: cada escena trae su propio borde (ver uniones.ts) ---
+  /** Columnas del borde de una imagen (RGBA); null mientras no se baja */
+  const bordes = new Map<string, Uint8ClampedArray>();
+  const borde = (ruta: string, cols: number, final: boolean) => {
+    const clave = `${ruta}|${cols}|${final ? "fin" : "ini"}`;
+    let datos = bordes.get(clave);
+    if (!datos) {
+      const img = imagen(ruta);
+      if (!img) return null;
+      const aux = document.createElement("canvas");
+      aux.width = cols;
+      aux.height = ALTO;
+      const g = aux.getContext("2d", { willReadFrequently: true })!;
+      g.drawImage(
+        img,
+        final ? ANCHO_TIRA - cols : 0,
+        0,
+        cols,
+        ALTO,
+        0,
+        0,
+        cols,
+        ALTO,
+      );
+      datos = g.getImageData(0, 0, cols, ALTO).data;
+      bordes.set(clave, datos);
+    }
+    return datos;
+  };
+  const franjas = new Map<string, HTMLCanvasElement>();
+  const franja = (
+    clave: string,
+    ancho: number,
+    datos: () => Uint8ClampedArray | null,
+  ) => {
+    let c = franjas.get(clave);
+    if (!c) {
+      const d = datos();
+      if (!d) return null;
+      c = document.createElement("canvas");
+      c.width = ancho;
+      c.height = ALTO;
+      c.getContext("2d")!.putImageData(
+        new ImageData(new Uint8ClampedArray(d), ancho, ALTO),
+        0,
+        0,
+      );
+      franjas.set(clave, c);
+    }
+    return c;
+  };
+  /** El fundido de la unión A|B en la capa `i`; null mientras falte una imagen */
+  const union = (a: Escena, b: Escena, i: number) =>
+    franja(`${a.id}|${b.id}|${i}`, FUNDIDO, () => {
+      const fin = borde(`escenas/${a.capas[i].png}`, MITAD, true);
+      const ini = borde(`escenas/${b.capas[i].png}`, MITAD, false);
+      return fin && ini ? fundirUnion(fin, ini, ALTO) : null;
+    });
+  /** Una tira de fuera de la zona: el borde de la escena vecina en espejo */
+  const fuera = (vecina: Escena, i: number, de: Lado) =>
+    franja(`${vecina.id}|${de}|${i}`, ANCHO_TIRA, () => {
+      const b = borde(
+        `escenas/${vecina.capas[i].png}`,
+        BORDE,
+        de === "derecha",
+      );
+      return b ? tiraFuera(b, ALTO, de, ANCHO_TIRA) : null;
+    });
+  /** La escena de un año de la zona (la de cada extremo es la vecina de afuera) */
+  const escenaDeAnio = (anio: number) => {
+    const tramo = tramoDe(datos, anio);
+    return datos.escenas.find((e) => e.id === tramo?.id) ?? null;
   };
 
   /** La escena que pisa a la del año en este cuadro, si hay */
@@ -185,6 +267,7 @@ export function crearEscena(
   function pintar(v: Vista, t: number) {
     const izquierda = Math.round(v.camara - ancho / 2);
     const base = datos.escenas[0];
+    const zona = datos.manifiesto.zona;
     // Se ancla abajo; lo que sobra arriba es cielo
     // En pantallas bajas se sube todo para que los controles no tapen a Mango
     const y0 = Math.min(
@@ -212,30 +295,60 @@ export function crearEscena(
     for (const [i, capa] of base.capas.entries()) {
       const p = capa.parallax;
       const u = Math.round(izquierda * p);
+      const primera = Math.floor(u / ANCHO_TIRA);
+      const ultima = Math.ceil((u + ancho) / ANCHO_TIRA) - 1;
+      // Qué escena representa cada tira (una de más a cada lado, para las uniones)
+      const mundoDe = (tira: number) =>
+        // La década que está centrada cuando se ve
+        p === 1
+          ? tira * ANCHO_TIRA + ANCHO_TIRA / 2
+          : (tira * ANCHO_TIRA + ANCHO_TIRA / 2 - ancho / 2) / p + ancho / 2;
+      const escenas = new Map<number, Escena | null>();
+      for (let t = primera - 1; t <= ultima + 1; t++)
+        escenas.set(t, escenaDe(mundoDe(t)));
       const tiras: { x: number; escena: Escena }[] = [];
-      for (
-        let tira = Math.floor(u / ANCHO_TIRA);
-        tira * ANCHO_TIRA < u + ancho;
-        tira++
-      ) {
-        // Qué década representa esta tira: la que está centrada cuando se ve
-        const mundo =
-          p === 1
-            ? tira * ANCHO_TIRA + ANCHO_TIRA / 2
-            : (tira * ANCHO_TIRA + ANCHO_TIRA / 2 - ancho / 2) / p + ancho / 2;
-        const escena = escenaDe(mundo);
+      for (let tira = primera; tira <= ultima; tira++) {
+        const escena = escenas.get(tira)!;
         const x = tira * ANCHO_TIRA - u;
-        // Fuera de la zona: cielo, horizonte y un campo liso
-        if (!escena && i > 1) {
-          if (i === 2) {
-            ctx.fillStyle = "#9ca77a";
-            ctx.fillRect(x, y0 + 172, ANCHO_TIRA, alto);
-          }
+        if (!escena) {
+          // Fuera de la zona: el borde de la escena de cada extremo, en espejo
+          const izq = Math.floor(mundoDe(tira) / PX_ANIO) < zona[0];
+          const vecina = escenaDeAnio(izq ? zona[0] : zona[1]);
+          const tira_ =
+            vecina && fuera(vecina, i, izq ? "izquierda" : "derecha");
+          if (tira_) ctx.drawImage(tira_, x, y0);
           continue;
         }
-        const img = imagen(`escenas/${(escena ?? base).capas[i].png}`);
-        if (img) ctx.drawImage(img, x, y0);
-        if (escena) tiras.push({ x, escena });
+        const previa = escenas.get(tira - 1);
+        const siguiente = escenas.get(tira + 1);
+        // Con otra escena al lado, la tira cede sus 24 columnas al fundido
+        const ini =
+          previa && previa.id !== escena.id && union(previa, escena, i);
+        const fin =
+          siguiente &&
+          siguiente.id !== escena.id &&
+          union(escena, siguiente, i);
+        const img = imagen(`escenas/${escena.capas[i].png}`);
+        if (img) {
+          const desde = ini ? MITAD : 0;
+          const hasta = ANCHO_TIRA - (fin ? MITAD : 0);
+          ctx.drawImage(
+            img,
+            desde,
+            0,
+            hasta - desde,
+            ALTO,
+            x + desde,
+            y0,
+            hasta - desde,
+            ALTO,
+          );
+        }
+        // Cada fundido se pinta una sola vez: lo trae la tira de la izquierda,
+        // y la de la derecha solo si la otra queda fuera de la vista
+        if (fin) ctx.drawImage(fin, x + ANCHO_TIRA - MITAD, y0);
+        if (ini && tira === primera) ctx.drawImage(ini, x - MITAD, y0);
+        tiras.push({ x, escena });
       }
 
       // Objetos de la capa. `delante` (de Mango) solo separa en el campo

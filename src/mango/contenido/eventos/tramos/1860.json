@@ -87,7 +87,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Combate naval del Riachuelo",
-    "intro": "Riachuelo, río Paraná, 1865 según la cronología habitual. Combate naval entre las escuadras de Brasil y Paraguay, en la guerra de la Triple Alianza.",
+    "intro": "Corrientes, río Paraná, 11 de junio de 1865. Frente a la ciudad, las escuadras de Brasil y de Paraguay combaten semanas después de la invasión paraguaya de Corrientes.",
     "opciones": [
       {
         "texto": "Seguir el combate desde la orilla.",
@@ -127,23 +127,23 @@
     "anio": 1866,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Batalla de Curupayty",
-    "intro": "Curupayty, Paraguay, 1866. Victoria paraguaya sobre las tropas aliadas.",
+    "titulo": "Noticia de la batalla de Curupayty",
+    "intro": "Buenos Aires, 1866. Llega la noticia de Curupayty, en Paraguay: el ataque aliado, en su mayoría argentino, fue rechazado.",
     "opciones": [
       {
-        "texto": "Observar la línea desde la barranca.",
-        "desenlace": "Mango ve el avance y queda a salvo.",
-        "sinSuerte": "El cañón tapa la vista.",
+        "texto": "Escuchar la noticia leída a la puerta del diario.",
+        "desenlace": "Mango escucha la noticia y queda a salvo.",
+        "sinSuerte": "La multitud no deja oír.",
         "creativa": false
       },
       {
-        "texto": "Llevar una orden al otro lado del frente.",
-        "desenlace": "La orden llega y Mango queda a salvo.",
-        "sinSuerte": "Se pierde entre los fosos.",
+        "texto": "Llevar el diario a una familia que espera noticias.",
+        "desenlace": "El diario llega y Mango queda a salvo.",
+        "sinSuerte": "Se pierde en el camino.",
         "creativa": true
       },
       {
-        "texto": "Contar las trincheras.",
+        "texto": "Contar los ejemplares del diario en la esquina.",
         "desenlace": "La cuenta es exacta y Mango queda a salvo.",
         "sinSuerte": "Se pierde.",
         "creativa": false
@@ -168,23 +168,23 @@
     "anio": 1866,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Batalla de Tuyutí",
-    "intro": "Tuyutí, Paraguay, 1866. Batalla entre las fuerzas aliadas y las paraguayas.",
+    "titulo": "Noticia de la batalla de Tuyutí",
+    "intro": "Buenos Aires, 1866. Llega la noticia de Tuyutí, en Paraguay: el ejército aliado, al mando del argentino Bartolomé Mitre, rechaza el ataque paraguayo.",
     "opciones": [
       {
-        "texto": "Seguir la maniobra desde la loma.",
-        "desenlace": "Mango ve el movimiento y queda a salvo.",
-        "sinSuerte": "El polvo no deja ver.",
+        "texto": "Escuchar la noticia leída a la puerta del diario.",
+        "desenlace": "Mango escucha la noticia y queda a salvo.",
+        "sinSuerte": "La multitud no deja oír.",
         "creativa": false
       },
       {
-        "texto": "Llevar un mensaje entre dos regimientos.",
-        "desenlace": "El mensaje llega y Mango queda a salvo.",
-        "sinSuerte": "Llega tarde.",
+        "texto": "Llevar el diario a una familia que espera noticias.",
+        "desenlace": "El diario llega y Mango queda a salvo.",
+        "sinSuerte": "Se pierde en el camino.",
         "creativa": true
       },
       {
-        "texto": "Contar los carros de provisiones.",
+        "texto": "Contar los ejemplares del diario en la esquina.",
         "desenlace": "La cuenta es exacta y Mango queda a salvo.",
         "sinSuerte": "Se pierde.",
         "creativa": false
@@ -389,7 +389,7 @@
         "creativa": true
       },
       {
-        "texto": "Quedarse junto a la radio.",
+        "texto": "Quedarse junto a la ventana.",
         "desenlace": "Mango espera nuevas noticias.",
         "sinSuerte": null,
         "creativa": false
@@ -414,7 +414,7 @@
     "tipo": "cotidiano",
     "rango": [1863, 1897],
     "titulo": "Tranvía de tracción a caballo",
-    "intro": "Buenos Aires, calles de la ciudad, entre 1870 y 1897. Mango viaja en el tranvía de tracción a caballo.",
+    "intro": "Buenos Aires, calles de la ciudad, entre 1863 y 1897. Mango viaja en el tranvía de tracción a caballo.",
     "opciones": [
       {
         "texto": "Subir al tranvía con los pasajeros.",

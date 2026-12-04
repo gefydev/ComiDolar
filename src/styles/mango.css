@@ -803,6 +803,12 @@ body.cine #m-dicho {
     bottom: 8px;
     width: min(40%, 380px);
     transform: none;
+  } /* Ya elegido, el texto de arriba se va: el panel vuelve a ser ancho y centrado */
+  #m-evento[data-cine].cine-resuelto #m-evento-abajo {
+    left: 50%;
+    right: auto;
+    width: min(532px, 100% - 12px);
+    transform: translateX(-50%);
   }
 }
 @media (min-width: 900px) {

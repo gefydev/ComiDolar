@@ -2042,7 +2042,7 @@
     "icono": "a122-icono.png"
   },
   "a123": {
-    "nombre": "Rebenque",
+    "nombre": "Rebenque con remate de plata",
     "espacio": "ala",
     "destino": "1850-1899",
     "sinCopete": false,
@@ -2078,7 +2078,7 @@
     "icono": "a124-icono.png"
   },
   "a125": {
-    "nombre": "Espuelas de hierro",
+    "nombre": "Espuelas de rodaja de varias puntas",
     "espacio": "pies",
     "destino": "1850-1899",
     "sinCopete": false,
@@ -2096,7 +2096,7 @@
     "icono": "a125-icono.png"
   },
   "a126": {
-    "nombre": "Boleadoras",
+    "nombre": "Boleadoras de tres bolas",
     "espacio": "ala",
     "destino": "1850-1899",
     "sinCopete": false,
@@ -2168,7 +2168,7 @@
     "icono": "a129-icono.png"
   },
   "a130": {
-    "nombre": "Reloj de bolsillo",
+    "nombre": "Reloj de bolsillo con cadena",
     "espacio": "cuerpo",
     "destino": "1850-1899",
     "sinCopete": false,

@@ -1354,7 +1354,7 @@
   },
   {
     "id": "a123",
-    "nombre": "Rebenque",
+    "nombre": "Rebenque con remate de plata",
     "espacio": "ala",
     "rareza": "comun",
     "vias": ["canje"],
@@ -1376,7 +1376,7 @@
   },
   {
     "id": "a125",
-    "nombre": "Espuelas de hierro",
+    "nombre": "Espuelas de rodaja de varias puntas",
     "espacio": "pies",
     "rareza": "comun",
     "vias": ["canje"],
@@ -1387,7 +1387,7 @@
   },
   {
     "id": "a126",
-    "nombre": "Boleadoras",
+    "nombre": "Boleadoras de tres bolas",
     "espacio": "ala",
     "rareza": "comun",
     "vias": ["canje"],
@@ -1431,7 +1431,7 @@
   },
   {
     "id": "a130",
-    "nombre": "Reloj de bolsillo",
+    "nombre": "Reloj de bolsillo con cadena",
     "espacio": "cuerpo",
     "rareza": "epoca",
     "vias": ["canje"],

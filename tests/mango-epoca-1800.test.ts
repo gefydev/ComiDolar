@@ -14,8 +14,10 @@ import { validar } from "../src/mango/validar";
 
 const datos = datosPublicos();
 const tramo = (d: number | string) => contenidoDeTramo(String(d))!;
-// Solo las décadas de 1800 a 1849 (las anteriores a 1580 van en otro test)
-const ids1800 = idsDeTramos().filter((id) => Number(id) >= 1800);
+// Solo las décadas de 1800 a 1849 (las anteriores a 1580 y las de 1850 en adelante van en otros tests)
+const ids1800 = idsDeTramos().filter(
+  (id) => Number(id) >= 1800 && Number(id) < 1850,
+);
 const todos = ids1800.flatMap((d) => tramo(d).eventos);
 const BATALLAS = (
   "1810-08 1810-09 1811-03 1811-04 1813-01 1813-06 1814-03 1814-04 1814-05 1819-08 " +
@@ -37,8 +39,10 @@ describe("1800-1849 en la página y por tramos", () => {
     expect(
       datos.eventos.every((e) => e.decada >= 1580 && e.decada < 1800),
     ).toBe(true);
-    expect(datos.manifiesto.zona).toEqual([1, 1849]);
-    const de1800 = datos.tramos.filter((t) => Number(t.id) >= 1800);
+    expect(datos.manifiesto.zona).toEqual([1, 1899]);
+    const de1800 = datos.tramos.filter(
+      (t) => Number(t.id) >= 1800 && Number(t.id) < 1850,
+    );
     expect(de1800.map((t) => t.id)).toEqual([
       "1800",
       "1810",
@@ -219,7 +223,8 @@ describe("carga por tramos", () => {
     expect(await tramos.cargarDe("C1")).toBe(true);
     expect(await tramos.cargarTodo()).toBe(true);
     expect(pedidos).toHaveLength(datos.tramos.length);
-    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(401);
+    // 401 de 1800–1849 y 50 de 1850–1899
+    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(451);
   });
 
   test("sin conexión no se pierde nada: se reintenta", async () => {

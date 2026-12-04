@@ -844,6 +844,10 @@ export async function iniciar(datos: Datos) {
         return boton;
       }),
     );
+    // Un «Mientras tanto» con fondo propio: el diálogo se achica y deja verlo
+    const ventana = $<HTMLDialogElement>("evento");
+    if (evento.escena && !enViaje) ventana.dataset.fondo = "";
+    else delete ventana.dataset.fondo;
     abrir("evento");
   }
 

@@ -37,6 +37,7 @@ import {
   revisarLogros,
   sinCobrar,
   type Contexto,
+  esCapicua,
 } from "./logros";
 import { bitDeFrase, cuantasFrases } from "./frases";
 import {
@@ -84,7 +85,12 @@ import {
 } from "./travesia";
 import { crearTravesia } from "./travesia-ui";
 import { crearTramos, decadaDeId } from "./tramos";
-import { anioDeId, parametrosDePrueba } from "./prueba";
+import {
+  anioDeFicha,
+  fijarEvento,
+  parametrosDePrueba,
+  sostenerEvento,
+} from "./prueba";
 import { DIAS_PRINCIPAL, cambiarPrincipal, esperaPrincipal } from "./ropero";
 import { crearCargador, crearRopero, retratar } from "./ropero-ui";
 import { PIEZAS } from "./vestir";
@@ -238,10 +244,9 @@ export async function iniciar(datos: Datos) {
   const forzado = idForzado
     ? datos.eventos.find((e) => e.id === idForzado)
     : undefined;
-  let forzadoPuesto = false;
+  let estadoForzado: "por poner" | "pendiente" | "agotado" = "por poner";
   const anioPrueba =
-    Number(prueba.get("anio")) ||
-    (forzado ? (anioDeId(forzado.id) ?? forzado.rango?.[0] ?? null) : null);
+    Number(prueba.get("anio")) || (forzado ? anioDeFicha(forzado, zona) : null);
   const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
 
   let cotizaciones: Cotizaciones | null = null;
@@ -556,8 +561,7 @@ export async function iniciar(datos: Datos) {
       const antes = e.checkpoint;
       if (antes?.casa === e.casa) e.caminado += Math.abs(anio! - antes.anio);
       else if (antes?.anio === anio) anotar(e, "mismo-anio-otro-dolar");
-      if (String(anio) === [...String(anio)].reverse().join(""))
-        anotar(e, "capicua");
+      if (anio !== null && esCapicua(anio)) anotar(e, "capicua");
     });
     const primera = !listo;
     listo = true;
@@ -577,18 +581,35 @@ export async function iniciar(datos: Datos) {
   const eventoDe = (id: string) => datos.eventos.find((e) => e.id === id);
 
   function turnos(desde: number) {
-    if (!listo || anio === null || document.visibilityState === "hidden")
+    const actual = anio;
+    if (!listo || actual === null || document.visibilityState === "hidden")
       return;
     // Con un evento abierto no se corre el turno: se pisaría lo que elegís
     if ($<HTMLDialogElement>("evento").open) return;
     const estado = almacen.leer();
     if (estado.travesia) return;
     // Revisión: la historia pedida con ?evento= pasa a ser la del turno
-    if (forzado && !forzadoPuesto && estado.tutorial && !estado.pendiente) {
-      forzadoPuesto = true;
-      almacen.cambiar((e) => (e.pendiente = { id: forzado.id, anio: anio! }));
-      return pintarEstado();
+    // si puede salir en el año actual. En ese caso, ningún turno la reemplaza.
+    if (
+      forzado &&
+      estadoForzado !== "agotado" &&
+      estado.tutorial &&
+      pool([forzado], actual, zona).length
+    ) {
+      if (estadoForzado === "por poner") {
+        estadoForzado = "pendiente";
+        if (almacen.cambiar((e) => fijarEvento(e, forzado.id, actual)))
+          return pintarEstado();
+      }
+      if (
+        almacen.cambiar((e) =>
+          sostenerEvento(e, forzado.id, actual, Date.now(), cada),
+        )
+      )
+        return;
     }
+    // El primer sorteo normal puede volver a elegir la misma ficha.
+    if (estadoForzado === "pendiente") estadoForzado = "agotado";
     const pasado = Date.now() - estado.ultimo;
     if (!estado.tutorial || (pasado >= 0 && pasado < cada)) return;
     const avance = almacen.cambiar((e) =>
@@ -596,7 +617,7 @@ export async function iniciar(datos: Datos) {
         eventos: datos.eventos,
         zona,
         desde,
-        hasta: anio!,
+        hasta: actual,
         cada,
         cobro: ahoraReal(),
       }),
@@ -823,6 +844,10 @@ export async function iniciar(datos: Datos) {
         return boton;
       }),
     );
+    // Un «Mientras tanto» con fondo propio: el diálogo se achica y deja verlo
+    const ventana = $<HTMLDialogElement>("evento");
+    if (evento.escena && !enViaje) ventana.dataset.fondo = "";
+    else delete ventana.dataset.fondo;
     abrir("evento");
   }
 
@@ -1185,7 +1210,15 @@ export async function iniciar(datos: Datos) {
     poner("anio", visible === null ? "…" : String(visible));
 
     const activo = visible !== null && enZona(visible, zona);
-    const lugar = tramoDe(datos, visible ?? 0)?.lugar;
+    // «Mientras tanto»: mientras la historia está pendiente, su propio fondo
+    // (el lienzo solo lo usa si la cámara está cerca de Mango)
+    const enPendiente = viaje ? null : pendiente();
+    vista.escenaFija = enPendiente?.escena ?? null;
+    const lugar =
+      enPendiente?.escena && !mirando
+        ? datos.manifiesto.fondos.find((f) => f.id === enPendiente.escena)
+            ?.lugar
+        : tramoDe(datos, visible ?? 0)?.lugar;
     poner(
       "lugar",
       visible === null

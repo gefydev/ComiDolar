@@ -142,6 +142,11 @@ export function validar(
       `${en}: un evento sensible no puede tener azar`,
     );
     if (e.azar !== undefined && e.publicable) validarAzarDeMango(e, en, exigir);
+    exigir(
+      e.escena === undefined ||
+        datos.manifiesto.fondos.some((f) => f.id === e.escena),
+      `${en}: la escena ${e.escena} no existe`,
+    );
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
       !e.publicable ||
@@ -163,6 +168,11 @@ export function validar(
       datos.manifiesto.escenas.filter((s) => a >= s.desde && a <= s.hasta)
         .length === 1,
       `año ${a}: tiene que tener exactamente una escena`,
+    );
+  for (const f of datos.manifiesto.fondos)
+    exigir(
+      datos.escenas.some((s) => s.id === f.id),
+      `manifiesto: no existe el fondo ${f.id}`,
     );
   for (const tramo of datos.manifiesto.escenas)
     exigir(

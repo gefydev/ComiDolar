@@ -355,6 +355,33 @@ dialog {
   border: 2px solid var(--tinta);
   border-radius: 20px;
 }
+/* «Mientras tanto»: el diálogo se achica, sin velo y pegado abajo, para ver su fondo */
+#m-evento[data-fondo] {
+  max-height: min(56dvh, 440px);
+  margin: auto auto 8px;
+  padding: 14px 16px;
+}
+#m-evento[data-fondo]::backdrop {
+  background: transparent;
+}
+#m-evento[data-fondo] > * + * {
+  margin-top: 8px;
+}
+#m-evento[data-fondo] h2 {
+  font-size: 18px;
+}
+#m-evento[data-fondo] #m-evento-intro {
+  font-size: 15px;
+  line-height: 1.35;
+}
+#m-evento[data-fondo] #m-evento-globo {
+  display: none;
+}
+#m-evento[data-fondo] .opcion {
+  min-height: 44px;
+  padding-block: 6px;
+  font-size: 15px;
+}
 dialog::backdrop {
   background: rgba(10, 15, 20, 0.35);
 }

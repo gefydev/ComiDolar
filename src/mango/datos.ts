@@ -19,6 +19,7 @@ import eparis_1348 from "./contenido/escenas/paris-1348.json";
 import eflorencia_1450 from "./contenido/escenas/florencia-1450.json";
 import esevilla_1503 from "./contenido/escenas/sevilla-1503.json";
 import esanlucar_1510 from "./contenido/escenas/sanlucar-1510.json";
+import evalle_calchaqui_tambo from "./contenido/escenas/valle-calchaqui-tambo.json";
 import erio_plata_antes_1580 from "./contenido/escenas/rio-plata-antes-1580.json";
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
@@ -79,6 +80,7 @@ export const contenido = {
     esevilla_1503,
     esanlucar_1510,
     erio_plata_antes_1580,
+    evalle_calchaqui_tambo,
     pampa,
     estancia,
     buenosAires,
@@ -134,6 +136,7 @@ const publico = (e: Evento): Datos["eventos"][number] => ({
   sensible: e.sensible,
   sinAzar: e.sinAzar,
   ...(e.azar ? { azar: e.azar } : {}),
+  ...(e.escena ? { escena: e.escena } : {}),
 });
 
 /**
@@ -207,6 +210,13 @@ function armar() {
     tramos,
     datos: {
       ...contenido,
+      // El rango jugable sale de la zona del manifiesto, no del texto
+      tutorial: contenido.tutorial.map((paso) => ({
+        ...paso,
+        texto: paso.texto
+          .replaceAll("{desde}", String(zona[0]))
+          .replaceAll("{hasta}", String(zona[1])),
+      })),
       libreta: {
         ...libreta,
         paginas: libreta.paginas.filter((p) => !lejos.has(p.id)),

@@ -355,32 +355,421 @@ dialog {
   border: 2px solid var(--tinta);
   border-radius: 20px;
 }
-/* «Mientras tanto»: el diálogo se achica, sin velo y pegado abajo, para ver su fondo */
-#m-evento[data-fondo] {
-  max-height: min(56dvh, 440px);
-  margin: auto auto 8px;
-  padding: 14px 16px;
+/* Evento: sus dos mitades (texto y respuesta) no cambian el diálogo de siempre */
+#m-evento-texto,
+#m-evento-abajo {
+  display: contents;
 }
-#m-evento[data-fondo]::backdrop {
-  background: transparent;
+#m-evento-texto > * + *,
+#m-evento-abajo > * + *,
+#m-evento-abajo > :first-child {
+  margin-top: 12px;
 }
-#m-evento[data-fondo] > * + * {
-  margin-top: 8px;
-}
-#m-evento[data-fondo] h2 {
-  font-size: 18px;
-}
-#m-evento[data-fondo] #m-evento-intro {
-  font-size: 15px;
-  line-height: 1.35;
-}
-#m-evento[data-fondo] #m-evento-globo {
+#m-evento-cabecera,
+.cine-tramado,
+.cine-barra,
+.cine-placa {
   display: none;
 }
-#m-evento[data-fondo] .opcion {
-  min-height: 44px;
-  padding-block: 6px;
-  font-size: 15px;
+
+/* Mientras corre una cinemática se apaga el resto de la pantalla */
+.arriba,
+.medio,
+.abajo,
+.carteles,
+#m-dicho {
+  transition: opacity 0.3s;
+}
+body.cine .arriba,
+body.cine .medio,
+body.cine .abajo,
+body.cine .carteles,
+body.cine #m-dicho {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s linear 0.3s;
+}
+
+/* --- Cinemática de evento ---
+ * El diálogo ocupa toda la pantalla, sin velo: la escena queda a la vista, el
+ * texto arriba (en el cielo) y las opciones abajo. */
+#m-evento[data-cine] {
+  --barra: #0c0c10;
+  --bar: max(56px, 9svh);
+  --azul: #2548c4;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#m-evento[data-cine]::backdrop {
+  background: transparent;
+}
+#m-evento[data-cine] > * + * {
+  margin-top: 0;
+}
+#m-evento[data-cine].cine-final {
+  cursor: default;
+  pointer-events: none;
+}
+#m-evento[data-cine].cine-final > * {
+  pointer-events: auto;
+}
+#m-evento[data-cine]:not(.cine-resuelto) #m-evento-globo,
+#m-evento[data-cine] #m-evento-saldo,
+#m-evento[data-cine] .premio-lienzo {
+  display: none;
+}
+#m-evento[data-cine] .cine-tramado:not([hidden]) {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+#m-evento[data-cine] .cine-barra {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--bar);
+  background: var(--barra);
+  z-index: 3;
+  transition: transform 0.7s steps(7, end);
+}
+.cine-barra--arriba {
+  top: 0;
+  transform: translateY(calc(-100% - 12px));
+}
+.cine-barra--abajo {
+  bottom: 0;
+  transform: translateY(calc(100% + 12px));
+}
+.cine-barra::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: conic-gradient(
+      var(--barra) 25%,
+      transparent 0 50%,
+      var(--barra) 0 75%,
+      transparent 0
+    )
+    0 0 / 8px 8px;
+}
+.cine-barra--arriba::after {
+  bottom: -8px;
+}
+.cine-barra--abajo::after {
+  top: -8px;
+  transform: scaleY(-1);
+}
+.cine-barras .cine-barra {
+  transform: none !important;
+}
+.cine-sobrio .cine-barra {
+  transition: transform 1s linear;
+}
+.cine-sobrio .cine-barra::after {
+  display: none;
+}
+.cine-saltar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: var(--barra);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.cine-saltar-ver .cine-saltar {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Placa de lugar y año */
+#m-evento[data-cine] .cine-placa {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  min-width: min(78vw, 300px);
+  max-width: 92vw;
+  padding: 14px 26px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--papel);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s steps(4, end);
+}
+.cine-placa-ver .cine-placa {
+  opacity: 1 !important;
+}
+.cine-k,
+.cine-l,
+.cine-a {
+  display: block;
+}
+.cine-k {
+  margin-bottom: 2px;
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cine-k:empty {
+  display: none;
+}
+.cine-l {
+  font-size: 30px;
+  font-weight: 900;
+  font-stretch: 82%;
+  line-height: 1.05;
+}
+.cine-a {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 2px solid var(--tinta);
+  font-size: 64px;
+  font-weight: 900;
+  font-stretch: 82%;
+  line-height: 1;
+}
+.cine-sobrio .cine-placa {
+  transition: opacity 0.8s linear;
+}
+.cine-sobrio .cine-k {
+  color: var(--suave);
+}
+.cine-sobrio .cine-a {
+  font-size: 44px;
+}
+/* Texto por partes, arriba */
+#m-evento[data-cine] #m-evento-texto {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--bar) + 14px);
+  z-index: 4;
+  width: min(600px, 100% - 24px);
+  padding: 12px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--tinta);
+  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -14px);
+  transition:
+    opacity 0.4s steps(4, end),
+    transform 0.4s steps(4, end);
+}
+#m-evento[data-cine].cine-texto-ver #m-evento-texto {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#m-evento[data-cine].cine-final #m-evento-texto {
+  top: max(12px, env(safe-area-inset-top));
+}
+#m-evento[data-cine].cine-resuelto #m-evento-texto {
+  opacity: 0;
+  pointer-events: none;
+}
+#m-evento[data-cine] #m-evento-cabecera {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--azul);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cine-sobrio #m-evento-cabecera {
+  color: var(--suave) !important;
+}
+#m-evento[data-cine] #m-evento-texto > * + * {
+  margin-top: 0;
+}
+#m-evento[data-cine] h2 {
+  margin-bottom: 6px;
+  font-size: 19px;
+}
+.cine-parte {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  line-height: 1.35;
+  animation: cine-aparece 0.45s steps(5, end) both;
+}
+.cine-parte:last-child {
+  margin-bottom: 0;
+}
+.cine-sobrio .cine-parte {
+  animation: cine-aparece-lineal 0.9s linear both;
+}
+.cine-sobrio #m-evento-texto {
+  transition-timing-function: linear;
+  transition-duration: 0.9s;
+}
+/* Opciones y respuesta, abajo */
+#m-evento[data-cine] #m-evento-abajo {
+  display: grid;
+  gap: 8px;
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 4;
+  transform: translateX(-50%);
+  width: min(532px, 100% - 12px);
+  max-height: calc(100% - 24px);
+  padding: 6px;
+  overflow: auto;
+  visibility: hidden;
+  cursor: default;
+}
+#m-evento[data-cine].cine-final #m-evento-abajo {
+  visibility: visible;
+}
+#m-evento[data-cine] #m-evento-abajo > * {
+  margin-top: 0;
+}
+#m-evento[data-cine].cine-resuelto #m-evento-abajo {
+  padding: 14px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 20px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+#m-evento[data-cine]:not(.cine-resuelto) #m-evento-despues {
+  justify-self: start;
+  margin-right: 0;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: rgba(12, 12, 16, 0.55);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 40px;
+  text-decoration: none;
+}
+.cine-opciones-ver .opcion {
+  animation: cine-opcion 0.3s steps(3, end) both;
+  animation-delay: calc(var(--i, 0) * 0.14s);
+}
+.cine-sobrio.cine-opciones-ver .opcion {
+  animation: cine-aparece-lineal 0.9s linear both;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+#m-evento[data-cine] .opcion:focus-visible,
+#m-evento[data-cine] .cine-saltar:focus-visible,
+#m-evento[data-cine] .enlace:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--azul);
+}
+.cine-rapido,
+.cine-rapido * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+/* Movimiento reducido: sin barras, un fundido corto y todo a la vez */
+.cine-reducido .cine-barra,
+.cine-reducido .cine-saltar,
+.cine-reducido .cine-tramado,
+.cine-reducido .cine-placa {
+  display: none !important;
+}
+#m-evento[data-cine].cine-reducido {
+  animation: cine-aparece-lineal 0.4s linear both;
+}
+.cine-reducido .cine-parte,
+.cine-reducido .opcion {
+  animation: none !important;
+}
+@keyframes cine-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cine-aparece-lineal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cine-opcion {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 900px) {
+  #m-evento[data-cine] .cine-placa {
+    top: 32%;
+  }
+  .cine-l {
+    font-size: 38px;
+  }
+  .cine-a {
+    font-size: 84px;
+  }
+  .cine-sobrio .cine-a {
+    font-size: 56px;
+  }
+  #m-evento[data-cine] #m-evento-texto {
+    width: min(640px, 100% - 48px);
+    padding: 14px 20px;
+  }
+  #m-evento[data-cine] h2 {
+    font-size: 22px;
+  }
+  .cine-parte {
+    font-size: 17px;
+  }
+  #m-evento[data-cine] #m-evento-abajo {
+    bottom: 28px;
+  }
 }
 dialog::backdrop {
   background: rgba(10, 15, 20, 0.35);

@@ -69,6 +69,8 @@ export function limpiar(entrada: unknown): Partida | null {
     marcas: ids(completo.marcas, 20),
     // Los logros de una vez más un hito por tramo de la zona (crece con las épocas)
     hitos: ids(completo.hitos, 120),
+    // Qué cinemáticas ya vio: si no viaja, restaurar la copia las repite
+    cines: ids(completo.cines, 300),
     efemerideVista: ids(completo.efemerideVista, 16),
     // La suscripción es de este dispositivo: no viaja en la copia
     avisos: [],
@@ -101,6 +103,7 @@ export function huella(estado: Estado | Partida) {
     estado.tramos,
     estado.caminado,
     estado.hitos,
+    estado.cines,
     estado.canjes,
     estado.dias,
     estado.voces,

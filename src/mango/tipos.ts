@@ -41,6 +41,12 @@ export interface Evento {
    * tanto, en el Río de la Plata». Vale mientras la historia está pendiente.
    */
   escena?: string;
+  /**
+   * Cinemática con que arranca la historia (sin botón): completa (con paneo y
+   * disolución), sobria (completa, sin efectos) o corta (~3 s). Sin valor, la
+   * historia sigue con «¡Pasó algo! Ver».
+   */
+  cine?: "completa" | "sobria" | "corta";
   /** Por qué no se publica, si hay texto y fuente pero está retenido */
   motivo?: string;
   /** `url` null: la cita completa está en el título */
@@ -240,6 +246,7 @@ export interface Datos {
     | "sinAzar"
     | "azar"
     | "escena"
+    | "cine"
   >[];
   /** Eventos y páginas de la libreta que no vienen en la página */
   tramos: Tramo[];

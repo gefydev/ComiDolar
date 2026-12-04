@@ -73,6 +73,8 @@ import {
 import { COLECCIONES, type Coleccion } from "./colecciones";
 import { crearMisiones } from "./misiones-ui";
 import { crearMinijuegos } from "./minijuegos-ui";
+import { guionDe, versionDe, type Version } from "./cine";
+import { crearCine } from "./cine-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
 import {
   DESTINOS,
@@ -669,12 +671,31 @@ export async function iniciar(datos: Datos) {
     return evento && pool([evento], anio, zona).length ? evento : null;
   }
 
+  /**
+   * Solo en pruebas: `?evento=X&cine=completa|sobria|corta` fuerza la
+   * cinemática de esa ficha (siempre, sin mirar si ya se vio)
+   */
+  const cineForzado = ((): Version | null => {
+    const pedido = prueba.get("cine");
+    if (!idForzado || !pedido) return null;
+    if (pedido === "sobria") return { largo: "completa", sobrio: true };
+    if (pedido === "completa") return { largo: "completa", sobrio: false };
+    if (pedido === "corta") return { largo: "corta", sobrio: false };
+    return null;
+  })();
+  const conCine = (e: { id: string; cine?: unknown }) =>
+    !!e.cine || (cineForzado !== null && e.id === idForzado);
+  /** La cinemática de los eventos; se crea cuando está el tablero */
+  let cine: ReturnType<typeof crearCine> | null = null;
+  /** Historias cuya cinemática ya arrancó en esta pantalla: no se repite sola */
+  const cineIniciada = new Set<string>();
   /** El evento que muestra el diálogo, para cerrarlo si otra pestaña lo resolvió */
   let eventoAbierto: string | null = null;
   /** Qué sigue cuando se cierra el evento de un viaje */
   let despuesDelEvento: (() => void) | null = null;
   $<HTMLDialogElement>("evento").addEventListener("close", () => {
     eventoAbierto = null;
+    cine?.cerrar();
     const sigue = despuesDelEvento;
     despuesDelEvento = null;
     if (sigue) setTimeout(sigue);
@@ -794,6 +815,7 @@ export async function iniciar(datos: Datos) {
             saldo: almacen.leer().monedas,
           });
           opciones.hidden = true;
+          cine?.resuelto();
           $("evento-despues").hidden = true;
           $("evento-desenlace").textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
@@ -846,12 +868,56 @@ export async function iniciar(datos: Datos) {
         return boton;
       }),
     );
-    // Un «Mientras tanto» con fondo propio: el diálogo se achica y deja verlo
-    const ventana = $<HTMLDialogElement>("evento");
-    if (evento.escena && !enViaje) ventana.dataset.fondo = "";
-    else delete ventana.dataset.fondo;
+    // Con cinemática (una historia con escena propia o un hito): arranca sola;
+    // en un viaje, el evento sigue como siempre
+    const version =
+      cine && !enViaje
+        ? evento.id === idForzado && cineForzado
+          ? cineForzado
+          : versionDe(evento, almacen.leer().cines)
+        : null;
     abrir("evento");
+    if (cine && version) {
+      cineIniciada.add(evento.id);
+      cine.reproducir(
+        version,
+        guionDe(
+          evento,
+          datos.manifiesto.fondos.find((f) => f.id === evento.escena)?.lugar,
+          anioDelEvento,
+          tramoDe(datos, anioDelEvento)?.lugar,
+        ),
+      );
+    }
   }
+
+  /** Empieza sola la cinemática de la historia que toca, si la pantalla está libre */
+  function arrancarCine() {
+    if (!cine || cine.activa() || viaje !== null || salto !== null) return;
+    const actual = eventoActual();
+    if (!actual || actual.viaje) return;
+    const { evento } = actual;
+    if (!conCine(evento) || cineIniciada.has(evento.id)) return;
+    if (!almacen.leer().tutorial || document.visibilityState === "hidden")
+      return;
+    // Nunca encima de otra cosa: espera a que la pantalla principal quede libre
+    if (dialogos().some((d) => d.open)) return;
+    mostrarEvento();
+  }
+  let cineEnEspera = 0;
+  /** Un instante después, para que los avisos de cierre corran primero */
+  function pedirCine() {
+    if (cineEnEspera) return;
+    cineEnEspera = window.setTimeout(() => {
+      cineEnEspera = 0;
+      arrancarCine();
+    }, 500);
+  }
+  const cineAutomatico = (actual: ReturnType<typeof eventoActual>) =>
+    !!actual &&
+    !actual.viaje &&
+    conCine(actual.evento) &&
+    !cineIniciada.has(actual.evento.id);
 
   /** Lo que entró al jugar; vacío en los eventos sin azar */
   function contarMonedas({ suerte, monedas }: Jugada, sobrio = false) {
@@ -1254,7 +1320,9 @@ export async function iniciar(datos: Datos) {
     );
 
     const evento = eventoActual();
-    $("ver-evento").hidden = !evento || !estado.tutorial || salto !== null;
+    $("ver-evento").hidden =
+      !evento || !estado.tutorial || salto !== null || cineAutomatico(evento);
+    pedirCine();
     const sinHistorias =
       !viaje &&
       anio !== null &&
@@ -2430,12 +2498,36 @@ export async function iniciar(datos: Datos) {
   const barra = document.querySelector<HTMLElement>(".barra")!;
   /** Viajar, misiones, juegos y más: una fila fija arriba de la barra */
   const barra2 = document.querySelector<HTMLElement>(".accesos")!;
-  const medirTablero = () => {
+  const reservaBase = () => {
     const fila = barra2.offsetHeight ? barra2.offsetHeight + 8 : 0;
-    escena.medir(barra.offsetHeight + fila + 12 + 56);
+    return barra.offsetHeight + fila + 12 + 56;
+  };
+  /** En una cinemática, lo que tapa son sus barras y sus opciones */
+  let reservaCine: number | null = null;
+  const medirTablero = () => {
+    escena.medir(reservaCine ?? reservaBase());
     sucio = true;
     ubicarGlobo();
   };
+  cine = crearCine({
+    ventana: $<HTMLDialogElement>("evento"),
+    vista,
+    calmo,
+    lienzo,
+    repintar: () => (sucio = true),
+    reservar: (px) => {
+      reservaCine = px;
+      escena.reservar(px ?? reservaBase());
+      sucio = true;
+    },
+    alTerminar: () => {
+      const id = eventoAbierto;
+      if (id)
+        almacen.cambiar((e) => {
+          if (!e.cines.includes(id)) e.cines = [...e.cines, id].slice(-300);
+        });
+    },
+  });
   const tamanio = new ResizeObserver(medirTablero);
   tamanio.observe(lienzo.parentElement!);
   tamanio.observe(barra);
@@ -2487,6 +2579,7 @@ export async function iniciar(datos: Datos) {
     if (anio === null) return;
     cerrarViajeVencido();
     turnos(anio);
+    pedirCine();
     contar();
     medirDia();
   }, 1000);

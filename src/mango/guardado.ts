@@ -88,6 +88,8 @@ export interface Estado {
   caminado: number;
   /** Cosas que pasaron una vez */
   hitos: string[];
+  /** Cinemáticas completas ya vistas (id de la ficha): después, la corta */
+  cines: string[];
   canjes: number;
   /** Días distintos jugados */
   dias: number;
@@ -200,6 +202,7 @@ export const nuevo = (): Estado => ({
   tramos: [],
   caminado: 0,
   hitos: [],
+  cines: [],
   canjes: 0,
   dias: 0,
   voces: {},
@@ -491,6 +494,9 @@ export function interpretar(crudo: string | null): Estado {
       : [],
     caminado: numero(d.caminado, 0),
     hitos: textos(d.hitos),
+    cines: [
+      ...new Set(textos(d.cines).filter((v) => /^[A-Za-z0-9-]{1,32}$/.test(v))),
+    ].slice(-300),
     canjes: numero(d.canjes, 0),
     // Antes no se contaban: la mejor racha es lo mínimo que se jugó
     dias: numero(d.dias, numero(r.mejor, numero(r.dias, 0))),

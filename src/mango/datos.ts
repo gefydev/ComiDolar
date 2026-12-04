@@ -137,6 +137,7 @@ const publico = (e: Evento): Datos["eventos"][number] => ({
   sinAzar: e.sinAzar,
   ...(e.azar ? { azar: e.azar } : {}),
   ...(e.escena ? { escena: e.escena } : {}),
+  ...(e.cine ? { cine: e.cine } : {}),
 });
 
 /**

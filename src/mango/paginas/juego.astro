@@ -255,38 +255,56 @@ const url = "https://comidolar.com.ar/mango";
         <i class="moneda moneda--gira" aria-hidden="true"></i>
         <span></span>
       </p>
-      <h2 id="m-evento-titulo"></h2>
-      <p id="m-evento-intro"></p>
-      <p id="m-evento-desenlace" class="desenlace" aria-live="polite"></p>
-      <p id="m-evento-suerte" aria-live="polite"></p>
-      <div id="m-evento-globo" class="habla" aria-live="polite" hidden>
-        <span class="cara" aria-hidden="true"></span>
-        <div class="globo globo--lado">
-          <p id="m-evento-globo-texto"></p>
-        </div>
+      <div id="m-evento-texto">
+        <small id="m-evento-cabecera" hidden></small>
+        <h2 id="m-evento-titulo"></h2>
+        <p id="m-evento-intro"></p>
       </div>
-      <div id="m-evento-premio" aria-live="polite"></div>
-      <div id="m-evento-logro" aria-live="polite"></div>
-      <div id="m-evento-extra" class="habla" aria-live="polite" hidden>
-        <span class="cara" aria-hidden="true"></span>
-        <div class="globo globo--lado">
-          <p id="m-evento-extra-texto"></p>
+      <div id="m-evento-abajo">
+        <p id="m-evento-desenlace" class="desenlace" aria-live="polite"></p>
+        <p id="m-evento-suerte" aria-live="polite"></p>
+        <div id="m-evento-globo" class="habla" aria-live="polite" hidden>
+          <span class="cara" aria-hidden="true"></span>
+          <div class="globo globo--lado">
+            <p id="m-evento-globo-texto"></p>
+          </div>
         </div>
+        <div id="m-evento-premio" aria-live="polite"></div>
+        <div id="m-evento-logro" aria-live="polite"></div>
+        <div id="m-evento-extra" class="habla" aria-live="polite" hidden>
+          <span class="cara" aria-hidden="true"></span>
+          <div class="globo globo--lado">
+            <p id="m-evento-extra-texto"></p>
+          </div>
+        </div>
+        <div id="m-evento-opciones" class="opciones"></div>
+        <form method="dialog" class="pie-dialogo">
+          <button id="m-evento-despues" class="enlace">
+            Después
+          </button>
+          <button id="m-evento-cerrar" class="boton verde" hidden>
+            Seguir
+          </button>
+        </form>
       </div>
-      <div id="m-evento-opciones" class="opciones"></div>
-      <form method="dialog" class="pie-dialogo">
-        <button id="m-evento-despues" class="enlace">
-          Después
-        </button>
-        <button id="m-evento-cerrar" class="boton verde" hidden>
-          Seguir
-        </button>
-      </form>
       <canvas
         id="m-evento-lienzo"
         class="premio-lienzo"
         aria-hidden="true"
       ></canvas>
+      <!-- Cinemática (solo se ve con data-cine) -->
+      <canvas id="m-cine-tramado" class="cine-tramado" aria-hidden="true"></canvas>
+      <div class="cine-barra cine-barra--arriba" aria-hidden="true"></div>
+      <div class="cine-barra cine-barra--abajo">
+        <button id="m-cine-saltar" class="cine-saltar" type="button">
+          Saltar ▸▸
+        </button>
+      </div>
+      <div id="m-cine-placa" class="cine-placa" aria-hidden="true">
+        <span class="cine-k"></span>
+        <strong class="cine-l"></strong>
+        <span class="cine-a"></span>
+      </div>
     </dialog>
 
     <dialog id="m-resumen" aria-labelledby="m-resumen-titulo">

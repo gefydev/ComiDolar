@@ -42,6 +42,8 @@ export interface Vista {
   festejo: boolean;
   /** Escena (id) que pisa la del año mientras Mango mira de cerca: un «Mientras tanto» */
   escenaFija?: string | null;
+  /** Cinemática: cuánto se corre lo que se ve respecto de la cámara (px del mundo) */
+  paneo?: number;
   /** Lo que Mango tiene puesto */
   ropa: Ropa;
   /** 0 a 1: destello del salto en el tiempo */
@@ -82,6 +84,7 @@ export function crearEscena(
   let alto = 270;
   /** y mínima (lógica) que tapan los controles, medida desde abajo */
   let tapado = 0;
+  let escalaActual = 1;
   /** @param reserva alto en px CSS que ocupan los controles de abajo */
   const medir = (reserva = 0) => {
     const caja = lienzo.parentElement!.getBoundingClientRect();
@@ -98,8 +101,14 @@ export function crearEscena(
     lienzo.height = alto;
     lienzo.style.width = `${(ancho * escala) / dpr}px`;
     lienzo.style.height = `${(alto * escala) / dpr}px`;
+    escalaActual = escala;
     tapado = Math.ceil((reserva * dpr) / escala);
     ctx.imageSmoothingEnabled = false;
+  };
+  /** Cambia solo lo que tapan los controles (px CSS), sin volver a medir */
+  const reservar = (reserva: number) => {
+    const dpr = window.devicePixelRatio || 1;
+    tapado = Math.ceil((reserva * dpr) / escalaActual);
   };
 
   // --- Uniones: cada escena trae su propio borde (ver uniones.ts) ---
@@ -265,7 +274,7 @@ export function crearEscena(
   }
 
   function pintar(v: Vista, t: number) {
-    const izquierda = Math.round(v.camara - ancho / 2);
+    const izquierda = Math.round(v.camara + (v.paneo ?? 0) - ancho / 2);
     const base = datos.escenas[0];
     const zona = datos.manifiesto.zona;
     // Se ancla abajo; lo que sobra arriba es cielo
@@ -481,6 +490,7 @@ export function crearEscena(
 
   return {
     medir,
+    reservar,
     pintar,
     /** Cargador de imágenes de `/mango`, compartido con el haz */
     cargar: imagen,
@@ -493,7 +503,9 @@ export function crearEscena(
       );
       const escala = (lienzo.clientWidth || ancho) / ancho;
       return {
-        x: (v.mango - Math.round(v.camara - ancho / 2)) * escala,
+        x:
+          (v.mango - Math.round(v.camara + (v.paneo ?? 0) - ancho / 2)) *
+          escala,
         // 70 px lógicos sobre los pies: por encima del sombrero y del lazo
         y: (y0 + base.suelo - 70) * escala,
       };

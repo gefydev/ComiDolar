@@ -48,14 +48,31 @@ async function probar(ficha: (typeof fichas)[number]) {
     const saltar = p.getByRole("button", { name: "Saltar" });
     await saltar.waitFor({ timeout: 15_000 }).catch(() => {});
     if (await saltar.count()) await saltar.click();
-    const ver = p.getByRole("button", { name: /Pasó algo|Ver evento/ });
-    await ver.waitFor({ timeout: 10_000 });
-    const lugar = (await p.locator("#m-lugar").innerText()).trim();
     const esperado = ficha.escena ? lugares.get(ficha.escena) : undefined;
-    if (esperado && lugar !== esperado)
-      throw new Error(`lugar «${lugar}», esperaba «${esperado}»`);
-    await ver.click();
-    await p.locator("#m-evento[open]").waitFor({ timeout: 5_000 });
+    const rotulo = async () => (await p.locator("#m-lugar").innerText()).trim();
+    if (ficha.cine) {
+      // Con cinemática el evento arranca solo, sin botón: se salta al final
+      await p
+        .locator("#m-evento[open][data-cine]")
+        .waitFor({ timeout: 15_000 });
+      const lugar = await rotulo();
+      if (esperado && lugar !== esperado)
+        throw new Error(`lugar «${lugar}», esperaba «${esperado}»`);
+      await p.keyboard.press("Escape");
+      await p.locator("#m-evento.cine-final").waitFor({ timeout: 5_000 });
+      const opciones = p.locator("#m-evento-opciones .opcion");
+      if ((await opciones.count()) !== ficha.opciones.length)
+        throw new Error("faltan opciones tras la cinemática");
+      await opciones.first().waitFor({ state: "visible", timeout: 5_000 });
+    } else {
+      const ver = p.getByRole("button", { name: /Pasó algo|Ver evento/ });
+      await ver.waitFor({ timeout: 10_000 });
+      const lugar = await rotulo();
+      if (esperado && lugar !== esperado)
+        throw new Error(`lugar «${lugar}», esperaba «${esperado}»`);
+      await ver.click();
+      await p.locator("#m-evento[open]").waitFor({ timeout: 5_000 });
+    }
     const titulo = (await p.locator("#m-evento-titulo").innerText()).trim();
     if (titulo !== ficha.titulo) throw new Error(`se abrió «${titulo}»`);
   } catch (e) {

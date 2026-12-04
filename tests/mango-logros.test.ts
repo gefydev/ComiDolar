@@ -7,6 +7,8 @@ import { jugar, type EventoPublico } from "../src/mango/logica";
 import {
   anotar,
   esCapicua,
+  hitoDeEscena,
+  tramosJugados,
   progreso,
   revisarLogros,
   sinCobrar,
@@ -257,5 +259,99 @@ describe("capicúa", () => {
       expect([anio, esCapicua(anio)]).toEqual([anio, false]);
     for (const anio of [1001, 1661, 1991, 2002])
       expect([anio, esCapicua(anio)]).toEqual([anio, true]);
+  });
+});
+
+describe("logro de jugar en todos los tramos", () => {
+  const { escenas, zona } = datos.manifiesto;
+  const logro = logros.find((l) => l.id === "cuatro-tramos")!;
+  const ctx = { ...contexto, escenas };
+  const evento = datos.eventos.find((x) => x.id === "1580") as EventoPublico;
+  const jugarEn = (e: Estado, anio: number, ev = evento) => {
+    e.pendiente = { id: ev.id, anio };
+    return jugar(e, ev, todas, () => 0.99, T, undefined, escenas);
+  };
+
+  test("la meta y el texto salen de la zona y de los tramos del manifiesto", () => {
+    expect(escenas.length).toBeGreaterThan(4);
+    expect(logro.tipo).toBe("tramos");
+    expect(logro.meta).toBe(escenas.length);
+    expect(logro.condicion).toBe(
+      `Jugá en los ${escenas.length} tramos del juego, del año ${zona[0]} al ${zona[1]}.`,
+    );
+    expect(logro.descripcion).toContain(`${escenas.length} tramos`);
+    expect(JSON.stringify(logros)).not.toMatch(/\{(tramos|desde|hasta)\}/);
+  });
+
+  test("hay que jugar en todos los tramos de la zona, uno por uno", () => {
+    const e = con();
+    escenas.forEach((s, i) => {
+      jugarEn(e, s.hasta);
+      expect(e.hitos).toContain(hitoDeEscena(s.id));
+      expect(tramosJugados(e, escenas)).toBe(i + 1);
+      expect(progreso(logro, e, ctx)).toBe(i + 1);
+      const nuevos = revisarLogros(e, logros, T, ctx).map((l) => l.id);
+      expect(nuevos.includes("cuatro-tramos")).toBe(i === escenas.length - 1);
+    });
+    expect(e.logros).toContain("cuatro-tramos");
+    // la pieza del logro llega con él
+    expect(e.accesorios).toContain(logro.pieza!);
+  });
+
+  test("jugar dos veces en el mismo tramo no suma, y los sin azar no cuentan", () => {
+    const e = con();
+    jugarEn(e, escenas[0].desde);
+    jugarEn(e, escenas[0].hasta);
+    expect(tramosJugados(e, escenas)).toBe(1);
+    const sensible = datos.eventos.find((x) => x.sinAzar);
+    if (sensible) {
+      jugarEn(e, escenas[3].desde, sensible);
+      expect(tramosJugados(e, escenas)).toBe(1);
+    }
+  });
+
+  test("quien ya lo había ganado lo conserva, también con más tramos", () => {
+    const e = con({ logros: ["cuatro-tramos"], tramos: [0, 1, 2, 3] });
+    expect(ganados(e)).not.toContain("cuatro-tramos");
+    expect(revisarLogros(e, logros, T, ctx).map((l) => l.id)).toEqual([]);
+    expect(e.logros).toContain("cuatro-tramos");
+    // la pieza le llega aunque todavía le falten tramos
+    expect(e.accesorios).toContain(logro.pieza!);
+    expect(progreso(logro, e, ctx)).toBeLessThan(logro.meta);
+  });
+
+  test("los cuatro tramos viejos de 1580 a 1799 siguen contando, en su lugar", () => {
+    const e = con({ tramos: [0, 1, 2, 3] });
+    const de = (s: { desde: number; hasta: number }) =>
+      s.desde <= 1799 && s.hasta >= 1580;
+    // 1580–1799 son dos escenas: el campo y la estancia
+    expect(escenas.filter(de)).toHaveLength(2);
+    expect(tramosJugados(e, escenas)).toBe(2);
+    expect(tramosJugados(con({ tramos: [0] }), escenas)).toBe(1);
+  });
+
+  test("al sumarse un tramo nuevo, la meta y el texto crecen solos", () => {
+    const mas = [
+      ...escenas,
+      { id: "nueva-1900", lugar: "Nueva", desde: 1850, hasta: 1899 },
+    ];
+    const e = con();
+    for (const s of escenas) jugarEn(e, s.desde);
+    expect(tramosJugados(e, escenas)).toBe(escenas.length);
+    expect(tramosJugados(e, mas)).toBe(escenas.length);
+    expect(
+      progreso({ ...logro, meta: mas.length }, e, { ...ctx, escenas: mas }),
+    ).toBe(escenas.length);
+  });
+
+  test("la copia de respaldo conserva los hitos de todos los tramos", () => {
+    const e = con({
+      hitos: [
+        ...logros.filter((l) => l.tipo === "hito").map((l) => l.id),
+        ...escenas.map((s) => hitoDeEscena(s.id)),
+      ],
+    });
+    const copia = limpiar(e)!;
+    expect(copia.hitos).toEqual(e.hitos);
   });
 });

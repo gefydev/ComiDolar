@@ -322,6 +322,7 @@ export async function iniciar(datos: Datos) {
       return confirmada ? ahoraReal() : null;
     },
     accesorios: datos.accesorios,
+    escenas: datos.manifiesto.escenas,
     frases: Object.fromEntries(
       Object.entries(datos.frases).map(([voz, f]) => [voz, cuantasFrases(f)]),
     ),
@@ -752,6 +753,7 @@ export async function iniciar(datos: Datos) {
                         datos.accesorios,
                       ),
                     },
+                    datos.manifiesto.escenas,
                   )
                 : null;
               if (hecha && enViaje && e.travesia) {

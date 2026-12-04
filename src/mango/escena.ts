@@ -322,9 +322,14 @@ export function crearEscena(
         const previa = escenas.get(tira - 1);
         const siguiente = escenas.get(tira + 1);
         // Con otra escena al lado, la tira cede sus 24 columnas al fundido
+        // Solo si el fundido entra en el lienzo: si no, ni se bajan las capas del vecino
         const ini =
-          previa && previa.id !== escena.id && union(previa, escena, i);
+          x + MITAD > 0 &&
+          previa &&
+          previa.id !== escena.id &&
+          union(previa, escena, i);
         const fin =
+          x + ANCHO_TIRA - MITAD < ancho &&
           siguiente &&
           siguiente.id !== escena.id &&
           union(escena, siguiente, i);

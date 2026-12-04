@@ -273,16 +273,16 @@
     "sinAzar": true,
     "fuentes": [
       {
+        "titulo": "Nagy y Papazian, «El campo de concentración de Martín García», Corpus Archivos 1(2), 2011",
+        "url": "https://journals.openedition.org/corpusarchivos/1176"
+      },
+      {
         "titulo": "CONICET, estudio sobre la Conquista del Desierto",
         "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/65379/CONICET_Digital_Nro.5c7b920e-a1e4-40f7-bdab-9b84ad8add47_A.pdf?sequence=2"
       },
       {
         "titulo": "Wikipedia (es), Conquista del Desierto",
         "url": "https://es.wikipedia.org/wiki/Conquista_del_Desierto"
-      },
-      {
-        "titulo": "El Historiador, campos de concentración de la «conquista del desierto»",
-        "url": "https://elhistoriador.com.ar/los-campos-de-concentracion-de-la-conquista-del-desierto/"
       }
     ],
     "publicable": true,

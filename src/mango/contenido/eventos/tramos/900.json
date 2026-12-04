@@ -1,0 +1,458 @@
+[
+  {
+    "id": "QUR-aguador",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Encuentro con el aguador",
+    "intro": "Córdoba, entre el año 901 y el 1000. Mango se encuentra con un aguador que lleva agua en cántaros.",
+    "opciones": [
+      {
+        "texto": "Seguir al aguador hasta la fuente.",
+        "desenlace": "Mango llega a la fuente y gana monedas.",
+        "sinSuerte": "El cántaro se rompe antes.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cántaro vacío.",
+        "desenlace": "Lo llena y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los cántaros del aguador.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-aljibe",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Agua de lluvia al depósito",
+    "intro": "Córdoba, entre el año 901 y el 1000. Mango recoge el agua de lluvia de una casa y la conduce a un depósito.",
+    "opciones": [
+      {
+        "texto": "Seguir el canal del techo al depósito.",
+        "desenlace": "El agua llega al depósito y Mango gana monedas.",
+        "sinSuerte": "El canal está tapado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde al patio.",
+        "desenlace": "Lo llena y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las canaletas del techo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      },
+      {
+        "titulo": "Estudio arqueológico de espacios domésticos de Córdoba",
+        "url": "https://www.antiqvitas.es/revista/2019/antiquitas-31-2019-5-Espacios%20dom%C3%A9sticos.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-calle",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Entrar desde la calle al patio",
+    "intro": "Córdoba, entre el año 901 y el 1000. Mango entra en una vivienda desde la calle y llega al espacio abierto interior.",
+    "opciones": [
+      {
+        "texto": "Cruzar la puerta hasta el patio.",
+        "desenlace": "Mango llega al patio y gana monedas.",
+        "sinSuerte": "La puerta está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta al patio.",
+        "desenlace": "La usan en el trabajo y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las puertas de la calle.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio arqueológico de espacios domésticos de Córdoba",
+        "url": "https://www.antiqvitas.es/revista/2019/antiquitas-31-2019-5-Espacios%20dom%C3%A9sticos.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-molienda",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Molienda junto al río",
+    "intro": "Guadalquivir, Córdoba, entre el año 901 y el 1000. Mango ve la molienda de grano junto al río.",
+    "opciones": [
+      {
+        "texto": "Mirar la piedra de moler girar.",
+        "desenlace": "Mango ve el grano molido y gana monedas.",
+        "sinSuerte": "La corriente está baja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saco de grano al molinero.",
+        "desenlace": "Lo muele y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las piedras del molino.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-oracion",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Acceso a la mezquita",
+    "intro": "Mezquita aljama de Córdoba, entre el año 901 y el 1000. Mango ve el acceso a la mezquita y la preparación del agua para orar.",
+    "opciones": [
+      {
+        "texto": "Entrar al patio de las abluciones.",
+        "desenlace": "Mango ve el agua correr y gana monedas.",
+        "sinSuerte": "Hay fila para el agua.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cántaro al bebedero.",
+        "desenlace": "Lo llenan y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las puertas de acceso.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Iberia 500–1000",
+        "url": "https://www.metmuseum.org/ja/toah/ht/06/eusi.html"
+      },
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-pozo",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Sacar agua de un pozo de patio",
+    "intro": "Córdoba, entre el año 901 y el 1000. Mango saca agua de un pozo de patio.",
+    "opciones": [
+      {
+        "texto": "Bajar el balde al pozo.",
+        "desenlace": "Mango saca agua fresca y gana monedas.",
+        "sinSuerte": "La soga se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cuerda al vecino.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los escalones del brocal.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      },
+      {
+        "titulo": "Estudio arqueológico de espacios domésticos de Córdoba",
+        "url": "https://www.antiqvitas.es/revista/2019/antiquitas-31-2019-5-Espacios%20dom%C3%A9sticos.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-riego",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Distribuir agua para las huertas",
+    "intro": "Huertas de Córdoba, entre el año 901 y el 1000. Mango ayuda a distribuir agua para regar las huertas de las afueras.",
+    "opciones": [
+      {
+        "texto": "Seguir la acequia hasta la huerta.",
+        "desenlace": "Mango llega al riego y gana monedas.",
+        "sinSuerte": "La acequia está seca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cubo a la noria.",
+        "desenlace": "Lo llena y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los surcos regados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio Agua y trabajo en la Córdoba califal, pp. 74–81",
+        "url": "https://www.academia.edu/36860638/Agua_y_trabajo_en_la_Cordoba_Califal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-vasijas",
+    "decada": 900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [901, 1000],
+    "titulo": "Vasijas de cocina y de almacén",
+    "intro": "Córdoba, entre el año 901 y el 1000. Mango distingue recipientes de almacenamiento y cocina de la vajilla de mesa.",
+    "opciones": [
+      {
+        "texto": "Separar las vasijas del estante.",
+        "desenlace": "Mango distingue cada una y gana monedas.",
+        "sinSuerte": "Todas parecen iguales.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vasija a la cocina.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vasijas de cada tipo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio del arrabal de Córdoba, tipología cerámica",
+        "url": "https://dialnet.unirioja.es/descarga/articulo/3326512.pdf"
+      },
+      {
+        "titulo": "Estudio arqueológico de espacios domésticos de Córdoba",
+        "url": "https://www.antiqvitas.es/revista/2019/antiquitas-31-2019-5-Espacios%20dom%C3%A9sticos.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-929",
+    "decada": 920,
+    "anio": 929,
+    "tipo": "historico",
+    "rango": [929, 929],
+    "titulo": "Abd al-Rahman III adopta el título de califa",
+    "intro": "Córdoba, año 929. Abd al-Rahman III adopta el título de califa.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la mezquita qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al palacio.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del título.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Iberia 500–1000",
+        "url": "https://www.metmuseum.org/ja/toah/ht/06/eusi.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUR-piedra",
+    "decada": 940,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [940, 1000],
+    "titulo": "Obra en piedra de Medina Azahara",
+    "intro": "Medina Azahara, entre el año 940 y el 1000. Mango pasa cerca de una obra de la ciudad palatina y ve el trabajo en piedra.",
+    "opciones": [
+      {
+        "texto": "Mirar al cantero tallar el bloque.",
+        "desenlace": "Mango ve la talla y gana monedas.",
+        "sinSuerte": "El polvo le molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al taller.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bloques apilados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNESCO, ciudad califal de Medina Azahara",
+        "url": "https://whc.unesco.org/en/list/1560/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AM-CERR",
+    "decada": 980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [984, 1048],
+    "titulo": "Montículo en la cuenca del río Uruguay",
+    "intro": "Mientras tanto, en el Río de la Plata. Cuenca del río Uruguay, entre el año 984 y el 1048, aproximadamente. Mango observa el relieve de un montículo en un ambiente de tierras bajas.",
+    "opciones": [
+      {
+        "texto": "Subir al montículo y mirar el paisaje.",
+        "desenlace": "Mango ve la llanura y gana monedas.",
+        "sinSuerte": "El pasto está alto y no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al pie del montículo.",
+        "desenlace": "Queda en su lugar y Mango gana monedas.",
+        "sinSuerte": "Rueda hasta el agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los relieves visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNC, Arqueología en la cuenca del río Uruguay, pp. 10–12",
+        "url": "https://suquia.ffyh.unc.edu.ar/bitstreams/926b9db0-d87f-46bd-8b70-54ef3c25675b/download#page=11"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

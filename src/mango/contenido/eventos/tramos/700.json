@@ -1,0 +1,522 @@
+[
+  {
+    "id": "FRA-animales",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Atender animales",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango atiende animales junto a una explotación rural.",
+    "opciones": [
+      {
+        "texto": "Ayudar a dar de comer al ganado.",
+        "desenlace": "Mango ve el corral y gana monedas.",
+        "sinSuerte": "Un animal se escapa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar paja al corral.",
+        "desenlace": "Los animales la usan y Mango gana monedas.",
+        "sinSuerte": "El viento se la lleva.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los animales del corral.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "De Clercq y cols., arqueología rural franca, Universidad de Gante",
+        "url": "https://biblio.ugent.be/publication/8741715"
+      },
+      {
+        "titulo": "Hessen, laboratorio arqueológico de Lauresham",
+        "url": "https://www.schloesser-hessen.de/en/kloster-lorsch/lauresham"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-casa",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Recorrido entre la casa y el patio",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango sigue el recorrido entre una construcción de postes y el patio de trabajo.",
+    "opciones": [
+      {
+        "texto": "Caminar del umbral al patio.",
+        "desenlace": "Mango llega al patio y gana monedas.",
+        "sinSuerte": "La puerta está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta al patio.",
+        "desenlace": "La usan en el trabajo y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los postes de la casa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "De Clercq y cols., arqueología rural franca, Universidad de Gante",
+        "url": "https://biblio.ugent.be/publication/8741715"
+      },
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-cercado",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Borde del terreno",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango recorre el borde de un terreno entre viviendas y espacios de trabajo.",
+    "opciones": [
+      {
+        "texto": "Seguir la cerca hasta el portón.",
+        "desenlace": "Mango llega al portón y gana monedas.",
+        "sinSuerte": "La cerca está rota.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una estaca al cercado.",
+        "desenlace": "La clavan y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las estacas del borde.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "De Clercq y cols., arqueología rural franca, Universidad de Gante",
+        "url": "https://biblio.ugent.be/publication/8741715"
+      },
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-cereal",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Separar los granos",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango separa los granos de una cosecha para comida y reserva.",
+    "opciones": [
+      {
+        "texto": "Pasar el grano por la criba.",
+        "desenlace": "Mango separa bien los granos y gana monedas.",
+        "sinSuerte": "La criba se traba.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la cesta al granero.",
+        "desenlace": "La guardan y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puñados de grano.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "De Clercq y cols., arqueología rural franca, Universidad de Gante",
+        "url": "https://biblio.ugent.be/publication/8741715"
+      },
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      },
+      {
+        "titulo": "Hessen, laboratorio arqueológico de Lauresham",
+        "url": "https://www.schloesser-hessen.de/en/kloster-lorsch/lauresham"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-forja",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Herramienta al taller de hierro",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango lleva una herramienta de hierro a un punto de trabajo artesanal.",
+    "opciones": [
+      {
+        "texto": "Llevar la herramienta al herrero.",
+        "desenlace": "La afila y Mango gana monedas.",
+        "sinSuerte": "El fuego está apagado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar carbón al taller.",
+        "desenlace": "Lo usan en la forja y Mango gana monedas.",
+        "sinSuerte": "Se ensucia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los martillos del taller.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      },
+      {
+        "titulo": "Hessen, cultivos y forja en Lauresham",
+        "url": "https://www.kultur-in-hessen.de/en/geschichten/ueber-geschichten-die-nicht-aufgeschrieben-wurden-kloster-lorsch-teil-2"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-horno",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Horno de tierra",
+    "intro": "Región franca, entorno rural, entre el año 701 y el 900. Mango pasa junto a un horno de tierra en un área de trabajo.",
+    "opciones": [
+      {
+        "texto": "Acercarse al horno a ver el fuego.",
+        "desenlace": "Mango ve la brasa y gana monedas.",
+        "sinSuerte": "El humo le da en la cara.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar leña al horno.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las piedras del horno.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      },
+      {
+        "titulo": "Hessen, laboratorio arqueológico de Lauresham",
+        "url": "https://www.schloesser-hessen.de/en/kloster-lorsch/lauresham"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-olla",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Olla de cocina",
+    "intro": "Región franca y renana, entre el año 701 y el 900. Mango separa una olla de cocina de la vajilla de mesa.",
+    "opciones": [
+      {
+        "texto": "Poner la olla al fuego.",
+        "desenlace": "La comida se cocina y Mango gana monedas.",
+        "sinSuerte": "La olla se tizna.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la vajilla a la mesa.",
+        "desenlace": "La ponen en la mesa y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ollas del fogón.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Verhoeven, cerámica altomedieval, Journal of Archaeology in the Low Countries",
+        "url": "https://jalc.nl/cgi/t/text/text-idx15e4.html?c=jalc%3Bsid%3D095741f1231d8f86c4f63866855fbf08%3Brgn%3Dmain%3Bidno%3Dm0301a04%3Bview%3Dtext"
+      },
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-peine",
+    "decada": 700,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [701, 900],
+    "titulo": "Peine de hueso o asta",
+    "intro": "Región franca y renana, entre el año 701 y el 900. Mango usa un peine de hueso o asta.",
+    "opciones": [
+      {
+        "texto": "Peinarse junto al fuego.",
+        "desenlace": "Mango queda prolijo y gana monedas.",
+        "sinSuerte": "El peine se traba.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el peine al artesano.",
+        "desenlace": "Lo arregla y Mango gana monedas.",
+        "sinSuerte": "Se rompe un diente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los dientes del peine.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ashby, análisis arqueológico de peines de Europa occidental",
+        "url": "https://intarch.ac.uk/journal/issue30/3/w-europe.cfm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-751",
+    "decada": 750,
+    "anio": 751,
+    "tipo": "historico",
+    "rango": [751, 751],
+    "titulo": "Pipino el Breve es rey",
+    "intro": "Región franca, año 751. Pipino el Breve es elevado a rey de los francos.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al palacio.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del nuevo rey.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Francia 500–1000",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/06/euwf.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-capilla",
+    "decada": 790,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [790, 800],
+    "titulo": "Obra de la capilla palatina",
+    "intro": "Aquisgrán, entre el año 790 y el 800. Mango ve la obra del núcleo octogonal de la capilla palatina.",
+    "opciones": [
+      {
+        "texto": "Mirar a los obreros del arranque.",
+        "desenlace": "Mango ve los muros subir y gana monedas.",
+        "sinSuerte": "Hay andamios que tapan la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al albañil.",
+        "desenlace": "La usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas del arranque.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNESCO, catedral y capilla palatina de Aquisgrán",
+        "url": "https://whc.unesco.org/en/list/00003/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-huerto",
+    "decada": 790,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [790, 900],
+    "titulo": "Hierbas y hortalizas del dominio",
+    "intro": "Dominio rural carolingio, entre el año 790 y el 900. Mango compara hierbas y hortalizas con la lista prescrita para los dominios.",
+    "opciones": [
+      {
+        "texto": "Revisar la lista en la huerta.",
+        "desenlace": "Mango encuentra dos plantas de la lista y gana monedas.",
+        "sinSuerte": "Está todo seco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una planta al encargado.",
+        "desenlace": "La anota y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los surcos de la huerta.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Capitulare de villis, traducción, pp. 3–5",
+        "url": "https://my.tlu.edu/ICS/icsfs/ManorialismSources6pg.pdf?target=c408d49b-1345-4dc7-bf29-6de0b9aec9c0#page=3"
+      },
+      {
+        "titulo": "Hessen, laboratorio arqueológico de Lauresham",
+        "url": "https://www.schloesser-hessen.de/en/kloster-lorsch/lauresham"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-lana",
+    "decada": 790,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [790, 900],
+    "titulo": "Materia prima para tejer",
+    "intro": "Región carolingia, entorno rural, entre el año 790 y el 900. Mango prepara materia prima para trabajo textil.",
+    "opciones": [
+      {
+        "texto": "Peinar la lana junto al corral.",
+        "desenlace": "Mango deja la lana lista y gana monedas.",
+        "sinSuerte": "La lana se enreda.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vellón a la casa.",
+        "desenlace": "La usan para hilar y Mango gana monedas.",
+        "sinSuerte": "Se ensucia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vellones del lote.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Capitulare de villis, traducción, pp. 3–5",
+        "url": "https://my.tlu.edu/ICS/icsfs/ManorialismSources6pg.pdf?target=c408d49b-1345-4dc7-bf29-6de0b9aec9c0#page=3"
+      },
+      {
+        "titulo": "Veyssier, arqueología de Plailly, pp. 12–15 y 22",
+        "url": "https://www.revue-archeologique-picardie.fr/bibliotheque-2023/Veyssier%202020.pdf#page=12"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

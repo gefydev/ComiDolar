@@ -4,7 +4,7 @@ import {
   CBC_SUBJECTS,
   CNBA_APPROVED_5TH,
   PELLE_APPROVED_5TH,
-  } from "../db/carrerasUba";
+} from "../db/carrerasUba";
 
 export default function FutureCalculator() {
   const [colegio, setColegio] = useState<"cnba" | "pelle">("cnba");
@@ -421,7 +421,9 @@ export default function FutureCalculator() {
                 <span className="text-zinc-600 dark:text-zinc-400">
                   Ingreso a carrera:
                 </span>
-                <span className="font-bold text-[var(--link)]">{cbcEntryDate}</span>
+                <span className="font-bold text-[var(--link)]">
+                  {cbcEntryDate}
+                </span>
               </div>
             </div>
           </div>
@@ -585,7 +587,9 @@ export default function FutureCalculator() {
                 <span className="text-zinc-600 dark:text-zinc-400">
                   Ingreso a carrera:
                 </span>
-                <span className="font-bold text-[var(--link)]">Marzo de 2028</span>
+                <span className="font-bold text-[var(--link)]">
+                  Marzo de 2028
+                </span>
               </div>
             </div>
           </div>

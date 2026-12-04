@@ -1,0 +1,454 @@
+[
+  {
+    "id": "PAR-caminotela",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Camino de los tejidos del norte",
+    "intro": "París, ruta de Saint-Denis, entre el año 1101 y el 1200. Mango cruza un camino de llegada de tejidos del norte.",
+    "opciones": [
+      {
+        "texto": "Seguir el camino hasta la plaza.",
+        "desenlace": "Mango llega con los tejidos y gana monedas.",
+        "sinSuerte": "El carro se atasca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un rollo de tela al puesto.",
+        "desenlace": "Lo venden y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los carros que pasan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivos de París, los mercados antes y después de 1137",
+        "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/les-halles-de-paris--vie-et-transformations-dun-espace-economique-1135-1974/de-la-halle-aux-halles-xiisupesup-milieu-du-xixsupesup-siecle"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-estudios",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Lección en la escuela catedralicia",
+    "intro": "París, entorno de la escuela catedralicia, entre el año 1101 y el 1200. Mango escucha una lección o ve a quienes preparan un texto.",
+    "opciones": [
+      {
+        "texto": "Sentarse al fondo a escuchar.",
+        "desenlace": "Mango entiende la lección y gana monedas.",
+        "sinSuerte": "Nadie habla lo bastante alto.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una tablilla al maestro.",
+        "desenlace": "La usa en la clase y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los estudiantes de la sala.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Amis de Notre-Dame, escuela catedralicia medieval",
+        "url": "https://amisnotredameparis.fr/maitres-et-eleves-a-paris-au-moyen-age-ecole-cathedrale/"
+      },
+      {
+        "titulo": "Giraud, Saint-Victor, estudio sobre la comunidad intelectual",
+        "url": "https://academic.oup.com/histres/article/98/280/162/8024372"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-mercado-viejo",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1136],
+    "titulo": "Mercado de la plaza de Grève",
+    "intro": "París, plaza de Grève, entre el año 1101 y el 1136. Mango pasa por el mercado de la ribera derecha, antes de su traslado.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos del mercado.",
+        "desenlace": "Mango encuentra algo lindo y gana monedas.",
+        "sinSuerte": "Está lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta al vendedor.",
+        "desenlace": "La llena y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos de la plaza.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivos de París, los mercados antes y después de 1137",
+        "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/les-halles-de-paris--vie-et-transformations-dun-espace-economique-1135-1974/de-la-halle-aux-halles-xiisupesup-milieu-du-xixsupesup-siecle"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-molienda",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Molino en el Sena",
+    "intro": "París, puentes del Sena, entre el año 1101 y el 1200. Mango sigue el trabajo de un molino que aprovecha la corriente.",
+    "opciones": [
+      {
+        "texto": "Mirar la rueda girar con el agua.",
+        "desenlace": "Mango ve la rueda moverse y gana monedas.",
+        "sinSuerte": "La corriente está baja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saco de grano al molinero.",
+        "desenlace": "Lo muele y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ruedas del puente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cripta Arqueológica de París, dossier del Sena, pp. 17–19",
+        "url": "https://www.crypte.paris.fr/sites/default/files/2024-04/dossier_de_presse_exposition_dans_la_seine_crypte_archeologique_de_lile_de_la_cite.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-piedra",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Fases de un templo de piedra",
+    "intro": "París, Saint-Germain-des-Prés, entre el año 1101 y el 1200. Mango compara las fases de un templo de piedra y sigue el trabajo de los oficios de obra.",
+    "opciones": [
+      {
+        "texto": "Mirar a los canteros en la nave.",
+        "desenlace": "Mango ve la talla y gana monedas.",
+        "sinSuerte": "Hay andamios.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una piedra al cantero.",
+        "desenlace": "La usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas de la nave.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Parroquia de Saint-Germain-des-Prés, fases de la iglesia",
+        "url": "https://eglise-saintgermaindespres.fr/l_eglise/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-puente",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Cruzar el puente de la Cité",
+    "intro": "París, Île de la Cité, entre el año 1101 y el 1200. Mango cruza un puente entre la isla y la ribera.",
+    "opciones": [
+      {
+        "texto": "Cruzar el puente hasta la ribera.",
+        "desenlace": "Mango llega del otro lado y gana monedas.",
+        "sinSuerte": "Hay mucha gente en el paso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un farol al puente.",
+        "desenlace": "Alumbra el paso y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los arcos del puente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cripta Arqueológica de París, dossier del Sena, pp. 17–19",
+        "url": "https://www.crypte.paris.fr/sites/default/files/2024-04/dossier_de_presse_exposition_dans_la_seine_crypte_archeologique_de_lile_de_la_cite.pdf#page=17"
+      },
+      {
+        "titulo": "Musée Carnavalet, París medieval, pp. 17–19",
+        "url": "https://www.carnavalet.paris.fr/sites/default/files/2022-08/Paris%20du%20Moyen%20age%20%C3%A0%20la%20renaissance.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-rio",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Embarcación en las orillas",
+    "intro": "París, orillas del Sena, entre el año 1101 y el 1200. Mango acompaña una embarcación que trae mercaderías a la ciudad.",
+    "opciones": [
+      {
+        "texto": "Ayudar a amarrar la barca.",
+        "desenlace": "Mango ayuda y gana monedas.",
+        "sinSuerte": "La soga se enreda.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una caja al muelle.",
+        "desenlace": "La descargan y Mango gana monedas.",
+        "sinSuerte": "Se cae al agua.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las barcas del atraque.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cripta Arqueológica de París, dossier del Sena, pp. 17–19",
+        "url": "https://www.crypte.paris.fr/sites/default/files/2024-04/dossier_de_presse_exposition_dans_la_seine_crypte_archeologique_de_lile_de_la_cite.pdf#page=17"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-venta",
+    "decada": 1100,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1101, 1200],
+    "titulo": "Compra en el mercado urbano",
+    "intro": "París y sus accesos, entre el año 1101 y el 1200. Mango hace una compra en el mercado urbano.",
+    "opciones": [
+      {
+        "texto": "Pagar la compra en el puesto.",
+        "desenlace": "Mango paga bien y gana monedas.",
+        "sinSuerte": "No tiene el importe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una moneda al cambista.",
+        "desenlace": "Se la cambian y Mango gana monedas.",
+        "sinSuerte": "La rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio de la compra.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivos de París, los mercados antes y después de 1137",
+        "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/les-halles-de-paris--vie-et-transformations-dun-espace-economique-1135-1974/de-la-halle-aux-halles-xiisupesup-milieu-du-xixsupesup-siecle"
+      },
+      {
+        "titulo": "Cripta Arqueológica de París, catálogo numismático, p. 9",
+        "url": "https://www.crypte.paris.fr/sites/default/files/2024-04/dp_or_du_pouvoir_0.pdf#page=9"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-mercado",
+    "decada": 1130,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1137, 1200],
+    "titulo": "Puestos en Champeaux",
+    "intro": "París, Champeaux, entre el año 1137 y el 1200. Mango recorre los puestos del mercado trasladado fuera del núcleo antiguo.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos.",
+        "desenlace": "Mango encuentra algo lindo y gana monedas.",
+        "sinSuerte": "Están cerrados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cesta al puesto.",
+        "desenlace": "La llenan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los puestos del mercado.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivos de París, los mercados antes y después de 1137",
+        "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/les-halles-de-paris--vie-et-transformations-dun-espace-economique-1135-1974/de-la-halle-aux-halles-xiisupesup-milieu-du-xixsupesup-siecle"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-1137",
+    "decada": 1130,
+    "anio": 1137,
+    "tipo": "historico",
+    "rango": [1137, 1137],
+    "titulo": "Traslado del mercado a Champeaux",
+    "intro": "París, año 1137. Luis VI ordena trasladar el mercado a Champeaux.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza por el traslado.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a un comerciante.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del traslado.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivos de París, los mercados antes y después de 1137",
+        "url": "https://archives.paris.fr/offre-pedagogique/ressources-pedagogiques/les-halles-de-paris--vie-et-transformations-dun-espace-economique-1135-1974/de-la-halle-aux-halles-xiisupesup-milieu-du-xixsupesup-siecle"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAR-copista",
+    "decada": 1160,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1160, 1180],
+    "titulo": "Preparar una página de manuscrito",
+    "intro": "París, ámbito de Saint-Victor y Notre-Dame, entre el año 1160 y el 1180. Mango observa cómo se prepara una página de manuscrito.",
+    "opciones": [
+      {
+        "texto": "Mirar la mano del copista.",
+        "desenlace": "Mango ve la letra nacer y gana monedas.",
+        "sinSuerte": "La tinta se seca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pincel al iluminador.",
+        "desenlace": "Lo usa en la página y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las líneas de la página.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional de Francia, manuscritos medievales de Notre-Dame",
+        "url": "https://gallica.bnf.fr/accueil/fr/html/les-manuscrits-medievaux-de-notre-dame-de-paris-en-majeste-au-musee-de-cluny"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -113,6 +113,19 @@ export function validar(
       `${en}: rango inválido`,
     );
     exigir(
+      e.anio === null ||
+        e.rango === null ||
+        (e.rango[0] <= e.anio && e.anio <= e.rango[1]),
+      `${en}: el año queda fuera del rango`,
+    );
+    // Antes de 1580 la década es la del primer año del rango (el tramo se arma con ella)
+    exigir(
+      e.decada >= 1580 ||
+        e.rango === null ||
+        e.decada === Math.floor(e.rango[0] / 10) * 10,
+      `${en}: la década no es la del inicio del rango`,
+    );
+    exigir(
       e.marca === null || datos.marcas.some((m) => m.id === e.marca),
       `${en}: marca inexistente (${e.marca})`,
     );
@@ -145,11 +158,11 @@ export function validar(
       exigir(f[m]?.length > 0 && f[m].every(texto), `frases ${clave}: ${m}`);
 
   const [desde, hasta] = datos.manifiesto.zona;
-  for (let d = desde; d <= hasta; d += 10)
+  for (let a = desde; a <= hasta; a++)
     exigir(
-      datos.manifiesto.escenas.filter((s) => d >= s.desde && d <= s.hasta)
+      datos.manifiesto.escenas.filter((s) => a >= s.desde && a <= s.hasta)
         .length === 1,
-      `década ${d}: tiene que tener exactamente una escena`,
+      `año ${a}: tiene que tener exactamente una escena`,
     );
   for (const tramo of datos.manifiesto.escenas)
     exigir(

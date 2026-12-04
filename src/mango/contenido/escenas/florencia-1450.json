@@ -1,0 +1,36 @@
+{
+  "id": "florencia-1450",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#5f95c4",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "florencia-1450/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "florencia-1450/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "florencia-1450/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "florencia-1450/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

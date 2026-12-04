@@ -23,7 +23,7 @@ const mango = {
       // Las historias de las épocas lejanas: solo existen con el juego abierto
       if (habilitado)
         injectRoute({
-          pattern: "/mango/tramos/[decada].json",
+          pattern: "/mango/tramos/[id].json",
           entrypoint: "./src/mango/paginas/tramo.json.ts",
           prerender: true,
         });

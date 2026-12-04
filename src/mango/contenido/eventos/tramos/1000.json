@@ -1,0 +1,454 @@
+[
+  {
+    "id": "TOL-agua",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Acceso a un aljibe",
+    "intro": "Toledo, entre el año 1001 y el 1100. Mango visita el acceso a un aljibe que guarda agua.",
+    "opciones": [
+      {
+        "texto": "Bajar la escalera del aljibe.",
+        "desenlace": "Mango llega al agua y gana monedas.",
+        "sinSuerte": "Los escalones están mojados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde al brocal.",
+        "desenlace": "Lo llena y Mango gana monedas.",
+        "sinSuerte": "Se vuelca.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los escalones del acceso.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Granada, aljibe y grafitos árabes de Toledo",
+        "url": "https://digibug.ugr.es/handle/10481/18620"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-bano",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Entorno de un baño",
+    "intro": "Toledo, San Sebastián de Yuso, entre el año 1001 y el 1100. Mango recorre el entorno de un baño con salas de distinta temperatura.",
+    "opciones": [
+      {
+        "texto": "Pasar de la sala tibia a la caliente.",
+        "desenlace": "Mango recorre las salas y gana monedas.",
+        "sinSuerte": "La sala caliente está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una toalla al baño.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se moja de más.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las salas del conjunto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "BOE, conjunto arqueológico de los baños de San Sebastián",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-14641&lang=es"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-caldera",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Mantener caliente el baño",
+    "intro": "Toledo, San Sebastián de Yuso, entre el año 1001 y el 1100. Mango observa el trabajo de mantener caliente el baño.",
+    "opciones": [
+      {
+        "texto": "Mirar el fuego de la caldera.",
+        "desenlace": "Mango ve el fuego arder y gana monedas.",
+        "sinSuerte": "El humo le da en la cara.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar leña a la caldera.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los leños del montón.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "BOE, conjunto arqueológico de los baños de San Sebastián",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-14641&lang=es"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-camino",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Viaje a un asentamiento del territorio",
+    "intro": "Toledo y su territorio, entre el año 1001 y el 1100. Mango viaja hacia un asentamiento del territorio toledano.",
+    "opciones": [
+      {
+        "texto": "Seguir el camino hasta el asentamiento.",
+        "desenlace": "Mango llega y gana monedas.",
+        "sinSuerte": "El camino está embarrado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al pueblo vecino.",
+        "desenlace": "La reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caminos que se cruzan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio arqueológico de Toledo y su territorio",
+        "url": "https://www.academia.edu/168739769/Toledo_en_%C3%A9poca_de_la_frontera"
+      },
+      {
+        "titulo": "Investigación de Villajos y Arroyo Valdespino, Toledo, siglos X–XI",
+        "url": "https://www.academia.edu/6436418/Dos_asentamientos_rurales_en_el_territorio_de_Fa%E1%B8%A5%E1%B9%A3_al-lu%C5%B7%C5%B7_de_la_mad%C4%ABna_de_Toledo_siglos_X_XI_Villajos_Campo_de_Criptana_y_Arroyo_Valdespino_Herencia_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-hogar",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Trabajo doméstico en el campo",
+    "intro": "Territorio de Toledo, entre el año 1001 y el 1100. Mango ve el trabajo doméstico en un asentamiento rural.",
+    "opciones": [
+      {
+        "texto": "Sentarse junto al fuego de la casa.",
+        "desenlace": "Mango comparte la comida y gana monedas.",
+        "sinSuerte": "El fuego se apaga.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una olla a la cocina.",
+        "desenlace": "La usan y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los recipientes de la casa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Investigación de Villajos y Arroyo Valdespino, Toledo, siglos X–XI",
+        "url": "https://www.academia.edu/6436418/Dos_asentamientos_rurales_en_el_territorio_de_Fa%E1%B8%A5%E1%B9%A3_al-lu%C5%B7%C5%B7_de_la_mad%C4%ABna_de_Toledo_siglos_X_XI_Villajos_Campo_de_Criptana_y_Arroyo_Valdespino_Herencia_"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-marca",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Trazo de escritura árabe",
+    "intro": "Toledo, entre el año 1001 y el 1100. Mango reconoce un trazo de escritura árabe en una estructura hidráulica.",
+    "opciones": [
+      {
+        "texto": "Acercarse al muro del aljibe.",
+        "desenlace": "Mango ve el trazo con claridad y gana monedas.",
+        "sinSuerte": "El trazo está gastado.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una tiza para calcar.",
+        "desenlace": "El calco queda bien y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los trazos visibles.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Universidad de Granada, aljibe y grafitos árabes de Toledo",
+        "url": "https://digibug.ugr.es/handle/10481/18620"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-muro",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Obra de mampostería y ladrillo",
+    "intro": "Toledo, entre el año 1001 y el 1100. Mango ve una obra en que se combinan mampostería y ladrillo.",
+    "opciones": [
+      {
+        "texto": "Mirar la hilada de ladrillos.",
+        "desenlace": "Mango distingue el aparejo y gana monedas.",
+        "sinSuerte": "Hay polvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ladrillo al albañil.",
+        "desenlace": "Lo usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las hiladas del muro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "BOE, conjunto arqueológico de los baños de San Sebastián",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-14641&lang=es"
+      },
+      {
+        "titulo": "CSIC, investigación de ladrillo hacia 1000",
+        "url": "https://arqarqt.revistas.csic.es/index.php/arqarqt/article/download/234/387?inline=1"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-taller",
+    "decada": 1000,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1001, 1100],
+    "titulo": "Vajilla del mercado regional",
+    "intro": "Toledo y su territorio, entre el año 1001 y el 1100. Mango compara la vajilla de un mercado regional.",
+    "opciones": [
+      {
+        "texto": "Recorrer los puestos de vajilla.",
+        "desenlace": "Mango encuentra una pieza linda y gana monedas.",
+        "sinSuerte": "Están todos cerrados.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plato al vendedor.",
+        "desenlace": "Lo compara y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los platos de cada puesto.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Investigación de Villajos y Arroyo Valdespino, Toledo, siglos X–XI",
+        "url": "https://www.academia.edu/6436418/Dos_asentamientos_rurales_en_el_territorio_de_Fa%E1%B8%A5%E1%B9%A3_al-lu%C5%B7%C5%B7_de_la_mad%C4%ABna_de_Toledo_siglos_X_XI_Villajos_Campo_de_Criptana_y_Arroyo_Valdespino_Herencia_"
+      },
+      {
+        "titulo": "Estudio de vidrio de Ciudad de Vascos, Universidad de Jaén",
+        "url": "https://revistaselectronicas.ujaen.es/index.php/ATM/article/download/3202/2570/10727"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-palacio",
+    "decada": 1050,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1050, 1075],
+    "titulo": "Arquería de yeso tallado",
+    "intro": "Toledo, entorno palatino, entre el año 1050 y el 1075. Mango observa una arquería de yeso tallado de época de al-Ma’mun.",
+    "opciones": [
+      {
+        "texto": "Mirar los arcos de cerca.",
+        "desenlace": "Mango ve los tallados y gana monedas.",
+        "sinSuerte": "Un guardia le pide que se aleje.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pincel para limpiar.",
+        "desenlace": "El guardia lo deja usar el pincel y Mango gana monedas.",
+        "sinSuerte": "Lo retiran.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los arcos de la galería.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Patrimonio de Castilla-La Mancha, arquería de al-Ma’mun",
+        "url": "https://cultura.castillalamancha.es/node/10617"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-vidrio",
+    "decada": 1050,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1051, 1100],
+    "titulo": "Vasos y copas de vidrio",
+    "intro": "Ciudad de Vascos, variante regional, entre el año 1051 y el 1100. Mango mira vasos y copas de vidrio de un conjunto fechado en la segunda mitad del XI.",
+    "opciones": [
+      {
+        "texto": "Mirar las copas en la vitrina.",
+        "desenlace": "Mango ve una forma clara y gana monedas.",
+        "sinSuerte": "El vidrio refleja la luz.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vaso al vidriero.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las copas de la vitrina.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio de vidrio de Ciudad de Vascos, Universidad de Jaén",
+        "url": "https://revistaselectronicas.ujaen.es/index.php/ATM/article/download/3202/2570/10727"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TOL-1085",
+    "decada": 1080,
+    "anio": 1085,
+    "tipo": "historico",
+    "rango": [1085, 1085],
+    "titulo": "Alfonso VI controla Toledo",
+    "intro": "Toledo, año 1085. Alfonso VI pasa a controlar Toledo.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza por el cambio.",
+        "desenlace": "Le explican el cambio. Mango anota lo que oye.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al barrio.",
+        "desenlace": "El aviso llega. El cambio sigue igual.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Iberia 1000–1400",
+        "url": "https://artistproject.metmuseum.org/toah/ht/07/eusi.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "FRA-800",
+    "decada": 800,
+    "anio": 800,
+    "tipo": "historico",
+    "rango": [800, 800],
+    "titulo": "Coronación de Carlomagno en Roma",
+    "intro": "Roma, año 800. León III corona emperador a Carlomagno en Roma.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la plaza por la ceremonia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la basílica.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la ceremonia.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Francia 500–1000",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/06/euwf.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-capilla-uso",
+    "decada": 800,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [805, 900],
+    "titulo": "Visitar la capilla octogonal",
+    "intro": "Aquisgrán, entre el año 805 y el 900. Mango visita el núcleo octogonal de la capilla palatina.",
+    "opciones": [
+      {
+        "texto": "Entrar al núcleo y mirar la cúpula.",
+        "desenlace": "Mango ve el corazón carolingio y gana monedas.",
+        "sinSuerte": "Hay tanta gente que no ve.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela al altar.",
+        "desenlace": "La encienden y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas del núcleo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNESCO, catedral y capilla palatina de Aquisgrán",
+        "url": "https://whc.unesco.org/en/list/00003/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-814",
+    "decada": 810,
+    "anio": 814,
+    "tipo": "historico",
+    "rango": [814, 814],
+    "titulo": "Muere Carlomagno",
+    "intro": "Aquisgrán y región carolingia, año 814. Muere Carlomagno. Su hijo Luis le sucede al frente del imperio.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la capilla qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al palacio.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre del nuevo emperador.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Francia 500–1000",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/06/euwf.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRA-843",
+    "decada": 840,
+    "anio": 843,
+    "tipo": "historico",
+    "rango": [843, 843],
+    "titulo": "Tratado de Verdún",
+    "intro": "Verdún, año 843. El Tratado de Verdún divide el imperio carolingio entre los tres hermanos firmantes.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la ciudad por el reparto.",
+        "desenlace": "Le explican el reparto y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia al notario.",
+        "desenlace": "La guarda y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar los nombres de los hermanos.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Biblioteca Nacional de Francia, Tratado de Verdún",
+        "url": "https://catalogue.bnf.fr/ark:/12148/cb16734735c"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

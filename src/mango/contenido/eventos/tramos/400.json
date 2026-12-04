@@ -1,0 +1,506 @@
+[
+  {
+    "id": "RAV-almacen",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Almacén portuario de Classe",
+    "intro": "Rávena y Classe, entre el año 401 y el 700. Mango lleva mercancía a un almacén portuario con acceso al canal.",
+    "opciones": [
+      {
+        "texto": "Entrar al depósito con la carga.",
+        "desenlace": "Mango deja la mercancía y gana monedas.",
+        "sinSuerte": "La hilera de depósitos está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cajón al encargado.",
+        "desenlace": "Lo recibe y Mango gana monedas.",
+        "sinSuerte": "Se cae en el canal.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los depósitos de la hilera.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cosentino, Universidad de Bolonia, economía de Rávena, pp. 11 y 19–22",
+        "url": "https://cris.unibo.it/bitstream/11585/808962/4/The-structural-features.pdf#page=11"
+      },
+      {
+        "titulo": "Cirelli y Tůmová, arqueología del paisaje de Rávena y Classe",
+        "url": "https://www.postclassical.it/PCA_Vol.14_files/PCA14_2024_Tumova-Cirelli.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-anforas",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Reconocer ánforas",
+    "intro": "Classe, entre el año 401 y el 700. Mango reconoce ánforas de distintas procedencias.",
+    "opciones": [
+      {
+        "texto": "Mirar las ánforas del muelle.",
+        "desenlace": "Mango reconoce dos procedencias y gana monedas.",
+        "sinSuerte": "Todas se parecen.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un fragmento al alfarero.",
+        "desenlace": "Lo mira y Mango gana monedas.",
+        "sinSuerte": "Se rompe más.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la forma de las asas.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cosentino, Universidad de Bolonia, economía de Rávena, pp. 11 y 19–22",
+        "url": "https://cris.unibo.it/bitstream/11585/808962/4/The-structural-features.pdf#page=11"
+      },
+      {
+        "titulo": "Agostini y cols., cerámicas de vida cotidiana de Rávena y Classe",
+        "url": "https://www.academia.edu/71096914/9_Ravenna_Classe_and_its_Surroundings_Pottery_as_a_Mirror_of_Everyday_Life"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-canal",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Costear un canal",
+    "intro": "Rávena y Classe, entre el año 401 y el 700. Mango llega por un brazo de agua o lo costea a pie.",
+    "opciones": [
+      {
+        "texto": "Seguir la orilla del canal.",
+        "desenlace": "Mango llega al núcleo conectado y gana monedas.",
+        "sinSuerte": "El camino se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cuerda al barquero.",
+        "desenlace": "La usa y Mango gana monedas.",
+        "sinSuerte": "Se enreda.",
+        "creativa": true
+      },
+      {
+        "texto": "Dibujar un tramo del canal.",
+        "desenlace": "El dibujo queda bien y gana una moneda.",
+        "sinSuerte": "Se borra.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cirelli y Tůmová, arqueología del paisaje de Rávena y Classe",
+        "url": "https://www.postclassical.it/PCA_Vol.14_files/PCA14_2024_Tumova-Cirelli.pdf"
+      },
+      {
+        "titulo": "Cosentino, Universidad de Bolonia, economía de Rávena, pp. 11 y 19–22",
+        "url": "https://cris.unibo.it/bitstream/11585/808962/4/The-structural-features.pdf#page=11"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-carga",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Traslado de provisiones",
+    "intro": "Rávena y llanura adriática, entre el año 401 y el 700. Mango acompaña el traslado de provisiones entre el puerto y la ciudad.",
+    "opciones": [
+      {
+        "texto": "Caminar junto al carro hasta la ciudad.",
+        "desenlace": "Mango llega con la carga y gana monedas.",
+        "sinSuerte": "El carro se atasca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bolsa al mercado.",
+        "desenlace": "La venden y Mango gana monedas.",
+        "sinSuerte": "Se rasga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bultos del carro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cosentino, Universidad de Bolonia, economía de Rávena, pp. 11 y 19–22",
+        "url": "https://cris.unibo.it/bitstream/11585/808962/4/The-structural-features.pdf#page=11"
+      },
+      {
+        "titulo": "Cirelli y Tůmová, arqueología del paisaje de Rávena y Classe",
+        "url": "https://www.postclassical.it/PCA_Vol.14_files/PCA14_2024_Tumova-Cirelli.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-culto",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Entorno del complejo episcopal",
+    "intro": "Rávena, entre el año 401 y el 700. Mango entra en el entorno del complejo episcopal.",
+    "opciones": [
+      {
+        "texto": "Entrar al atrio y mirar la puerta.",
+        "desenlace": "Mango ve la decoración y gana monedas.",
+        "sinSuerte": "Hay mucha gente y no entra.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela a la entrada.",
+        "desenlace": "La encienden y Mango gana monedas.",
+        "sinSuerte": "Se apaga.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas del atrio.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cirelli y Tůmová, arqueología del paisaje de Rávena y Classe",
+        "url": "https://www.postclassical.it/PCA_Vol.14_files/PCA14_2024_Tumova-Cirelli.pdf"
+      },
+      {
+        "titulo": "UNESCO, monumentos paleocristianos de Rávena",
+        "url": "https://whc.unesco.org/en/list/788"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-obra",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Material de construcción",
+    "intro": "Rávena, entre el año 401 y el 700. Mango ve cómo se talla o acomoda material de construcción cerca de una obra urbana.",
+    "opciones": [
+      {
+        "texto": "Mirar al cantero trabajar la piedra.",
+        "desenlace": "Mango ve la talla y gana monedas.",
+        "sinSuerte": "El polvo le molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ladrillo al albañil.",
+        "desenlace": "Lo usa en la obra y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las piezas apiladas.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tůmová y Cirelli, aportes de mármol a Rávena y Classe",
+        "url": "https://cris.unibo.it/retrieve/0ccd21e0-5163-42ab-a118-89e394565a7c/Helena_Tumova_-_Enrico_Cirelli_55-88.pdf"
+      },
+      {
+        "titulo": "Cirelli y Tůmová, arqueología del paisaje de Rávena y Classe",
+        "url": "https://www.postclassical.it/PCA_Vol.14_files/PCA14_2024_Tumova-Cirelli.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-olla",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Preparar comida en una olla",
+    "intro": "Rávena y su entorno, entre el año 401 y el 700. Mango prepara comida en una olla de cerámica común.",
+    "opciones": [
+      {
+        "texto": "Calentar la olla en el fogón.",
+        "desenlace": "La comida queda lista y Mango gana monedas.",
+        "sinSuerte": "El fuego se apaga.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar verduras a la cocina.",
+        "desenlace": "Las cocinan y Mango gana monedas.",
+        "sinSuerte": "Se marchitan.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ollas del estante.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Agostini y cols., cerámicas de vida cotidiana de Rávena y Classe",
+        "url": "https://www.academia.edu/71096914/9_Ravenna_Classe_and_its_Surroundings_Pottery_as_a_Mirror_of_Everyday_Life"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-vaso",
+    "decada": 400,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [401, 700],
+    "titulo": "Pasar una bebida al vaso",
+    "intro": "Classe, entre el año 401 y el 700. Mango pasa una bebida de una jarra a un vaso.",
+    "opciones": [
+      {
+        "texto": "Servir la bebida con cuidado.",
+        "desenlace": "Mango llena el vaso y gana monedas.",
+        "sinSuerte": "Se derrama.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el vaso al mostrador.",
+        "desenlace": "Lo llenan y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los vasos de la mesa.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Maltoni y cols., vidrios de Classe, Universidad de Padua",
+        "url": "https://www.research.unipd.it/bitstream/11577/3146761/2/HerSc_Maltoni_etal2015.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-acta",
+    "decada": 440,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [445, 700],
+    "titulo": "Escribir un acto en papiro",
+    "intro": "Rávena, entre el año 445 y el 700. Mango ve trabajar a quien pone un acto por escrito en papiro.",
+    "opciones": [
+      {
+        "texto": "Mirar la mano del escribano.",
+        "desenlace": "Mango ve la letra y gana monedas.",
+        "sinSuerte": "La tinta se seca.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una hoja al escribano.",
+        "desenlace": "La usa en el acto y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los renglones del documento.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cosentino, Universidad de Bolonia, economía de Rávena, pp. 11 y 19–22",
+        "url": "https://cris.unibo.it/bitstream/11585/808962/4/The-structural-features.pdf#page=11"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-410",
+    "decada": 410,
+    "anio": 410,
+    "tipo": "historico",
+    "rango": [410, 410],
+    "titulo": "Saqueo de Roma",
+    "intro": "Roma, año 410. El ejército de Alarico saquea Roma.",
+    "opciones": [
+      {
+        "texto": "Observar la ciudad desde lejos.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. El saqueo ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-476",
+    "decada": 470,
+    "anio": 476,
+    "tipo": "historico",
+    "rango": [476, 476],
+    "titulo": "Fin del Imperio en Occidente",
+    "intro": "Rávena, año 476. Odoacro depone a Rómulo Augústulo y asume el control de Italia.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el mercado qué cambia.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al despacho.",
+        "desenlace": "Lo reciben y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cambio.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-493",
+    "decada": 490,
+    "anio": 493,
+    "tipo": "historico",
+    "rango": [493, 493],
+    "titulo": "Teodorico y Odoacro",
+    "intro": "Rávena, año 493. Teodorico entra en Rávena y mata a Odoacro.",
+    "opciones": [
+      {
+        "texto": "Observar la entrada desde la muralla.",
+        "desenlace": "Mango ve a la gente cerrar las puertas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la plaza.",
+        "desenlace": "El aviso llega. La entrada ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

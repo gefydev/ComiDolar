@@ -4,7 +4,7 @@ import { PIEZAS } from "../src/mango/vestir";
 import {
   contenidoDeTramo,
   datosPublicos,
-  decadasDeTramos,
+  idsDeTramos,
 } from "../src/mango/datos";
 import { ECONOMIA, cobrar, corregirFechas } from "../src/mango/economia";
 import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
@@ -29,7 +29,7 @@ const todas = datos.accesorios;
 /** Las de la página y las que bajan por tramos */
 const historias = [
   ...datos.eventos,
-  ...decadasDeTramos().flatMap((d) => contenidoDeTramo(d)!.eventos),
+  ...idsDeTramos().flatMap((d) => contenidoDeTramo(d)!.eventos),
 ];
 const pieza = (id: string) => todas.find((a) => a.id === id)!;
 const DIA = 86_400_000;

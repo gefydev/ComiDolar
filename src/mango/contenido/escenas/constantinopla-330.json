@@ -1,0 +1,53 @@
+{
+  "id": "constantinopla-330",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#2f78c0",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "constantinopla-330/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "constantinopla-330/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "constantinopla-330/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "constantinopla-330/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [
+    {
+      "id": "columna-de-constantino",
+      "png": "constantinopla-330/obj-columna-de-constantino.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 330
+    }
+  ],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

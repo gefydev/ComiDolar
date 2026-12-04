@@ -3,7 +3,7 @@ import {
   contenido,
   contenidoDeTramo,
   datosPublicos,
-  decadasDeTramos,
+  idsDeTramos,
 } from "../src/mango/datos";
 import { vigente } from "../src/mango/escena";
 import { jugar } from "../src/mango/logica";
@@ -13,8 +13,10 @@ import type { ContenidoTramo, Datos, Evento } from "../src/mango/tipos";
 import { validar } from "../src/mango/validar";
 
 const datos = datosPublicos();
-const tramo = (d: number) => contenidoDeTramo(d)!;
-const todos = decadasDeTramos().flatMap((d) => tramo(d).eventos);
+const tramo = (d: number | string) => contenidoDeTramo(String(d))!;
+// Solo las décadas de 1800 a 1849 (las anteriores a 1580 van en otro test)
+const ids1800 = idsDeTramos().filter((id) => Number(id) >= 1800);
+const todos = ids1800.flatMap((d) => tramo(d).eventos);
 const BATALLAS = (
   "1810-08 1810-09 1811-03 1811-04 1813-01 1813-06 1814-03 1814-04 1814-05 1819-08 " +
   "1820-01 1820-02 1820-06 1826-03 1827-02 1836-06 1838-05 1839-08 1841-09 " +
@@ -32,16 +34,21 @@ const errores = (e: Evento) =>
 
 describe("1800-1849 en la página y por tramos", () => {
   test("la página no trae las épocas lejanas; los tramos sí, sin lo no publicable", () => {
-    expect(datos.eventos.every((e) => e.decada < 1800)).toBe(true);
-    expect(datos.manifiesto.zona).toEqual([1580, 1849]);
-    expect(datos.tramos.map((t) => t.decada)).toEqual([
-      1800, 1810, 1820, 1830, 1840,
+    expect(
+      datos.eventos.every((e) => e.decada >= 1580 && e.decada < 1800),
+    ).toBe(true);
+    expect(datos.manifiesto.zona).toEqual([1, 1849]);
+    const de1800 = datos.tramos.filter((t) => Number(t.id) >= 1800);
+    expect(de1800.map((t) => t.id)).toEqual([
+      "1800",
+      "1810",
+      "1820",
+      "1830",
+      "1840",
     ]);
-    for (const t of datos.tramos) {
-      expect(t.url).toMatch(
-        new RegExp(`^/mango/tramos/${t.decada}\\.json\\?v=`),
-      );
-      expect(t.alcance).toEqual([t.decada, t.decada + 9]);
+    for (const t of de1800) {
+      expect(t.url).toMatch(new RegExp(`^/mango/tramos/${t.id}\\.json\\?v=`));
+      expect(t.alcance).toEqual([Number(t.id), Number(t.id) + 9]);
     }
     // Las 401 fichas del catálogo, todas publicadas
     expect(todos).toHaveLength(401);
@@ -50,10 +57,10 @@ describe("1800-1849 en la página y por tramos", () => {
         (e) => /^18\d\d-\d\d$/.test(e.id) && !e.publicable,
       ),
     ).toEqual([]);
-    const json = JSON.stringify([datos, ...decadasDeTramos().map(tramo)]);
+    const json = JSON.stringify([datos, ...idsDeTramos().map(tramo)]);
     expect(json).not.toContain('fuentes":[]');
     // Cada tramo trae las páginas de su libreta, en el destino nuevo
-    for (const d of decadasDeTramos()) {
+    for (const d of ids1800) {
       const t = tramo(d);
       expect(t.paginas.map((p) => p.id).sort()).toEqual(
         t.eventos.map((e) => e.id).sort(),
@@ -154,8 +161,8 @@ describe("carga por tramos", () => {
     const tramos = crearTramos(d, async (url) => {
       pedidos.push(url);
       if (fallar-- > 0) throw new Error("sin red");
-      const decada = Number(/tramos\/(\d+)/.exec(url)![1]);
-      return copia(tramo(decada)) as ContenidoTramo;
+      const id = /tramos\/(\d+)/.exec(url)![1];
+      return copia(tramo(id)) as ContenidoTramo;
     });
     return {
       d,
@@ -167,11 +174,15 @@ describe("carga por tramos", () => {
 
   test("qué tramos hacen falta para unos años", () => {
     expect(tramosDe(datos.tramos, 1580, 1799)).toEqual([]);
-    expect(tramosDe(datos.tramos, 1799, 1800).map((t) => t.decada)).toEqual([
-      1800,
+    expect(tramosDe(datos.tramos, 1799, 1800).map((t) => t.id)).toEqual([
+      "1800",
     ]);
-    expect(tramosDe(datos.tramos, 1845, 1805).map((t) => t.decada)).toEqual([
-      1800, 1810, 1820, 1830, 1840,
+    expect(tramosDe(datos.tramos, 1845, 1805).map((t) => t.id)).toEqual([
+      "1800",
+      "1810",
+      "1820",
+      "1830",
+      "1840",
     ]);
     expect([
       decadaDeId("1812-03"),
@@ -202,12 +213,12 @@ describe("carga por tramos", () => {
   test("un rango baja solo lo que cruza; la libreta baja todo", async () => {
     const { d, tramos, pedidos } = fabricar();
     await tramos.cargar(1650, 1822);
-    expect(tramos.bajados().sort()).toEqual([1800, 1810, 1820]);
+    expect(tramos.bajados().sort()).toEqual(["1800", "1810", "1820"]);
     expect(await tramos.cargarDe("1840-02")).toBe(true);
-    expect(tramos.bajados().sort()).toEqual([1800, 1810, 1820, 1840]);
+    expect(tramos.bajados().sort()).toEqual(["1800", "1810", "1820", "1840"]);
     expect(await tramos.cargarDe("C1")).toBe(true);
     expect(await tramos.cargarTodo()).toBe(true);
-    expect(pedidos).toHaveLength(5);
+    expect(pedidos).toHaveLength(datos.tramos.length);
     expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(401);
   });
 

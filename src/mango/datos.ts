@@ -7,12 +7,40 @@ import accesorios from "./contenido/accesorios.json";
 import tutorial from "./contenido/tutorial.json";
 import logros from "./contenido/logros.json";
 import marcas from "./contenido/marcas.json";
+import eroma_imperial from "./contenido/escenas/roma-imperial.json";
+import econstantinopla_330 from "./contenido/escenas/constantinopla-330.json";
+import eravena_425 from "./contenido/escenas/ravena-425.json";
+import eaquisgran_800 from "./contenido/escenas/aquisgran-800.json";
+import ecordoba_califal_950 from "./contenido/escenas/cordoba-califal-950.json";
+import etoledo_1075 from "./contenido/escenas/toledo-1075.json";
+import eparis_1163 from "./contenido/escenas/paris-1163.json";
+import eruan_1250 from "./contenido/escenas/ruan-1250.json";
+import eparis_1348 from "./contenido/escenas/paris-1348.json";
+import eflorencia_1450 from "./contenido/escenas/florencia-1450.json";
+import esevilla_1503 from "./contenido/escenas/sevilla-1503.json";
+import esanlucar_1510 from "./contenido/escenas/sanlucar-1510.json";
+import erio_plata_antes_1580 from "./contenido/escenas/rio-plata-antes-1580.json";
 import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
 import buenosAires from "./contenido/escenas/buenos-aires-1810.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
+import t0 from "./contenido/eventos/tramos/0.json";
+import t200 from "./contenido/eventos/tramos/200.json";
+import t300 from "./contenido/eventos/tramos/300.json";
+import t400 from "./contenido/eventos/tramos/400.json";
+import t500 from "./contenido/eventos/tramos/500.json";
+import t600 from "./contenido/eventos/tramos/600.json";
+import t700 from "./contenido/eventos/tramos/700.json";
+import t800 from "./contenido/eventos/tramos/800.json";
+import t900 from "./contenido/eventos/tramos/900.json";
+import t1000 from "./contenido/eventos/tramos/1000.json";
+import t1100 from "./contenido/eventos/tramos/1100.json";
+import t1200 from "./contenido/eventos/tramos/1200.json";
+import t1300 from "./contenido/eventos/tramos/1300.json";
+import t1400 from "./contenido/eventos/tramos/1400.json";
+import t1500 from "./contenido/eventos/tramos/1500.json";
 import t1800 from "./contenido/eventos/tramos/1800.json";
 import t1810 from "./contenido/eventos/tramos/1810.json";
 import t1820 from "./contenido/eventos/tramos/1820.json";
@@ -37,11 +65,43 @@ export const contenido = {
   tutorial,
   logros,
   marcas,
-  escenas: [pampa, estancia, buenosAires],
+  escenas: [
+    eroma_imperial,
+    econstantinopla_330,
+    eravena_425,
+    eaquisgran_800,
+    ecordoba_califal_950,
+    etoledo_1075,
+    eparis_1163,
+    eruan_1250,
+    eparis_1348,
+    eflorencia_1450,
+    esevilla_1503,
+    esanlucar_1510,
+    erio_plata_antes_1580,
+    pampa,
+    estancia,
+    buenosAires,
+  ],
   eventos: [
     ...mvp,
     ...e1810,
     ...e1976,
+    ...t0,
+    ...t200,
+    ...t300,
+    ...t400,
+    ...t500,
+    ...t600,
+    ...t700,
+    ...t800,
+    ...t900,
+    ...t1000,
+    ...t1100,
+    ...t1200,
+    ...t1300,
+    ...t1400,
+    ...t1500,
     ...t1800,
     ...t1810,
     ...t1820,
@@ -76,10 +136,22 @@ const publico = (e: Evento): Datos["eventos"][number] => ({
   ...(e.azar ? { azar: e.azar } : {}),
 });
 
+/**
+ * Qué archivo lleva a un evento: de 1800 en adelante, su década; antes de
+ * 1580, el siglo en que empieza (los de varios siglos van con el primero y el
+ * `alcance` del tramo cubre todos sus años)
+ */
+const claveDeTramo = (e: Evento) =>
+  String(
+    e.decada >= 1800
+      ? e.decada
+      : Math.floor((e.rango?.[0] ?? e.decada) / 100) * 100,
+  );
+
 /** Un solo armado por build: la página y los archivos de los tramos salen de acá */
 let armado: {
   datos: Datos;
-  tramos: Map<number, ContenidoTramo>;
+  tramos: Map<string, ContenidoTramo>;
 } | null = null;
 
 function armar() {
@@ -88,7 +160,7 @@ function armar() {
   if (errores.length)
     throw new Error(`Contenido de Mango inválido:\n${errores.join("\n")}`);
 
-  const { zona, diferidos } = contenido.manifiesto;
+  const { zona, diferidos, diferidosAntes } = contenido.manifiesto;
   const [desde, hasta] = zona;
   const enZona = (e: Evento) => {
     const [a, b] = e.rango ?? [e.decada, e.decada + 9];
@@ -96,36 +168,38 @@ function armar() {
   };
   const eventos = contenido.eventos.filter((e) => e.publicable && enZona(e));
   const libreta = prepararLibreta(eventos);
-  const diferido = (e: Evento) => e.decada >= diferidos;
+  const diferido = (e: Evento) =>
+    e.decada >= diferidos || e.decada < diferidosAntes;
   const lejos = new Set(eventos.filter(diferido).map((e) => e.id));
 
-  const tramos = new Map<number, ContenidoTramo>();
+  const tramos = new Map<string, ContenidoTramo>();
   for (const e of eventos.filter(diferido)) {
-    const t = tramos.get(e.decada) ?? { eventos: [], paginas: [] };
+    const clave = claveDeTramo(e);
+    const t = tramos.get(clave) ?? { eventos: [], paginas: [] };
     t.eventos.push(publico(e));
-    tramos.set(e.decada, t);
+    tramos.set(clave, t);
   }
   for (const pagina of libreta.paginas.filter((p) => lejos.has(p.id))) {
     const e = eventos.find((x) => x.id === pagina.id)!;
-    tramos.get(e.decada)!.paginas.push(pagina);
+    tramos.get(claveDeTramo(e))!.paginas.push(pagina);
   }
   const lista = [...tramos.entries()]
-    .sort(([a], [b]) => a - b)
-    .map(([decada, t]) => {
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([id, t]) => {
       const rangos = eventos
-        .filter((e) => e.decada === decada && diferido(e))
+        .filter((e) => diferido(e) && claveDeTramo(e) === id)
         .map((e) => e.rango ?? [e.decada, e.decada + 9]);
       const hash = createHash("sha1")
         .update(JSON.stringify(t))
         .digest("hex")
         .slice(0, 10);
       return {
-        decada,
+        id,
         alcance: [
           Math.min(...rangos.map((r) => r[0])),
           Math.max(...rangos.map((r) => r[1])),
         ] as [number, number],
-        url: `/mango/tramos/${decada}.json?v=${hash}`,
+        url: `/mango/tramos/${id}.json?v=${hash}`,
       };
     });
 
@@ -147,8 +221,8 @@ function armar() {
 export const datosPublicos = (): Datos => armar().datos;
 
 /** Lo que baja el navegador cuando Mango llega a esa década */
-export const contenidoDeTramo = (decada: number) => armar().tramos.get(decada);
-export const decadasDeTramos = () => [...armar().tramos.keys()];
+export const contenidoDeTramo = (id: string) => armar().tramos.get(id);
+export const idsDeTramos = () => [...armar().tramos.keys()];
 
 function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
   const ids = new Set(eventos.map((e) => e.id));
@@ -189,9 +263,11 @@ function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
         const id = idsDiseno[e.id] ?? e.id;
         const mapa = diseno.eventos[id as keyof typeof diseno.eventos];
         const ejemplo = diseno.paginas.find((p) => p.id === ejemploPorId[e.id]);
-        const anio = e.anio;
+        // Antes de 1580 también las escenas de tramo van a su época (por el
+        // primer año); de 1580 en adelante, solo los hechos con año
+        const anio = e.decada < 1580 ? (e.anio ?? e.rango![0]) : e.anio;
         const destino =
-          e.tipo !== "historico" || anio === null
+          anio === null || (e.tipo !== "historico" && e.decada >= 1580)
             ? "Otras"
             : (diseno.destinos.slice(0, -1).find((rango) => {
                 const [desde, hasta] = rango.split("-").map(Number);

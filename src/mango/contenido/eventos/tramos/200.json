@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ROM-212",
+    "decada": 210,
+    "anio": 212,
+    "tipo": "historico",
+    "rango": [212, 212],
+    "titulo": "Ciudadanía para los libres del imperio",
+    "intro": "Roma y provincias, año 212. La constitución de Caracalla amplía la ciudadanía romana a los habitantes libres del imperio.",
+    "opciones": [
+      {
+        "texto": "Preguntar en el foro qué cambia.",
+        "desenlace": "Le explican el alcance y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un documento a un funcionario.",
+        "desenlace": "Lo revisa y Mango gana monedas.",
+        "sinSuerte": "Lo deja en el banco.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la medida.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Escribe mal el día.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de la península italiana 1–500",
+        "url": "https://www.metmuseum.org/it/toah/ht/05/eust"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "id": "ravena-425",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#4a82b8",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "ravena-425/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "ravena-425/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "ravena-425/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "ravena-425/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "objetos": [
+    {
+      "id": "mausoleo-gala-placidia",
+      "png": "ravena-425/obj-mausoleo-gala-placidia.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 430
+    },
+    {
+      "id": "san-vital",
+      "png": "ravena-425/obj-san-vital.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 526
+    },
+    {
+      "id": "mausoleo-teodorico",
+      "png": "ravena-425/obj-mausoleo-teodorico.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 520
+    }
+  ],
+  "bordes": {
+    "contrato": "pampa-v1",
+    "franja": 24,
+    "tramado": 24
+  }
+}

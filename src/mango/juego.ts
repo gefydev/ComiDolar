@@ -1166,9 +1166,9 @@ export async function iniciar(datos: Datos) {
     const extremo =
       visible === null
         ? null
-        : visible === zona[0]
+        : visible === 1580
           ? "visto-1580"
-          : // El extremo de la primera zona (1580-1799): no cambia al sumar épocas
+          : // Los extremos de la primera zona (1580-1799): no cambian al sumar épocas
             visible === 1799
             ? "visto-1799"
             : null;

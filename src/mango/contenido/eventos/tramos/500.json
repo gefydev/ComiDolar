@@ -1,0 +1,82 @@
+[
+  {
+    "id": "RAV-mosaico",
+    "decada": 550,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [550, 700],
+    "titulo": "Mirar un mosaico",
+    "intro": "Rávena y Classe, entre el año 550 y el 700. Mango observa un mosaico e identifica cómo las piezas responden a la luz.",
+    "opciones": [
+      {
+        "texto": "Mirar el mosaico con el sol de la tarde.",
+        "desenlace": "Mango ve el brillo de las piezas y gana monedas.",
+        "sinSuerte": "Una nube tapa la luz.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un vidrio al artesano.",
+        "desenlace": "Lo usa en el taller y Mango gana monedas.",
+        "sinSuerte": "Se quiebra.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las teselas de un cuadro.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UNESCO, monumentos paleocristianos de Rávena",
+        "url": "https://whc.unesco.org/en/list/788"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RAV-590",
+    "decada": 590,
+    "anio": 590,
+    "tipo": "historico",
+    "rango": [590, 590],
+    "titulo": "Inicio del pontificado de Gregorio I",
+    "intro": "Roma, año 590. Gregorio I comienza su pontificado.",
+    "opciones": [
+      {
+        "texto": "Preguntar en la iglesia por el cambio.",
+        "desenlace": "Le explican y Mango gana monedas.",
+        "sinSuerte": "Nadie sabe.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al clérigo.",
+        "desenlace": "La recibe y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del pontificado.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Met, cronología de Italia 500–1000",
+        "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/06/eust.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

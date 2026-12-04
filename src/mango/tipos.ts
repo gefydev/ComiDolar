@@ -190,13 +190,16 @@ export interface Manifiesto {
   zona: [number, number];
   /** Los eventos de esta década en adelante se bajan por tramos, al hacer falta */
   diferidos: number;
+  /** Y los de décadas anteriores a esta (las épocas lejanas, 1–1579) */
+  diferidosAntes: number;
   /** Qué escena se ve en cada tramo de años (inclusive) */
   escenas: { id: string; lugar: string; desde: number; hasta: number }[];
 }
 
 /** Un pedazo de la historia que se baja solo cuando Mango llega a esos años */
 export interface Tramo {
-  decada: number;
+  /** Nombre del archivo: la década (1800–1849) o el siglo de inicio (1–1579) */
+  id: string;
   /** Años (inclusive) en los que sus eventos pueden salir */
   alcance: [number, number];
   url: string;

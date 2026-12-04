@@ -86,7 +86,7 @@ import {
 import { crearTravesia } from "./travesia-ui";
 import { crearTramos, decadaDeId } from "./tramos";
 import {
-  anioDeId,
+  anioDeFicha,
   fijarEvento,
   parametrosDePrueba,
   sostenerEvento,
@@ -246,8 +246,7 @@ export async function iniciar(datos: Datos) {
     : undefined;
   let estadoForzado: "por poner" | "pendiente" | "agotado" = "por poner";
   const anioPrueba =
-    Number(prueba.get("anio")) ||
-    (forzado ? (anioDeId(forzado.id) ?? forzado.rango?.[0] ?? null) : null);
+    Number(prueba.get("anio")) || (forzado ? anioDeFicha(forzado, zona) : null);
   const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
 
   let cotizaciones: Cotizaciones | null = null;

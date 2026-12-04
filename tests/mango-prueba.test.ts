@@ -1,13 +1,19 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
+  anioDeFicha,
   anioDeId,
   atajosHabilitados,
   fijarEvento,
   parametrosDePrueba,
   sostenerEvento,
 } from "../src/mango/prueba";
-import { datosPublicos } from "../src/mango/datos";
+import {
+  contenidoDeTramo,
+  datosPublicos,
+  idsDeTramos,
+} from "../src/mango/datos";
+import { pool } from "../src/mango/logica";
 import { avanzar } from "../src/mango/logica";
 import { nuevo } from "../src/mango/guardado";
 
@@ -178,5 +184,46 @@ describe("?evento= gana siempre", () => {
     );
     expect(e.pendiente).not.toBeNull();
     expect(e.pendiente!.id).not.toBe("1650-A");
+  });
+});
+
+describe("?evento= abre cualquier ficha", () => {
+  const datos = datosPublicos();
+  const zona = datos.manifiesto.zona;
+  const fichas = [
+    ...datos.eventos,
+    ...idsDeTramos().flatMap((id) => contenidoDeTramo(id)!.eventos),
+  ];
+
+  test("todas las fichas (de la página y de los tramos) tienen un año en que salen", () => {
+    expect(fichas.length).toBeGreaterThan(600);
+    const sinAnio = fichas
+      .filter((f) => {
+        const anio = anioDeFicha(f, zona);
+        return anio === null || !pool([f], anio, zona).includes(f);
+      })
+      .map((f) => f.id);
+    expect(sinAnio).toEqual([]);
+  });
+
+  test("el año sale del id, del rango o de la década, y el id no pisa a un rango que no lo incluye", () => {
+    const ficha = (id: string) => fichas.find((f) => f.id === id)!;
+    expect(anioDeFicha(ficha("1813-01"), zona)).toBe(1813);
+    expect(anioDeFicha(ficha("AM-FRED"), zona)).toBe(
+      ficha("AM-FRED").rango![0],
+    );
+    // «1650-D» dice 1650 pero vale de 1661 a 1680
+    expect(anioDeFicha(ficha("1650-D"), zona)).toBe(1661);
+    // sin año en el id ni rango: la década
+    expect(anioDeFicha(ficha("A-1"), zona)).toBe(1620);
+  });
+
+  test("las fichas con escena propia apuntan a un fondo que existe", () => {
+    const fondos = new Set(datos.manifiesto.fondos.map((f) => f.id));
+    const con = fichas.filter((f) => f.escena);
+    expect(con.length).toBeGreaterThan(0);
+    expect(con.filter((f) => !fondos.has(f.escena!)).map((f) => f.id)).toEqual(
+      [],
+    );
   });
 });

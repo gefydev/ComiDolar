@@ -512,6 +512,11 @@ body.cine #m-dicho {
   opacity: 1;
   pointer-events: auto;
 }
+/* Ya no hay nada que saltar: fuera de la vista y del orden de Tab */
+.cine-final .cine-saltar,
+.cine-final .cine-barra {
+  visibility: hidden;
+}
 /* Placa de lugar y año */
 #m-evento[data-cine] .cine-placa {
   display: block;
@@ -718,6 +723,11 @@ body.cine #m-dicho {
 .cine-reducido .opcion {
   animation: none !important;
 }
+/* Y la tarjeta de texto no se mueve: solo el fundido */
+#m-evento[data-cine].cine-reducido #m-evento-texto {
+  transition: none;
+  transform: translate(-50%, 0);
+}
 @keyframes cine-aparece {
   from {
     opacity: 0;
@@ -741,6 +751,57 @@ body.cine #m-dicho {
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+/* Pantallas bajas: todo más compacto */
+@media (max-height: 700px) {
+  #m-evento[data-cine] #m-evento-texto {
+    padding: 8px 12px;
+  }
+  #m-evento[data-cine] h2 {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+  .cine-parte {
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  #m-evento[data-cine] #m-evento-abajo {
+    gap: 6px;
+  }
+  #m-evento[data-cine] .opcion {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  #m-evento[data-cine]:not(.cine-resuelto) #m-evento-despues {
+    min-height: 38px;
+  }
+}
+/* Apaisado y bajo: el texto a un lado, las opciones al otro y la escena en el medio */
+@media (max-height: 480px) and (orientation: landscape) {
+  #m-evento[data-cine] #m-evento-texto {
+    left: 12px;
+    width: min(40%, 380px);
+    max-height: calc(100% - var(--bar) - 20px);
+    overflow: auto;
+    transform: translate(0, -14px);
+  }
+  #m-evento[data-cine].cine-texto-ver #m-evento-texto,
+  #m-evento[data-cine].cine-reducido #m-evento-texto {
+    transform: translate(0, 0);
+  }
+  #m-evento[data-cine].cine-final #m-evento-texto {
+    top: 8px;
+    max-height: calc(100% - 16px);
+  }
+  #m-evento[data-cine] #m-evento-abajo {
+    left: auto;
+    right: 6px;
+    bottom: 8px;
+    width: min(40%, 380px);
     transform: none;
   }
 }

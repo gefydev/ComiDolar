@@ -137,11 +137,17 @@ export function crearCine(s: SoporteDeCine) {
     opcionesYFoco();
     // La escena sube para que Mango quede sobre las opciones; si la respuesta
     // cambia el alto, sigue
-    const alto = () => abajo.getBoundingClientRect().height + 12 + 10;
+    // Apaisado y bajo: el texto va a un lado y las opciones al otro, y la escena
+    // queda entera en el medio (no hace falta subirla)
+    const alto = () =>
+      matchMedia("(max-height: 480px) and (orientation: landscape)").matches
+        ? 12
+        : abajo.getBoundingClientRect().height + 12 + 10;
     mover(alto(), rapido || s.calmo.matches);
     observador?.disconnect();
     observador = new ResizeObserver(() => mover(alto(), true));
     observador.observe(abajo);
+    observador.observe(ventana);
     s.alTerminar();
   }
 
@@ -247,6 +253,11 @@ export function crearCine(s: SoporteDeCine) {
       const q = paso / PASOS;
       while (eventos.length && eventos[0][0] <= q) eventos.shift()![1]();
       if (final) return;
+      if (
+        tramado.width !== s.lienzo.width ||
+        tramado.height !== s.lienzo.height
+      )
+        igualarTramado();
       velo(Math.min(1, q / t.fundido), !t.pasos);
       if (t.paneo) {
         const k = Math.min(1, q / t.opciones);

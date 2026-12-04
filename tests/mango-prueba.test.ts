@@ -227,3 +227,14 @@ describe("?evento= abre cualquier ficha", () => {
     );
   });
 });
+
+describe("tutorial: el rango jugable sale de la zona", () => {
+  test("el paso 6 dice la zona del manifiesto, sin marcas sin reemplazar", () => {
+    const datos = datosPublicos();
+    const [desde, hasta] = datos.manifiesto.zona;
+    const texto = datos.tutorial[5].texto;
+    expect(texto).toContain(`del año ${desde} al ${hasta}`);
+    expect(JSON.stringify(datos.tutorial)).not.toMatch(/\{(desde|hasta)\}/);
+    expect(texto).not.toContain("1580 a 1799");
+  });
+});

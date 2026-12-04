@@ -210,6 +210,13 @@ function armar() {
     tramos,
     datos: {
       ...contenido,
+      // El rango jugable sale de la zona del manifiesto, no del texto
+      tutorial: contenido.tutorial.map((paso) => ({
+        ...paso,
+        texto: paso.texto
+          .replaceAll("{desde}", String(zona[0]))
+          .replaceAll("{hasta}", String(zona[1])),
+      })),
       libreta: {
         ...libreta,
         paginas: libreta.paginas.filter((p) => !lejos.has(p.id)),

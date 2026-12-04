@@ -109,6 +109,7 @@
     ],
     "accesorio": null,
     "sensible": false,
+    "cine": "corta",
     "sinAzar": false,
     "fuentes": [
       {
@@ -2158,6 +2159,7 @@
     ],
     "accesorio": null,
     "sensible": false,
+    "cine": "corta",
     "sinAzar": false,
     "fuentes": [
       {

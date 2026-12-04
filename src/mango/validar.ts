@@ -147,6 +147,14 @@ export function validar(
         datos.manifiesto.fondos.some((f) => f.id === e.escena),
       `${en}: la escena ${e.escena} no existe`,
     );
+    exigir(
+      e.cine === undefined || ["completa", "sobria", "corta"].includes(e.cine),
+      `${en}: cinemática inválida (${e.cine})`,
+    );
+    exigir(
+      e.cine !== "completa" || e.escena !== undefined,
+      `${en}: la cinemática completa necesita escena propia`,
+    );
     exigir(typeof e.publicable === "boolean", `${en}: falta "publicable"`);
     exigir(
       !e.publicable ||

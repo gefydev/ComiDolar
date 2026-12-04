@@ -14,6 +14,35 @@ export const tramoDeAnio = (anio: number) =>
     ? null
     : TRAMOS.filter((d) => anio >= d).length - 1;
 
+/** Un lugar de la zona jugable (`manifest.json › escenas`): es un «tramo» del juego */
+export interface TramoDeZona {
+  id: string;
+  desde: number;
+  hasta: number;
+}
+export const hitoDeEscena = (id: string) => `escena-${id}`;
+
+/** Anota el tramo de la zona donde se jugó una historia */
+export function anotarEscena(
+  estado: Estado,
+  anio: number,
+  escenas: TramoDeZona[],
+) {
+  const tramo = escenas.find((s) => anio >= s.desde && anio <= s.hasta);
+  if (tramo) anotar(estado, hitoDeEscena(tramo.id));
+}
+
+/**
+ * Los tramos de la zona donde ya se jugó. Antes de este registro se contaban
+ * cuatro tramos de 1580 a 1799: esos también cuentan, por el lugar que les toca.
+ */
+export const tramosJugados = (estado: Estado, escenas: TramoDeZona[]) =>
+  escenas.filter(
+    (s) =>
+      estado.hitos.includes(hitoDeEscena(s.id)) ||
+      estado.tramos.some((i) => TRAMOS[i] >= s.desde && TRAMOS[i] <= s.hasta),
+  ).length;
+
 /** Capicúa solo de cuatro cifras en adelante: antes casi todo lo es (1, 11, 101…) */
 export const esCapicua = (anio: number) =>
   anio >= 1001 && String(anio) === [...String(anio)].reverse().join("");
@@ -26,6 +55,8 @@ export interface Contexto {
   accesorios: Accesorio[];
   /** Cuántas frases tiene cada personalidad */
   frases: Record<string, number>;
+  /** Los tramos de la zona jugable (del manifiesto); para el logro de jugarlos todos */
+  escenas?: TramoDeZona[];
   /** Hora confirmada por el servidor; sin ella no se dan premios por días */
   real?: number | null;
 }
@@ -58,7 +89,7 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
       case "casas":
         return estado.casas.length;
       case "tramos":
-        return estado.tramos.length;
+        return tramosJugados(estado, contexto.escenas ?? []);
       case "caminado":
         return estado.caminado;
       case "extremos":

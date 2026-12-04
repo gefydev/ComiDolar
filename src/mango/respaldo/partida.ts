@@ -67,7 +67,8 @@ export function limpiar(entrada: unknown): Partida | null {
     siglos: [...new Set(completo.siglos)].slice(-30),
     logros: ids(completo.logros, 100),
     marcas: ids(completo.marcas, 20),
-    hitos: ids(completo.hitos, 40),
+    // Los logros de una vez más un hito por tramo de la zona (crece con las épocas)
+    hitos: ids(completo.hitos, 120),
     efemerideVista: ids(completo.efemerideVista, 16),
     // La suscripción es de este dispositivo: no viaja en la copia
     avisos: [],

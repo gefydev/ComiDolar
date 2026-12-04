@@ -9,7 +9,13 @@ import {
   hoyDe,
   pagarAcumulados,
 } from "./economia";
-import { SIN_SUERTE_SEGUIDOS, anotar, tramoDeAnio } from "./logros";
+import {
+  SIN_SUERTE_SEGUIDOS,
+  anotar,
+  anotarEscena,
+  tramoDeAnio,
+  type TramoDeZona,
+} from "./logros";
 import { piezaDeHistoria, sumar } from "./ropero";
 import logros from "./contenido/logros.json";
 
@@ -166,6 +172,8 @@ export function jugar(
   ahora = Date.now(),
   /** Evento de un viaje en el tiempo: año y pieza ya sorteados al pagar */
   viaje?: { anio: number; pieza: string | null },
+  /** Los tramos de la zona (del manifiesto), para el logro de jugarlos todos */
+  escenas?: TramoDeZona[],
 ): Jugada | null {
   if (!viaje && estado.pendiente?.id !== evento.id) return null;
   const anio = viaje ? viaje.anio : estado.pendiente!.anio;
@@ -193,6 +201,7 @@ export function jugar(
   const tramo = tramoDeAnio(anio);
   if (tramo !== null && !estado.tramos.includes(tramo))
     estado.tramos.push(tramo);
+  if (escenas) anotarEscena(estado, anio, escenas);
   // 11 de junio en Buenos Aires, jugando una fundación
   const fecha = new Date(ahora - 3 * 3_600_000).toISOString().slice(5, 10);
   if (fecha === "06-11" && FUNDACIONES.includes(evento.id))

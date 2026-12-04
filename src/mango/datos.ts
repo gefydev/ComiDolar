@@ -210,6 +210,22 @@ function armar() {
     tramos,
     datos: {
       ...contenido,
+      // Jugar en todos los tramos: cuántos y de qué años sale del manifiesto
+      logros: contenido.logros.map((l) => {
+        const llenar = (t: string) =>
+          t
+            .replaceAll("{tramos}", String(contenido.manifiesto.escenas.length))
+            .replaceAll("{desde}", String(zona[0]))
+            .replaceAll("{hasta}", String(zona[1]));
+        return {
+          ...l,
+          nombre: llenar(l.nombre),
+          condicion: llenar(l.condicion),
+          descripcion: llenar(l.descripcion),
+          meta:
+            l.tipo === "tramos" ? contenido.manifiesto.escenas.length : l.meta,
+        };
+      }),
       // El rango jugable sale de la zona del manifiesto, no del texto
       tutorial: contenido.tutorial.map((paso) => ({
         ...paso,

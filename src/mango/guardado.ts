@@ -299,8 +299,9 @@ const textos = (v: unknown) =>
 
 /** Fichas cuyo id cambió: una partida vieja las sigue leyendo con el id nuevo */
 const RENOMBRADAS: Record<string, string> = { "UCR-1892": "UCR-1891" };
-const idsActuales = (v: unknown) =>
-  textos(v).map((id) => RENOMBRADAS[id] ?? id);
+const idActual = (id: string) =>
+  Object.hasOwn(RENOMBRADAS, id) ? RENOMBRADAS[id] : id;
+const idsActuales = (v: unknown) => [...new Set(textos(v).map(idActual))];
 
 /** Una pieza propia por espacio; lo demás se descarta */
 const ropa = (v: unknown, propias: string[]): Ropa => {
@@ -446,12 +447,14 @@ export function interpretar(crudo: string | null): Estado {
         : null,
     ultimo: numero(d.ultimo, 0),
     pendiente:
-      typeof p.id === "string" ? { id: p.id, anio: numero(p.anio, 0) } : null,
+      typeof p.id === "string"
+        ? { id: idActual(p.id), anio: numero(p.anio, 0) }
+        : null,
     vistos: Array.isArray(d.vistos)
       ? d.vistos
           .map(objeto)
           .filter((v) => typeof v.id === "string" && typeof v.t === "number")
-          .map((v) => ({ id: v.id as string, t: v.t as number }))
+          .map((v) => ({ id: idActual(v.id as string), t: v.t as number }))
           .slice(-200)
       : [],
     jugados: numero(d.jugados, 0),

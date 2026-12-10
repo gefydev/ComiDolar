@@ -169,4 +169,22 @@ describe("libreta de viaje", () => {
     expect(r.paginasLeidas).toEqual(["UCR-1891"]);
     expect(r.paginasSinCobrar).toEqual(["UCR-1891"]);
   });
+
+  test("UCR-1892 se renombra también en pendiente, vistos y sin duplicar historias", () => {
+    const e = nuevo();
+    e.historias = ["UCR-1892", "UCR-1891"];
+    e.pendiente = { id: "UCR-1892", anio: 1891 };
+    e.vistos = [{ id: "UCR-1892", t: 5 }];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["UCR-1891"]);
+    expect(r.pendiente).toEqual({ id: "UCR-1891", anio: 1891 });
+    expect(r.vistos).toEqual([{ id: "UCR-1891", t: 5 }]);
+  });
+
+  test("un id raro como constructor sigue siendo texto", () => {
+    const e = nuevo();
+    e.historias = ["constructor", "toString"];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["constructor", "toString"]);
+  });
 });

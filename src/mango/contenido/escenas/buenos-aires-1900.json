@@ -212,6 +212,23 @@
       "requiere": null,
       "reducido": 0,
       "desde": 1920,
+      "hasta": 1933
+    },
+    {
+      "id": "gente-1934",
+      "png": "buenos-aires-1900/obj-gente-1934.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1934,
       "hasta": 1939
     },
     {

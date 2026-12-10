@@ -1720,12 +1720,30 @@ export async function iniciar(datos: Datos) {
 
   let consultando = false;
 
+  let preparando = false;
   async function viajarA(destino: number) {
+    if (preparando) return;
+    preparando = true;
+    try {
+      await viajarAUno(destino);
+    } finally {
+      preparando = false;
+    }
+  }
+  async function viajarAUno(destino: number) {
     // Con la hora del equipo alcanzaría con adelantarla para viajar de nuevo
     const real = await horaDelServidor();
     if (real === null)
       return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
-    await bajarDestinos();
+    // Solo se espera lo de ese destino; si falta, se avisa y la lista sigue
+    // abierta (si la cierran, el viaje no se paga ni se abre nada después)
+    if (!destinoListo(destino)) {
+      abrirElegir("Bajando las historias de esa época…");
+      await bajarDestinos(destino);
+      const lista = document.getElementById("m-travesia") as HTMLDialogElement;
+      if (!lista.open) return;
+      lista.close();
+    }
     const motivo = await exclusivo(() =>
       almacen.cambiar((e) => pagar(e, destino, real, datos)),
     );
@@ -1801,9 +1819,19 @@ export async function iniciar(datos: Datos) {
   }
 
   /** Las historias de los destinos lejanos (desde 1800) bajan al elegir */
-  const bajarDestinos = () =>
-    tramos.listo(DESTINOS[4], tramo(DESTINOS.length - 1)[1]) ||
-    tramos.cargar(DESTINOS[4], tramo(DESTINOS.length - 1)[1]);
+  const rangoDestinos = (i?: number): [number, number] =>
+    i === undefined
+      ? [DESTINOS[4], tramo(DESTINOS.length - 1)[1]]
+      : [Math.max(tramo(i)[0], DESTINOS[4]), tramo(i)[1]];
+  /** Los destinos anteriores a 1800 ya vienen con la página */
+  const destinoListo = (i?: number) => {
+    const [desde, hasta] = rangoDestinos(i);
+    return desde > hasta || tramos.listo(desde, hasta);
+  };
+  const bajarDestinos = (i?: number) => {
+    const [desde, hasta] = rangoDestinos(i);
+    return destinoListo(i) ? Promise.resolve() : tramos.cargar(desde, hasta);
+  };
   $("viajar").onclick = async () => {
     // Se abre al toque; si bajan historias con la lista abierta, se repinta
     // (sin conexión queda igual: esos destinos dicen "Todavía sin historias")

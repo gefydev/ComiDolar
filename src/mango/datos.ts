@@ -324,7 +324,7 @@ function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
                 const [desde, hasta] = rango.split("-").map(Number);
                 return desde <= anio && anio <= hasta;
               }) ?? "Otras");
-        const sensible = e.sensible || e.sinAzar;
+        const sensible = e.sensible;
         return {
           id: e.id,
           destino,

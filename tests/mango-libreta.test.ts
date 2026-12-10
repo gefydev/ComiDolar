@@ -18,6 +18,7 @@ describe("libreta de viaje", () => {
       C4: "1650-C",
       C5: "1650-J",
       C15: "1650-J",
+      "UCR-1892": "UCR-1891",
     });
     const paginas = new Map(datos.libreta.paginas.map((p) => [p.id, p]));
     for (const e of datos.eventos) {

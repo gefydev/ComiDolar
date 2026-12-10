@@ -825,7 +825,9 @@ export async function iniciar(datos: Datos) {
           // En lo sensible Mango no dice nada: texto neutro
           globoEn(
             "evento-globo",
-            evento.sensible ? "" : frase(suerte ? "desenlace" : "sinSuerte"),
+            evento.sensible || evento.sinAzar
+              ? ""
+              : frase(suerte ? "desenlace" : "sinSuerte"),
           );
           const accesorio = datos.accesorios.find(
             (a) => a.id === jugada.accesorio,

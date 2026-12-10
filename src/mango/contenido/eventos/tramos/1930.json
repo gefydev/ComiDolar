@@ -174,7 +174,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Comienza el profesionalismo",
-    "intro": "Buenos Aires, mayo de 1931, según la fuente (el día varía entre el 4 y el 31). Comienza el profesionalismo en el fútbol argentino con la Liga Argentina de Football; el primer campeón profesional es Boca.",
+    "intro": "Buenos Aires, mayo de 1931. Comienza el profesionalismo en el fútbol argentino: se funda la Liga Argentina de Football y empieza el primer campeonato profesional, que gana Boca.",
     "opciones": [
       {
         "texto": "Mirar a los socios en la puerta del club",
@@ -218,7 +218,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina eliminada en primera ronda",
-    "intro": "Bolonia, Italia, mayo de 1934, según la fuente, con noticia en Buenos Aires. Argentina cae 3–2 ante Suecia, su único partido del Mundial, y queda eliminada en la primera ronda. El plantel salió de una selectiva de jugadores amateurs.",
+    "intro": "Bolonia, Italia, 27 de mayo de 1934, con noticia en Buenos Aires. Argentina cae 3–2 ante Suecia, su único partido del Mundial, y queda eliminada en la primera ronda. El plantel salió de una selectiva de jugadores amateurs.",
     "opciones": [
       {
         "texto": "Escuchar el partido por la radio",
@@ -258,7 +258,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina no juega el Mundial de 1938",
-    "intro": "Buenos Aires, 1938. Argentina no juega el Mundial de Francia: se baja tras no lograr una sede sudamericana y, según otra fuente, por desacuerdos entre la federación y los clubes. La causa es discutida.",
+    "intro": "Buenos Aires, 1938. Argentina no juega el Mundial de Francia: se baja tras no lograr una sede sudamericana. También se mencionan desacuerdos entre la federación y los clubes; la causa es discutida.",
     "opciones": [
       {
         "texto": "Leer la noticia en el diario",

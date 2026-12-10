@@ -56,7 +56,7 @@
       },
       {
         "texto": "Llevar la noticia al barrio.",
-        "desenlace": "La noticia llega. Las muertes ya ocurrieron.",
+        "desenlace": "La noticia llega. Mango recuerda a quienes enfermaron.",
         "sinSuerte": null,
         "creativa": false
       },
@@ -205,8 +205,8 @@
     "anio": 1901,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Fundación de la FORA",
-    "intro": "Buenos Aires, 25 de marzo de 1901. Se funda la Federación Obrera Regional Argentina, un movimiento sindicalista.",
+    "titulo": "Congreso fundador de la Federación Obrera Argentina",
+    "intro": "Buenos Aires, 25 de mayo de 1901. Empieza el congreso que funda la Federación Obrera Argentina, un movimiento sindicalista. En 1904 adopta el nombre de FORA.",
     "opciones": [
       {
         "texto": "Escuchar la asamblea desde la puerta del local.",
@@ -232,8 +232,16 @@
     "sinAzar": false,
     "fuentes": [
       {
-        "titulo": "Wikipedia, 1901 in Argentina",
-        "url": "https://en.wikipedia.org/wiki/1901_in_Argentina"
+        "titulo": "Ministerio de Trabajo, cronología del movimiento sindical",
+        "url": "https://www.argentina.gob.ar/sites/default/files/150205_formsindical_revista_1.pdf#page=10"
+      },
+      {
+        "titulo": "ATE, congreso fundador",
+        "url": "https://cultura.ate.org.ar/wp-content/uploads/2021/04/ATE-1-compaginado.pdf#page=25"
+      },
+      {
+        "titulo": "INCaP, cambio de nombre a FORA",
+        "url": "https://www.argentina.gob.ar/sites/default/files/mundo_del_trabajo_derechos_laborales_y_rol_del_movimiento_obrero_organizado.pdf#page=9"
       }
     ],
     "publicable": true,
@@ -846,8 +854,8 @@
     "anio": 1906,
     "tipo": "historico",
     "rango": null,
-    "titulo": "Obra del edificio del Congreso",
-    "intro": "Buenos Aires, 1906 según la cronología habitual. Se construye el edificio del Congreso.",
+    "titulo": "Inauguración del Palacio del Congreso",
+    "intro": "Buenos Aires, 12 de mayo de 1906. Se inaugura el Palacio del Congreso con la obra todavía en curso: las obras empezaron en 1898 y el revestimiento se terminó en 1946.",
     "opciones": [
       {
         "texto": "Mirar la cúpula desde la plaza.",
@@ -873,8 +881,12 @@
     "sinAzar": false,
     "fuentes": [
       {
-        "titulo": "Wikipedia, Timeline of Buenos Aires",
-        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+        "titulo": "Congreso de la Nación, el Palacio",
+        "url": "https://www.congreso.gob.ar/palacio.php"
+      },
+      {
+        "titulo": "Monumentos nacionales, Congreso Nacional",
+        "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/congreso-nacional"
       }
     ],
     "publicable": true,
@@ -887,7 +899,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Huelga de inquilinos «de las escobas»",
-    "intro": "Buenos Aires, Barracas y La Boca, septiembre de 1907. Los conventillos se niegan a pagar alquileres que suben, desde el de Ituzaingó 279, en Barracas. Las mujeres y los chicos reciben a los desalojos con escobas.",
+    "intro": "Buenos Aires, Barracas y La Boca, 1907. A fines de agosto empieza la protesta en el conventillo de Ituzaingó 279, en Barracas, contra los alquileres que suben; en septiembre la huelga ya está en marcha. Las mujeres y los chicos reciben los desalojos con escobas.",
     "opciones": [
       {
         "texto": "Mirar a las mujeres en la puerta del conventillo",
@@ -909,7 +921,7 @@
       }
     ],
     "accesorio": null,
-    "sensible": false,
+    "sensible": true,
     "sinAzar": true,
     "fuentes": [
       {

@@ -138,11 +138,13 @@ export function avanzar(
   }
   // Si no salió ninguno nuevo, no queda esperando uno de antes de la ausencia
   estado.acumulados += acumulados.length;
-  // Los eventos sin azar tampoco pagan como acumulados
+  // Ni los eventos sin azar ni las batallas pagan como acumulados
   const monedas = pagarAcumulados(
     estado,
-    acumulados.filter((a) => !eventos.find((e) => e.id === a.id)?.sinAzar)
-      .length,
+    acumulados.filter((a) => {
+      const e = eventos.find((x) => x.id === a.id);
+      return !e?.sinAzar && e?.azar !== "mango";
+    }).length,
     opciones.cobro ?? ahora,
   );
   estado.vistos = estado.vistos.filter(
@@ -182,7 +184,7 @@ export function jugar(
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
   // Tras un evento sensible no se ofrece ningún minijuego ese día
-  if (evento.sensible || evento.sinAzar) estado.sensibleDia = diaDe(ahora);
+  if (evento.sensible) estado.sensibleDia = diaDe(ahora);
   // Las historias con azar ya se guardan en `historias`.
   if (evento.sinAzar && !estado.paginasJugadas.includes(evento.id))
     estado.paginasJugadas.push(evento.id);

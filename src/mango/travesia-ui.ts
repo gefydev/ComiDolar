@@ -133,6 +133,18 @@ export function crearTravesia(o: {
     return li;
   }
 
+  /** La lista abierta, para repintarla si una descarga termina con el menú abierto */
+  let listaAbierta: HTMLElement | null = null;
+  function repintar() {
+    if (!dialogo.open || !listaAbierta?.isConnected) return;
+    const foco = (document.activeElement as HTMLElement | null)?.dataset?.foco;
+    listaAbierta.replaceChildren(...DESTINOS.map((_, i) => fila(i)));
+    if (foco)
+      listaAbierta
+        .querySelector<HTMLElement>(`[data-foco="${foco}"]`)
+        ?.focus({ preventScroll: true });
+  }
+
   function elegir(aviso = "") {
     const estado = almacen.leer();
     const base = chances(EVENTOS, false);
@@ -146,6 +158,7 @@ export function crearTravesia(o: {
     );
     const lista = crear("ul", "", "ropero destinos");
     lista.append(...DESTINOS.map((_, i) => fila(i)));
+    listaAbierta = lista;
     const alerta = crear("p", aviso, "error");
     alerta.setAttribute("role", "alert");
     ver("Viajar en el tiempo", [
@@ -259,5 +272,5 @@ export function crearTravesia(o: {
       cerrar();
   }
 
-  return { elegir, volverAntes, resultado, revisar };
+  return { elegir, repintar, volverAntes, resultado, revisar };
 }

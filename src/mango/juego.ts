@@ -251,8 +251,11 @@ export async function iniciar(datos: Datos) {
   const anioPrueba =
     Number(prueba.get("anio")) || (forzado ? anioDeFicha(forzado, zona) : null);
   const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
-  // ?monedas=2000: sube el saldo hasta ese tope para probar viajes y canjes
-  const monedasPrueba = Math.min(Number(prueba.get("monedas")) || 0, 100_000);
+  // ?monedas=2000: sube el saldo (entero, hasta el máximo del juego) para probar viajes y canjes
+  const monedasPrueba = Math.min(
+    Math.floor(Number(prueba.get("monedas")) || 0),
+    ECONOMIA.saldoMaximo,
+  );
   if (monedasPrueba > almacen.leer().monedas)
     almacen.cambiar((e) => {
       e.monedas = monedasPrueba;
@@ -1802,9 +1805,10 @@ export async function iniciar(datos: Datos) {
     tramos.listo(DESTINOS[4], tramo(DESTINOS.length - 1)[1]) ||
     tramos.cargar(DESTINOS[4], tramo(DESTINOS.length - 1)[1]);
   $("viajar").onclick = async () => {
-    // Sin conexión se abre igual: esos destinos dicen "Todavía sin historias"
-    await bajarDestinos();
+    // Se abre al toque; si bajan historias con la lista abierta, se repinta
+    // (sin conexión queda igual: esos destinos dicen "Todavía sin historias")
     abrirElegir();
+    void bajarDestinos().then(() => travesiaUi.repintar());
     void registrarMision({ tipo: "monedas" });
   };
   $("viajando-boton").onclick = () =>

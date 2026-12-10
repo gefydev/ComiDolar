@@ -1740,17 +1740,19 @@ export async function iniciar(datos: Datos) {
     }
   }
   async function viajarAUno(destino: number) {
+    // El cierre de la confirmación avisa en otra tarea: se deja pasar antes
+    // de anotar el intento. Cancelar la lista después lo invalida.
+    await new Promise((r) => setTimeout(r));
+    const mio = intento;
     // Con la hora del equipo alcanzaría con adelantarla para viajar de nuevo
     const real = await horaDelServidor();
+    if (mio !== intento) return;
     if (real === null)
       return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
     // Solo se espera lo de ese destino; si falta, se avisa y la lista sigue
     // abierta. Cerrar la lista cancela este intento aunque la reabran luego.
     if (!destinoListo(destino)) {
       abrirElegir("Bajando las historias de esa época…");
-      // El cierre de la confirmación avisa en otra tarea: se deja pasar antes
-      await new Promise((r) => setTimeout(r));
-      const mio = ++intento;
       const bajo = await bajarDestinos(destino);
       if (mio !== intento) return;
       if (bajo === false)
@@ -1761,6 +1763,7 @@ export async function iniciar(datos: Datos) {
       (document.getElementById("m-travesia") as HTMLDialogElement).close();
       cerrandoYo = false;
     }
+    if (mio !== intento) return;
     const motivo = await exclusivo(() =>
       almacen.cambiar((e) => pagar(e, destino, real, datos)),
     );

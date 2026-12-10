@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
-import { datosPublicos } from "../src/mango/datos";
+import {
+  contenidoDeTramo,
+  datosPublicos,
+  idsDeTramos,
+} from "../src/mango/datos";
 import { interpretar, nuevo, type Estado } from "../src/mango/guardado";
 import { jugar, type EventoPublico } from "../src/mango/logica";
 import { revisarLogros } from "../src/mango/logros";
@@ -25,7 +29,15 @@ import {
   tramo,
 } from "../src/mango/travesia";
 
-const datos = datosPublicos();
+const base = datosPublicos();
+/** Como en el juego tras bajar los tramos lejanos (desde 1800) */
+const datos = {
+  ...base,
+  eventos: [
+    ...base.eventos,
+    ...idsDeTramos().flatMap((id) => contenidoDeTramo(id)!.eventos),
+  ],
+};
 const logros = datos.logros;
 const contexto = { accesorios: datos.accesorios, frases: {} };
 const DIA = 86_400_000;
@@ -50,17 +62,46 @@ function semilla(n: number) {
 }
 
 describe("contenido de los destinos", () => {
-  test("cuatro tramos, cada uno con 10 piezas de época y 4 historias", () => {
+  test("siete tramos de 1580 a 1949, con piezas de época e historias", () => {
     expect(DESTINOS.map((_, i) => tramo(i))).toEqual([
       [1580, 1649],
       [1650, 1699],
       [1700, 1749],
       [1750, 1799],
+      [1800, 1849],
+      [1850, 1899],
+      [1900, 1949],
     ]);
     for (const i of DESTINOS.keys()) {
-      expect(disponibles(con(), i, datos.accesorios)).toHaveLength(10);
+      const quedan = disponibles(con(), i, datos.accesorios).length;
+      // Los cuatro primeros tienen 10; los nuevos, al menos las que hacen falta
+      // para que un viaje pueda volver con dos
+      if (i < 4) expect(quedan).toBe(10);
+      else expect(quedan).toBeGreaterThanOrEqual(8);
       expect(historiasDe(datos.eventos, i).length).toBeGreaterThanOrEqual(4);
     }
+  });
+
+  test("cada destino nuevo tiene miniatura y se puede pagar y viajar", () => {
+    for (const i of DESTINOS.keys()) {
+      const escena = datos.manifiesto.escenas.find(
+        (s) => s.desde <= DESTINOS[i] && DESTINOS[i] <= s.hasta,
+      )!;
+      expect(existsSync(`public/mango/viaje/mini-${escena.id}.png`)).toBe(true);
+      expect(puedeViajar(con(), i, LUNES, datos)).toBe("ok");
+    }
+  });
+
+  test("una partida guardada acepta los siete destinos", () => {
+    const e = con({ destinosViajados: [0, 1, 2, 3, 4, 5, 6] });
+    expect(interpretar(JSON.stringify(e)).destinosViajados).toEqual([
+      0, 1, 2, 3, 4, 5, 6,
+    ]);
+    expect(
+      interpretar(JSON.stringify({ ...e, destinosViajados: [7, -1] }))
+        .destinosViajados,
+    ).toEqual([]);
+    expect(limpiar(e)?.destinosViajados).toEqual([0, 1, 2, 3, 4, 5, 6]);
   });
 
   test("ninguna historia del viaje es sensible ni de 1976-1983", () => {

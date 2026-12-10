@@ -83,6 +83,7 @@ import {
   pagar,
   resolverPieza,
   terminar,
+  tramo,
   type Motivo,
 } from "./travesia";
 import { crearTravesia } from "./travesia-ui";
@@ -234,8 +235,8 @@ export async function iniciar(datos: Datos) {
   const tramos = crearTramos(datos);
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20 y
-  // ?evento=1813-01 (fuerza esa historia en el próximo turno)
+  // Atajos para revisar, solo fuera de producción: ?anio=1652&turno=20,
+  // ?evento=1813-01 (fuerza esa historia en el próximo turno) y ?monedas=2000
   const prueba = parametrosDePrueba(
     location.hostname,
     location.search,
@@ -250,6 +251,12 @@ export async function iniciar(datos: Datos) {
   const anioPrueba =
     Number(prueba.get("anio")) || (forzado ? anioDeFicha(forzado, zona) : null);
   const cada = Number(prueba.get("turno")) * 1000 || CADA_MS;
+  // ?monedas=2000: sube el saldo hasta ese tope para probar viajes y canjes
+  const monedasPrueba = Math.min(Number(prueba.get("monedas")) || 0, 100_000);
+  if (monedasPrueba > almacen.leer().monedas)
+    almacen.cambiar((e) => {
+      e.monedas = monedasPrueba;
+    });
 
   let cotizaciones: Cotizaciones | null = null;
   let sinFuente = false;
@@ -1715,6 +1722,7 @@ export async function iniciar(datos: Datos) {
     const real = await horaDelServidor();
     if (real === null)
       return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
+    await bajarDestinos();
     const motivo = await exclusivo(() =>
       almacen.cambiar((e) => pagar(e, destino, real, datos)),
     );
@@ -1789,7 +1797,13 @@ export async function iniciar(datos: Datos) {
     actualizar();
   }
 
-  $("viajar").onclick = () => {
+  /** Las historias de los destinos lejanos (desde 1800) bajan al elegir */
+  const bajarDestinos = () =>
+    tramos.listo(DESTINOS[4], tramo(DESTINOS.length - 1)[1]) ||
+    tramos.cargar(DESTINOS[4], tramo(DESTINOS.length - 1)[1]);
+  $("viajar").onclick = async () => {
+    // Sin conexión se abre igual: esos destinos dicen "Todavía sin historias"
+    await bajarDestinos();
     abrirElegir();
     void registrarMision({ tipo: "monedas" });
   };

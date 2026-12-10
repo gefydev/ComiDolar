@@ -303,6 +303,9 @@ const idActual = (id: string) =>
   Object.hasOwn(RENOMBRADAS, id) ? RENOMBRADAS[id] : id;
 const idsActuales = (v: unknown) => [...new Set(textos(v).map(idActual))];
 
+/** Índices de `DESTINOS` (travesia.ts; un test los mantiene iguales) */
+const DESTINOS_VALIDOS = [0, 1, 2, 3, 4, 5, 6];
+
 /** Una pieza propia por espacio; lo demás se descarta */
 const ropa = (v: unknown, propias: string[]): Ropa => {
   const d = objeto(v);
@@ -387,7 +390,7 @@ function travesia(v: unknown): Travesia | null {
   const anios = lista(t.anios);
   const piezas = lista(t.piezas);
   if (
-    ![0, 1, 2, 3].includes(t.destino as number) ||
+    !DESTINOS_VALIDOS.includes(t.destino as number) ||
     eventos.length !== 2 ||
     anios.length !== 2 ||
     piezas.length !== 2 ||
@@ -497,7 +500,7 @@ export function interpretar(crudo: string | null): Estado {
     marcas: textos(d.marcas),
     tramos: Array.isArray(d.tramos)
       ? [...new Set(d.tramos)].filter((t): t is number =>
-          [0, 1, 2, 3].includes(t as number),
+          DESTINOS_VALIDOS.includes(t as number),
         )
       : [],
     caminado: numero(d.caminado, 0),
@@ -518,7 +521,7 @@ export function interpretar(crudo: string | null): Estado {
     sinNadaSeguidos: numero(d.sinNadaSeguidos, 0),
     destinosViajados: Array.isArray(d.destinosViajados)
       ? [...new Set(d.destinosViajados)].filter((t): t is number =>
-          [0, 1, 2, 3].includes(t as number),
+          DESTINOS_VALIDOS.includes(t as number),
         )
       : [],
     diasDeViaje: Array.isArray(d.diasDeViaje)

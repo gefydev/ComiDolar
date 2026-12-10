@@ -1,5 +1,5 @@
 /**
- * Atajos para revisar el juego (`?anio=1652&turno=20&evento=1813-01`): solo en
+ * Atajos para revisar el juego (`?anio=1652&turno=20&evento=1813-01&monedas=2000`): solo en
  * local y en las vistas previas. Los decide el build, no el host: el deploy de
  * Production también responde en alias `*.vercel.app`, y ahí no existen.
  */

@@ -251,7 +251,8 @@ describe("piezas de 1850-1899", () => {
       Array.from({ length: 18 }, (_, i) => `a${119 + i}`),
     );
     for (const a of nuevas) {
-      expect(a.vias).toEqual(["canje"]);
+      // Las de época también se consiguen viajando
+      expect(a.vias.filter((v) => v !== "viaje")).toEqual(["canje"]);
       expect(a.evento).toBeNull();
       expect(a.precio).toBe(a.rareza === "epoca" ? 450 : 150);
       expect(a.destino![0]).toBeLessThanOrEqual(a.destino![1]);

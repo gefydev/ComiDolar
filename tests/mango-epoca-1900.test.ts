@@ -166,7 +166,8 @@ describe("piezas de 1900-1949", () => {
   test("30 piezas por canje, con su fecha y sus dibujos", () => {
     expect(nuevas).toHaveLength(30);
     for (const a of nuevas) {
-      expect(a.vias).toEqual(["canje"]);
+      // Las de época también se consiguen viajando
+      expect(a.vias.filter((v) => v !== "viaje")).toEqual(["canje"]);
       expect(a.evento).toBeNull();
       expect(a.precio).toBe(a.rareza === "epoca" ? 450 : 150);
       expect(a.destino![0]).toBeLessThanOrEqual(a.destino![1]);

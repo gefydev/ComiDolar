@@ -29,7 +29,6 @@ export function crearTravesia(o: {
   ahora: () => number;
   alConfirmar: (destino: number) => void;
   /** `inicio`: el viaje que se confirmó, para no cancelar otro */
-  alVolverAntes: (inicio?: number) => void;
 }) {
   const { almacen, datos, monto } = o;
   const dialogo = document.getElementById("m-travesia") as HTMLDialogElement;
@@ -205,31 +204,6 @@ export function crearTravesia(o: {
     ver("Confirmá el viaje", [aviso, menu], no);
   }
 
-  /** Viaje al que se refiere la pantalla de "volver antes" que está abierta */
-  let antesDe: number | null = null;
-
-  function volverAntes() {
-    antesDe = almacen.leer().travesia?.inicio ?? null;
-    const seguir = boton("Seguir viajando", "boton verde entero", cerrar);
-    const volver = boton("Volver ahora", "boton entero", () => {
-      cerrar();
-      o.alVolverAntes(antesDe ?? undefined);
-    });
-    const menu = crear("div", "", "menu");
-    menu.append(seguir, volver);
-    ver(
-      "¿Volver antes?",
-      [
-        crear(
-          "p",
-          "Perdés el resto del viaje. Lo que ya conseguiste se queda con vos.",
-        ),
-        menu,
-      ],
-      seguir,
-    );
-  }
-
   function resultado(fin: Fin) {
     const nombres = fin.piezas.map(
       (id) => datos.accesorios.find((a) => a.id === id)?.nombre ?? id,
@@ -258,19 +232,8 @@ export function crearTravesia(o: {
   }
 
   dialogo.addEventListener("close", () => {
-    antesDe = null;
     cuerpo.replaceChildren();
   });
 
-  /** Otra pestaña terminó o cambió el viaje: la confirmación quedó vieja */
-  function revisar() {
-    if (
-      dialogo.open &&
-      antesDe !== null &&
-      almacen.leer().travesia?.inicio !== antesDe
-    )
-      cerrar();
-  }
-
-  return { elegir, repintar, volverAntes, resultado, revisar };
+  return { elegir, repintar, resultado };
 }

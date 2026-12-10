@@ -78,6 +78,7 @@ import { crearCine } from "./cine-ui";
 import { cambiaEn, dibujarSalto, duracion as duracionSalto } from "./salto";
 import {
   DESTINOS,
+  HORAS_PARA_RETOMAR,
   PRECIO,
   caducada,
   pagar,
@@ -870,9 +871,8 @@ export async function iniciar(datos: Datos) {
           vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           if (enViaje) {
-            const paso = almacen.leer().travesia?.paso ?? 2;
-            $("evento-cerrar").textContent = paso < 2 ? "Seguir" : "Volver";
-            despuesDelEvento = paso < 2 ? mostrarEvento : volverDelViaje;
+            // Seguir en la escena: el otro evento y la vuelta los elige el jugador
+            $("evento-cerrar").textContent = "Cerrar";
           }
           $("evento-cerrar").focus();
           pintarEstado();
@@ -1349,18 +1349,31 @@ export async function iniciar(datos: Datos) {
     $("viajando").hidden = !viaje || salto !== null;
     $<HTMLSelectElement>("casa").disabled = !!viaje;
     if (viaje) {
-      const terminado = viaje.paso >= 2;
-      poner(
-        "viajando-texto",
-        terminado
-          ? "Terminaste el viaje."
-          : `Evento ${viaje.paso + 1} de 2 del viaje.`,
-      );
-      poner("viajando-boton", terminado ? "Volver" : "Volver antes");
+      poner("viajando-texto", textoViaje(viaje));
+      poner("viajando-tiempo", tiempoViaje(viaje));
+      poner("viajando-boton", "Volver");
+      ($("viajando-boton") as HTMLButtonElement).disabled = viaje.paso < 2;
     }
     if ($("proximo").hidden) $("agotado").hidden = true;
     contar();
     ubicarCarteles();
+  }
+
+  const textoViaje = (t: NonNullable<Estado["travesia"]>) =>
+    t.paso >= 2
+      ? "Viste las 2 historias. Volvé cuando quieras o quedate a mirar."
+      : `Mirá las dos historias para poder volver (viste ${t.paso} de 2).`;
+  /** Cuánto queda del viaje (24 h desde que se pagó); sin hora confirmada, nada */
+  function tiempoViaje(t: NonNullable<Estado["travesia"]>) {
+    if (!confirmada) return "";
+    const min = Math.max(
+      0,
+      Math.ceil(
+        (t.inicio + HORAS_PARA_RETOMAR * 3_600_000 - ahoraReal()) / 60_000,
+      ),
+    );
+    const h = Math.floor(min / 60);
+    return `Te quedan ${h ? `${h} h ` : ""}${min % 60} min de viaje.`;
   }
 
   /** Solo escribe si cambió: las regiones `aria-live` no repiten */
@@ -1372,7 +1385,10 @@ export async function iniciar(datos: Datos) {
   function contar() {
     if (anio === null) return;
     const estado = almacen.leer();
-    if (estado.travesia) return;
+    if (estado.travesia) {
+      poner("viajando-tiempo", tiempoViaje(estado.travesia));
+      return;
+    }
     const ahora = Date.now();
     // Reloj atrasado: no se promete una cuenta que no va a correr
     if (estado.ultimo - ahora > 60_000) {
@@ -1629,7 +1645,6 @@ export async function iniciar(datos: Datos) {
     abrir: () => abrir("travesia"),
     ahora: ahoraReal,
     alConfirmar: (destino) => void viajarA(destino),
-    alVolverAntes: (inicio) => void volverDelViaje(inicio),
   });
 
   /** El haz de luz de la ida y la vuelta; saltearlo hace el cambio y termina */
@@ -1777,13 +1792,14 @@ export async function iniciar(datos: Datos) {
         const t = almacen.leer().travesia;
         if (t) vista.mango = vista.camara = xDeAnio(t.anios[0]);
       },
-      () => mostrarEvento(),
+      // Los eventos quedan para abrir con «Ver»: no se fuerzan al llegar
+      () => pintarEstado(),
     );
   }
   const abrirElegir = (aviso = "") => travesiaUi.elegir(aviso);
 
   /** Vuelve a casa; antes de jugar los dos eventos, es volver antes */
-  async function volverDelViaje(inicio?: number) {
+  async function volverDelViaje(inicio?: number, vencido = false) {
     let t: NonNullable<Estado["travesia"]> | null = null;
     // Que siga siendo el viaje que se confirmó: otra pestaña pudo cerrarlo
     const fin = await exclusivo(() =>
@@ -1802,6 +1818,7 @@ export async function iniciar(datos: Datos) {
       piezas: fin.piezas.length,
       red: viaje.red,
       antes: fin.antes,
+      ...(vencido ? { vencido: true } : {}),
       sinNada: estado.viajesSinNada,
       monedas: viaje.ganado,
     });
@@ -1817,25 +1834,15 @@ export async function iniciar(datos: Datos) {
     );
   }
 
-  /** Pasaron más de 24 horas: se cierra como un abandono, sin avisos */
+  /** Pasaron más de 24 horas: la vuelta es forzada, con el resumen de lo que trajo */
   function cerrarViajeVencido() {
     const t = almacen.leer().travesia;
     // Sin la hora del servidor no se vence nada: el reloj del equipo miente
     if (!t || !confirmada || !caducada(t, ahoraReal())) return;
-    const fin = almacen.cambiar((e) => terminar(e));
-    if (!fin) return;
-    medir("viaje", {
-      destino: DESTINOS[t.destino],
-      saldo: t.saldo,
-      piezas: fin.piezas.length,
-      red: t.red,
-      antes: true,
-      vencido: true,
-      sinNada: almacen.leer().viajesSinNada,
-      monedas: t.ganado,
-    });
-    if (anio !== null) vista.mango = vista.camara = xDeAnio(anio);
-    actualizar();
+    // Un evento a medias se cierra: el viaje ya no existe
+    const abierto = $<HTMLDialogElement>("evento");
+    if (abierto.open) abierto.close();
+    void volverDelViaje(t.inicio, true);
   }
 
   /** Las historias de los destinos lejanos (desde 1800) bajan al elegir */
@@ -1859,10 +1866,10 @@ export async function iniciar(datos: Datos) {
     void bajarDestinos().then(() => travesiaUi.repintar());
     void registrarMision({ tipo: "monedas" });
   };
-  $("viajando-boton").onclick = () =>
-    (almacen.leer().travesia?.paso ?? 0) >= 2
-      ? volverDelViaje()
-      : travesiaUi.volverAntes();
+  $("viajando-boton").onclick = () => {
+    // Solo se vuelve después de ver las dos historias
+    if ((almacen.leer().travesia?.paso ?? 0) >= 2) void volverDelViaje();
+  };
 
   // --- Misiones, cofres y regreso ---
   const misionesUi = crearMisiones({

@@ -710,6 +710,17 @@ export async function iniciar(datos: Datos) {
     const sigue = despuesDelEvento;
     despuesDelEvento = null;
     if (sigue) setTimeout(sigue);
+    // En un viaje el foco no queda en el aire: va a Volver (ya activo) o a Ver
+    else if (almacen.leer().travesia)
+      setTimeout(() => {
+        const ae = document.activeElement;
+        if (ae && ae !== document.body) return;
+        const volver = $<HTMLButtonElement>("viajando-boton");
+        const ver = $("ver-evento");
+        if (!$("viajando").hidden && !volver.disabled) volver.focus();
+        else if (!ver.hidden) ver.focus();
+        else if (!$("viajando").hidden) volver.focus();
+      });
   });
 
   /** El evento que toca: el del viaje en curso o el del turno */
@@ -2670,7 +2681,9 @@ export async function iniciar(datos: Datos) {
   window.addEventListener("storage", (e) => {
     if (e.key !== CLAVE) return;
     actualizar(true);
-    travesiaUi.revisar();
+    // Otra pestaña ya salió de viaje: la lista de destinos abierta quedó vieja
+    if (almacen.leer().travesia && $<HTMLDialogElement>("travesia").open)
+      $<HTMLDialogElement>("travesia").close();
     // Otra pestaña ya jugó o terminó ese evento: el diálogo quedó viejo
     const abierto = $<HTMLDialogElement>("evento");
     if (

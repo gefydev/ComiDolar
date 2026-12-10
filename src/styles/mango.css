@@ -975,7 +975,8 @@ dialog ul.ropero {
 }
 /* Apaisado muy bajo: al costado, para no tapar a Mango */
 @media (max-height: 400px) and (min-width: 400px) {
-  .medio > #m-principal {
+  .medio > #m-principal,
+  .medio > #m-viajando {
     position: absolute;
     top: 8px;
     right: 0;

@@ -1,0 +1,1375 @@
+[
+  {
+    "id": "CALOR-1900",
+    "decada": 1900,
+    "anio": 1900,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ola de calor en Buenos Aires",
+    "intro": "Buenos Aires, 29 de enero de 1900. Llega la peor ola de calor en veinte años, con muchas muertes por insolación.",
+    "opciones": [
+      {
+        "texto": "Buscar sombra en la plaza.",
+        "desenlace": "Mango se refresca y se aleja del sol.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a un vecino.",
+        "desenlace": "El agua llega. La ola de calor sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el nido, a la sombra.",
+        "desenlace": "Mango espera a que baje la temperatura.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1900 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1900_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIN-PLAGA-1900",
+    "decada": 1900,
+    "anio": 1900,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina declarada libre de plaga",
+    "intro": "Argentina, 8 de junio de 1900. La República Argentina es declarada oficialmente libre de plaga.",
+    "opciones": [
+      {
+        "texto": "Ver a los vecinos volver a sus casas.",
+        "desenlace": "Mango ve la calle recobrar su ritmo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la noticia al barrio.",
+        "desenlace": "La noticia llega. Las muertes ya ocurrieron.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo un rato más.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1900 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1900_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HIMNO-1900",
+    "decada": 1900,
+    "anio": 1900,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto sobre las estrofas del Himno",
+    "intro": "Argentina, 30 de marzo de 1900. Por decreto presidencial se omiten del Himno Nacional las estrofas consideradas ofensivas a los inmigrantes españoles.",
+    "opciones": [
+      {
+        "texto": "Escuchar el himno en la plaza.",
+        "desenlace": "Mango oye la versión nueva y gana monedas.",
+        "sinSuerte": "La banda se equivoca de estrofa.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del decreto al maestro.",
+        "desenlace": "El maestro la lee y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el pasillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del decreto.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1900 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1900_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "OLIMP-1900",
+    "decada": 1900,
+    "anio": 1900,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina en los Juegos Olímpicos",
+    "intro": "Argentina, 1900 según la cronología habitual. Argentina participa por primera vez en los Juegos Olímpicos.",
+    "opciones": [
+      {
+        "texto": "Mirar a los atletas en la pista.",
+        "desenlace": "Mango ve la carrera y gana monedas.",
+        "sinSuerte": "El sol molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera al equipo.",
+        "desenlace": "La bandera llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en el palo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los atletas del equipo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1900 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1900_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLAGA-1900",
+    "decada": 1900,
+    "anio": 1900,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Plaga declarada en Rosario",
+    "intro": "Rosario, 25 de enero de 1900. Se declara oficialmente la plaga, la peste bubónica.",
+    "opciones": [
+      {
+        "texto": "Observar el movimiento del puerto desde lejos.",
+        "desenlace": "Mango ve los controles y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. La plaga ya fue declarada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1900 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1900_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FORA-1901",
+    "decada": 1900,
+    "anio": 1901,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de la FORA",
+    "intro": "Buenos Aires, 25 de marzo de 1901. Se funda la Federación Obrera Regional Argentina, un movimiento sindicalista.",
+    "opciones": [
+      {
+        "texto": "Escuchar la asamblea desde la puerta del local.",
+        "desenlace": "Mango entiende el acta y gana monedas.",
+        "sinSuerte": "No deja pasar a nadie.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un volante a la fábrica.",
+        "desenlace": "El volante se reparte y Mango gana monedas.",
+        "sinSuerte": "Se pierde con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el nombre de la federación.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se escribe mal.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1901 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1901_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RIVER-1901",
+    "decada": 1900,
+    "anio": 1901,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación del Club Atlético River Plate",
+    "intro": "Buenos Aires, 1901 según la cronología habitual. Se funda el Club Atlético River Plate.",
+    "opciones": [
+      {
+        "texto": "Ver el primer partido desde la tribuna de tierra.",
+        "desenlace": "Mango ve la jugada y gana monedas.",
+        "sinSuerte": "Llueve y no se ve la pelota.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una camiseta al club.",
+        "desenlace": "La camiseta llega y Mango gana monedas.",
+        "sinSuerte": "Se ensucia en el barro.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los socios que se anotan.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SOBRAL-1901",
+    "decada": 1900,
+    "anio": 1901,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Sobral pisa el continente antártico",
+    "intro": "Buenos Aires, diciembre de 1901. José María Sobral se suma a la expedición sueca al Antártida.",
+    "opciones": [
+      {
+        "texto": "Mirar el barco partir desde el muelle.",
+        "desenlace": "Mango ve la partida y gana monedas.",
+        "sinSuerte": "El viento sopla de frente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mapa al capitán.",
+        "desenlace": "El mapa llega y Mango gana monedas.",
+        "sinSuerte": "Se moja y no se lee.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los tripulantes del barco.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1901 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1901_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BOERS-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asentamiento de bóeres afrikáners",
+    "intro": "Argentina, 4 de junio de 1902. Empieza el asentamiento de bóeres afrikáners en el país.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una familia recién llegada.",
+        "desenlace": "Mango ve la instalación y gana monedas.",
+        "sinSuerte": "El idioma no le sirve de nada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un saludo a la escuela de la colonia.",
+        "desenlace": "El saludo es bien recibido y Mango gana monedas.",
+        "sinSuerte": "Nadie lo entiende.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las familias del camino.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DRAGO-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Doctrina Drago",
+    "intro": "Argentina, 29 de diciembre de 1902. El canciller Luis María Drago formula la doctrina que lleva su nombre: no se puede usar la fuerza armada para cobrar deudas.",
+    "opciones": [
+      {
+        "texto": "Escuchar la explicación en la cancillería.",
+        "desenlace": "Mango entiende la doctrina y gana monedas.",
+        "sinSuerte": "No la entiende del todo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota al despacho.",
+        "desenlace": "La nota llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el pasillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la formulación.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LIMITES-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Laudo sobre los límites con Chile",
+    "intro": "Argentina, 20 de noviembre de 1902. El caso de límites de la Cordillera de los Andes se resuelve a favor de Argentina.",
+    "opciones": [
+      {
+        "texto": "Leer la noticia en el diario de la tarde.",
+        "desenlace": "Mango entiende el fallo y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el mapa de la cordillera a la oficina.",
+        "desenlace": "El mapa llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del fallo.",
+        "desenlace": "Queda bien anotada y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PACTOS-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Pactos de Mayo con Chile",
+    "intro": "Argentina y Chile, 28 de mayo de 1902. Los dos países firman los Pactos de Mayo, cuatro protocolos para mejorar relaciones y resolver disputas territoriales.",
+    "opciones": [
+      {
+        "texto": "Seguir la firma desde la sala de la cancillería.",
+        "desenlace": "Mango ve el acto y gana monedas.",
+        "sinSuerte": "No deja pasar a nadie.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del protocolo a la frontera.",
+        "desenlace": "La copia llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los protocolos firmados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAZ-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Encargo del Palacio Paz",
+    "intro": "Buenos Aires, 1902. José C. Paz encarga el Palacio Paz, sede de La Prensa.",
+    "opciones": [
+      {
+        "texto": "Mirar la obra desde la vereda.",
+        "desenlace": "Mango ve los andamios y gana monedas.",
+        "sinSuerte": "El polvo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plano a los obreros.",
+        "desenlace": "El plano llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas de la fachada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUENTE-1902",
+    "decada": 1900,
+    "anio": 1902,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer puente Neuquén–Cipolletti",
+    "intro": "Neuquén–Cipolletti, 12 de julio de 1902. Se abre al tránsito el primer puente del Ferrocarril Sud.",
+    "opciones": [
+      {
+        "texto": "Cruzar el puente a pie con los pasajeros.",
+        "desenlace": "Mango cruza el río y gana monedas.",
+        "sinSuerte": "La corriente hace ruido.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al otro lado.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los tramos del puente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1902 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1902_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1903-RACING",
+    "decada": 1900,
+    "anio": 1903,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Se funda Racing Club",
+    "intro": "Avellaneda, 25 de marzo de 1903. Se funda Racing Club, primer club de fútbol de su país creado íntegramente por criollos, a partir de la unión de dos clubes de estudiantes.",
+    "opciones": [
+      {
+        "texto": "Mirar a los socios reunidos en el patio",
+        "desenlace": "Mango ve los colores del club y se queda cerca.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la cancha del barrio",
+        "desenlace": "El aviso llega y los chicos siguen jugando.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar a los jugadores del equipo",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Racing Club de Avellaneda",
+        "url": "https://es.wikipedia.org/wiki/Racing_Club_de_Avellaneda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GARIB-1904",
+    "decada": 1900,
+    "anio": 1904,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Monumento a Garibaldi",
+    "intro": "Buenos Aires, 1904. Se inaugura el monumento a Giuseppe Garibaldi.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde la plaza.",
+        "desenlace": "Mango ve el acto y gana monedas.",
+        "sinSuerte": "La banda tapa los discursos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una corona de flores.",
+        "desenlace": "La corona llega y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las estatuas de la plaza.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BOCA-1905",
+    "decada": 1900,
+    "anio": 1905,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de Boca Juniors",
+    "intro": "Buenos Aires, 1905. Se funda el Club Atlético Boca Juniors.",
+    "opciones": [
+      {
+        "texto": "Ver el primer entrenamiento desde la cerca.",
+        "desenlace": "Mango ve la pelota rodar y gana monedas.",
+        "sinSuerte": "Hay mucho barro.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera al club.",
+        "desenlace": "La bandera llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en la reja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los socios fundadores.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1905-INDEP",
+    "decada": 1900,
+    "anio": 1905,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fecha de fundación de Independiente",
+    "intro": "Buenos Aires, Monserrat, 1 de enero de 1905. Fecha oficial de fundación de Independiente, formado el 4 de agosto de 1904 por empleados de una tienda; el club se muda a Avellaneda en 1907.",
+    "opciones": [
+      {
+        "texto": "Mirar a los jóvenes que juegan en la vereda",
+        "desenlace": "Mango ve la pelota rodar y se queda un rato.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recado al club",
+        "desenlace": "El recado llega y los socios lo leen.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar a los empleados del local",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Club Atlético Independiente",
+        "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Independiente"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLAZA-1905",
+    "decada": 1900,
+    "anio": 1905,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Represión de la manifestación en Plaza Lavalle",
+    "intro": "Buenos Aires, Plaza Lavalle, 21 de mayo de 1905. Una manifestación de obreros se dispersa a balazos y sablazos: dos muertos y veinte heridos.",
+    "opciones": [
+      {
+        "texto": "Observar la dispersión desde la esquina.",
+        "desenlace": "Mango ve a la gente correr y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los manifestantes.",
+        "desenlace": "El aviso llega. La represión ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1905 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1905_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "QUINT-1905",
+    "decada": 1900,
+    "anio": 1905,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Atentado contra el presidente Quintana",
+    "intro": "Buenos Aires, 11 de agosto de 1905. Un atentado contra el presidente Quintana cuando iba en su coche a la Casa de Gobierno. El autor, un obrero anarquista, es detenido.",
+    "opciones": [
+      {
+        "texto": "Ver el coche pasar por la avenida.",
+        "desenlace": "Mango ve el movimiento y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la guardia.",
+        "desenlace": "El aviso llega. El atentado ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1905 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1905_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "REV-1905",
+    "decada": 1900,
+    "anio": 1905,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Revolución de 1905 contra Quintana",
+    "intro": "Buenos Aires, entre el 4 y el 8 de febrero de 1905. Combates entre fuerzas armadas en la revolución contra el presidente Quintana.",
+    "opciones": [
+      {
+        "texto": "Seguir el combate desde la esquina.",
+        "desenlace": "Mango ve el movimiento de las tropas y queda a salvo.",
+        "sinSuerte": "El humo no deja ver. Mango se asusta un poco.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso entre dos grupos.",
+        "desenlace": "El aviso llega a tiempo y Mango queda a salvo.",
+        "sinSuerte": "El aviso llega tarde y Mango se asusta un poco.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los disparos de la mañana.",
+        "desenlace": "La cuenta es exacta y Mango queda a salvo.",
+        "sinSuerte": "Se pierde entre el humo.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": false,
+    "azar": "mango",
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Revolución radical de 1905",
+        "url": "https://es.wikipedia.org/wiki/Revoluci%C3%B3n_radical_de_1905"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONG-1906",
+    "decada": 1900,
+    "anio": 1906,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Obra del edificio del Congreso",
+    "intro": "Buenos Aires, 1906 según la cronología habitual. Se construye el edificio del Congreso.",
+    "opciones": [
+      {
+        "texto": "Mirar la cúpula desde la plaza.",
+        "desenlace": "Mango ve la obra avanzar y gana monedas.",
+        "sinSuerte": "Los andamios tapan la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta a los obreros.",
+        "desenlace": "La herramienta llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las columnas del frente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HUELGA-INQ-1907",
+    "decada": 1900,
+    "anio": 1907,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Huelga de inquilinos «de las escobas»",
+    "intro": "Buenos Aires, Barracas y La Boca, septiembre de 1907. Los conventillos se niegan a pagar alquileres que suben, desde el de Ituzaingó 279, en Barracas. Las mujeres y los chicos reciben a los desalojos con escobas.",
+    "opciones": [
+      {
+        "texto": "Mirar a las mujeres en la puerta del conventillo",
+        "desenlace": "Mango ve las escobas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de una familia",
+        "desenlace": "El aviso llega. El alquiler sigue en discusión.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la vereda",
+        "desenlace": "Mango espera a que termine el desalojo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Huelga de inquilinos de 1907",
+        "url": "https://es.wikipedia.org/wiki/Huelga_de_inquilinos_de_1907"
+      },
+      {
+        "titulo": "Buenos Aires Historia, la huelga de inquilinos",
+        "url": "https://buenosaireshistoria.org/juntas/la-huelga-de-inquilinos-de-1907/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PETROLEO-1907",
+    "decada": 1900,
+    "anio": 1907,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Petróleo en Comodoro Rivadavia",
+    "intro": "Comodoro Rivadavia, Chubut, 13 de diciembre de 1907. Buscando agua, una perforación halla petróleo a unos 540 metros. El presidente Figueroa Alcorta decreta una reserva fiscal en torno de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar la perforación desde el pozo de agua",
+        "desenlace": "Mango ve el petróleo brotar y se queda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un balde de agua a la perforación",
+        "desenlace": "El agua llega y la perforación sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar las torres de la zona",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Argentina.gob.ar, descubrimiento de petróleo en Comodoro Rivadavia",
+        "url": "https://www.argentina.gob.ar/noticias/13-de-diciembre-descubrimiento-de-petroleo-en-comodoro-rivadavia"
+      },
+      {
+        "titulo": "Wikipedia (es), Historia del petróleo en la Argentina",
+        "url": "https://es.wikipedia.org/wiki/Historia_del_petr%C3%B3leo_en_la_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AVEN-1908",
+    "decada": 1900,
+    "anio": 1908,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Apertura del Teatro Avenida",
+    "intro": "Buenos Aires, 1908. Se abre el Teatro Avenida.",
+    "opciones": [
+      {
+        "texto": "Ver la función desde el paraíso.",
+        "desenlace": "Mango escucha la obra y gana monedas.",
+        "sinSuerte": "Hay mucha gente en la fila.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa al foyer.",
+        "desenlace": "El programa llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las butacas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas de la platea.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1908-SANLORENZO",
+    "decada": 1900,
+    "anio": 1908,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación de San Lorenzo",
+    "intro": "Buenos Aires, Almagro, 1 de abril de 1908. Jóvenes del barrio fundan San Lorenzo de Almagro con el padre salesiano Lorenzo Massa, que les ofrece el patio del Oratorio como cancha más segura que la calle.",
+    "opciones": [
+      {
+        "texto": "Mirar el patio del Oratorio desde la reja",
+        "desenlace": "Mango ve a los chicos jugar a salvo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota al patio",
+        "desenlace": "La pelota llega y el partido empieza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar a los chicos del barrio",
+        "desenlace": "La cuenta es exacta y Mango se queda en el patio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), San Lorenzo de Almagro",
+        "url": "https://en.wikipedia.org/wiki/San_Lorenzo_de_Almagro"
+      },
+      {
+        "titulo": "Wikipedia (en), Lorenzo Massa",
+        "url": "https://en.wikipedia.org/wiki/Lorenzo_Massa"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SANMART-1909",
+    "decada": 1900,
+    "anio": 1909,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Obra del Palacio San Martín",
+    "intro": "Buenos Aires, 1909. Se construye el Palacio San Martín.",
+    "opciones": [
+      {
+        "texto": "Mirar la fachada desde la vereda.",
+        "desenlace": "Mango ve los detalles y gana monedas.",
+        "sinSuerte": "El polvo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de materiales a los obreros.",
+        "desenlace": "La lista llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanas del frente.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Timeline of Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Timeline_of_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARAS-revista",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1941],
+    "titulo": "Lectura del semanario Caras y Caretas",
+    "intro": "Buenos Aires, entre 1898 y 1941. Mango lee el semanario Caras y Caretas, publicado en la ciudad.",
+    "opciones": [
+      {
+        "texto": "Leer la tapa en el puesto de diarios.",
+        "desenlace": "Mango entiende la caricatura y gana monedas.",
+        "sinSuerte": "La tapa se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a la plaza.",
+        "desenlace": "Alguien lo lee en voz alta y Mango gana monedas.",
+        "sinSuerte": "El viento se lo lleva.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las páginas de la edición.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Caras y Caretas",
+        "url": "https://es.wikipedia.org/wiki/Caras_y_Caretas"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARN-cordones",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1903, 1948],
+    "titulo": "Cordones carnavalescos y murgas",
+    "intro": "Buenos Aires, barrios, entre 1903 y 1948. Mango ve pasar los cordones carnavalescos y las murgas por la calle.",
+    "opciones": [
+      {
+        "texto": "Seguir el cordón hasta la esquina.",
+        "desenlace": "Mango baila un poco y gana monedas.",
+        "sinSuerte": "Lo empuja la multitud.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una máscara al grupo de la murga.",
+        "desenlace": "La máscara queda bien y Mango gana monedas.",
+        "sinSuerte": "Se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las comparsas del desfile.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Carnaval en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Carnaval_en_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CINE-mudo",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1920],
+    "titulo": "Ir al cinematógrafo en los años pioneros",
+    "intro": "Buenos Aires, entre 1900 y 1920. Mango va al cinematógrafo, en los años pioneros del cine argentino.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en la boletería.",
+        "desenlace": "Mango entra a ver la función y gana monedas.",
+        "sinSuerte": "La sala ya está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa a la platea.",
+        "desenlace": "El programa llega y Mango gana monedas.",
+        "sinSuerte": "Se cae entre las butacas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las proyecciones del día.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cine en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Cine_en_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONV-vida-1900",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1929],
+    "titulo": "Conventillos de los barrios populares",
+    "intro": "Buenos Aires, barrios populares, entre 1900 y 1929. Mango ve el hacinamiento de los conventillos, donde vive mucha gente en un mismo patio.",
+    "opciones": [
+      {
+        "texto": "Recorrer el patio común desde la puerta.",
+        "desenlace": "Mango ve la fila de piezas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una olla de comida a una familia.",
+        "desenlace": "La comida llega. El hacinamiento sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo en el pasillo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Conventillo",
+        "url": "https://es.wikipedia.org/wiki/Conventillo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HIPO-palermo",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1949],
+    "titulo": "Carreras en el Hipódromo de Palermo",
+    "intro": "Buenos Aires, Palermo, entre 1900 y 1949. Mango ve las carreras de caballos en el Hipódromo de Palermo.",
+    "opciones": [
+      {
+        "texto": "Mirar la largada desde la tribuna.",
+        "desenlace": "Mango ve la carrera entera y gana monedas.",
+        "sinSuerte": "Los caballos pasan demasiado rápido.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una cinta de la largada al palco.",
+        "desenlace": "La cinta llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en una reja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los caballos de la carrera.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Hipódromo Argentino de Palermo",
+        "url": "https://es.wikipedia.org/wiki/Hip%C3%B3dromo_Argentino_de_Palermo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUERTO-madero",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1926],
+    "titulo": "Trabajo y paseo en Puerto Madero",
+    "intro": "Buenos Aires, Puerto Madero, entre 1900 y 1926. Mango ve a los obreros y a los paseantes del puerto, en uso hasta que el Puerto Nuevo se completa.",
+    "opciones": [
+      {
+        "texto": "Acompañar a los estibadores en el muelle.",
+        "desenlace": "Mango ayuda con la carga y gana monedas.",
+        "sinSuerte": "La soga se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al capitán del barco.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se moja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los barcos amarrados.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Puerto Madero",
+        "url": "https://en.wikipedia.org/wiki/Puerto_Madero"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-ELEC",
+    "decada": 1900,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1900, 1949],
+    "titulo": "Tranvías eléctricos de la ciudad",
+    "intro": "Buenos Aires, calles de la ciudad, entre 1900 y 1949. Mango viaja en los tranvías urbanos, con la tracción eléctrica que empieza en 1897.",
+    "opciones": [
+      {
+        "texto": "Subir a un tranvía en la parada.",
+        "desenlace": "Mango llega al centro y gana monedas.",
+        "sinSuerte": "El tranvía sale sin él.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo al conductor.",
+        "desenlace": "El encargo llega y Mango gana monedas.",
+        "sinSuerte": "Se cae de la plataforma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las líneas del recorrido.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Trams in Buenos Aires",
+        "url": "https://en.wikipedia.org/wiki/Trams_in_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -80,7 +80,7 @@ describe("1850-1899: historias por tramos", () => {
     expect(salen(1897)).toContain("TRAN-ELEC-1897");
     expect(salen(1850)).toContain("SAL-tasajo");
     expect(salen(1899)).toContain("SAL-tasajo");
-    // Más allá de la zona no sale nada
+    // Los tramos de 1850 no llegan a 1900
     expect(salen(1900)).toEqual([]);
     // Cada año de 1850 a 1899 tiene al menos 8 historias, como pide el catálogo
     for (let a = 1850; a <= 1899; a++)
@@ -153,25 +153,26 @@ describe("1850-1899: historias por tramos", () => {
 describe("escena de Buenos Aires 1850-1899 y sus uniones", () => {
   const escena = datos.escenas.find((s) => s.id === "buenos-aires-1850")!;
 
-  test("la zona llega a 1899 y la escena toma desde 1850, pegada a la de 1810", () => {
-    expect(zona).toEqual([1, 1899]);
+  test("la escena de 1850 va de 1850 a 1899, pegada a la de 1810 y a la de 1900", () => {
+    expect(zona).toEqual([1, 1949]);
     expect(tramoDe(datos, 1849)!.id).toBe("buenos-aires-1810");
     expect(tramoDe(datos, 1850)!.id).toBe("buenos-aires-1850");
     expect(tramoDe(datos, 1899)!.id).toBe("buenos-aires-1850");
-    expect(tramoDe(datos, 1900)).toBeUndefined();
-    const ultima = datos.manifiesto.escenas.at(-1)!;
-    expect(ultima).toMatchObject({ desde: 1850, hasta: 1899 });
+    expect(tramoDe(datos, 1900)!.id).toBe("buenos-aires-1900");
+    expect(
+      datos.manifiesto.escenas.find((s) => s.id === "buenos-aires-1850"),
+    ).toMatchObject({ desde: 1850, hasta: 1899 });
     // Cada año de la zona, exactamente una escena (lo valida el build; acá, la cuenta)
-    expect(datos.manifiesto.escenas).toHaveLength(17);
+    expect(datos.manifiesto.escenas).toHaveLength(18);
   });
 
   test("el tutorial y el logro «Todos los tramos» se actualizan con la zona", () => {
     const paso = JSON.stringify(datos.tutorial);
-    expect(paso).toContain("1899");
+    expect(paso).toContain("1949");
     expect(paso).not.toContain("{hasta}");
     const logro = datos.logros.find((l) => l.tipo === "tramos")!;
     expect(logro.meta).toBe(datos.manifiesto.escenas.length);
-    expect(logro.condicion).toContain("del año 1 al 1899");
+    expect(logro.condicion).toContain("del año 1 al 1949");
     expect(logro.condicion).toContain(`${logro.meta} tramos`);
   });
 
@@ -242,7 +243,7 @@ describe("escena de Buenos Aires 1850-1899 y sus uniones", () => {
 
 describe("piezas de 1850-1899", () => {
   const nuevas = contenido.accesorios.filter(
-    (a) => a.destino && a.destino[0] >= 1850,
+    (a) => a.destino && a.destino[0] >= 1850 && a.destino[0] < 1900,
   );
 
   test("18 piezas a119 a a136, por canje, con su fecha y sus dibujos", () => {

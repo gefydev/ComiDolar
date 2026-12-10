@@ -1,0 +1,130 @@
+[
+  {
+    "id": "GOLPE-1943",
+    "decada": 1940,
+    "anio": 1943,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe de Estado que termina con el gobierno de Castillo",
+    "intro": "Buenos Aires, 4 de junio de 1943. Golpe de Estado que termina con el gobierno de Ramón Castillo y da paso a una dictadura militar.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la plaza.",
+        "desenlace": "Mango ve los camiones y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), 1943 Argentine coup d'état",
+        "url": "https://en.wikipedia.org/wiki/1943_Argentine_coup_d%27%C3%A9tat"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONST-1949",
+    "decada": 1940,
+    "anio": 1949,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Texto definitivo de la reforma de 1949",
+    "intro": "Buenos Aires, Congreso, 11 de marzo de 1949. La Convención Constituyente presenta el texto definitivo de la reforma; se jura el 16 de marzo. Incluye derechos sociales y la reelección indefinida. Se deroga por proclama militar el 27 de abril de 1956.",
+    "opciones": [
+      {
+        "texto": "Escuchar el debate desde la galería",
+        "desenlace": "Mango oye los discursos.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con el texto a la casa de un vecino",
+        "desenlace": "El papel llega al vecino.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los artículos del texto",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Senado de la Nación, Convención de 1949",
+        "url": "https://www.senado.gob.ar/parlamentario/convenciones/49/inicio/Institucional"
+      },
+      {
+        "titulo": "Wikipedia (es), Reforma constitucional de 1949",
+        "url": "https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1949"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PPF-1949",
+    "decada": 1940,
+    "anio": 1949,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Partido Peronista Femenino",
+    "intro": "Buenos Aires, Teatro Cervantes, 26 de julio de 1949. Eva Perón inaugura la asamblea de mujeres que da origen al Partido Peronista Femenino. La clausura de la asamblea fue el 29 de julio. Las sedes provinciales se abren entre fines de octubre y noviembre.",
+    "opciones": [
+      {
+        "texto": "Mirar la fila de mujeres en la puerta del teatro",
+        "desenlace": "Mango ve la entrada y sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al comité del barrio",
+        "desenlace": "La carta llega al comité.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar las mujeres que entran",
+        "desenlace": "La cuenta es exacta y Mango se queda en la vereda.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Partido Peronista Femenino",
+        "url": "https://es.wikipedia.org/wiki/Partido_Peronista_Femenino"
+      },
+      {
+        "titulo": "Radio Gráfica, Evita y el Partido Peronista Femenino",
+        "url": "https://radiografica.org.ar/2021/07/25/evita-y-el-partido-peronista-femenino/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -2292,5 +2292,545 @@
       }
     },
     "icono": "a136-icono.png"
+  },
+  "a137": {
+    "nombre": "Guardapolvo blanco",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a137-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a137-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a137-icono.png"
+  },
+  "a138": {
+    "nombre": "Alpargata",
+    "espacio": "pies",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a138-frente-1.png", "a138-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a138-perfil-1.png", "a138-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a138-icono.png"
+  },
+  "a139": {
+    "nombre": "Gorra del canillita",
+    "espacio": "cabeza",
+    "destino": "1900-1949",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a139-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a139-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a139-icono.png"
+  },
+  "a140": {
+    "nombre": "Radio a galena",
+    "espacio": "ala",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a140-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a140-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a140-icono.png"
+  },
+  "a141": {
+    "nombre": "Vestido charlestón",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a141-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a141-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a141-icono.png"
+  },
+  "a142": {
+    "nombre": "Boina",
+    "espacio": "cabeza",
+    "destino": "1900-1949",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a142-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a142-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a142-icono.png"
+  },
+  "a143": {
+    "nombre": "Sombrero fedora",
+    "espacio": "cabeza",
+    "destino": "1900-1949",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a143-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a143-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a143-icono.png"
+  },
+  "a144": {
+    "nombre": "Chambergo criollo",
+    "espacio": "cabeza",
+    "destino": "1900-1949",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a144-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a144-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a144-icono.png"
+  },
+  "a145": {
+    "nombre": "Bandoneón",
+    "espacio": "ala",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a145-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a145-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a145-icono.png"
+  },
+  "a146": {
+    "nombre": "Sombrero cloché",
+    "espacio": "cabeza",
+    "destino": "1900-1949",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a146-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a146-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a146-icono.png"
+  },
+  "a147": {
+    "nombre": "Cámara de cajón",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a147-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a147-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a147-icono.png"
+  },
+  "a148": {
+    "nombre": "Traje de baño de lana",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a148-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a148-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a148-icono.png"
+  },
+  "a149": {
+    "nombre": "Mameluco",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a149-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a149-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a149-icono.png"
+  },
+  "a150": {
+    "nombre": "Bicicleta de cadena",
+    "espacio": "espalda",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a150-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a150-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a150-icono.png"
+  },
+  "a151": {
+    "nombre": "Sifón de soda",
+    "espacio": "ala",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a151-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a151-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a151-icono.png"
+  },
+  "a152": {
+    "nombre": "Camiseta a rayas rojas de Alumni",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a152-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a152-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a152-icono.png"
+  },
+  "a189": {
+    "nombre": "Camiseta blanca de la Selección",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a189-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a189-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a189-icono.png"
+  },
+  "a190": {
+    "nombre": "Camiseta celeste y blanca de la Selección",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a190-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a190-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a190-icono.png"
+  },
+  "a191": {
+    "nombre": "Camiseta alternativa celeste",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a191-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a191-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a191-icono.png"
+  },
+  "a192": {
+    "nombre": "Camiseta de club azul y amarilla",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a192-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a192-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a192-icono.png"
+  },
+  "a193": {
+    "nombre": "Camiseta de club roja",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a193-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a193-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a193-icono.png"
+  },
+  "a194": {
+    "nombre": "Camiseta de club celeste y blanca",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a194-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a194-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a194-icono.png"
+  },
+  "a195": {
+    "nombre": "Camiseta de club azul y granate",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a195-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a195-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a195-icono.png"
+  },
+  "a196": {
+    "nombre": "Botines de caña alta",
+    "espacio": "pies",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a196-frente-1.png", "a196-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a196-perfil-1.png", "a196-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a196-icono.png"
+  },
+  "a197": {
+    "nombre": "Botines de cuero más bajos",
+    "espacio": "pies",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a197-frente-1.png", "a197-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a197-perfil-1.png", "a197-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a197-icono.png"
+  },
+  "a198": {
+    "nombre": "Pelota de tiento",
+    "espacio": "ala",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a198-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a198-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a198-icono.png"
+  },
+  "a199": {
+    "nombre": "Pelota de costura invisible",
+    "espacio": "ala",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a199-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a199-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a199-icono.png"
+  },
+  "a206": {
+    "nombre": "Camiseta de club tricolor a bastones",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a206-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a206-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a206-icono.png"
+  },
+  "a207": {
+    "nombre": "Camiseta blanca con banda roja diagonal",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a207-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a207-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a207-icono.png"
+  },
+  "a208": {
+    "nombre": "Camiseta de banda roja diagonal, de regreso",
+    "espacio": "cuerpo",
+    "destino": "1900-1949",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a208-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a208-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a208-icono.png"
   }
 }

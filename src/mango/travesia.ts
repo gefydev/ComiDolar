@@ -17,8 +17,8 @@ export const SIN_NADA_PARA_RED = 2;
 export const POR_DIA = 1;
 export const POR_SEMANA = 2;
 export const HORAS_PARA_RETOMAR = 24;
-export const DESTINOS = [1580, 1650, 1700, 1750] as const;
-const FIN = 1799;
+export const DESTINOS = [1580, 1650, 1700, 1750, 1800, 1850, 1900] as const;
+const FIN = 1949;
 
 export interface Travesia {
   /** Índice en `DESTINOS` */
@@ -71,7 +71,10 @@ export const disponibles = (
     (a) =>
       a.rareza === "epoca" &&
       a.vias.includes("viaje") &&
-      a.destino?.[0] === DESTINOS[destino] &&
+      // Una pieza es del destino donde empieza su época (1852 es de 1850-1899)
+      a.destino !== null &&
+      a.destino[0] >= tramo(destino)[0] &&
+      a.destino[0] <= tramo(destino)[1] &&
       !estado.accesorios.includes(a.id),
   );
 

@@ -297,6 +297,15 @@ const textos = (v: unknown) =>
     ? [...new Set(v.filter((a): a is string => typeof a === "string"))]
     : [];
 
+/** Fichas cuyo id cambió: una partida vieja las sigue leyendo con el id nuevo */
+const RENOMBRADAS: Record<string, string> = { "UCR-1892": "UCR-1891" };
+const idActual = (id: string) =>
+  Object.hasOwn(RENOMBRADAS, id) ? RENOMBRADAS[id] : id;
+const idsActuales = (v: unknown) => [...new Set(textos(v).map(idActual))];
+
+/** Índices de `DESTINOS` (travesia.ts; un test los mantiene iguales) */
+const DESTINOS_VALIDOS = [0, 1, 2, 3, 4, 5, 6];
+
 /** Una pieza propia por espacio; lo demás se descarta */
 const ropa = (v: unknown, propias: string[]): Ropa => {
   const d = objeto(v);
@@ -381,7 +390,7 @@ function travesia(v: unknown): Travesia | null {
   const anios = lista(t.anios);
   const piezas = lista(t.piezas);
   if (
-    ![0, 1, 2, 3].includes(t.destino as number) ||
+    !DESTINOS_VALIDOS.includes(t.destino as number) ||
     eventos.length !== 2 ||
     anios.length !== 2 ||
     piezas.length !== 2 ||
@@ -441,12 +450,14 @@ export function interpretar(crudo: string | null): Estado {
         : null,
     ultimo: numero(d.ultimo, 0),
     pendiente:
-      typeof p.id === "string" ? { id: p.id, anio: numero(p.anio, 0) } : null,
+      typeof p.id === "string"
+        ? { id: idActual(p.id), anio: numero(p.anio, 0) }
+        : null,
     vistos: Array.isArray(d.vistos)
       ? d.vistos
           .map(objeto)
           .filter((v) => typeof v.id === "string" && typeof v.t === "number")
-          .map((v) => ({ id: v.id as string, t: v.t as number }))
+          .map((v) => ({ id: idActual(v.id as string), t: v.t as number }))
           .slice(-200)
       : [],
     jugados: numero(d.jugados, 0),
@@ -464,7 +475,7 @@ export function interpretar(crudo: string | null): Estado {
       typeof principal.dia === "number"
         ? { casa: casa(principal.casa), dia: principal.dia }
         : null,
-    historias: textos(d.historias),
+    historias: idsActuales(d.historias),
     siglos: Array.isArray(d.siglos)
       ? d.siglos.filter((s): s is number => typeof s === "number")
       : [],
@@ -489,7 +500,7 @@ export function interpretar(crudo: string | null): Estado {
     marcas: textos(d.marcas),
     tramos: Array.isArray(d.tramos)
       ? [...new Set(d.tramos)].filter((t): t is number =>
-          [0, 1, 2, 3].includes(t as number),
+          DESTINOS_VALIDOS.includes(t as number),
         )
       : [],
     caminado: numero(d.caminado, 0),
@@ -510,7 +521,7 @@ export function interpretar(crudo: string | null): Estado {
     sinNadaSeguidos: numero(d.sinNadaSeguidos, 0),
     destinosViajados: Array.isArray(d.destinosViajados)
       ? [...new Set(d.destinosViajados)].filter((t): t is number =>
-          [0, 1, 2, 3].includes(t as number),
+          DESTINOS_VALIDOS.includes(t as number),
         )
       : [],
     diasDeViaje: Array.isArray(d.diasDeViaje)
@@ -531,9 +542,9 @@ export function interpretar(crudo: string | null): Estado {
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
     sinAvisos: d.sinAvisos === true,
-    paginasJugadas: [...new Set(textos(d.paginasJugadas))].slice(-300),
-    paginasLeidas: [...new Set(textos(d.paginasLeidas))].slice(-300),
-    paginasSinCobrar: [...new Set(textos(d.paginasSinCobrar))].slice(-300),
+    paginasJugadas: [...new Set(idsActuales(d.paginasJugadas))].slice(-300),
+    paginasLeidas: [...new Set(idsActuales(d.paginasLeidas))].slice(-300),
+    paginasSinCobrar: [...new Set(idsActuales(d.paginasSinCobrar))].slice(-300),
     sinMate: d.sinMate === true,
     nido:
       typeof d.nido === "number" && Number.isInteger(d.nido)

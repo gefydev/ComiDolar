@@ -25,6 +25,7 @@ import pampa from "./contenido/escenas/pampa-1650.json";
 import estancia from "./contenido/escenas/estancia-1740.json";
 import buenosAires from "./contenido/escenas/buenos-aires-1810.json";
 import buenosAires1850 from "./contenido/escenas/buenos-aires-1850.json";
+import buenosAires1900 from "./contenido/escenas/buenos-aires-1900.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
@@ -53,6 +54,11 @@ import t1860 from "./contenido/eventos/tramos/1860.json";
 import t1870 from "./contenido/eventos/tramos/1870.json";
 import t1880 from "./contenido/eventos/tramos/1880.json";
 import t1890 from "./contenido/eventos/tramos/1890.json";
+import t1900 from "./contenido/eventos/tramos/1900.json";
+import t1910 from "./contenido/eventos/tramos/1910.json";
+import t1920 from "./contenido/eventos/tramos/1920.json";
+import t1930 from "./contenido/eventos/tramos/1930.json";
+import t1940 from "./contenido/eventos/tramos/1940.json";
 import chanta from "./contenido/frases/chanta.json";
 import tanguero from "./contenido/frases/tanguero.json";
 import gaucho from "./contenido/frases/gaucho.json";
@@ -91,6 +97,7 @@ export const contenido = {
     estancia,
     buenosAires,
     buenosAires1850,
+    buenosAires1900,
   ],
   eventos: [
     ...mvp,
@@ -121,6 +128,11 @@ export const contenido = {
     ...t1870,
     ...t1880,
     ...t1890,
+    ...t1900,
+    ...t1910,
+    ...t1920,
+    ...t1930,
+    ...t1940,
   ],
   frases: {
     chanta,
@@ -312,7 +324,7 @@ function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
                 const [desde, hasta] = rango.split("-").map(Number);
                 return desde <= anio && anio <= hasta;
               }) ?? "Otras");
-        const sensible = e.sensible || e.sinAzar;
+        const sensible = e.sensible;
         return {
           id: e.id,
           destino,

@@ -263,6 +263,17 @@ describe("turnos", () => {
     expect(e).toMatchObject({ monedas: 0, jugados: 0, racha: null });
     expect(e.accesorios).toEqual([]);
   });
+
+  test("sin azar que no es sensible no corta los minijuegos del día", () => {
+    const futbol = falso("f", { sinAzar: true });
+    const e = { ...jugando(), pendiente: { id: "f", anio: 1650 } };
+    expect(jugar(e, futbol, datos.accesorios, () => 0)!.suerte).toBeNull();
+    expect(e.sensibleDia).toBe(-1);
+    const sensible = falso("s", { sensible: true, sinAzar: true });
+    const f = { ...jugando(), pendiente: { id: "s", anio: 1650 } };
+    jugar(f, sensible, datos.accesorios, () => 0);
+    expect(f.sensibleDia).not.toBe(-1);
+  });
 });
 
 describe("recorrido y reloj", () => {
@@ -427,6 +438,16 @@ describe("monedas", () => {
     const sinAzar = muchos.map((m) => ({ ...m, sinAzar: true }));
     expect(
       avanzar(g, T0 + 9 * CADA_MS, { ...opciones, eventos: sinAzar })!.monedas,
+    ).toBe(0);
+    // Una batalla pendiente tampoco paga como acumulada
+    const h = jugando();
+    const batallas = muchos.map((m) => ({
+      ...m,
+      sensible: true,
+      azar: "mango" as const,
+    }));
+    expect(
+      avanzar(h, T0 + 9 * CADA_MS, { ...opciones, eventos: batallas })!.monedas,
     ).toBe(0);
   });
 

@@ -39,7 +39,7 @@ describe("1800-1849 en la página y por tramos", () => {
     expect(
       datos.eventos.every((e) => e.decada >= 1580 && e.decada < 1800),
     ).toBe(true);
-    expect(datos.manifiesto.zona).toEqual([1, 1899]);
+    expect(datos.manifiesto.zona).toEqual([1, 1949]);
     const de1800 = datos.tramos.filter(
       (t) => Number(t.id) >= 1800 && Number(t.id) < 1850,
     );
@@ -223,8 +223,8 @@ describe("carga por tramos", () => {
     expect(await tramos.cargarDe("C1")).toBe(true);
     expect(await tramos.cargarTodo()).toBe(true);
     expect(pedidos).toHaveLength(datos.tramos.length);
-    // 401 de 1800–1849 y 50 de 1850–1899
-    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(451);
+    // 401 de 1800–1849, 50 de 1850–1899 y 65 de 1900–1949
+    expect(d.eventos.filter((e) => e.decada >= 1800)).toHaveLength(516);
   });
 
   test("sin conexión no se pierde nada: se reintenta", async () => {

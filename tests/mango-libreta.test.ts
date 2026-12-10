@@ -18,6 +18,7 @@ describe("libreta de viaje", () => {
       C4: "1650-C",
       C5: "1650-J",
       C15: "1650-J",
+      "UCR-1892": "UCR-1891",
     });
     const paginas = new Map(datos.libreta.paginas.map((p) => [p.id, p]));
     for (const e of datos.eventos) {
@@ -154,5 +155,36 @@ describe("libreta de viaje", () => {
     expect(recargada.paginasSinCobrar).toEqual(["1580"]);
     expect(limpiar(e)?.paginasSinCobrar).toEqual(["1580"]);
     expect(huella(e)).not.toBe(huella(nuevo()));
+  });
+
+  test("una partida vieja con UCR-1892 la conserva como UCR-1891, leída una sola vez", () => {
+    const e = nuevo();
+    e.historias = ["UCR-1892"];
+    e.paginasJugadas = ["UCR-1892"];
+    e.paginasLeidas = ["UCR-1892", "UCR-1891"];
+    e.paginasSinCobrar = ["UCR-1892"];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["UCR-1891"]);
+    expect(r.paginasJugadas).toEqual(["UCR-1891"]);
+    expect(r.paginasLeidas).toEqual(["UCR-1891"]);
+    expect(r.paginasSinCobrar).toEqual(["UCR-1891"]);
+  });
+
+  test("UCR-1892 se renombra también en pendiente, vistos y sin duplicar historias", () => {
+    const e = nuevo();
+    e.historias = ["UCR-1892", "UCR-1891"];
+    e.pendiente = { id: "UCR-1892", anio: 1891 };
+    e.vistos = [{ id: "UCR-1892", t: 5 }];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["UCR-1891"]);
+    expect(r.pendiente).toEqual({ id: "UCR-1891", anio: 1891 });
+    expect(r.vistos).toEqual([{ id: "UCR-1891", t: 5 }]);
+  });
+
+  test("un id raro como constructor sigue siendo texto", () => {
+    const e = nuevo();
+    e.historias = ["constructor", "toString"];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["constructor", "toString"]);
   });
 });

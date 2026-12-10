@@ -19,6 +19,7 @@
     "1750-1799",
     "1800-1849",
     "1850-1899",
+    "1900-1949",
     "Otras"
   ],
   "paginas": [
@@ -524,6 +525,11 @@
       "categoria": "puerto",
       "dibujo": "dibujos/cat-puerto.png",
       "alias": "1650-C"
+    },
+    "UCR-1892": {
+      "categoria": "gobierno",
+      "dibujo": "dibujos/cat-gobierno.png",
+      "alias": "UCR-1891"
     },
     "C5": {
       "categoria": "puerto",

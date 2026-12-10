@@ -9,6 +9,8 @@ import type { Accesorio, Logro } from "./tipos";
 
 /** Tramos de §1.3, por año de inicio */
 export const TRAMOS = [1580, 1650, 1700, 1750];
+/** Los destinos del menú Viajar (espejo de `DESTINOS` en travesia.ts) */
+const DESTINOS_MENU = [...TRAMOS, 1800, 1850, 1900];
 export const tramoDeAnio = (anio: number) =>
   anio < 1580 || anio > 1799
     ? null
@@ -132,7 +134,11 @@ export function progreso(logro: Logro, estado: Estado, contexto: Contexto) {
         );
       case "destinosPuestos":
         return new Set(
-          puestas().flatMap((a) => (a?.destino ? [a.destino[0]] : [])),
+          puestas().flatMap((a) =>
+            a?.destino
+              ? [DESTINOS_MENU.filter((d) => a.destino![0] >= d).length]
+              : [],
+          ),
         ).size;
       case "nido":
         return estado.nido;

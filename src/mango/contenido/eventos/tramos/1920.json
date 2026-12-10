@@ -1,0 +1,290 @@
+[
+  {
+    "id": "FUT-1924-RADIO",
+    "decada": 1920,
+    "anio": 1924,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer relato radial de un partido",
+    "intro": "Buenos Aires, Sportivo Barracas, 2 de octubre de 1924. Se transmite en directo el partido Argentina–Uruguay, desde una tarima sobre los vestuarios, con los relatores Atilio Casime y Horacio Martínez Seeber.",
+    "opciones": [
+      {
+        "texto": "Escuchar el relato junto a la radio del vecino",
+        "desenlace": "Mango oye la voz del relator.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel con la alineación a la tarima",
+        "desenlace": "El papel llega a la tarima.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la vereda",
+        "desenlace": "Mango espera el resultado.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Historia Hoy, Relatores de emociones",
+        "url": "https://historiahoy.com.ar/139050-relatores-de-emociones/"
+      },
+      {
+        "titulo": "Tiempo Argentino, primer relato de radio",
+        "url": "https://www.tiempoar.com.ar/ta_article/a-100-anos-del-primer-gran-partido-del-futbol-argentino-relato-de-radio-y-vocabulario-olimpico/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "NAPAL-1924",
+    "decada": 1920,
+    "anio": 1924,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Masacre de Napalpí",
+    "intro": "Chaco, Napalpí, 19 de julio de 1924. Masacre contra pueblos indígenas.",
+    "opciones": [
+      {
+        "texto": "Observar la columna desde lejos.",
+        "desenlace": "Mango ve el movimiento de los carros y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del paraje.",
+        "desenlace": "El aviso llega. La masacre ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1924 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1924_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROIG-1925",
+    "decada": 1920,
+    "anio": 1925,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Vuelo del capitán Roig a Buenos Aires",
+    "intro": "Buenos Aires, 14 de enero de 1925. El capitán Roig y su grupo llegan en tres biplanos desde Río de Janeiro, en un vuelo de reconocimiento para un correo aéreo regular.",
+    "opciones": [
+      {
+        "texto": "Ver aterrizar los biplanos desde el campo.",
+        "desenlace": "Mango ve la llegada y gana monedas.",
+        "sinSuerte": "El viento levanta polvo.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al hangar.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los fierros.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los biplanos del grupo.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1925 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1925_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ALEKH-1927",
+    "decada": 1920,
+    "anio": 1927,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Campeonato mundial de ajedrez",
+    "intro": "Buenos Aires, 29 de noviembre de 1927. Se disputa el campeonato mundial de ajedrez, que gana Alexander Alekhine.",
+    "opciones": [
+      {
+        "texto": "Mirar el tablero desde la galería.",
+        "desenlace": "Mango sigue la partida y gana monedas.",
+        "sinSuerte": "Hay mucho silencio y nadie lo nota.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una jugada escrita al público.",
+        "desenlace": "La jugada llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las sillas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las jugadas de la partida.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1927 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1927_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TERR-1927",
+    "decada": 1920,
+    "anio": 1927,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Terremoto en Mendoza",
+    "intro": "Mendoza, 14 de abril de 1927. Un terremoto en la provincia deja tres muertos y varios heridos.",
+    "opciones": [
+      {
+        "texto": "Observar los daños desde la calle.",
+        "desenlace": "Mango ve las paredes caídas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a un vecino herido.",
+        "desenlace": "El agua llega. El temblor ya pasó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1927 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1927_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONS-1928",
+    "decada": 1920,
+    "anio": 1928,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bombardeo al consulado italiano",
+    "intro": "Buenos Aires, 23 de mayo de 1928. Un bombardeo contra el consulado italiano deja 22 muertos y 43 heridos.",
+    "opciones": [
+      {
+        "texto": "Observar el humo desde la esquina.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la calle.",
+        "desenlace": "El aviso llega. El ataque ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1928 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1928_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1928-POTRERO",
+    "decada": 1920,
+    "anio": 1928,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El pibe del potrero",
+    "intro": "Buenos Aires, baldíos y potreros, 1928. La revista El Gráfico arma la idea de dos fundaciones del fútbol argentino, la británica y la criolla, y el pibe que juega en el potrero, en un espacio pequeño e irregular, se vuelve figura del estilo.",
+    "opciones": [
+      {
+        "texto": "Mirar a los pibes en el baldío",
+        "desenlace": "Mango ve la pelota y se queda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota vieja al potrero",
+        "desenlace": "La pelota llega y el partido sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los arcos improvisados",
+        "desenlace": "La cuenta es exacta y Mango se queda a mirar.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "SciELO, El potrero y el pibe",
+        "url": "https://www.scielo.br/j/ha/a/NdHvKLHx3zcLDKgnfd6QnDG/?lang=es"
+      },
+      {
+        "titulo": "Wikipedia (es), Fútbol de potrero",
+        "url": "https://es.wikipedia.org/wiki/F%C3%BAtbol_de_potrero"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

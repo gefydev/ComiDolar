@@ -87,6 +87,38 @@ describe("condiciones", () => {
     expect(ganados(e).sort()).toEqual(["bien-vestido", "gran-vestuario"]);
   });
 
+  test("Gran vestuario cuenta destinos del menú, no años de inicio", () => {
+    // Cuatro piezas de 1900–1949 con cuatro años de inicio distintos: un solo destino
+    const e = con();
+    for (const id of ["a137", "a139", "a140", "a196"]) sumar(e, pieza(id));
+    expect(
+      new Set(["a137", "a139", "a140", "a196"].map((i) => pieza(i).destino![0]))
+        .size,
+    ).toBe(4);
+    expect(ganados(e)).not.toContain("gran-vestuario");
+    // Cuatro destinos distintos del menú (dos nuevos), cada uno en su espacio
+    const f = con();
+    const usados = new Set<string>();
+    for (const [desde, hasta] of [
+      [1650, 1699],
+      [1700, 1749],
+      [1800, 1849],
+      [1900, 1949],
+    ]) {
+      const p = todas.find(
+        (a) =>
+          a.rareza === "epoca" &&
+          a.destino &&
+          a.destino[0] >= desde &&
+          a.destino[0] <= hasta &&
+          !usados.has(a.espacio),
+      )!;
+      usados.add(p.espacio);
+      sumar(f, p);
+    }
+    expect(ganados(f)).toContain("gran-vestuario");
+  });
+
   test("destino completo: las 10 de época de un destino", () => {
     const epoca = todas.filter(
       (a) => a.rareza === "epoca" && a.destino?.[0] === 1750,

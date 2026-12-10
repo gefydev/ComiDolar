@@ -975,7 +975,8 @@ dialog ul.ropero {
 }
 /* Apaisado muy bajo: al costado, para no tapar a Mango */
 @media (max-height: 400px) and (min-width: 400px) {
-  .medio > #m-principal {
+  .medio > #m-principal,
+  .medio > #m-viajando {
     position: absolute;
     top: 8px;
     right: 0;
@@ -984,6 +985,21 @@ dialog ul.ropero {
     gap: 6px;
     font-size: 12px;
     line-height: 1.25;
+  }
+  /* El viaje, más ancho y bajo: texto arriba, tiempo y Volver abajo, sin tapar Ver ni los accesos */
+  .medio > #m-viajando {
+    width: 184px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: start;
+    gap: 4px 6px;
+    font-size: 11px;
+  }
+  #m-viajando-texto {
+    grid-column: 1 / -1;
+  }
+  #m-viajando-boton {
+    min-height: 36px;
   }
 }
 @media (max-width: 360px) {

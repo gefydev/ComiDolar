@@ -136,7 +136,6 @@ export function validar(
       ),
       `${en}: los desenlaces no coinciden con "sinAzar"`,
     );
-    exigir(!e.sinAzar || e.sensible, `${en}: sin azar tiene que ser sensible`);
     exigir(
       !e.publicable || !e.sensible || e.sinAzar || e.azar === "mango",
       `${en}: un evento sensible no puede tener azar`,

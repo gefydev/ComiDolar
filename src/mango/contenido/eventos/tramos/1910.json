@@ -1,0 +1,498 @@
+[
+  {
+    "id": "BOMBA-1910",
+    "decada": 1910,
+    "anio": 1910,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bomba en el Teatro Colón",
+    "intro": "Buenos Aires, Teatro Colón, 26 de junio de 1910. Una bomba estalla durante una función de Manon y deja heridos; la autoría no se esclareció.",
+    "opciones": [
+      {
+        "texto": "Esperar a la gente en la vereda del teatro",
+        "desenlace": "Mango ve salir a los espectadores y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una manta a la entrada",
+        "desenlace": "La manta llega a quien la necesita.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Radio Play Jujuy, la noche de la bomba en el Teatro Colón",
+        "url": "https://radioplayjujuy.com/espectaculos/946"
+      },
+      {
+        "titulo": "Amélica, el estado de excepción",
+        "url": "https://portal.amelica.org/ameli/journal/27/27692003/html/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CENT-1910",
+    "decada": 1910,
+    "anio": 1910,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fiestas del Centenario",
+    "intro": "Buenos Aires, del 21 al 25 de mayo de 1910. Empiezan las fiestas del Centenario de la Revolución de Mayo, con punto central el 25. Las calles están pavesadas y el público llena la ciudad.",
+    "opciones": [
+      {
+        "texto": "Mirar las calles pavesadas desde la vereda",
+        "desenlace": "Mango ve las banderas y sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la Pirámide de Mayo",
+        "desenlace": "La flor queda al pie de la Pirámide.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los faroles de la avenida",
+        "desenlace": "La cuenta es exacta y Mango se queda a mirar.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Centenario argentino",
+        "url": "https://es.wikipedia.org/wiki/Centenario_argentino"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "COLON-GALA-1910",
+    "decada": 1910,
+    "anio": 1910,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Función de gala en el Teatro Colón",
+    "intro": "Buenos Aires, Teatro Colón, 24 de mayo de 1910. Función de gala del Centenario, con Rigoletto y Titta Ruffo, a poco de la inauguración definitiva del teatro.",
+    "opciones": [
+      {
+        "texto": "Mirar la fachada del teatro desde la calle",
+        "desenlace": "Mango ve las luces y se queda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa a la entrada",
+        "desenlace": "El programa llega a la platea.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los palcos iluminados",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Centenario argentino",
+        "url": "https://es.wikipedia.org/wiki/Centenario_argentino"
+      },
+      {
+        "titulo": "Revista La Marea, festejo y represión",
+        "url": "https://revistalamarea.com.ar/la-argentina-del-centenario-festejo-y-represion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DEFSOC-1910",
+    "decada": 1910,
+    "anio": 1910,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Ley de Defensa Social",
+    "intro": "Buenos Aires, Congreso, 28 de junio de 1910. Se sanciona la Ley 7.029 de Defensa Social, dos días después de la bomba del Colón: amplía la Ley de Residencia de 1902 y permite deportar a extranjeros.",
+    "opciones": [
+      {
+        "texto": "Ver a los diputados llegar al Congreso",
+        "desenlace": "Mango ve la sesión desde la vereda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel a la comisión",
+        "desenlace": "El papel llega a la comisión.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Amélica, el estado de excepción",
+        "url": "https://portal.amelica.org/ameli/journal/27/27692003/html/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SITIO-1910",
+    "decada": 1910,
+    "anio": 1910,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estado de sitio del Centenario",
+    "intro": "Argentina, mayo de 1910. Se declara un estado de sitio preventivo ante la amenaza de huelga revolucionaria durante los festejos; la Cámara de Diputados lo aprueba el 14 de mayo. Después del 1.º de mayo, una gran movilización obrera se reúne en la Plaza Colón.",
+    "opciones": [
+      {
+        "texto": "Ver a la gente en la plaza desde la vereda",
+        "desenlace": "Mango ve la reunión y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un obrero",
+        "desenlace": "El aviso llega. La medida ya fue aprobada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Amélica, el estado de excepción a comienzos del siglo XX",
+        "url": "https://portal.amelica.org/ameli/journal/27/27692003/html/"
+      },
+      {
+        "titulo": "Revista La Marea, la Argentina del Centenario",
+        "url": "https://revistalamarea.com.ar/la-argentina-del-centenario-festejo-y-represion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1913-SUPERCLASICO",
+    "decada": 1910,
+    "anio": 1913,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primer Boca–River oficial",
+    "intro": "Avellaneda, cancha de Racing, 24 de agosto de 1913. Primer Boca–River oficial: River gana 2–1. Boca no tenía estadio propio en 1913, por eso hizo de local en la cancha de Racing.",
+    "opciones": [
+      {
+        "texto": "Ver la tribuna desde la calle",
+        "desenlace": "Mango oye el ruido de la tribuna.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un abrigo a un hincha",
+        "desenlace": "El abrigo llega y el hincha se abriga.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar las banderas de la tribuna",
+        "desenlace": "La cuenta es exacta y Mango sigue el partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "El Gráfico, primer Boca–River oficial",
+        "url": "https://www.elgrafico.com.ar/articulo/superclasicos/102310/a-113-anios-del-primer-boca---river-oficial"
+      },
+      {
+        "titulo": "Wikipedia (es), Superclásico",
+        "url": "https://es.wikipedia.org/wiki/Supercl%C3%A1sico_del_f%C3%BAtbol_argentino"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ELEC-1914",
+    "decada": 1910,
+    "anio": 1914,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Elección legislativa nacional",
+    "intro": "Argentina, 22 de marzo de 1914. Se realiza la elección legislativa nacional.",
+    "opciones": [
+      {
+        "texto": "Acompañar al votante hasta la escuela.",
+        "desenlace": "Mango ve la fila de votantes y gana monedas.",
+        "sinSuerte": "La urna ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega y Mango gana monedas.",
+        "sinSuerte": "Se cae al piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los votantes de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1914 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1914_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ELEC-1916",
+    "decada": 1910,
+    "anio": 1916,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Elección general y asunción de Yrigoyen",
+    "intro": "Argentina, 2 de abril de 1916. Se realiza la elección general. Hipólito Yrigoyen asume la presidencia el 12 de octubre de 1916.",
+    "opciones": [
+      {
+        "texto": "Acompañar al votante a la escuela.",
+        "desenlace": "Mango ve la fila de votantes y gana monedas.",
+        "sinSuerte": "La urna ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega y Mango gana monedas.",
+        "sinSuerte": "Se cae al piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el día de la asunción.",
+        "desenlace": "Queda bien anotado y gana una moneda.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1916 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1916_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SEM-1919",
+    "decada": 1910,
+    "anio": 1919,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Semana Trágica",
+    "intro": "Buenos Aires, 7 al 14 de enero de 1919. La represión de la huelga obrera deja muchas víctimas civiles.",
+    "opciones": [
+      {
+        "texto": "Observar la calle desde la ventana.",
+        "desenlace": "Mango ve el humo de las barricadas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. La represión ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1919 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1919_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CRIT-diario",
+    "decada": 1910,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1913, 1949],
+    "titulo": "Lectura del diario Crítica",
+    "intro": "Buenos Aires, entre 1913 y 1949. Mango lee el diario Crítica, de tono sensacionalista, fundado en 1913.",
+    "opciones": [
+      {
+        "texto": "Comprar el diario en el kiosco.",
+        "desenlace": "Mango lee la tapa y gana monedas.",
+        "sinSuerte": "Se queda sin ejemplares.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar al puesto de la esquina.",
+        "desenlace": "El ejemplar se vende y Mango gana monedas.",
+        "sinSuerte": "Se moja con la lluvia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las noticias de la primera página.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Diario Crítica",
+        "url": "https://es.wikipedia.org/wiki/Diario_Cr%C3%ADtica"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HOTEL-inm",
+    "decada": 1910,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1911, 1949],
+    "titulo": "Hotel de Inmigrantes en Retiro",
+    "intro": "Buenos Aires, Retiro, entre 1911 y 1949. Mango ve el Hotel de Inmigrantes, que recibe a los llegados al puerto.",
+    "opciones": [
+      {
+        "texto": "Acompañar a una familia a la entrada.",
+        "desenlace": "Mango llega con ella y gana monedas.",
+        "sinSuerte": "La fila no avanza.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la oficina.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los bultos de la llegada.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Hotel de Inmigrantes",
+        "url": "https://en.wikipedia.org/wiki/Hotel_de_Inmigrantes"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SUBTE-uso",
+    "decada": 1910,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1913, 1949],
+    "titulo": "Subte de Buenos Aires",
+    "intro": "Buenos Aires, Línea A y red nueva, entre 1913 y 1949. Mango viaja en el subte, en servicio desde 1913.",
+    "opciones": [
+      {
+        "texto": "Bajar al andén de la Línea A.",
+        "desenlace": "Mango sube al tren y gana monedas.",
+        "sinSuerte": "La escalera está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete a la boletería.",
+        "desenlace": "El paquete llega y Mango gana monedas.",
+        "sinSuerte": "Se cae entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las estaciones del recorrido.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Buenos Aires Underground",
+        "url": "https://en.wikipedia.org/wiki/Buenos_Aires_Underground"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

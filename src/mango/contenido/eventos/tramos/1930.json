@@ -1,0 +1,378 @@
+[
+  {
+    "id": "ADIOS-1930",
+    "decada": 1930,
+    "anio": 1930,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estreno de «Adiós Argentina»",
+    "intro": "Buenos Aires, 10 de marzo de 1930. Se estrena «Adiós Argentina», la primera película argentina con banda sonora musical. Debuta Libertad Lamarque.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en la boletería del cine.",
+        "desenlace": "Mango entra a ver la película y gana monedas.",
+        "sinSuerte": "La sala ya está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa a la platea.",
+        "desenlace": "El programa llega y Mango gana monedas.",
+        "sinSuerte": "Se cae entre las butacas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las canciones de la película.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1930 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1930_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1930-FINAL",
+    "decada": 1930,
+    "anio": 1930,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Final del primer Mundial",
+    "intro": "Montevideo, Estadio Centenario, 30 de julio de 1930, con noticia en Buenos Aires. Uruguay vence 4–2 a Argentina en la final del primer Mundial. Argentina ganaba 2–1 al descanso. El partido se jugó con dos pelotas, una argentina en el primer tiempo y una uruguaya en el segundo.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido por la radio",
+        "desenlace": "Mango oye los goles y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la casa de un jugador",
+        "desenlace": "El mensaje llega. El partido ya terminó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la vereda",
+        "desenlace": "Mango espera el final del partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Copa Mundial de 1930",
+        "url": "https://es.wikipedia.org/wiki/Copa_Mundial_de_F%C3%BAtbol_de_1930"
+      },
+      {
+        "titulo": "El Día, final de 1930",
+        "url": "https://www.eldia.com/nota/2025-7-30-1-54-42-mundial-1930-una-final-marcada-por-sospechas-y-amenazas-deportes"
+      },
+      {
+        "titulo": "Diario El Norte, las dos pelotas",
+        "url": "https://diarioelnorte.com.ar/la-final-del-30-la-increible-historia-de-las-dos-pelotas/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRANV-1930",
+    "decada": 1930,
+    "anio": 1930,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Accidente de tranvía cerca de Buenos Aires",
+    "intro": "Cerca de Buenos Aires, 12 de julio de 1930. Un tranvía cruza un puente móvil que está levantado; el conductor no lo vio.",
+    "opciones": [
+      {
+        "texto": "Observar el tranvía desde la orilla.",
+        "desenlace": "Mango ve el accidente y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al puente.",
+        "desenlace": "El aviso llega. El accidente ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se despeje la zona.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, 1930 in Argentina",
+        "url": "https://en.wikipedia.org/wiki/1930_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "URIB-1930",
+    "decada": 1930,
+    "anio": 1930,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe de Estado que derroca a Yrigoyen",
+    "intro": "Buenos Aires, 6 de septiembre de 1930. José Félix Uriburu asume la presidencia en lugar de Hipólito Yrigoyen, tras un golpe de Estado.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la plaza.",
+        "desenlace": "Mango ve los camiones y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), 1930 Argentine coup d'état",
+        "url": "https://en.wikipedia.org/wiki/1930_Argentine_coup_d%27%C3%A9tat"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1931-PROF",
+    "decada": 1930,
+    "anio": 1931,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comienza el profesionalismo",
+    "intro": "Buenos Aires, mayo de 1931. Comienza el profesionalismo en el fútbol argentino: se funda la Liga Argentina de Football y empieza el primer campeonato profesional, que gana Boca.",
+    "opciones": [
+      {
+        "texto": "Mirar a los socios en la puerta del club",
+        "desenlace": "Mango ve la entrada de los socios.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recado a la secretaría",
+        "desenlace": "El recado llega.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los carnets del club",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Primera División de Argentina",
+        "url": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Argentina"
+      },
+      {
+        "titulo": "Urgente24, el profesionalismo",
+        "url": "https://urgente24.com/leyendas/asi-llegaba-el-profesionalismo-al-futbol-argentino"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1934-MUNDIAL",
+    "decada": 1930,
+    "anio": 1934,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina eliminada en primera ronda",
+    "intro": "Bolonia, Italia, 27 de mayo de 1934, con noticia en Buenos Aires. Argentina cae 3–2 ante Suecia, su único partido del Mundial, y queda eliminada en la primera ronda. El plantel salió de una selectiva de jugadores amateurs.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido por la radio",
+        "desenlace": "Mango oye la derrota en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al club de un jugador",
+        "desenlace": "La carta llega. El plantel ya volvió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa",
+        "desenlace": "Mango se queda con la radio apagada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1934",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1934"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1938-AUSENCIA",
+    "decada": 1930,
+    "anio": 1938,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina no juega el Mundial de 1938",
+    "intro": "Buenos Aires, 1938. Argentina no juega el Mundial de Francia: se baja tras no lograr una sede sudamericana. También se mencionan desacuerdos entre la federación y los clubes; la causa es discutida.",
+    "opciones": [
+      {
+        "texto": "Leer la noticia en el diario",
+        "desenlace": "Mango lee que la selección no viaja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota a la cancha vacía",
+        "desenlace": "La pelota llega a la cancha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los hinchas en la tribuna",
+        "desenlace": "La cuenta es exacta y Mango se queda en la tribuna.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), clasificación al Mundial de 1938",
+        "url": "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup_qualification"
+      },
+      {
+        "titulo": "Wikipedia (en), Mundial de 1938",
+        "url": "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CINE-clasico",
+    "decada": 1930,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1930, 1949],
+    "titulo": "Ir al cine clásico argentino",
+    "intro": "Buenos Aires, entre 1930 y 1949. Mango va a las salas del cine clásico argentino, con películas como «Prisioneros de la tierra» y «La guerra gaucha».",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en la boletería de la sala.",
+        "desenlace": "Mango entra a ver la función y gana monedas.",
+        "sinSuerte": "La sala ya está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa a la platea.",
+        "desenlace": "El programa llega y Mango gana monedas.",
+        "sinSuerte": "Se cae entre las butacas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas de la sala.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cine en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Cine_en_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RADIO-casa",
+    "decada": 1930,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1930, 1949],
+    "titulo": "Escuchar la radio en casa",
+    "intro": "Buenos Aires, entre 1930 y 1949. Mango escucha la radio en casa, con los radioteatros de las décadas de 1930 y 1940.",
+    "opciones": [
+      {
+        "texto": "Acercarse al aparato cuando empieza el programa.",
+        "desenlace": "Mango escucha el radioteatro y gana monedas.",
+        "sinSuerte": "Se corta la señal.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una antena al techo.",
+        "desenlace": "La antena queda firme y Mango gana monedas.",
+        "sinSuerte": "Se cae con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los programas de la semana.",
+        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Radio en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Radio_en_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

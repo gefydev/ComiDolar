@@ -1720,19 +1720,23 @@ export async function iniciar(datos: Datos) {
 
   let consultando = false;
 
-  let preparando = false;
+  /** Número del viaje que se está preparando (0: ninguno) */
+  let preparando = 0;
+  let turno = 0;
   let intento = 0;
   let cerrandoYo = false;
   document.getElementById("m-travesia")?.addEventListener("close", () => {
-    if (!cerrandoYo) intento++;
+    if (cerrandoYo) return;
+    intento++;
+    preparando = 0; // cancelar libera el lugar para otra confirmación
   });
   async function viajarA(destino: number) {
     if (preparando) return;
-    preparando = true;
+    const mio = (preparando = ++turno);
     try {
       await viajarAUno(destino);
     } finally {
-      preparando = false;
+      if (preparando === mio) preparando = 0;
     }
   }
   async function viajarAUno(destino: number) {

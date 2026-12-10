@@ -297,6 +297,11 @@ const textos = (v: unknown) =>
     ? [...new Set(v.filter((a): a is string => typeof a === "string"))]
     : [];
 
+/** Fichas cuyo id cambió: una partida vieja las sigue leyendo con el id nuevo */
+const RENOMBRADAS: Record<string, string> = { "UCR-1892": "UCR-1891" };
+const idsActuales = (v: unknown) =>
+  textos(v).map((id) => RENOMBRADAS[id] ?? id);
+
 /** Una pieza propia por espacio; lo demás se descarta */
 const ropa = (v: unknown, propias: string[]): Ropa => {
   const d = objeto(v);
@@ -464,7 +469,7 @@ export function interpretar(crudo: string | null): Estado {
       typeof principal.dia === "number"
         ? { casa: casa(principal.casa), dia: principal.dia }
         : null,
-    historias: textos(d.historias),
+    historias: idsActuales(d.historias),
     siglos: Array.isArray(d.siglos)
       ? d.siglos.filter((s): s is number => typeof s === "number")
       : [],
@@ -531,9 +536,9 @@ export function interpretar(crudo: string | null): Estado {
     ultimoRegreso: numero(d.ultimoRegreso, 0),
     regresos: numero(d.regresos, 0),
     sinAvisos: d.sinAvisos === true,
-    paginasJugadas: [...new Set(textos(d.paginasJugadas))].slice(-300),
-    paginasLeidas: [...new Set(textos(d.paginasLeidas))].slice(-300),
-    paginasSinCobrar: [...new Set(textos(d.paginasSinCobrar))].slice(-300),
+    paginasJugadas: [...new Set(idsActuales(d.paginasJugadas))].slice(-300),
+    paginasLeidas: [...new Set(idsActuales(d.paginasLeidas))].slice(-300),
+    paginasSinCobrar: [...new Set(idsActuales(d.paginasSinCobrar))].slice(-300),
     sinMate: d.sinMate === true,
     nido:
       typeof d.nido === "number" && Number.isInteger(d.nido)

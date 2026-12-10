@@ -156,4 +156,17 @@ describe("libreta de viaje", () => {
     expect(limpiar(e)?.paginasSinCobrar).toEqual(["1580"]);
     expect(huella(e)).not.toBe(huella(nuevo()));
   });
+
+  test("una partida vieja con UCR-1892 la conserva como UCR-1891, leída una sola vez", () => {
+    const e = nuevo();
+    e.historias = ["UCR-1892"];
+    e.paginasJugadas = ["UCR-1892"];
+    e.paginasLeidas = ["UCR-1892", "UCR-1891"];
+    e.paginasSinCobrar = ["UCR-1892"];
+    const r = interpretar(JSON.stringify(e));
+    expect(r.historias).toEqual(["UCR-1891"]);
+    expect(r.paginasJugadas).toEqual(["UCR-1891"]);
+    expect(r.paginasLeidas).toEqual(["UCR-1891"]);
+    expect(r.paginasSinCobrar).toEqual(["UCR-1891"]);
+  });
 });

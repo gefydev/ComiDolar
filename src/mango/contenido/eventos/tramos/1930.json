@@ -22,7 +22,7 @@
       },
       {
         "texto": "Contar las canciones de la película.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -318,7 +318,7 @@
       },
       {
         "texto": "Contar las butacas de la sala.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -358,7 +358,7 @@
       },
       {
         "texto": "Contar los programas de la semana.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }

@@ -106,7 +106,7 @@
       },
       {
         "texto": "Contar los biplanos del grupo.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -146,7 +146,7 @@
       },
       {
         "texto": "Contar las jugadas de la partida.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }

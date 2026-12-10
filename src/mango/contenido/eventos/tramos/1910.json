@@ -278,7 +278,7 @@
       },
       {
         "texto": "Contar los votantes de la cuadra.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -318,7 +318,7 @@
       },
       {
         "texto": "Anotar el día de la asunción.",
-        "desenlace": "Queda bien anotado y gana una moneda.",
+        "desenlace": "Queda bien anotado y gana monedas.",
         "sinSuerte": "Se corre la tinta.",
         "creativa": false
       }
@@ -398,7 +398,7 @@
       },
       {
         "texto": "Contar las noticias de la primera página.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -438,7 +438,7 @@
       },
       {
         "texto": "Contar los bultos de la llegada.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }
@@ -478,7 +478,7 @@
       },
       {
         "texto": "Contar las estaciones del recorrido.",
-        "desenlace": "La cuenta es exacta y gana una moneda.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
         "sinSuerte": "Se pierde.",
         "creativa": false
       }

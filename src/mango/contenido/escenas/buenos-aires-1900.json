@@ -34,6 +34,38 @@
   },
   "objetos": [
     {
+      "id": "rieles",
+      "png": "buenos-aires-1900/obj-rieles.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1863
+    },
+    {
+      "id": "cables-y-postes",
+      "png": "buenos-aires-1900/obj-cables-y-postes.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1897
+    },
+    {
       "id": "subte-boca",
       "png": "buenos-aires-1900/obj-subte-boca.png",
       "cuadro": [960, 317],

@@ -1721,6 +1721,11 @@ export async function iniciar(datos: Datos) {
   let consultando = false;
 
   let preparando = false;
+  let intento = 0;
+  let cerrandoYo = false;
+  document.getElementById("m-travesia")?.addEventListener("close", () => {
+    if (!cerrandoYo) intento++;
+  });
   async function viajarA(destino: number) {
     if (preparando) return;
     preparando = true;
@@ -1736,13 +1741,21 @@ export async function iniciar(datos: Datos) {
     if (real === null)
       return abrirElegir("Para viajar necesito conexión. Probá de nuevo.");
     // Solo se espera lo de ese destino; si falta, se avisa y la lista sigue
-    // abierta (si la cierran, el viaje no se paga ni se abre nada después)
+    // abierta. Cerrar la lista cancela este intento aunque la reabran luego.
     if (!destinoListo(destino)) {
       abrirElegir("Bajando las historias de esa época…");
-      await bajarDestinos(destino);
-      const lista = document.getElementById("m-travesia") as HTMLDialogElement;
-      if (!lista.open) return;
-      lista.close();
+      // El cierre de la confirmación avisa en otra tarea: se deja pasar antes
+      await new Promise((r) => setTimeout(r));
+      const mio = ++intento;
+      const bajo = await bajarDestinos(destino);
+      if (mio !== intento) return;
+      if (bajo === false)
+        return abrirElegir(
+          "No se pudieron bajar las historias de esa época. Probá de nuevo.",
+        );
+      cerrandoYo = true;
+      (document.getElementById("m-travesia") as HTMLDialogElement).close();
+      cerrandoYo = false;
     }
     const motivo = await exclusivo(() =>
       almacen.cambiar((e) => pagar(e, destino, real, datos)),

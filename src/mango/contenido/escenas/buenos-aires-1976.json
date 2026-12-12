@@ -1,0 +1,54 @@
+{
+  "id": "buenos-aires-1976",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#8a949d",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "buenos-aires-1976/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "buenos-aires-1976/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "buenos-aires-1976/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "buenos-aires-1976/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "bordes": {
+    "contrato": "borde-propio-v2",
+    "franja": 24,
+    "tramado": 24
+  },
+  "objetos": [
+    {
+      "id": "ford-falcon-verde",
+      "png": "buenos-aires-1976/obj-ford-falcon-verde.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1976,
+      "hasta": 1983
+    }
+  ]
+}

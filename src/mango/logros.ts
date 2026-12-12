@@ -22,6 +22,10 @@ export interface TramoDeZona {
   desde: number;
   hasta: number;
 }
+// En 1976–1983 todas las historias son sensibles y ninguna cuenta para premios.
+export const tramosConLogro = <T extends TramoDeZona>(escenas: T[]) =>
+  escenas.filter((s) => s.id !== "buenos-aires-1976");
+
 export const hitoDeEscena = (id: string) => `escena-${id}`;
 
 /** Anota el tramo de la zona donde se jugó una historia */
@@ -39,7 +43,7 @@ export function anotarEscena(
  * cuatro tramos de 1580 a 1799: esos también cuentan, por el lugar que les toca.
  */
 export const tramosJugados = (estado: Estado, escenas: TramoDeZona[]) =>
-  escenas.filter(
+  tramosConLogro(escenas).filter(
     (s) =>
       estado.hitos.includes(hitoDeEscena(s.id)) ||
       estado.tramos.some((i) => TRAMOS[i] >= s.desde && TRAMOS[i] <= s.hasta),

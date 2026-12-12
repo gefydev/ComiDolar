@@ -8,7 +8,14 @@ import { historiasDe } from "../src/mango/travesia";
 import { PIEZAS } from "../src/mango/vestir";
 
 const datos = datosPublicos();
-const tramos = ["1950", "1960", "1970"].map((id) => contenidoDeTramo(id)!);
+const tramos = ["1950", "1960", "1970"].map((id) => {
+  const t = contenidoDeTramo(id)!;
+  const eventos = t.eventos.filter((e) => !e.rango || e.rango[0] <= 1975);
+  return {
+    eventos,
+    paginas: t.paginas.filter((p) => eventos.some((e) => e.id === p.id)),
+  };
+});
 const historias = tramos.flatMap((t) => t.eventos);
 const zona = datos.manifiesto.zona;
 const escena = datos.escenas.find((s) => s.id === "buenos-aires-1950")!;
@@ -88,10 +95,10 @@ describe("Buenos Aires 1950–1975", () => {
   });
 
   test("la escena y sus siete objetos respetan los límites inclusivos", () => {
-    expect(zona).toEqual([1, 1975]);
+    expect(zona).toEqual([1, 1983]);
     expect(tramoDe(datos, 1949)?.id).toBe("buenos-aires-1900");
     for (const a of [1950, 1975]) expect(tramoDe(datos, a)?.id).toBe(escena.id);
-    expect(tramoDe(datos, 1976)).toBeUndefined();
+    expect(tramoDe(datos, 1976)?.id).toBe("buenos-aires-1976");
     const fechas: Record<string, number[]> = {
       "tranvia-electrico": [1950, 1963],
       "fiat-600": [1960, 1975],

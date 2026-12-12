@@ -22,7 +22,7 @@ const con = (cine: string) =>
 describe("cinemáticas: qué fichas llevan cuál", () => {
   test("completa: todos los «Mientras tanto» (los que tienen escena propia)", () => {
     const conEscena = crudas
-      .filter((e) => e.escena)
+      .filter((e) => e.escena && !e.sensible)
       .map((e) => e.id)
       .sort();
     expect(conEscena.length).toBeGreaterThanOrEqual(6);
@@ -30,14 +30,37 @@ describe("cinemáticas: qué fichas llevan cuál", () => {
   });
 
   test("sobria: Plaza de Mayo y Malvinas; corta: los hitos de año exacto", () => {
-    expect(con("sobria")).toEqual(["1976-C", "1976-D", "1976-G", "1976-K"]);
+    expect(con("sobria")).toEqual(
+      [
+        "1976-C",
+        "1976-D",
+        "1976-G",
+        "1976-K",
+        "MADRES-1977-78",
+        "MADRES-1977",
+        "ABUELAS-1977",
+        "RETORNO-1980",
+        "MADRES-1980-83",
+        "RESIST-1981",
+        "MALV-1982",
+        "MALV-BELGRANO-1982",
+        "MALV-RENDICION-1982",
+      ].sort(),
+    );
     // 25-V-1810, 9-VII-1816, golpe de 1976 y vuelta de la democracia en 1983
-    expect(con("corta")).toEqual(["1810-03", "1816-05", "1976-A", "1976-I"]);
+    expect(con("corta")).toEqual([
+      "1810-03",
+      "1816-05",
+      "1976-A",
+      "1976-I",
+      "ENTREGA-1983",
+      "GOLPE-1976",
+    ]);
   });
 
   test("nada más: ni los eventos de tramo ni las efemérides", () => {
     const todas = crudas.filter((e) => (e as { cine?: string }).cine);
-    expect(todas).toHaveLength(6 + 4 + 4);
+    expect(todas).toHaveLength(6 + 13 + 6);
     // el resto de las fichas sigue con «¡Pasó algo! Ver»
     expect(crudas.length - todas.length).toBeGreaterThan(600);
   });

@@ -120,8 +120,10 @@ export function quedan(estado: Estado, ahora: number) {
   return Math.max(0, PARTIDAS_POR_DIA - hoy.partidas);
 }
 
-/** Tras un evento sensible no se ofrece ningún minijuego ese día */
+/** La dictadura también bloquea el juego mientras espera la historia. */
 export function hayMinijuegos(estado: Estado, ahora: number) {
+  const anio = estado.pendiente?.anio;
+  if (anio !== undefined && anio >= 1976 && anio <= 1983) return false;
   return estado.sensibleDia !== diaDe(ahora);
 }
 

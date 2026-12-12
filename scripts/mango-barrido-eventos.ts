@@ -55,7 +55,11 @@ async function probar(ficha: (typeof fichas)[number]) {
       await p
         .locator("#m-evento[open][data-cine]")
         .waitFor({ timeout: 15_000 });
-      const lugar = await rotulo();
+      // Durante la cinemática la barra de la ciudad se oculta. Verificar
+      // el lugar de la placa, que no depende de la duración del fundido.
+      const lugar = (
+        await p.locator("#m-evento .cine-l").textContent()
+      )?.trim();
       if (esperado && lugar !== esperado)
         throw new Error(`lugar «${lugar}», esperaba «${esperado}»`);
       await p.keyboard.press("Escape");

@@ -1,5 +1,5 @@
 {
-  "zona": [1, 1975],
+  "zona": [1, 1983],
   "diferidos": 1800,
   "escenas": [
     {
@@ -115,6 +115,12 @@
       "lugar": "Buenos Aires",
       "desde": 1950,
       "hasta": 1975
+    },
+    {
+      "id": "buenos-aires-1976",
+      "lugar": "Buenos Aires",
+      "desde": 1976,
+      "hasta": 1983
     }
   ],
   "diferidosAntes": 1580,
@@ -126,6 +132,14 @@
     {
       "id": "valle-calchaqui-tambo",
       "lugar": "Valle Calchaquí"
+    },
+    {
+      "id": "plaza-de-mayo-madres",
+      "lugar": "Plaza de Mayo"
+    },
+    {
+      "id": "malvinas-homenaje",
+      "lugar": "Islas Malvinas"
     }
   ]
 }

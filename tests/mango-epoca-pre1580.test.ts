@@ -26,7 +26,7 @@ const idsDe = (anio: number) => pool(lejos, anio, zona).map((e) => e.id);
 
 describe("1–1579: la historia viene por tramos", () => {
   test("165 historias publicadas, ninguna en la página, y la zona arranca en el año 1", () => {
-    expect(zona).toEqual([1, 1975]);
+    expect(zona).toEqual([1, 1983]);
     expect(datos.eventos.every((e) => e.decada >= 1580)).toBe(true);
     expect(todos).toHaveLength(165);
     expect(new Set(todos.map((e) => e.id)).size).toBe(165);
@@ -326,6 +326,8 @@ describe("«Mientras tanto»: fondo propio", () => {
     expect(datos.manifiesto.fondos.map((f) => f.id)).toEqual([
       "rio-plata-antes-1580",
       "valle-calchaqui-tambo",
+      "plaza-de-mayo-madres",
+      "malvinas-homenaje",
     ]);
     for (const f of datos.manifiesto.fondos)
       expect(datos.escenas.some((s) => s.id === f.id)).toBe(true);

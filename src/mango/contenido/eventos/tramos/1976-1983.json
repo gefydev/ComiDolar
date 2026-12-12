@@ -1,0 +1,1616 @@
+[
+  {
+    "id": "PROC-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Familias que buscan información",
+    "intro": "Argentina, entre 1976 y 1983. La dictadura cívico-militar se extiende desde el 24 de marzo de 1976 hasta el 10 de diciembre de 1983. Mango ve a familias que buscan información ante las desapariciones forzadas del terrorismo de Estado. Las Madres y Abuelas sostienen la cifra de 30.000 desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Observar a las familias en la fila de la oficina.",
+        "desenlace": "Mango ve la espera y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la casa de una familia.",
+        "desenlace": "La carta llega. La búsqueda sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "CIDH, informe de 1980",
+        "url": "https://cidh.oas.org/countryrep/argentina80sp/introduccion.htm"
+      },
+      {
+        "titulo": "Decreto 877/2022, retorno a la democracia",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-877-2022-377444/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SUBTE-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Viaje en el subte",
+    "intro": "Buenos Aires, entre 1976 y 1983. Mango viaja en el subte; la línea E tiene como cabecera a José María Moreno.",
+    "opciones": [
+      {
+        "texto": "Subir al tren en el andén de la línea E.",
+        "desenlace": "Mango llega a la cabecera.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete a la boletería.",
+        "desenlace": "El paquete llega a su destino.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar las estaciones del recorrido.",
+        "desenlace": "Mango cuenta todas y baja en la última.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "SBASE, historia del subte por décadas",
+        "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/subte-100-anos-avanzando"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "COLECTIVO-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Parada y viaje en colectivo",
+    "intro": "Buenos Aires y conurbano, entre 1976 y 1983. Mango espera y sube a un colectivo urbano, un Mercedes-Benz LO 1114 fabricado en el país.",
+    "opciones": [
+      {
+        "texto": "Esperar el colectivo en la parada.",
+        "desenlace": "Mango sube y se sienta junto a la ventana.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo al conductor.",
+        "desenlace": "El encargo llega a tiempo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los pasajeros del viaje.",
+        "desenlace": "Mango cuenta y se baja en su parada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Archivo de Autos, historia del LO 1114",
+        "url": "https://archivodeautos.wordpress.com/2020/11/29/aniversario-del-mercedes-benz-lo-1114/"
+      },
+      {
+        "titulo": "ficha histórica del modelo",
+        "url": "https://es.wikipedia.org/wiki/Mercedes-Benz_LO_1114"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ESC-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Aula de primaria en Villa Constitución",
+    "intro": "Villa Constitución, Santa Fe, entre 1976 y 1983. Mango ve un aula de primaria durante la dictadura, con el control sobre las docentes y el trabajo de las maestras para sostener la vida escolar.",
+    "opciones": [
+      {
+        "texto": "Observar la clase desde la ventana.",
+        "desenlace": "Mango ve a la maestra y se aleja sin hacer ruido.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cuaderno a la escuela.",
+        "desenlace": "El cuaderno llega. La clase sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el patio.",
+        "desenlace": "Mango espera a que termine la jornada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Maximiliano Antonelli, investigación en Historia Regional",
+        "url": "https://historiaregional.org/ojs/index.php/historiaregional/article/view/1096"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROCK-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Disco o recital de rock nacional",
+    "intro": "Buenos Aires, entre 1976 y 1983. Mango escucha un disco o va a un recital de rock nacional.",
+    "opciones": [
+      {
+        "texto": "Escuchar el disco en la casa de un amigo.",
+        "desenlace": "Mango escucha el tema y lo tararea.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada al recital.",
+        "desenlace": "La entrada llega a tiempo y Mango entra al lugar.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse afuera del salón.",
+        "desenlace": "Mango escucha la música desde la vereda.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cultura, trayectoria de Charly García",
+        "url": "https://www.argentina.gob.ar/node/283986"
+      },
+      {
+        "titulo": "Cultura, rock y democracia",
+        "url": "https://www.argentina.gob.ar/noticias/40-anos-de-democracia-40-anos-de-rock-nacional"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TV-1976-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1976, 1983],
+    "titulo": "Mirar la televisión",
+    "intro": "Argentina, con foco en Buenos Aires, entre 1976 y 1983. Mango mira la televisión, en blanco y negro en los primeros años.",
+    "opciones": [
+      {
+        "texto": "Sentarse frente al televisor del vecino.",
+        "desenlace": "Mango ve el programa de la noche.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una antena al techo.",
+        "desenlace": "La antena queda firme.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los canales de la grilla.",
+        "desenlace": "Mango cuenta los canales y apaga el aparato.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Archivo de Radio y Televisión Argentina",
+        "url": "https://www.archivorta.com.ar/haciendo-la-television-un-recorrido-por-un-periodo-de-la-television-publica-1991/"
+      },
+      {
+        "titulo": "Historia de la televisión argentina",
+        "url": "https://www.teseopress.com/tele/chapter/la-television-argentina-historia-y-composicion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1976-DEBUT",
+    "decada": 1970,
+    "anio": 1976,
+    "tipo": "historico",
+    "rango": [1976, 1976],
+    "titulo": "Maradona debuta en Primera",
+    "intro": "Buenos Aires, La Paternal, 20 de octubre de 1976. Diego Maradona debuta en Primera con Argentinos Juniors, diez días antes de cumplir 16 años. Entra en el entretiempo, en el 0–1 ante Talleres de Córdoba, por el Campeonato Nacional.",
+    "opciones": [
+      {
+        "texto": "Ver el debut desde la tribuna popular.",
+        "desenlace": "Mango ve al pibe entrar al campo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al banco de suplentes.",
+        "desenlace": "El mensaje llega a tiempo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse afuera de la cancha.",
+        "desenlace": "Mango escucha el ruido del partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "FIFA, 50 años del debut de Maradona",
+        "url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/diego-maradona-professional-debut-50th-anniversary"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MADRES-1977-78",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1977, 1978],
+    "titulo": "Rondas de las Madres en Plaza de Mayo",
+    "intro": "Buenos Aires, Plaza de Mayo, entre 1977 y 1978. Las Madres caminan en ronda, con valentía, los jueves, de a dos y del brazo, alrededor de la Pirámide de Mayo, para reclamar información sobre sus hijos desaparecidos. Desde octubre de 1977 usan pañuelos blancos.",
+    "opciones": [
+      {
+        "texto": "Acompañar la ronda desde la vereda.",
+        "desenlace": "Mango ve los pañuelos blancos y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la Pirámide.",
+        "desenlace": "La flor queda al pie. La ronda sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la plaza.",
+        "desenlace": "Mango espera con las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Justicia, primera ronda y pañuelo",
+        "url": "https://www.argentina.gob.ar/noticias/las-madres-de-plaza-de-mayo-cumplieron-45-anos-de-lucha"
+      },
+      {
+        "titulo": "Gorini, La rebelión de las Madres, tomo 1 (Asociación Madres de Plaza de Mayo)",
+        "url": "https://madres.org/wp-content/uploads/2020/03/La-rebeli%C3%B3n-de-las-Madres-Tomo1.pdf"
+      },
+      {
+        "titulo": "Wikipedia (es), Asociación Madres de Plaza de Mayo",
+        "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Madres_de_Plaza_de_Mayo"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "plaza-de-mayo-madres",
+    "cine": "sobria"
+  },
+  {
+    "id": "MADRES-1979-PAUSA",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1979, 1979],
+    "titulo": "La plaza sin la ronda",
+    "intro": "Buenos Aires, 1979. Durante casi todo el año la dictadura les impide pisar la Plaza de Mayo. Las madres siguen en contacto en otros lugares: constituyen la Asociación el 22 de agosto y en septiembre esperan frente a la Comisión Interamericana.",
+    "opciones": [
+      {
+        "texto": "Observar la plaza desde la vereda.",
+        "desenlace": "Mango ve la plaza sin la ronda y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la casa de una madre.",
+        "desenlace": "La carta llega. El reclamo sigue en otro lugar.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse junto a las madres que se reúnen lejos de la plaza.",
+        "desenlace": "Mango espera con ellas.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Gorini, La rebelión de las Madres, tomo 1 (Asociación Madres de Plaza de Mayo)",
+        "url": "https://madres.org/wp-content/uploads/2020/03/La-rebeli%C3%B3n-de-las-Madres-Tomo1.pdf"
+      },
+      {
+        "titulo": "La Vaca, historia de las Madres",
+        "url": "https://lavaca.org/notas/historia-madres-de-plaza-de-mayo/"
+      },
+      {
+        "titulo": "Wikipedia (es), Asociación Madres de Plaza de Mayo",
+        "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Madres_de_Plaza_de_Mayo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "VUELTA-1979",
+    "decada": 1970,
+    "anio": 1979,
+    "tipo": "historico",
+    "rango": [1979, 1979],
+    "titulo": "Vuelta a la plaza en silencio",
+    "intro": "Buenos Aires, Plaza de Mayo, 20 de diciembre de 1979. Tras casi un año de prohibición, un grupo de madres y abuelas vuelve a la plaza en manifestación silenciosa, sin carteles, de a dos, y da tres vueltas a la Pirámide. Varias madres entregan en la Casa Rosada un pedido de audiencia.",
+    "opciones": [
+      {
+        "texto": "Acompañar la vuelta desde la vereda.",
+        "desenlace": "Mango ve pasar a las madres en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un sobre a la Casa Rosada.",
+        "desenlace": "El sobre llega a la puerta del edificio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la plaza.",
+        "desenlace": "Mango espera hasta que se dispersan.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Gorini, La rebelión de las Madres, tomo 1 (Asociación Madres de Plaza de Mayo)",
+        "url": "https://madres.org/wp-content/uploads/2020/03/La-rebeli%C3%B3n-de-las-Madres-Tomo1.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HUMOR-1978-83",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1978, 1983],
+    "titulo": "Revista de humor gráfico",
+    "intro": "Buenos Aires, entre 1978 y 1983. Mango lee una revista de humor gráfico comprada en el kiosco. Hum® Registrado sale en 1978.",
+    "opciones": [
+      {
+        "texto": "Leer la tapa en el puesto de diarios.",
+        "desenlace": "Mango ve la sátira y sonríe un poco.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la revista a la plaza.",
+        "desenlace": "La revista pasa de mano en mano.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Guardar la revista en la mochila.",
+        "desenlace": "Mango la guarda para leerla en casa.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AHIRA, antecedentes y lanzamiento de Hum® Registrado",
+        "url": "https://ahira.com.ar/revistas/satira-humor/"
+      },
+      {
+        "titulo": "cronología y portadas de Humor Registrado",
+        "url": "https://es.wikipedia.org/wiki/Humor_Registrado"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONSUMO-1978-81",
+    "decada": 1970,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1978, 1981],
+    "titulo": "Viaje de compras y plata dulce",
+    "intro": "Buenos Aires, Ezeiza y Miami, entre 1978 y 1981. La costumbre de viajar para comprar, en los años de la tablita cambiaria.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en Ezeiza con el equipaje.",
+        "desenlace": "Mango llega a la aduana con su bolso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una caja al taxi.",
+        "desenlace": "La caja llega a la casa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar las vidrieras de la avenida.",
+        "desenlace": "Mango ve los carteles y sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "BCRA, investigación sobre la tablita cambiaria",
+        "url": "https://www.investigacioneseconomicas.bcra.gob.ar/ensayos_economicos_bcra/article/view/123"
+      },
+      {
+        "titulo": "El País, escena de Ezeiza y contexto del viaje de compras",
+        "url": "https://elpais.com/economia/negocios/carta-del-corresponsal/2025-08-23/los-argentinos-redescubren-el-placer-de-viajar-fuera.html"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GOLPE-1976",
+    "decada": 1970,
+    "anio": 1976,
+    "tipo": "historico",
+    "rango": [1976, 1976],
+    "titulo": "Golpe que derroca a María Estela Martínez de Perón",
+    "intro": "Argentina, 24 de marzo de 1976. El golpe de Estado derroca a María Estela Martínez de Perón y comienza la dictadura cívico-militar, que se extiende hasta el 10 de diciembre de 1983.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la plaza.",
+        "desenlace": "Mango ve los camiones y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Nómina de presidentes",
+        "url": "https://www.argentina.gob.ar/node/48921"
+      },
+      {
+        "titulo": "Abuelas de Plaza de Mayo, Nuestra historia",
+        "url": "https://www.abuelas.org.ar/las-abuelas"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "cine": "corta"
+  },
+  {
+    "id": "VIDELA-1976",
+    "decada": 1970,
+    "anio": 1976,
+    "tipo": "historico",
+    "rango": [1976, 1976],
+    "titulo": "Videla asume como presidente de facto",
+    "intro": "Argentina, 29 de marzo de 1976. Jorge Rafael Videla, genocida de la dictadura cívico-militar, asume como presidente de facto.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde lejos.",
+        "desenlace": "Mango ve el acto y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al despacho.",
+        "desenlace": "La carta llega y no tiene respuesta.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Nómina oficial de presidentes",
+        "url": "https://www.argentina.gob.ar/node/48921"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LAPICES-1976",
+    "decada": 1970,
+    "anio": 1976,
+    "tipo": "historico",
+    "rango": [1976, 1976],
+    "titulo": "Noche de los Lápices",
+    "intro": "La Plata, 16 de septiembre de 1976. En la Noche de los Lápices se inicia un operativo de secuestro de estudiantes secundarios, parte del terrorismo de Estado.",
+    "opciones": [
+      {
+        "texto": "Observar a los estudiantes en la esquina del colegio.",
+        "desenlace": "Mango ve a los chicos y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de una familia.",
+        "desenlace": "El aviso llega. El operativo ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Secretaría de Derechos Humanos, homenaje y reconstrucción",
+        "url": "https://www.argentina.gob.ar/noticias/acto-en-homenaje-las-victimas-de-la-noche-de-los-lapices"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MADRES-1977",
+    "decada": 1970,
+    "anio": 1977,
+    "tipo": "historico",
+    "rango": [1977, 1977],
+    "titulo": "Primera ronda de las Madres",
+    "intro": "Buenos Aires, Plaza de Mayo, 30 de abril de 1977. Primera ronda de las Madres, un sábado. Se reúnen, con valentía, para reclamar información sobre sus hijos desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Acompañar la primera ronda desde la vereda.",
+        "desenlace": "Mango ve a las madres caminar y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la Pirámide.",
+        "desenlace": "La flor queda al pie.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la plaza.",
+        "desenlace": "Mango espera con ellas.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Justicia, primera ronda y pañuelo",
+        "url": "https://www.argentina.gob.ar/noticias/las-madres-de-plaza-de-mayo-cumplieron-45-anos-de-lucha"
+      },
+      {
+        "titulo": "Canal Encuentro, testimonios sobre el primer encuentro",
+        "url": "https://www.argentina.gob.ar/node/195442"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "cine": "sobria"
+  },
+  {
+    "id": "PANUELOS-1977",
+    "decada": 1970,
+    "anio": 1977,
+    "tipo": "historico",
+    "rango": [1977, 1977],
+    "titulo": "Pañuelos blancos en Luján",
+    "intro": "Luján, provincia de Buenos Aires, octubre de 1977. En la peregrinación, las Madres se reconocen entre la multitud con pañuelos blancos de tela en la cabeza.",
+    "opciones": [
+      {
+        "texto": "Seguir a las madres por el camino de la peregrinación.",
+        "desenlace": "Mango ve los pañuelos blancos entre la gente.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un pañuelo a la basílica.",
+        "desenlace": "El pañuelo queda con las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a la entrada de la iglesia.",
+        "desenlace": "Mango espera en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Justicia, primera ronda y pañuelo",
+        "url": "https://www.argentina.gob.ar/noticias/las-madres-de-plaza-de-mayo-cumplieron-45-anos-de-lucha"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ABUELAS-1977",
+    "decada": 1970,
+    "anio": 1977,
+    "tipo": "historico",
+    "rango": [1977, 1977],
+    "titulo": "Primera reunión de Abuelas",
+    "intro": "Buenos Aires, 22 de octubre de 1977. Se reúne por primera vez el grupo fundador de Abuelas de Plaza de Mayo, que surge de la ronda, con valentía, para buscar a sus nietos y nietas.",
+    "opciones": [
+      {
+        "texto": "Observar el encuentro desde la plaza.",
+        "desenlace": "Mango ve a las abuelas juntarse y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la reunión.",
+        "desenlace": "La carta llega a manos de las abuelas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera con ellas.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Abuelas de Plaza de Mayo, Nuestra historia",
+        "url": "https://www.abuelas.org.ar/las-abuelas"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "cine": "sobria"
+  },
+  {
+    "id": "MADRES-SEC-1977",
+    "decada": 1970,
+    "anio": 1977,
+    "tipo": "historico",
+    "rango": [1977, 1977],
+    "titulo": "Secuestro de referentes de las Madres",
+    "intro": "Buenos Aires, 8 al 10 de diciembre de 1977. El terrorismo de Estado secuestra a Azucena Villaflor, Esther Ballestrino y María Ponce, referentes de las Madres. Desaparecen.",
+    "opciones": [
+      {
+        "texto": "Observar la calle desde la plaza.",
+        "desenlace": "Mango ve a las madres buscar a sus compañeras y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de una familia.",
+        "desenlace": "El aviso llega. Las compañeras ya no están.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera con las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio de Justicia, primera ronda y pañuelo",
+        "url": "https://www.argentina.gob.ar/noticias/las-madres-de-plaza-de-mayo-cumplieron-45-anos-de-lucha"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LOGARES-1978",
+    "decada": 1970,
+    "anio": 1978,
+    "tipo": "historico",
+    "rango": [1978, 1978],
+    "titulo": "Secuestro de Paula Eva Logares en Montevideo",
+    "intro": "Montevideo, mayo de 1978. Paula Eva Logares y sus padres son secuestrados por el terrorismo de Estado.",
+    "opciones": [
+      {
+        "texto": "Observar la casa de la familia desde la esquina.",
+        "desenlace": "Mango ve la calle en silencio y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a las abuelas.",
+        "desenlace": "El aviso llega. La búsqueda empieza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Abuelas de Plaza de Mayo, caso Paula Eva Logares",
+        "url": "https://www.abuelas.org.ar/prensa-y-difusion/noticias/2055"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-1978",
+    "decada": 1970,
+    "anio": 1978,
+    "tipo": "historico",
+    "rango": [1978, 1978],
+    "titulo": "Final del Mundial de 1978: título con contraste",
+    "intro": "Buenos Aires, estadio Monumental, 25 de junio de 1978. Argentina vence 3–1 a Países Bajos en la final, tras el alargue, y la alegría popular llena las calles. La dictadura cívico-militar usó el torneo como propaganda. A poco más de diez cuadras del Monumental funcionaba la ESMA, centro clandestino de detención, y en la Plaza de Mayo las Madres seguían reclamando por sus hijos.",
+    "opciones": [
+      {
+        "texto": "Seguir el partido desde la calle, lejos del estadio.",
+        "desenlace": "Mango escucha el ruido de la multitud y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera a la plaza.",
+        "desenlace": "La bandera queda en la plaza, junto a las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango ve el partido por la radio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AFA, registro de la final",
+        "url": "https://www.afa.com.ar/es/posts/la-primera-estrella-de-campeon-3-1-a-holanda-de-la-mano-de-un-legendario-mario-alberto-kempes"
+      },
+      {
+        "titulo": "Ministerio de Justicia, primera ronda y pañuelo",
+        "url": "https://www.argentina.gob.ar/noticias/las-madres-de-plaza-de-mayo-cumplieron-45-anos-de-lucha"
+      },
+      {
+        "titulo": "Museo Sitio ESMA, crónica «un Mundial con dos caras»",
+        "url": null
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CIDH-1979",
+    "decada": 1970,
+    "anio": 1979,
+    "tipo": "historico",
+    "rango": [1979, 1979],
+    "titulo": "Visita de la Comisión Interamericana de Derechos Humanos",
+    "intro": "Buenos Aires y otras ciudades argentinas, 6 al 20 de septiembre de 1979. La Comisión Interamericana de Derechos Humanos visita Argentina y recibe denuncias de desapariciones y crímenes del terrorismo de Estado.",
+    "opciones": [
+      {
+        "texto": "Ver a las familias esperar en la fila de la oficina.",
+        "desenlace": "Mango ve la espera y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la comisión.",
+        "desenlace": "La carta llega a manos de la comisión.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "CIDH, informe de la visita",
+        "url": "https://cidh.oas.org/countryrep/argentina80sp/introduccion.htm"
+      },
+      {
+        "titulo": "Secretaría de Derechos Humanos, archivo de la visita",
+        "url": "https://www.argentina.gob.ar/noticias/40-anos-de-la-historica-visita-de-la-cidh"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "JUVENIL-1979",
+    "decada": 1970,
+    "anio": 1979,
+    "tipo": "historico",
+    "rango": [1979, 1979],
+    "titulo": "Final del Mundial Juvenil de 1979",
+    "intro": "Tokio, 7 de septiembre de 1979. En plena dictadura cívico-militar, la selección juvenil argentina vence 3–1 a la Unión Soviética en la final del Mundial Juvenil. Diego Maradona, una de las figuras del equipo, es el ídolo de Mango.",
+    "opciones": [
+      {
+        "texto": "Seguir el partido desde la tribuna.",
+        "desenlace": "Mango ve el partido en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la radio.",
+        "desenlace": "El mensaje llega y la radio lo lee sin comentarios.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en el hotel.",
+        "desenlace": "Mango ve el partido por la pantalla del lobby.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Aire de Santa Fe, Maradona y Menotti en el Juvenil 1979",
+        "url": "https://www.airedesantafe.com.ar/deportes/argentina-el-mundial-juvenil-japon-1979-47-anos-del-rayo-luz-liderado-diego-maradona-y-cesar-luis-menotti-n669064"
+      },
+      {
+        "titulo": "AFA, final del Mundial Juvenil",
+        "url": "https://www.afa.com.ar/Sitio/posts/07/09-argentina-sub-20-1979"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RETORNO-1980",
+    "decada": 1980,
+    "anio": 1980,
+    "tipo": "historico",
+    "rango": [1980, 1980],
+    "titulo": "Retoman la plaza jueves a jueves",
+    "intro": "Buenos Aires, Plaza de Mayo, 7 de febrero de 1980. Las madres retoman la plaza jueves a jueves y vuelven con una petición, sin incidentes. Desde entonces no faltan ningún jueves.",
+    "opciones": [
+      {
+        "texto": "Observar la vuelta de las madres desde la plaza.",
+        "desenlace": "Mango ve a las madres caminar y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a las madres.",
+        "desenlace": "La carta llega. La ronda sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera con ellas.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Gorini, La rebelión de las Madres, tomo 1 (Asociación Madres de Plaza de Mayo)",
+        "url": "https://madres.org/wp-content/uploads/2020/03/La-rebeli%C3%B3n-de-las-Madres-Tomo1.pdf"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "plaza-de-mayo-madres",
+    "cine": "sobria"
+  },
+  {
+    "id": "MADRES-1980-83",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1980, 1983],
+    "titulo": "Rondas de los jueves desde 1980",
+    "intro": "Buenos Aires, Plaza de Mayo, entre 1980 y 1983. Las Madres dan la ronda los jueves a las 15:30, de nuevo en la plaza, con pañuelos blancos.",
+    "opciones": [
+      {
+        "texto": "Acompañar la ronda desde la vereda.",
+        "desenlace": "Mango ve los pañuelos blancos y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la Pirámide.",
+        "desenlace": "La flor queda al pie. La ronda sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la plaza.",
+        "desenlace": "Mango espera con las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Gorini, La rebelión de las Madres, tomo 1 (Asociación Madres de Plaza de Mayo)",
+        "url": "https://madres.org/wp-content/uploads/2020/03/La-rebeli%C3%B3n-de-las-Madres-Tomo1.pdf"
+      },
+      {
+        "titulo": "La Vaca, historia de las Madres",
+        "url": "https://lavaca.org/notas/historia-madres-de-plaza-de-mayo/"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "plaza-de-mayo-madres",
+    "cine": "sobria"
+  },
+  {
+    "id": "NIETOS-1980",
+    "decada": 1980,
+    "anio": 1980,
+    "tipo": "historico",
+    "rango": [1980, 1980],
+    "titulo": "Abuelas localizan a dos nietas",
+    "intro": "Buenos Aires, 19 de marzo de 1980. Abuelas de Plaza de Mayo localiza a Tatiana Ruarte Britos y a Laura Jotar Britos. Es la primera restitución que logra la organización.",
+    "opciones": [
+      {
+        "texto": "Acompañar a las abuelas desde la plaza.",
+        "desenlace": "Mango ve a las abuelas reunidas y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la sede de Abuelas.",
+        "desenlace": "La carta llega. La búsqueda sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera las noticias en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Vice, nietas recuperadas",
+        "url": "https://www.vice.com/es/article/argentina-sus-madres-fueron-desaparecidas-en-la-ultima-dictadura-civico-militar-y-ellos-recuperaron-su-identidad/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLEB-URU-1980",
+    "decada": 1980,
+    "anio": 1980,
+    "tipo": "historico",
+    "rango": [1980, 1980],
+    "titulo": "Plebiscito en Uruguay",
+    "intro": "Montevideo, Uruguay, 30 de noviembre de 1980. El electorado uruguayo rechaza la reforma constitucional propuesta por la dictadura cívico-militar uruguaya.",
+    "opciones": [
+      {
+        "texto": "Observar la fila de votantes desde la vereda.",
+        "desenlace": "Mango ve la jornada y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega a la urna.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera el resultado en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Presidencia de Uruguay, memoria del plebiscito",
+        "url": "https://archivo.presidencia.gub.uy/sci/noticias/2010/11/2010113010.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RESIST-1981",
+    "decada": 1980,
+    "anio": 1981,
+    "tipo": "historico",
+    "rango": [1981, 1981],
+    "titulo": "Primera Marcha de la Resistencia",
+    "intro": "Buenos Aires, Plaza de Mayo, 10 y 11 de diciembre de 1981. Las Madres convocan a marchar durante 24 horas y sostienen el reclamo, en dictadura, durante la noche.",
+    "opciones": [
+      {
+        "texto": "Acompañar la vigilia desde la vereda.",
+        "desenlace": "Mango ve a la gente caminar toda la noche.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un abrigo a las madres.",
+        "desenlace": "El abrigo llega y abriga a quien lo necesita.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera con ellas hasta el amanecer.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Asociación Madres de Plaza de Mayo, historia de la Marcha de la Resistencia",
+        "url": "https://madres.org/marcha-de-la-resistencia/"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "plaza-de-mayo-madres",
+    "cine": "sobria"
+  },
+  {
+    "id": "MALV-1982",
+    "decada": 1980,
+    "anio": 1982,
+    "tipo": "historico",
+    "rango": [1982, 1982],
+    "titulo": "Desembarco en las Islas Malvinas",
+    "intro": "Islas Malvinas, 2 de abril de 1982. Las fuerzas argentinas desembarcan en las islas y comienza la guerra que decidió la dictadura cívico-militar.",
+    "opciones": [
+      {
+        "texto": "Observar el desembarco desde la costa.",
+        "desenlace": "Mango ve los botes llegar y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un soldado conscripto.",
+        "desenlace": "La carta llega al destinatario.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine la jornada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada Argentina, efemérides de abril",
+        "url": "https://www.argentina.gob.ar/armada/efemerides-navales/abril"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "malvinas-homenaje",
+    "cine": "sobria"
+  },
+  {
+    "id": "MALV-BELGRANO-1982",
+    "decada": 1980,
+    "anio": 1982,
+    "tipo": "historico",
+    "rango": [1982, 1982],
+    "titulo": "Hundimiento del crucero General Belgrano",
+    "intro": "Atlántico Sur, 2 de mayo de 1982. El submarino británico HMS Conqueror hunde el crucero ARA General Belgrano.",
+    "opciones": [
+      {
+        "texto": "Observar el mar desde la costa.",
+        "desenlace": "Mango ve la superficie en calma y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la tripulación.",
+        "desenlace": "El mensaje llega a quienes siguen en el mar.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Armada Argentina, historia y testimonios del crucero",
+        "url": "https://www.argentina.gob.ar/armada/crucero-ara-general-belgrano"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "malvinas-homenaje",
+    "cine": "sobria"
+  },
+  {
+    "id": "MALV-RENDICION-1982",
+    "decada": 1980,
+    "anio": 1982,
+    "tipo": "historico",
+    "rango": [1982, 1982],
+    "titulo": "Rendición en Puerto Argentino",
+    "intro": "Puerto Argentino, Islas Malvinas, 14 de junio de 1982. La rendición de las fuerzas argentinas en las islas pone fin a los combates allí.",
+    "opciones": [
+      {
+        "texto": "Observar la plaza desde la ventana.",
+        "desenlace": "Mango ve a los soldados formados y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un soldado.",
+        "desenlace": "La carta llega antes del regreso.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Fuerza Aérea Argentina, fin del conflicto",
+        "url": "https://www.argentina.gob.ar/fuerzaaerea/gesta-malvinas"
+      },
+      {
+        "titulo": "National Army Museum, rendición y telegrama de época",
+        "url": "https://www.nam.ac.uk/explore/british-army-and-falklands-war"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "malvinas-homenaje",
+    "cine": "sobria"
+  },
+  {
+    "id": "FUT-1982-MUNDIAL",
+    "decada": 1980,
+    "anio": 1982,
+    "tipo": "historico",
+    "rango": [1982, 1982],
+    "titulo": "Argentina cae con Brasil en España",
+    "intro": "Barcelona, 2 de julio de 1982. Argentina cae 3–1 ante Brasil en la segunda fase del Mundial de España: el gol argentino es de Ramón Díaz, y Maradona es expulsado. El torneo se juega después de la guerra de Malvinas.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido en la radio de la casa.",
+        "desenlace": "Mango oye los goles de Brasil y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la casa de un soldado.",
+        "desenlace": "El mensaje llega. El partido sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza.",
+        "desenlace": "Mango espera el final del partido con los vecinos.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ESPN, Argentina 1–3 Brasil",
+        "url": "https://www.espn.com/soccer/match/_/gameId/197914/brazil-argentina"
+      },
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1982",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1982"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLATA-1982",
+    "decada": 1980,
+    "anio": 1982,
+    "tipo": "historico",
+    "rango": [1982, 1982],
+    "titulo": "Estreno de Plata dulce",
+    "intro": "Argentina, 8 de julio de 1982. Se estrena Plata dulce, película que retrata las aspiraciones de consumo y la especulación de los años previos.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en la boletería del cine.",
+        "desenlace": "Mango llega a la sala y entra.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un programa a la platea.",
+        "desenlace": "El programa llega a las butacas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el cartel de la película en la vereda.",
+        "desenlace": "Mango lee el título y sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ficha y argumento de Plata dulce",
+        "url": "https://es.wikipedia.org/wiki/Plata_dulce"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLATA-1983",
+    "decada": 1980,
+    "anio": 1983,
+    "tipo": "historico",
+    "rango": [1983, 1983],
+    "titulo": "Plata dulce sigue en cartel",
+    "intro": "Argentina, 1983. Plata dulce sigue en las salas, y la película retrata los años previos.",
+    "opciones": [
+      {
+        "texto": "Ver la película en la sala del barrio.",
+        "desenlace": "Mango ve la historia de los personajes.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el programa a un amigo.",
+        "desenlace": "El programa llega y el amigo lo guarda.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Mirar el cartel desde la vereda.",
+        "desenlace": "Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ficha y premios de Plata dulce",
+        "url": "https://es.wikipedia.org/wiki/Plata_dulce"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ELEC-1983",
+    "decada": 1980,
+    "anio": 1983,
+    "tipo": "historico",
+    "rango": [1983, 1983],
+    "titulo": "Elección presidencial de 1983",
+    "intro": "Argentina, 30 de octubre de 1983. Se celebran las elecciones presidenciales y gana Raúl Alfonsín.",
+    "opciones": [
+      {
+        "texto": "Ver la fila de votantes desde la vereda.",
+        "desenlace": "Mango ve a la gente esperar y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega a la urna.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la escuela.",
+        "desenlace": "Mango espera a que termine la jornada.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Dirección Nacional Electoral, elecciones de 1983",
+        "url": "https://www.argentina.gob.ar/dine/elecciones-1983"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "OBELISCO-URU-1983",
+    "decada": 1980,
+    "anio": 1983,
+    "tipo": "historico",
+    "rango": [1983, 1983],
+    "titulo": "Acto por la democracia en Montevideo",
+    "intro": "Montevideo, Obelisco a los Constituyentes, 27 de noviembre de 1983. Un acto público reclama trabajo, libertad y democracia. El actor Alberto Candeau lee la proclama.",
+    "opciones": [
+      {
+        "texto": "Escuchar la proclama desde la plaza.",
+        "desenlace": "Mango oye la lectura completa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cartel al acto.",
+        "desenlace": "El cartel queda en lo alto del obelisco.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la multitud.",
+        "desenlace": "Mango espera el final del acto.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Presidencia de Uruguay, archivo de la proclama",
+        "url": "https://archivo.presidencia.gub.uy/_web/audionet/2008/11/11_2008.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ENTREGA-1983",
+    "decada": 1980,
+    "anio": 1983,
+    "tipo": "historico",
+    "rango": [1983, 1983],
+    "titulo": "Alfonsín asume y termina la dictadura",
+    "intro": "Buenos Aires, Plaza de Mayo, 10 de diciembre de 1983. Alfonsín asume y termina la dictadura cívico-militar.",
+    "opciones": [
+      {
+        "texto": "Ver la ceremonia desde la plaza.",
+        "desenlace": "Mango ve el acto y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la Pirámide.",
+        "desenlace": "La flor queda al pie.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado de la multitud.",
+        "desenlace": "Mango espera el final del acto.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Decreto 877/2022, retorno a la democracia",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-877-2022-377444/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "cine": "corta"
+  },
+  {
+    "id": "CONADEP-1983",
+    "decada": 1980,
+    "anio": 1983,
+    "tipo": "historico",
+    "rango": [1983, 1983],
+    "titulo": "Creación de la CONADEP",
+    "intro": "Argentina, 15 de diciembre de 1983. Se crea por decreto la Comisión Nacional sobre la Desaparición de Personas, para recibir denuncias e investigar el destino de las personas desaparecidas.",
+    "opciones": [
+      {
+        "texto": "Ver a las familias llegar a la oficina.",
+        "desenlace": "Mango ve a las familias con sus carpetas y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la comisión.",
+        "desenlace": "La carta llega a la comisión.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Decreto 187/1983 de creación de la CONADEP",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-187-1983-263505/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

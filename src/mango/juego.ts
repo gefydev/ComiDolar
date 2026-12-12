@@ -72,6 +72,7 @@ import {
 } from "./efemerides";
 import { COLECCIONES, type Coleccion } from "./colecciones";
 import { crearMisiones } from "./misiones-ui";
+import { hayMinijuegos } from "./minijuegos";
 import { crearMinijuegos } from "./minijuegos-ui";
 import { guionDe, versionDe, type Version } from "./cine";
 import { crearCine } from "./cine-ui";
@@ -1918,7 +1919,6 @@ export async function iniciar(datos: Datos) {
   function pintarMisiones() {
     const estado = almacen.leer();
     $("misiones-boton").hidden = !estado.tutorial;
-    $("minijuegos-boton").hidden = !estado.tutorial;
     $("mas-boton").hidden = !estado.tutorial;
     pintarAccesos();
     // La barra puede cambiar de alto: los avisos se acomodan de nuevo
@@ -1935,6 +1935,8 @@ export async function iniciar(datos: Datos) {
   }
   function pintarAccesos() {
     const e = almacen.leer();
+    $("minijuegos-boton").hidden =
+      !e.tutorial || !hayMinijuegos(e, confirmada ? ahoraReal() : Date.now());
     const sinAvisos = e.sinAvisos || !e.tutorial;
     const misiones = misionesUi.aviso();
     // Libreta: páginas de historias jugadas que todavía no se leyeron

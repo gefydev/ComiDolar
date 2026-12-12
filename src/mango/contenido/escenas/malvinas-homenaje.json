@@ -1,0 +1,36 @@
+{
+  "id": "malvinas-homenaje",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#4a5662",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "malvinas-homenaje/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "malvinas-homenaje/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "malvinas-homenaje/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "malvinas-homenaje/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "bordes": {
+    "contrato": "borde-propio-v2",
+    "franja": 24,
+    "tramado": 24
+  },
+  "objetos": []
+}

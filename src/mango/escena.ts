@@ -32,6 +32,37 @@ export const vigente = (
 export const tramoDe = (datos: Datos, anio: number) =>
   datos.manifiesto.escenas.find((s) => anio >= s.desde && anio <= s.hasta);
 
+/** El tramo sensible no coincide con las tiras de diez años. Reservar una
+ * tira entera para sus ocho años en todas las capas. Llegar a su borde
+ * gradualmente desde 1970, sin saltar al cruzar 1975 ni cambiar el año real. */
+export function encuadre(camara: number, ancho: number, p: number) {
+  const mitad = ancho / 2;
+  const inicio = 1976 * PX_ANIO;
+  const fin = 1984 * PX_ANIO;
+  const original = (x: number) => (x - mitad) * p + mitad;
+  // No hacer retroceder las capas lentas si el borde más cercano ya pasó.
+  const borde =
+    Math.max(
+      Math.floor(original(1970 * PX_ANIO) / ANCHO_TIRA) + 1,
+      Math.round(original(inicio) / ANCHO_TIRA),
+    ) * ANCHO_TIRA;
+  const ajuste = borde - original(inicio);
+  const centro =
+    camara < inicio
+      ? original(camara) +
+        ajuste * Math.max(0, 1 - (inicio - camara) / (6 * PX_ANIO))
+      : camara < fin
+        ? borde + (ANCHO_TIRA * (camara - inicio)) / (fin - inicio)
+        : borde + ANCHO_TIRA + (camara - fin) * p;
+  const mundoDe = (tira: number) => {
+    const medio = (tira + 0.5) * ANCHO_TIRA;
+    if (medio < borde) return Math.min(inicio - 1, (medio - mitad) / p + mitad);
+    if (medio < borde + ANCHO_TIRA) return (inicio + fin) / 2;
+    return fin + (medio - borde - ANCHO_TIRA) / p;
+  };
+  return { izquierda: Math.round(centro - mitad), mundoDe };
+}
+
 export interface Vista {
   /** Posición de Mango en el mundo */
   mango: number;
@@ -303,15 +334,26 @@ export function crearEscena(
 
     for (const [i, capa] of base.capas.entries()) {
       const p = capa.parallax;
-      const u = Math.round(izquierda * p);
+      const { izquierda: origen, mundoDe } = encuadre(
+        v.camara + (v.paneo ?? 0),
+        ancho,
+        p,
+      );
+      // Fondos sobrios sin paneo: el motivo debe entrar también en vertical.
+      const foco =
+        fija?.id === "plaza-de-mayo-madres"
+          ? 773
+          : fija?.id === "malvinas-homenaje"
+            ? 560
+            : null;
+      const u =
+        foco !== null
+          ? Math.round(foco - ancho / 2)
+          : fija
+            ? Math.round(izquierda * p)
+            : origen;
       const primera = Math.floor(u / ANCHO_TIRA);
       const ultima = Math.ceil((u + ancho) / ANCHO_TIRA) - 1;
-      // Qué escena representa cada tira (una de más a cada lado, para las uniones)
-      const mundoDe = (tira: number) =>
-        // La década que está centrada cuando se ve
-        p === 1
-          ? tira * ANCHO_TIRA + ANCHO_TIRA / 2
-          : (tira * ANCHO_TIRA + ANCHO_TIRA / 2 - ancho / 2) / p + ancho / 2;
       const escenas = new Map<number, Escena | null>();
       for (let t = primera - 1; t <= ultima + 1; t++)
         escenas.set(t, escenaDe(mundoDe(t)));
@@ -397,6 +439,10 @@ export function crearEscena(
         estampar(o, cuadroDe(o, t, false, 0)!, x, y0 + o.dy, sentido < 0);
       };
 
+      // Extender el cielo de la época y el fundido hasta el borde superior
+      // en vertical, sin una franja azul sobre la ciudad gris.
+      if (i === 0 && y0 > 0 && anioVista >= 1976 && anioVista <= 1983)
+        ctx.drawImage(lienzo, 0, y0, ancho, 1, 0, 0, ancho, y0);
       if (capa.id !== "campo") {
         objetos(null);
         cruza(null);

@@ -27,6 +27,9 @@ import buenosAires from "./contenido/escenas/buenos-aires-1810.json";
 import buenosAires1850 from "./contenido/escenas/buenos-aires-1850.json";
 import buenosAires1900 from "./contenido/escenas/buenos-aires-1900.json";
 import buenosAires1950 from "./contenido/escenas/buenos-aires-1950.json";
+import buenosAires1976 from "./contenido/escenas/buenos-aires-1976.json";
+import plazaMadres from "./contenido/escenas/plaza-de-mayo-madres.json";
+import malvinas from "./contenido/escenas/malvinas-homenaje.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
@@ -63,6 +66,7 @@ import t1940 from "./contenido/eventos/tramos/1940.json";
 import t1950 from "./contenido/eventos/tramos/1950.json";
 import t1960 from "./contenido/eventos/tramos/1960.json";
 import t1970 from "./contenido/eventos/tramos/1970.json";
+import t1976 from "./contenido/eventos/tramos/1976-1983.json";
 import chanta from "./contenido/frases/chanta.json";
 import tanguero from "./contenido/frases/tanguero.json";
 import gaucho from "./contenido/frases/gaucho.json";
@@ -74,6 +78,7 @@ import cheto from "./contenido/frases/cheto.json";
 import diseno from "./contenido/libreta.json";
 import { createHash } from "node:crypto";
 import type { ContenidoTramo, Datos, Evento } from "./tipos";
+import { tramosConLogro } from "./logros";
 import { validar } from "./validar";
 
 export const contenido = {
@@ -103,6 +108,9 @@ export const contenido = {
     buenosAires1850,
     buenosAires1900,
     buenosAires1950,
+    buenosAires1976,
+    plazaMadres,
+    malvinas,
   ],
   eventos: [
     ...mvp,
@@ -141,6 +149,7 @@ export const contenido = {
     ...t1950,
     ...t1960,
     ...t1970,
+    ...t1976,
   ],
   frases: {
     chanta,
@@ -239,6 +248,7 @@ function armar() {
       };
     });
 
+  const cantidad = tramosConLogro(contenido.manifiesto.escenas).length;
   armado = {
     tramos,
     datos: {
@@ -247,7 +257,7 @@ function armar() {
       logros: contenido.logros.map((l) => {
         const llenar = (t: string) =>
           t
-            .replaceAll("{tramos}", String(contenido.manifiesto.escenas.length))
+            .replaceAll("{tramos}", String(cantidad))
             .replaceAll("{desde}", String(zona[0]))
             .replaceAll("{hasta}", String(zona[1]));
         return {
@@ -255,8 +265,7 @@ function armar() {
           nombre: llenar(l.nombre),
           condicion: llenar(l.condicion),
           descripcion: llenar(l.descripcion),
-          meta:
-            l.tipo === "tramos" ? contenido.manifiesto.escenas.length : l.meta,
+          meta: l.tipo === "tramos" ? cantidad : l.meta,
         };
       }),
       // El rango jugable sale de la zona del manifiesto, no del texto
@@ -340,7 +349,9 @@ function prepararLibreta(eventos: Evento[]): Datos["libreta"] {
             ? `${ejemplo.fecha} · ${ejemplo.dia}`
             : anio !== null
               ? String(anio)
-              : (e.rango?.join("–") ?? `${e.decada}–${e.decada + 9}`),
+              : ((e.rango && e.rango[0] === e.rango[1]
+                  ? String(e.rango[0])
+                  : e.rango?.join("–")) ?? `${e.decada}–${e.decada + 9}`),
           titulo: e.titulo,
           dibujo: sensible
             ? "dibujos/cat-sensible.png"

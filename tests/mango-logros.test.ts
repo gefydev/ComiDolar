@@ -295,7 +295,10 @@ describe("capicúa", () => {
 });
 
 describe("logro de jugar en todos los tramos", () => {
-  const { escenas, zona } = datos.manifiesto;
+  const { zona } = datos.manifiesto;
+  const escenas = datos.manifiesto.escenas.filter(
+    (s) => s.id !== "buenos-aires-1976",
+  );
   const logro = logros.find((l) => l.id === "cuatro-tramos")!;
   const ctx = { ...contexto, escenas };
   const evento = datos.eventos.find((x) => x.id === "1580") as EventoPublico;

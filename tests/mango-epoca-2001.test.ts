@@ -8,6 +8,7 @@ import {
 import { encuadre, tramoDe, vigente, xDeAnio } from "../src/mango/escena";
 import { nuevo } from "../src/mango/guardado";
 import { avanzar, jugar, pool } from "../src/mango/logica";
+import { empezar, hayMinijuegos } from "../src/mango/minijuegos";
 import { historiasDe } from "../src/mango/travesia";
 import { MAXIMO_BYTES, limpiar } from "../src/mango/respaldo/partida";
 import { atender } from "../src/mango/respaldo/servidor";
@@ -96,6 +97,26 @@ describe("2001–hoy", () => {
     };
     expect(volver(comun)).toBeGreaterThan(0);
     expect(volver(suave)).toBe(0);
+  });
+
+  test("después de la pandemia o el trueque no hay minijuegos ese día", () => {
+    const despues = (id: string) => {
+      const e = fichas.find((x) => x.id === id)!;
+      const estado = {
+        ...nuevo(),
+        tutorial: true,
+        pendiente: { id, anio: e.rango![0] },
+      };
+      jugar(estado, e, datos.accesorios, () => 0.99, AHORA);
+      return estado;
+    };
+    for (const id of SUAVES) {
+      const estado = despues(id);
+      expect(hayMinijuegos(estado, AHORA)).toBe(false);
+      expect(empezar(estado, AHORA)).toBeNull();
+      expect(hayMinijuegos(estado, AHORA + 86_400_000)).toBe(true);
+    }
+    expect(hayMinijuegos(despues("MATE-2001-00"), AHORA)).toBe(true);
   });
 
   test("31 objetos fechados con los años corregidos", () => {

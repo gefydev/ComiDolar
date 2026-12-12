@@ -794,9 +794,9 @@
         "creativa": false
       },
       {
-        "texto": "Cortar la transmisión por falta de wifi.",
+        "texto": "Esperar a que cargue la película por falta de wifi.",
         "desenlace": "La señal vuelve y Mango gana monedas.",
-        "sinSuerte": "La película queda trabada.",
+        "sinSuerte": "La película se traba en la mitad.",
         "creativa": true
       }
     ],
@@ -3481,7 +3481,7 @@
     "tipo": "historico",
     "rango": [2012, 2012],
     "titulo": "La Fragata Libertad retenida",
-    "intro": "Tema, Ghana, y Mar del Plata, 2 de octubre de 2012. La Fragata Libertad queda retenida en Ghana por un reclamo de acreedores. Vuelve en enero de 2013.",
+    "intro": "Tema (Ghana), 2 de octubre de 2012. La Fragata Libertad queda retenida en Ghana por un reclamo de acreedores. Vuelve en enero de 2013.",
     "opciones": [
       {
         "texto": "Seguir el caso por el diario.",
@@ -3490,7 +3490,7 @@
         "creativa": false
       },
       {
-        "texto": "Ir al puerto de Mar del Plata a esperar.",
+        "texto": "Ir al puerto de Tema a mirar el barco.",
         "desenlace": "Mango ve la fragata en el muelle y gana monedas.",
         "sinSuerte": "Hay niebla y no se ve.",
         "creativa": true

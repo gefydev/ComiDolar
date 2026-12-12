@@ -183,8 +183,9 @@ export function jugar(
   const monedas = { evento: 0, bono: 0, racha: 0 };
   if (evento.marca && !estado.marcas.includes(evento.marca))
     estado.marcas.push(evento.marca);
-  // Tras un evento sensible no se ofrece ningún minijuego ese día
-  if (evento.sensible) estado.sensibleDia = diaDe(ahora);
+  // Tras un evento sensible, la pandemia o el trueque no hay minijuegos ese día
+  if (evento.sensible || evento.azar === "suave")
+    estado.sensibleDia = diaDe(ahora);
   // Las historias con azar ya se guardan en `historias`.
   if (evento.sinAzar && !estado.paginasJugadas.includes(evento.id))
     estado.paginasJugadas.push(evento.id);

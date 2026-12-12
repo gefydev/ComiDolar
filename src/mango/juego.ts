@@ -825,7 +825,8 @@ export async function iniciar(datos: Datos) {
           if (!jugada) return $<HTMLDialogElement>("evento").close();
           medirLogros(logrados);
           detectarColecciones();
-          if (!evento.sinAzar && !evento.sensible) pensarOferta();
+          if (!evento.sinAzar && !evento.sensible && !evento.azar)
+            pensarOferta();
           if (!evento.sinAzar)
             registrarMision({
               tipo: "evento",

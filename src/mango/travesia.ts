@@ -18,9 +18,9 @@ export const POR_DIA = 1;
 export const POR_SEMANA = 2;
 export const HORAS_PARA_RETOMAR = 24;
 export const DESTINOS = [
-  1580, 1650, 1700, 1750, 1800, 1850, 1900, 1950,
+  1580, 1650, 1700, 1750, 1800, 1850, 1900, 1950, 1984,
 ] as const;
-const FIN = 1975;
+const FIN = 2000;
 
 export interface Travesia {
   /** Índice en `DESTINOS` */
@@ -43,7 +43,8 @@ export interface Travesia {
 
 export const tramo = (destino: number): [number, number] => [
   DESTINOS[destino],
-  destino + 1 < DESTINOS.length ? DESTINOS[destino + 1] - 1 : FIN,
+  // El destino anterior a la dictadura termina en 1975.
+  DESTINOS[destino] === 1950 ? 1975 : (DESTINOS[destino + 1] ?? FIN + 1) - 1,
 ];
 
 type Historia = Datos["eventos"][number];

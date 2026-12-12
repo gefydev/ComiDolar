@@ -95,7 +95,7 @@ describe("Buenos Aires 1950–1975", () => {
   });
 
   test("la escena y sus siete objetos respetan los límites inclusivos", () => {
-    expect(zona).toEqual([1, 1983]);
+    expect(zona).toEqual([1, 2000]);
     expect(tramoDe(datos, 1949)?.id).toBe("buenos-aires-1900");
     for (const a of [1950, 1975]) expect(tramoDe(datos, a)?.id).toBe(escena.id);
     expect(tramoDe(datos, 1976)?.id).toBe("buenos-aires-1976");

@@ -10,7 +10,7 @@ import type { Accesorio, Logro } from "./tipos";
 /** Tramos de §1.3, por año de inicio */
 export const TRAMOS = [1580, 1650, 1700, 1750];
 /** Los destinos del menú Viajar (espejo de `DESTINOS` en travesia.ts) */
-const DESTINOS_MENU = [...TRAMOS, 1800, 1850, 1900, 1950];
+const DESTINOS_MENU = [...TRAMOS, 1800, 1850, 1900, 1950, 1984];
 export const tramoDeAnio = (anio: number) =>
   anio < 1580 || anio > 1799
     ? null

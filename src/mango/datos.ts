@@ -30,6 +30,8 @@ import buenosAires1950 from "./contenido/escenas/buenos-aires-1950.json";
 import buenosAires1976 from "./contenido/escenas/buenos-aires-1976.json";
 import plazaMadres from "./contenido/escenas/plaza-de-mayo-madres.json";
 import malvinas from "./contenido/escenas/malvinas-homenaje.json";
+import buenosAires1984 from "./contenido/escenas/buenos-aires-1984.json";
+import juicio from "./contenido/escenas/juicio-a-las-juntas.json";
 import mvp from "./contenido/eventos/mvp.json";
 import e1810 from "./contenido/eventos/1810.json";
 import e1976 from "./contenido/eventos/1976.json";
@@ -67,6 +69,7 @@ import t1950 from "./contenido/eventos/tramos/1950.json";
 import t1960 from "./contenido/eventos/tramos/1960.json";
 import t1970 from "./contenido/eventos/tramos/1970.json";
 import t1976 from "./contenido/eventos/tramos/1976-1983.json";
+import t1984 from "./contenido/eventos/tramos/1984-2000.json";
 import chanta from "./contenido/frases/chanta.json";
 import tanguero from "./contenido/frases/tanguero.json";
 import gaucho from "./contenido/frases/gaucho.json";
@@ -111,6 +114,8 @@ export const contenido = {
     buenosAires1976,
     plazaMadres,
     malvinas,
+    buenosAires1984,
+    juicio,
   ],
   eventos: [
     ...mvp,
@@ -150,6 +155,7 @@ export const contenido = {
     ...t1960,
     ...t1970,
     ...t1976,
+    ...t1984,
   ],
   frases: {
     chanta,

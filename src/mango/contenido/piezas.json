@@ -3228,5 +3228,437 @@
       }
     },
     "icono": "a211-icono.png"
+  },
+  "a164": {
+    "nombre": "Camiseta de Argentina 1986",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a164-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a164-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a164-icono.png"
+  },
+  "a165": {
+    "nombre": "Campera corta de jean",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a165-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a165-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a165-icono.png"
+  },
+  "a166": {
+    "nombre": "Saco con hombreras",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a166-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a166-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a166-icono.png"
+  },
+  "a167": {
+    "nombre": "Conjunto de jogging",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a167-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a167-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a167-icono.png"
+  },
+  "a168": {
+    "nombre": "Zapatillas altas de lona",
+    "espacio": "pies",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a168-frente-1.png", "a168-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a168-perfil-1.png", "a168-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a168-icono.png"
+  },
+  "a169": {
+    "nombre": "Riñonera",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a169-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a169-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a169-icono.png"
+  },
+  "a170": {
+    "nombre": "Piluso",
+    "espacio": "cabeza",
+    "destino": "1984-2000",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a170-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a170-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a170-icono.png"
+  },
+  "a171": {
+    "nombre": "Colita de tela",
+    "espacio": "cabeza",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a171-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a171-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a171-icono.png"
+  },
+  "a172": {
+    "nombre": "Poncho de escenario folklórico",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a172-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a172-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a172-icono.png"
+  },
+  "a173": {
+    "nombre": "Celular con tapa",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a173-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a173-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a173-icono.png"
+  },
+  "a174": {
+    "nombre": "Walkman de casete",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a174-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a174-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a174-icono.png"
+  },
+  "a175": {
+    "nombre": "Casete VHS",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a175-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a175-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a175-icono.png"
+  },
+  "a176": {
+    "nombre": "Game Boy original",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a176-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a176-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a176-icono.png"
+  },
+  "a177": {
+    "nombre": "Cámara descartable",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a177-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a177-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a177-icono.png"
+  },
+  "a178": {
+    "nombre": "Revista Fierro",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a178-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a178-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a178-icono.png"
+  },
+  "a179": {
+    "nombre": "Cospel de ENTel",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a179-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a179-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a179-icono.png"
+  },
+  "a180": {
+    "nombre": "Tarjeta Subtepass",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a180-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a180-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a180-icono.png"
+  },
+  "a181": {
+    "nombre": "Reproductor portátil de CD",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a181-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a181-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a181-icono.png"
+  },
+  "a203": {
+    "nombre": "Camiseta celeste y blanca de la Selección (1976–2000)",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a203-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a203-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a203-icono.png"
+  },
+  "a204": {
+    "nombre": "Camiseta azul oscura de 1986 (cuartos de final)",
+    "espacio": "cuerpo",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a204-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a204-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a204-icono.png"
+  },
+  "a209": {
+    "nombre": "Bufanda de hincha",
+    "espacio": "cuello",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a209-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a209-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a209-icono.png"
+  },
+  "a210": {
+    "nombre": "Gorro de lana de hincha",
+    "espacio": "cabeza",
+    "destino": "1984-2000",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a210-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a210-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a210-icono.png"
+  },
+  "a212": {
+    "nombre": "Pelota de Mundial: Tango (blanca, tríadas negras)",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a212-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a212-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a212-icono.png"
+  },
+  "a213": {
+    "nombre": "Pelota de Mundial: blanca con motivos de color",
+    "espacio": "ala",
+    "destino": "1984-2000",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a213-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a213-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a213-icono.png"
   }
 }

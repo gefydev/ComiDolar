@@ -47,18 +47,23 @@ export function encuadre(camara: number, ancho: number, p: number) {
       Math.round(original(inicio) / ANCHO_TIRA),
     ) * ANCHO_TIRA;
   const ajuste = borde - original(inicio);
+  // Entre 1984 y 2000 cada capa completa una o dos tiras. Una capa
+  // lenta no debe tomar como centro un año posterior al fin de la zona.
+  const largo = (2001 - 1984) * PX_ANIO;
+  const tiras = Math.max(1, Math.round((largo * p) / ANCHO_TIRA));
+  const ritmo = (tiras * ANCHO_TIRA) / largo;
   const centro =
     camara < inicio
       ? original(camara) +
         ajuste * Math.max(0, 1 - (inicio - camara) / (6 * PX_ANIO))
       : camara < fin
         ? borde + (ANCHO_TIRA * (camara - inicio)) / (fin - inicio)
-        : borde + ANCHO_TIRA + (camara - fin) * p;
+        : borde + ANCHO_TIRA + (camara - fin) * ritmo;
   const mundoDe = (tira: number) => {
     const medio = (tira + 0.5) * ANCHO_TIRA;
     if (medio < borde) return Math.min(inicio - 1, (medio - mitad) / p + mitad);
     if (medio < borde + ANCHO_TIRA) return (inicio + fin) / 2;
-    return fin + (medio - borde - ANCHO_TIRA) / p;
+    return fin + (medio - borde - ANCHO_TIRA) / ritmo;
   };
   return { izquierda: Math.round(centro - mitad), mundoDe };
 }
@@ -345,7 +350,9 @@ export function crearEscena(
           ? 773
           : fija?.id === "malvinas-homenaje"
             ? 560
-            : null;
+            : fija?.id === "juicio-a-las-juntas"
+              ? 480
+              : null;
       const u =
         foco !== null
           ? Math.round(foco - ancho / 2)
@@ -441,7 +448,7 @@ export function crearEscena(
 
       // Extender el cielo de la época y el fundido hasta el borde superior
       // en vertical, sin una franja azul sobre la ciudad gris.
-      if (i === 0 && y0 > 0 && anioVista >= 1976 && anioVista <= 1983)
+      if (i === 0 && y0 > 0 && anioVista >= 1976 && anioVista <= 2000)
         ctx.drawImage(lienzo, 0, y0, ancho, 1, 0, 0, ancho, y0);
       if (capa.id !== "campo") {
         objetos(null);

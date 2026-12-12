@@ -1,0 +1,1734 @@
+[
+  {
+    "id": "ROCK-1984-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 2000],
+    "titulo": "Recital o disco de rock nacional",
+    "intro": "Buenos Aires, conurbano y Montevideo, entre 1984 y 2000. Mango va a un recital o escucha rock nacional. En los ochenta suenan Sumo, Virus, Los Twist y el primer disco de Soda Stereo.",
+    "opciones": [
+      {
+        "texto": "Escuchar el disco en la casa de un amigo.",
+        "desenlace": "Mango escucha el tema completo y gana monedas.",
+        "sinSuerte": "La aguja salta en el mejor momento.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada al recital.",
+        "desenlace": "La entrada llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse afuera del salón.",
+        "desenlace": "Mango escucha la música desde la vereda y gana monedas.",
+        "sinSuerte": "No se escucha nada.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Histórico Nacional, el rock de los ochenta",
+        "url": "https://www.argentina.gob.ar/noticias/los-80-el-rock-en-la-calle-en-el-museo-historico-nacional"
+      },
+      {
+        "titulo": "cronología de Soda Stereo",
+        "url": "https://sodastereo.com/timeline.php"
+      },
+      {
+        "titulo": "CMTV, biografía de Los Redondos",
+        "url": "https://www.cmtv.com.ar/biografia/show.php?banda=&bnid=234"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CABLE-1984-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 2000],
+    "titulo": "Televisión por cable en una casa abonada",
+    "intro": "Argentina, con operadores locales, entre 1984 y 2000. Mango ve televisión por cable en una casa abonada.",
+    "opciones": [
+      {
+        "texto": "Elegir un canal de la grilla.",
+        "desenlace": "Mango ve el programa de la noche y gana monedas.",
+        "sinSuerte": "La señal se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo al técnico del cable.",
+        "desenlace": "El encargo llega y Mango gana monedas.",
+        "sinSuerte": "El técnico ya se fue.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los canales de la grilla.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "ATVC, historia de la televisión por cable",
+        "url": "https://atvc.org.ar/quienes-somos/historia/"
+      },
+      {
+        "titulo": "estudio sobre la televisión argentina",
+        "url": "https://www.teseopress.com/tele/chapter/la-television-argentina-historia-y-composicion/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SUBTE-1984-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 2000],
+    "titulo": "Viaje en el subte",
+    "intro": "Buenos Aires, entre 1984 y 2000. Mango viaja en el subte.",
+    "opciones": [
+      {
+        "texto": "Bajar al andén de la línea E.",
+        "desenlace": "Mango sube al tren y gana monedas.",
+        "sinSuerte": "La escalera está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete a la boletería.",
+        "desenlace": "El paquete llega y Mango gana monedas.",
+        "sinSuerte": "Se cae entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las estaciones del recorrido.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "SBASE, historia de la red",
+        "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/subte-100-anos-avanzando"
+      },
+      {
+        "titulo": "Colección argentina de fichas y cospeles",
+        "url": "https://billetesargentinos.com.ar/monedas/cospeles.htm"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TELEF-PUBL-1984-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 2000],
+    "titulo": "Llamada desde un teléfono público",
+    "intro": "Argentina, entre 1984 y 2000. Mango hace una llamada desde un teléfono público.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en el teléfono de la esquina.",
+        "desenlace": "Mango llama y gana monedas.",
+        "sinSuerte": "La línea está ocupada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la casa de un vecino.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Nadie atiende.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los teléfonos de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Colección argentina de fichas y cospeles",
+        "url": "https://billetesargentinos.com.ar/monedas/cospeles.htm"
+      },
+      {
+        "titulo": "consulta oficial sobre telefonía pública en 1998",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-1250-1998-51071/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIERRO-1984-92",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 1992],
+    "titulo": "Lectura de Fierro en el kiosco",
+    "intro": "Buenos Aires, entre 1984 y 1992. Mango lee Fierro, la revista de historietas de Ediciones de la Urraca.",
+    "opciones": [
+      {
+        "texto": "Hojear la tapa en el kiosco.",
+        "desenlace": "Mango encuentra una historieta nueva y gana monedas.",
+        "sinSuerte": "La revista está agotada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar al puesto de la esquina.",
+        "desenlace": "El ejemplar se vende y Mango gana monedas.",
+        "sinSuerte": "Se moja con la lluvia.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los números de la colección.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AHIRA, catálogo y ejemplares de Fierro",
+        "url": "https://ahira.com.ar/revistas/fierro/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MONEDA-1984-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1984, 2000],
+    "titulo": "Precios y billetes en el mostrador",
+    "intro": "Argentina, entre 1984 y 2000. Mango mira precios y billetes en el mostrador.",
+    "opciones": [
+      {
+        "texto": "Contar las monedas en el mostrador.",
+        "desenlace": "La cuenta es exacta y Mango gana monedas.",
+        "sinSuerte": "Una se cae al piso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un billete al cambista.",
+        "desenlace": "Se lo cambian y Mango gana monedas.",
+        "sinSuerte": "Lo rechazan.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar el precio de la compra.",
+        "desenlace": "Queda bien anotado y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "BCRA, emisiones de peso argentino, austral y peso",
+        "url": "https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/"
+      },
+      {
+        "titulo": "Texto original de la Ley 23.928",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23928-328/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SHOP-1985-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1985, 2000],
+    "titulo": "Paseo por el centro comercial",
+    "intro": "Montevideo y Buenos Aires, entre 1985 y 2000. Mango pasea por un centro comercial cubierto y mira vidrieras. Montevideo Shopping empieza en 1985.",
+    "opciones": [
+      {
+        "texto": "Mirar las vidrieras del pasillo.",
+        "desenlace": "Mango ve un objeto que le gusta y gana monedas.",
+        "sinSuerte": "Las vidrieras están cubiertas.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un volante a la entrada.",
+        "desenlace": "El volante se reparte y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los locales del pasillo.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Montevideo Shopping, historia",
+        "url": "https://montevideoshopping.com.uy/nosotros"
+      },
+      {
+        "titulo": "IRSA, Patio Bullrich",
+        "url": "https://www.irsa.com.ar/portfolio/patio-bullrich/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "VIDEOCLUB-1986-00",
+    "decada": 1980,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1986, 2000],
+    "titulo": "Alquilar una película en el videoclub",
+    "intro": "Buenos Aires y conurbano, entre 1986 y 2000. Mango elige una película de las cajas de VHS, la alquila y la devuelve.",
+    "opciones": [
+      {
+        "texto": "Elegir una caja de la estantería.",
+        "desenlace": "Mango encuentra la película que quería y gana monedas.",
+        "sinSuerte": "La caja está vacía.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lista de películas al mostrador.",
+        "desenlace": "La lista llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las cajas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los estrenos de la semana.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Proyecto IDIS, historia del videoclub",
+        "url": "https://proyectoidis.org/video-club/"
+      },
+      {
+        "titulo": "Universidad Nacional de Moreno, entrevista a un videoclubista",
+        "url": "https://anunm.unm.edu.ar/videoclubes-retroceder-nunca-rendirse-jamas/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1984-NAPOLI",
+    "decada": 1980,
+    "anio": 1984,
+    "tipo": "historico",
+    "rango": [1984, 1984],
+    "titulo": "Maradona presentado en Nápoles",
+    "intro": "Nápoles, Estadio San Paolo, 5 de julio de 1984, con noticia en Buenos Aires. Maradona es presentado como jugador del Napoli ante un estadio repleto, llegado del Barcelona.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio del barrio.",
+        "desenlace": "Mango oye la presentación y sonríe.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un diario a la esquina.",
+        "desenlace": "El diario llega y la gente lo lee.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar la gente que sale del bar.",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ESPN, el primer Scudetto del Napoli de Maradona",
+        "url": "https://www.espn.cl/futbol/italia/nota/_/id/6929334/napoli-diego-maradona-primer-scudetto-campeon"
+      },
+      {
+        "titulo": "Goal, primer Scudetto con Maradona",
+        "url": "https://www.goal.com/es-ar/noticias/la-historia-del-primer-scudetto-de-napoli-con-diego-armando-maradona/bltbc7667a5a3d7f4fc"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "NUNCA-MAS-1984",
+    "decada": 1980,
+    "anio": 1984,
+    "tipo": "historico",
+    "rango": [1984, 1984],
+    "titulo": "Entrega del informe Nunca Más",
+    "intro": "Buenos Aires, 20 de septiembre de 1984. La CONADEP entrega el informe Nunca Más a Raúl Alfonsín, sobre los crímenes del terrorismo de Estado. Las Madres y Abuelas sostienen la cifra de 30.000 desaparecidos.",
+    "opciones": [
+      {
+        "texto": "Ver a la gente que espera el informe en la vereda.",
+        "desenlace": "Mango ve a las familias y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la comisión.",
+        "desenlace": "La carta llega a manos de la comisión.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Resolución 902/2019, fecha de entrega del informe",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-902-2019-329150/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "URU-ELEC-1984",
+    "decada": 1980,
+    "anio": 1984,
+    "tipo": "historico",
+    "rango": [1984, 1984],
+    "titulo": "Elecciones generales en Uruguay",
+    "intro": "Montevideo, Uruguay, 25 de noviembre de 1984. Se realizan las elecciones generales que marcan el retorno a las urnas.",
+    "opciones": [
+      {
+        "texto": "Observar la fila de votantes desde la vereda.",
+        "desenlace": "Mango ve la jornada y gana monedas.",
+        "sinSuerte": "La urna ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega a la urna y Mango gana monedas.",
+        "sinSuerte": "Se cae al piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los votantes de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Corte Electoral de Uruguay, elecciones de 1984",
+        "url": "https://www.gub.uy/corte-electoral/comunicacion/publicaciones/1984-elecciones-restauracion-democratica"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PAZ-CHILE-1984",
+    "decada": 1980,
+    "anio": 1984,
+    "tipo": "historico",
+    "rango": [1984, 1984],
+    "titulo": "Tratado de Paz y Amistad con Chile",
+    "intro": "Buenos Aires, 29 de noviembre de 1984. Argentina y Chile firman el Tratado de Paz y Amistad en el Vaticano. Los vecinos se enteran por la prensa y la radio.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio del barrio.",
+        "desenlace": "Mango entiende el acuerdo y gana monedas.",
+        "sinSuerte": "La radio se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario al vecino.",
+        "desenlace": "El vecino lo lee y Mango gana monedas.",
+        "sinSuerte": "Se moja con la lluvia.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la firma.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Ley 23.172, texto del Tratado de Paz y Amistad",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/26322/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1984-INDEP",
+    "decada": 1980,
+    "anio": 1984,
+    "tipo": "historico",
+    "rango": [1984, 1984],
+    "titulo": "Independiente gana la Intercontinental",
+    "intro": "Tokio, Estadio Nacional, 9 de diciembre de 1984. Independiente vence 1–0 a Liverpool y gana la Copa Intercontinental en partido único.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido en la radio de Avellaneda.",
+        "desenlace": "Mango oye el gol y se queda cerca.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la sede del club.",
+        "desenlace": "El aviso llega a la sede.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar a los hinchas de la esquina.",
+        "desenlace": "La cuenta es exacta y Mango se queda en la esquina.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Copa Intercontinental 1984",
+        "url": "https://es.wikipedia.org/wiki/Copa_Intercontinental_1984"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "JUICIO-JUNTAS-1985",
+    "decada": 1980,
+    "anio": 1985,
+    "tipo": "historico",
+    "rango": [1985, 1985],
+    "titulo": "Juicio a las Juntas",
+    "intro": "Buenos Aires, entre el 22 de abril y el 9 de diciembre de 1985. Empieza el Juicio a las Juntas, y se dicta sentencia el 9 de diciembre.",
+    "opciones": [
+      {
+        "texto": "Esperar con las familias afuera del tribunal.",
+        "desenlace": "Mango ve a las familias esperar y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a una testigo.",
+        "desenlace": "La carta llega. El juicio sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera la sentencia.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Secretaría de Derechos Humanos, Juicio a las Juntas",
+        "url": "https://www.argentina.gob.ar/noticias/juicio-las-juntas-la-primera-condena-al-terrorismo-de-estado"
+      },
+      {
+        "titulo": "La Nación, alegato de Strassera, «Señores jueces, nunca más»",
+        "url": "https://www.lanacion.com.ar/politica/el-historico-alegato-de-julio-cesar-strassera-en-el-juicio-a-las-juntas-militares-senores-jueces-nunca-mas-nid1771951/"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "juicio-a-las-juntas",
+    "cine": "sobria"
+  },
+  {
+    "id": "STRASSERA-1985",
+    "decada": 1980,
+    "anio": 1985,
+    "tipo": "historico",
+    "rango": [1985, 1985],
+    "titulo": "«Nunca más» en la sala",
+    "intro": "Buenos Aires, Palacio de Justicia, entre el 11 y el 18 de septiembre de 1985. El fiscal Julio Strassera lee su alegato en el Juicio a las Juntas y lo cierra el 18 de septiembre con «Señores jueces, nunca más».",
+    "opciones": [
+      {
+        "texto": "Escuchar el alegato por la radio.",
+        "desenlace": "Mango oye la voz del fiscal y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un papel al tribunal.",
+        "desenlace": "El papel llega a la puerta del Palacio de Justicia.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la vereda.",
+        "desenlace": "Mango espera el cierre del alegato.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "La Nación, alegato de Strassera",
+        "url": "https://www.lanacion.com.ar/politica/el-historico-alegato-de-julio-cesar-strassera-en-el-juicio-a-las-juntas-militares-senores-jueces-nunca-mas-nid1771951/"
+      }
+    ],
+    "publicable": true,
+    "marca": null,
+    "escena": "juicio-a-las-juntas",
+    "cine": "sobria"
+  },
+  {
+    "id": "FUT-1986-INGLATERRA",
+    "decada": 1980,
+    "anio": 1986,
+    "tipo": "historico",
+    "rango": [1986, 1986],
+    "titulo": "Cuartos contra Inglaterra",
+    "intro": "Ciudad de México, Estadio Azteca, 22 de junio de 1986. Argentina vence 2–1 a Inglaterra en cuartos de final, con dos goles de Maradona: uno con la mano y otro tras eludir rivales y al arquero. Víctor Hugo Morales lo relata por radio: «Barrilete cósmico, ¿de qué planeta viniste?». Argentina juega con una camiseta azul oscura, de suplente, comprada horas antes del partido.",
+    "opciones": [
+      {
+        "texto": "Ver el partido junto al televisor del barrio.",
+        "desenlace": "Mango ve el segundo gol y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la radio a la vereda.",
+        "desenlace": "La radio suena en la calle.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango escucha el relato de Víctor Hugo Morales.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "La Nación, el origen del «barrilete cósmico»",
+        "url": "https://www.lanacion.com.ar/deportes/murio-diego-maradona-barrilete-cosmico-nid2520735/"
+      },
+      {
+        "titulo": "Víctor Hugo Morales, los 30 años del barrilete cósmico",
+        "url": "https://www.victorhugomorales.com.ar/columnas/los-30-anos-del-barrilete-cosmico/"
+      },
+      {
+        "titulo": "Wikipedia (es), uniforme de la selección",
+        "url": "https://es.wikipedia.org/wiki/Uniforme_de_la_selecci%C3%B3n_de_f%C3%BAtbol_de_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-1986",
+    "decada": 1980,
+    "anio": 1986,
+    "tipo": "historico",
+    "rango": [1986, 1986],
+    "titulo": "Final del Mundial de 1986",
+    "intro": "Ciudad de México, Estadio Azteca, 29 de junio de 1986. Argentina vence 3–2 a Alemania Federal en la final del Mundial. La gente se reúne frente al televisor.",
+    "opciones": [
+      {
+        "texto": "Ver el partido junto al televisor del barrio.",
+        "desenlace": "Mango ve los goles desde el sillón.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera a la esquina.",
+        "desenlace": "La bandera queda colgada en la reja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango escucha el partido por la radio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AFA, final de 1986",
+        "url": "https://www.afa.com.ar/seleccion/posts/1986-un-nuevo-aniversario-del-segundo-titulo-mundial"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PUNTO-FINAL-1986",
+    "decada": 1980,
+    "anio": 1986,
+    "tipo": "historico",
+    "rango": [1986, 1986],
+    "titulo": "La ley de Punto Final",
+    "intro": "Buenos Aires, Congreso, 24 de diciembre de 1986. Se promulga la Ley de Punto Final (23.492), que fija un plazo para citar a imputados por desapariciones y crímenes de la dictadura. Es una de las leyes de impunidad.",
+    "opciones": [
+      {
+        "texto": "Ver a los vecinos reunirse frente al Congreso.",
+        "desenlace": "Mango ve la concentración y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a una oficina de organismos.",
+        "desenlace": "El aviso llega. El plazo sigue corriendo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera la noticia en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Ley de Punto Final",
+        "url": "https://es.wikipedia.org/wiki/Ley_de_Punto_Final"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARA-1987",
+    "decada": 1980,
+    "anio": 1987,
+    "tipo": "historico",
+    "rango": [1987, 1987],
+    "titulo": "Primer alzamiento carapintada",
+    "intro": "Campo de Mayo y Plaza de Mayo, abril de 1987. Primer alzamiento carapintada durante Semana Santa, con concentración civil en defensa del orden democrático. Los sublevados pedían frenar los procesos a militares subalternos.",
+    "opciones": [
+      {
+        "texto": "Observar la concentración en la plaza desde la vereda.",
+        "desenlace": "Mango ve la gente reunida y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la plaza.",
+        "desenlace": "El aviso llega. El alzamiento ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Archivo Nacional de la Memoria, movilización del 19 de abril",
+        "url": "https://catalogo.jus.gob.ar/index.php/fotografia-de-movilizacion-a-plaza-de-mayo-52"
+      },
+      {
+        "titulo": "Wikipedia, Semana Santa de 1987",
+        "url": "https://es.wikipedia.org/wiki/Semana_Santa_de_1987"
+      },
+      {
+        "titulo": "Diario Anticipos",
+        "url": "https://diarioanticipos.com/2026/04/02/durante-la-semana-santa/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1987-SCUDETTO",
+    "decada": 1980,
+    "anio": 1987,
+    "tipo": "historico",
+    "rango": [1987, 1987],
+    "titulo": "Napoli gana el primer Scudetto",
+    "intro": "Nápoles, 10 de mayo de 1987, con noticia en Buenos Aires. El Napoli empata 1–1 con Fiorentina en el San Paolo y gana por primera vez el Scudetto. Maradona es el único extranjero del plantel campeón.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio del barrio.",
+        "desenlace": "Mango oye el título y sonríe.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un diario a la casa de un vecino.",
+        "desenlace": "El diario llega a la casa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los diarios de la semana.",
+        "desenlace": "La cuenta es exacta y Mango sigue de largo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ESPN, único extranjero del Napoli campeón en 1987",
+        "url": "https://espndeportes.espn.com/futbol/italia/nota/_/id/11972261/maradona-unico-extranjero-del-napoli-campeon-en-1987"
+      },
+      {
+        "titulo": "Goal, primer Scudetto",
+        "url": "https://www.goal.com/es-ar/noticias/la-historia-del-primer-scudetto-de-napoli-con-diego-armando-maradona/bltbc7667a5a3d7f4fc"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "OBEDIENCIA-1987",
+    "decada": 1980,
+    "anio": 1987,
+    "tipo": "historico",
+    "rango": [1987, 1987],
+    "titulo": "La ley de Obediencia Debida",
+    "intro": "Buenos Aires, Congreso, 4 de junio de 1987. Se sanciona la Ley de Obediencia Debida (23.521), que presume que mandos medios y bajos obedecieron órdenes. Es otra de las leyes de impunidad.",
+    "opciones": [
+      {
+        "texto": "Ver a las Madres reunirse frente al Congreso.",
+        "desenlace": "Mango ve la reunión y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a un organismo de derechos humanos.",
+        "desenlace": "La carta llega. La ley ya está sancionada.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Ley de Obediencia Debida",
+        "url": "https://es.wikipedia.org/wiki/Ley_de_Obediencia_Debida"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARA-CASEROS-1988",
+    "decada": 1980,
+    "anio": 1988,
+    "tipo": "historico",
+    "rango": [1988, 1988],
+    "titulo": "Segundo levantamiento carapintada en Monte Caseros",
+    "intro": "Monte Caseros, Corrientes, enero de 1988. Segundo levantamiento carapintada. La noticia se conoce y la tensión institucional crece.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio del pueblo.",
+        "desenlace": "Mango entiende la situación y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la comisaría.",
+        "desenlace": "El aviso llega. La tensión sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cronología del levantamiento de Monte Caseros",
+        "url": "https://es.wikipedia.org/wiki/Levantamiento_de_Monte_Caseros_de_1988"
+      },
+      {
+        "titulo": "cronología conjunta de los alzamientos",
+        "url": "https://es.wikipedia.org/wiki/Carapintadas"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARA-MARTELLI-1988",
+    "decada": 1980,
+    "anio": 1988,
+    "tipo": "historico",
+    "rango": [1988, 1988],
+    "titulo": "Tercer levantamiento carapintada en Villa Martelli",
+    "intro": "Villa Martelli, Buenos Aires, diciembre de 1988. Tercer levantamiento carapintada, encabezado por Mohamed Alí Seineldín, contra el gobierno de Raúl Alfonsín.",
+    "opciones": [
+      {
+        "texto": "Observar a los reporteros que cubren el episodio.",
+        "desenlace": "Mango ve las cámaras y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una foto a la redacción.",
+        "desenlace": "La foto llega. El episodio ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Archivo Nacional de la Memoria, fotografías de la cobertura",
+        "url": "https://catalogo.jus.gob.ar/index.php/fotografia-de-alzamiento-militar-en-villa-martelli-5"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HIPER-1989",
+    "decada": 1980,
+    "anio": 1989,
+    "tipo": "historico",
+    "rango": [1989, 1989],
+    "titulo": "Hiperinflación y saqueos en Rosario",
+    "intro": "Rosario, Santa Fe, entre mayo y junio de 1989. En la hiperinflación, el salario pierde poder de compra. Hay protestas y saqueos en un contexto de dificultades para acceder a los alimentos.",
+    "opciones": [
+      {
+        "texto": "Observar la fila frente al comercio cerrado.",
+        "desenlace": "Mango ve la gente esperar y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un plato de comida a una familia.",
+        "desenlace": "El plato llega. La escasez sigue.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "CONICET, investigación sobre los saqueos en Rosario",
+        "url": "https://bicyt.conicet.gov.ar/fichas/produccion/en/11546469"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INDULTOS-1989",
+    "decada": 1980,
+    "anio": 1989,
+    "tipo": "historico",
+    "rango": [1989, 1989],
+    "titulo": "Primeros indultos de Menem",
+    "intro": "Buenos Aires, 6 de octubre de 1989. Menem firma los primeros decretos de indulto a militares procesados, entre ellos mandos que no habían sido alcanzados por la obediencia debida. Es impunidad.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio.",
+        "desenlace": "Mango oye que hay indultos y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un diario a las madres.",
+        "desenlace": "El diario llega a manos de las madres.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la vereda.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Unidiversidad, Los indultos de Menem",
+        "url": "https://www.unidiversidad.com.ar/los-indultos-de-menem"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PRIV-SERV-1990-00",
+    "decada": 1990,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1990, 2000],
+    "titulo": "Cambio de nombre en la factura o la oficina",
+    "intro": "Argentina, entre 1990 y 2000. Cambian los nombres que aparecen en una factura o en la oficina de atención. La privatización de ENTel se concreta en 1990.",
+    "opciones": [
+      {
+        "texto": "Leer el nombre nuevo en la factura.",
+        "desenlace": "Mango entiende el cambio y gana monedas.",
+        "sinSuerte": "La letra es muy chica.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar la factura a la oficina.",
+        "desenlace": "La oficina la recibe y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la fila.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha del cambio.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Decreto 994/1998, fecha de transferencia de ENTel",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-994-1998-52651/texto"
+      },
+      {
+        "titulo": "Decreto 1189/1992, Gas del Estado",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-1189-1992-9208/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MERCOSUR-1991-00",
+    "decada": 1990,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1991, 2000],
+    "titulo": "Integración comercial del Mercosur",
+    "intro": "Río de la Plata y países firmantes, entre 1991 y 2000. Comerciantes y viajeros leen en los diarios las novedades del tratado que firman Argentina, Brasil, Paraguay y Uruguay.",
+    "opciones": [
+      {
+        "texto": "Leer el diario en la mesa del café.",
+        "desenlace": "Mango entiende la noticia y gana monedas.",
+        "sinSuerte": "La hoja se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al comerciante de la frontera.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los camiones del puente.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Tratado de Asunción, Ley 23.981",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23981-380/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1990-FINAL",
+    "decada": 1990,
+    "anio": 1990,
+    "tipo": "historico",
+    "rango": [1990, 1990],
+    "titulo": "Final del Mundial de Italia",
+    "intro": "Roma, 8 de julio de 1990. Final del Mundial de Italia: Alemania Federal vence 1–0 a Argentina, subcampeona, con un penal de Brehme hacia el minuto 85 que el público discute.",
+    "opciones": [
+      {
+        "texto": "Ver el partido junto al televisor del barrio.",
+        "desenlace": "Mango ve el penal y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una gorra al barrio.",
+        "desenlace": "La gorra queda en el banco de la plaza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango escucha el partido por la radio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ESPN, murió Brehme, verdugo de Argentina en Italia 90",
+        "url": "https://espndeportes.espn.com/futbol/mundial/nota/_/id/13259722/murio-andreas-brehme-el-aleman-verdugo-de-argentina-en-el-mundial-de-italia-90"
+      },
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1990",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1990"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CARA-1990",
+    "decada": 1990,
+    "anio": 1990,
+    "tipo": "historico",
+    "rango": [1990, 1990],
+    "titulo": "Cuarto levantamiento carapintada",
+    "intro": "Buenos Aires y otros puntos del país, 3 de diciembre de 1990. Cuarto levantamiento carapintada, durante la presidencia de Carlos Menem.",
+    "opciones": [
+      {
+        "texto": "Escuchar los partes en la radio del barrio.",
+        "desenlace": "Mango escucha la noticia y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El levantamiento ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Radio Universidad de La Plata, archivo de la cobertura del 3 de diciembre",
+        "url": "https://sedici.unlp.edu.ar/handle/10915/170828"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INDULTOS-1990",
+    "decada": 1990,
+    "anio": 1990,
+    "tipo": "historico",
+    "rango": [1990, 1990],
+    "titulo": "Indultos a los jefes de las juntas",
+    "intro": "Buenos Aires, 29 de diciembre de 1990. Menem firma decretos que indultan a los miembros de las juntas condenados en 1985, entre ellos Videla y Massera. Es impunidad.",
+    "opciones": [
+      {
+        "texto": "Ver la marcha de rechazo desde la vereda.",
+        "desenlace": "Mango ve a las Madres y a los organismos y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un cartel a la marcha.",
+        "desenlace": "El cartel llega a la plaza.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango escucha la noticia por la radio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia, Leyes de impunidad",
+        "url": "https://es.wikipedia.org/wiki/Leyes_de_impunidad_(Argentina)"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "EMBAJADA-1992",
+    "decada": 1990,
+    "anio": 1992,
+    "tipo": "historico",
+    "rango": [1992, 1992],
+    "titulo": "Atentado contra la Embajada de Israel",
+    "intro": "Buenos Aires, Retiro, 17 de marzo de 1992. Atentado contra la Embajada de Israel.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la plaza del duelo.",
+        "desenlace": "Mango ve a la gente reunida y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al lugar.",
+        "desenlace": "La flor queda al pie de la placa.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera con quienes acompañan.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Cancillería, conmemoración del atentado a la Embajada de Israel",
+        "url": "https://www.argentina.gob.ar/noticias/17-de-marzo-de-1992-30-anos-del-atentado-terrorista-contra-la-embajada-de-israel"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1994-MUNDIAL",
+    "decada": 1990,
+    "anio": 1994,
+    "tipo": "historico",
+    "rango": [1994, 1994],
+    "titulo": "Rumania elimina a Argentina",
+    "intro": "Pasadena, Rose Bowl, 3 de julio de 1994, con noticia en Buenos Aires. Rumania vence 3–2 a Argentina en octavos y la elimina. Maradona había sido apartado del torneo por un positivo de efedrina tras el 2–1 a Nigeria.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido en la radio del barrio.",
+        "desenlace": "Mango oye la derrota y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje al club de barrio.",
+        "desenlace": "El mensaje llega y nadie lo lee en voz alta.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango espera el final del partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "FIFA, Rumanía–Argentina",
+        "url": "https://ppr-www.fifa.com/es/articles/rumania-argentina-copa-mundial-fifa-estados-unidos-1994"
+      },
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1994",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1994"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AMIA-1994",
+    "decada": 1990,
+    "anio": 1994,
+    "tipo": "historico",
+    "rango": [1994, 1994],
+    "titulo": "Atentado contra la AMIA",
+    "intro": "Buenos Aires, Once, 18 de julio de 1994. Atentado contra la sede de la AMIA, en la calle Pasteur.",
+    "opciones": [
+      {
+        "texto": "Acompañar a las familias en la calle.",
+        "desenlace": "Mango ve la solidaridad del barrio y se queda con ellas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una vela a la esquina.",
+        "desenlace": "La vela queda encendida.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Secretaría de Derechos Humanos, memoria y justicia a 27 años",
+        "url": "https://www.argentina.gob.ar/noticias/amia-27-anos-del-atentado-memoria-y-justicia"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "REFCONST-1994",
+    "decada": 1990,
+    "anio": 1994,
+    "tipo": "historico",
+    "rango": [1994, 1994],
+    "titulo": "Promulgación de la reforma constitucional",
+    "intro": "Entre Ríos y Santa Fe, 22 de agosto de 1994. Se promulga la reforma constitucional de 1994.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la plaza del pueblo.",
+        "desenlace": "Mango entiende la reforma y gana monedas.",
+        "sinSuerte": "Nadie la explica.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del texto al club.",
+        "desenlace": "La copia llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la promulgación.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivo General de la Nación, promulgación de la Constitución reformada",
+        "url": "https://www.argentina.gob.ar/node/434607"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SCILINGO-1995",
+    "decada": 1990,
+    "anio": 1995,
+    "tipo": "historico",
+    "rango": [1995, 1995],
+    "titulo": "La confesión de Scilingo",
+    "intro": "Buenos Aires, marzo de 1995. El capitán Adolfo Scilingo reconoce ante el periodista Horacio Verbitsky su participación en los «vuelos de la muerte». Es la primera de una serie de confesiones públicas.",
+    "opciones": [
+      {
+        "texto": "Leer la noticia en el diario de la mañana.",
+        "desenlace": "Mango lee la confesión y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a una madre.",
+        "desenlace": "El diario llega y la madre lo lee despacio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Infobae, Scilingo",
+        "url": "https://www.infobae.com/sociedad/2021/04/19/el-represor-de-la-esma-que-se-sentia-impune-confeso-los-vuelos-de-la-muerte-y-termino-condenado-a-640-anos-de-prision/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HIJOS-1995",
+    "decada": 1990,
+    "anio": 1995,
+    "tipo": "historico",
+    "rango": [1995, 1995],
+    "titulo": "Nace H.I.J.O.S.",
+    "intro": "Córdoba, Túnel San Miguel (Río Ceballos), 14 de abril de 1995. Se funda H.I.J.O.S. (Hijos por la Identidad y la Justicia contra el Olvido y el Silencio) en un campamento de hijos e hijas de víctimas.",
+    "opciones": [
+      {
+        "texto": "Observar el campamento desde el camino.",
+        "desenlace": "Mango ve a los jóvenes reunidos y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mate al campamento.",
+        "desenlace": "El mate llega y se comparte.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse al costado del campamento.",
+        "desenlace": "Mango escucha el encuentro en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "UNC, Facultad de Filosofía y Humanidades, H.I.J.O.S. 30 años",
+        "url": "https://ffyh.unc.edu.ar/noticias/05/2025/h-i-j-o-s-30-anos-por-memoria-verdad-y-justicia/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RIO-TERCERO-1995",
+    "decada": 1990,
+    "anio": 1995,
+    "tipo": "historico",
+    "rango": [1995, 1995],
+    "titulo": "Voladura de la Fábrica Militar de Río Tercero",
+    "intro": "Río Tercero, Córdoba, 3 de noviembre de 1995. La voladura de la Fábrica Militar afecta a la ciudad. Las familias de los barrios viven la explosión.",
+    "opciones": [
+      {
+        "texto": "Observar el humo desde la plaza del barrio.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a una familia del barrio.",
+        "desenlace": "El agua llega. La ciudad sigue en pie.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Ministerio Público Fiscal, testimonios sobre la voladura",
+        "url": "https://www.fiscales.gob.ar/fiscalias/rio-tercero-radiografia-de-una-ciudad/"
+      },
+      {
+        "titulo": "Decreto 596/2023",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-596-2023-393239/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "INTERNET-1995-00",
+    "decada": 1990,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1995, 2000],
+    "titulo": "Correo electrónico en la oficina",
+    "intro": "Argentina, primero en ámbitos conectados y centros urbanos, entre 1995 y 2000. Mango usa una computadora de escritorio con módem telefónico para revisar su correo electrónico.",
+    "opciones": [
+      {
+        "texto": "Esperar el tono del módem en la oficina.",
+        "desenlace": "Mango se conecta y gana monedas.",
+        "sinSuerte": "La línea está ocupada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje impreso a un compañero.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las computadoras de la oficina.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Decreto 554/1997",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-554-1997-44083/texto"
+      },
+      {
+        "titulo": "Revista Mercado, proveedores de internet en los noventa",
+        "url": "https://mercado.com.ar/revista/numero-981/una-red-de-oportunidades/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DEROGACION-1998",
+    "decada": 1990,
+    "anio": 1998,
+    "tipo": "historico",
+    "rango": [1998, 1998],
+    "titulo": "Se derogan las leyes de impunidad",
+    "intro": "Buenos Aires, Congreso, 25 de marzo de 1998. El Congreso deroga por la ley 24.952 las leyes de Punto Final y Obediencia Debida, sin efecto retroactivo.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la calle.",
+        "desenlace": "Mango oye que se derogan las leyes y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a una madre.",
+        "desenlace": "El aviso llega. La derogación no tiene efecto hacia atrás.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "La Nación, Derogan por ley la obediencia debida",
+        "url": "https://www.lanacion.com.ar/politica/derogan-por-ley-la-obediencia-debida-nid91606/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1998-MUNDIAL",
+    "decada": 1990,
+    "anio": 1998,
+    "tipo": "historico",
+    "rango": [1998, 1998],
+    "titulo": "Argentina eliminada por Países Bajos",
+    "intro": "Marsella, Vélodrome, 4 de julio de 1998, con noticia en Buenos Aires. Países Bajos vence 2–1 a Argentina en cuartos de final, con gol de Bergkamp sobre el final, y la elimina tras la expulsión de Ortega. Argentina había eliminado a Inglaterra por penales.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido en la radio de la casa.",
+        "desenlace": "Mango oye el gol sobre el final y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota al potrero.",
+        "desenlace": "La pelota rueda y los pibes siguen jugando.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en casa.",
+        "desenlace": "Mango espera el final del partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1998",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1998"
+      },
+      {
+        "titulo": "Infobae, el cabezazo de Ortega a Van der Sar",
+        "url": "https://www.infobae.com/deportes/2022/12/08/a-24-anos-del-cabezazo-de-ortega-a-van-der-sar-el-ex-arquero-revelo-que-le-dijo-al-burrito-para-provocarlo/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "AMIA-1999",
+    "decada": 1990,
+    "anio": 1999,
+    "tipo": "historico",
+    "rango": [1999, 1999],
+    "titulo": "Reinauguración de la sede de la AMIA",
+    "intro": "Buenos Aires, Once, 1999. Se reinaugura la sede reconstruida de la AMIA.",
+    "opciones": [
+      {
+        "texto": "Mirar la fachada desde la vereda.",
+        "desenlace": "Mango ve el edificio nuevo y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor a la entrada.",
+        "desenlace": "La flor queda al pie de la puerta.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse con la comunidad.",
+        "desenlace": "Mango espera el final del acto.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Secretaría de Derechos Humanos, historia de la sede de la AMIA",
+        "url": "https://www.argentina.gob.ar/noticias/amia-27-anos-del-atentado-memoria-y-justicia"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

@@ -38,7 +38,7 @@ export function limpiar(entrada: unknown): Partida | null {
         ? completo.pendiente
         : null,
     vistos: completo.vistos.filter((v) => ID.test(v.id)).slice(-100),
-    accesorios: ids(completo.accesorios, 200),
+    accesorios: ids(completo.accesorios, 213),
     // `interpretar` deja solo piezas propias; acá, además, solo ids
     ropa: soloIds(completo.ropa),
     conjuntos: completo.conjuntos.map((c) => c && soloIds(c)),
@@ -57,7 +57,7 @@ export function limpiar(entrada: unknown): Partida | null {
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
-    destinosViajados: completo.destinosViajados.slice(0, 8),
+    destinosViajados: completo.destinosViajados.slice(0, 9),
     diasDeViaje: completo.diasDeViaje.slice(-10),
     historias: ids(completo.historias, 300),
     paginasJugadas: ids(completo.paginasJugadas, 300),

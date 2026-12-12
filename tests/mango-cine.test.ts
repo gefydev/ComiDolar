@@ -29,13 +29,15 @@ describe("cinemáticas: qué fichas llevan cuál", () => {
     expect(con("completa")).toEqual(conEscena);
   });
 
-  test("sobria: Plaza de Mayo y Malvinas; corta: los hitos de año exacto", () => {
+  test("sobria: Plaza de Mayo, Malvinas y Juicio; corta: los hitos de año exacto", () => {
     expect(con("sobria")).toEqual(
       [
         "1976-C",
         "1976-D",
         "1976-G",
         "1976-K",
+        "JUICIO-JUNTAS-1985",
+        "STRASSERA-1985",
         "MADRES-1977-78",
         "MADRES-1977",
         "ABUELAS-1977",
@@ -60,7 +62,7 @@ describe("cinemáticas: qué fichas llevan cuál", () => {
 
   test("nada más: ni los eventos de tramo ni las efemérides", () => {
     const todas = crudas.filter((e) => (e as { cine?: string }).cine);
-    expect(todas).toHaveLength(6 + 13 + 6);
+    expect(todas).toHaveLength(6 + 15 + 6);
     // el resto de las fichas sigue con «¡Pasó algo! Ver»
     expect(crudas.length - todas.length).toBeGreaterThan(600);
   });

@@ -154,7 +154,7 @@ describe("escena de Buenos Aires 1850-1899 y sus uniones", () => {
   const escena = datos.escenas.find((s) => s.id === "buenos-aires-1850")!;
 
   test("la escena de 1850 va de 1850 a 1899, pegada a la de 1810 y a la de 1900", () => {
-    expect(zona).toEqual([1, 1983]);
+    expect(zona).toEqual([1, 2000]);
     expect(tramoDe(datos, 1849)!.id).toBe("buenos-aires-1810");
     expect(tramoDe(datos, 1850)!.id).toBe("buenos-aires-1850");
     expect(tramoDe(datos, 1899)!.id).toBe("buenos-aires-1850");
@@ -163,16 +163,16 @@ describe("escena de Buenos Aires 1850-1899 y sus uniones", () => {
       datos.manifiesto.escenas.find((s) => s.id === "buenos-aires-1850"),
     ).toMatchObject({ desde: 1850, hasta: 1899 });
     // Cada año de la zona, exactamente una escena (lo valida el build; acá, la cuenta)
-    expect(datos.manifiesto.escenas).toHaveLength(20);
+    expect(datos.manifiesto.escenas).toHaveLength(21);
   });
 
   test("el tutorial y el logro «Todos los tramos» se actualizan con la zona", () => {
     const paso = JSON.stringify(datos.tutorial);
-    expect(paso).toContain("1983");
+    expect(paso).toContain("2000");
     expect(paso).not.toContain("{hasta}");
     const logro = datos.logros.find((l) => l.tipo === "tramos")!;
-    expect(logro.meta).toBe(19);
-    expect(logro.condicion).toContain("del año 1 al 1983");
+    expect(logro.meta).toBe(20);
+    expect(logro.condicion).toContain("del año 1 al 2000");
     expect(logro.condicion).toContain(`${logro.meta} tramos`);
   });
 

@@ -270,6 +270,7 @@ describe("guardado y respaldo", () => {
       tramos: [0, 1, 2, 3],
     });
     const copia = limpiar(e)!;
+    expect(copia.accesorios).toEqual(e.accesorios);
     expect(copia.logros).toEqual(e.logros);
     expect(copia.hitos).toEqual(e.hitos);
     expect(huella(copia)).toBe(huella(e));

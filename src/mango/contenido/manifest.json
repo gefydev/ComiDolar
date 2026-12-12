@@ -1,5 +1,5 @@
 {
-  "zona": [1, 1983],
+  "zona": [1, 2000],
   "diferidos": 1800,
   "escenas": [
     {
@@ -121,6 +121,12 @@
       "lugar": "Buenos Aires",
       "desde": 1976,
       "hasta": 1983
+    },
+    {
+      "id": "buenos-aires-1984",
+      "lugar": "Buenos Aires",
+      "desde": 1984,
+      "hasta": 2000
     }
   ],
   "diferidosAntes": 1580,
@@ -140,6 +146,10 @@
     {
       "id": "malvinas-homenaje",
       "lugar": "Islas Malvinas"
+    },
+    {
+      "id": "juicio-a-las-juntas",
+      "lugar": "Palacio de Justicia"
     }
   ]
 }

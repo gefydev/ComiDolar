@@ -840,8 +840,15 @@ export async function iniciar(datos: Datos) {
           opciones.hidden = true;
           cine?.resuelto();
           $("evento-despues").hidden = true;
-          $("evento-desenlace").textContent =
+          const desenlace = $("evento-desenlace");
+          desenlace.textContent =
             suerte === false ? opcion.sinSuerte : opcion.desenlace;
+          if (evento.cierre)
+            desenlace.append(
+              document.createElement("br"),
+              document.createElement("br"),
+              evento.cierre,
+            );
           $("evento-suerte").replaceChildren(
             ...contarMonedas(jugada, evento.sensible),
           );

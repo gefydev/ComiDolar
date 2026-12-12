@@ -23,6 +23,8 @@ export interface Evento {
   titulo: string;
   intro: string;
   opciones: Opcion[];
+  /** Homenaje común a todas las opciones, después del desenlace. */
+  cierre?: string;
   accesorio: string | null;
   /** Marca permanente que deja el evento: no se compra, no se canjea ni cuenta */
   marca: string | null;
@@ -240,6 +242,7 @@ export interface Datos {
     | "titulo"
     | "intro"
     | "opciones"
+    | "cierre"
     | "accesorio"
     | "marca"
     | "sensible"

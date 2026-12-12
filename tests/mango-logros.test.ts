@@ -312,7 +312,7 @@ describe("logro de jugar en todos los tramos", () => {
     expect(logro.tipo).toBe("tramos");
     expect(logro.meta).toBe(escenas.length);
     expect(logro.condicion).toBe(
-      `Jugá en los ${escenas.length} tramos del juego, del año ${zona[0]} al ${zona[1]}.`,
+      `Jugá en ${escenas.length} tramos, del año ${zona[0]} al ${zona[1]}. El período 1976–1983 queda fuera de este logro.`,
     );
     expect(logro.descripcion).toContain(`${escenas.length} tramos`);
     expect(JSON.stringify(logros)).not.toMatch(/\{(tramos|desde|hasta)\}/);

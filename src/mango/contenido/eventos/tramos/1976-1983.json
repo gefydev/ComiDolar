@@ -875,7 +875,7 @@
       },
       {
         "texto": "Quedarse en casa.",
-        "desenlace": "Mango ve el partido por la radio.",
+        "desenlace": "Mango escucha el partido por la radio.",
         "sinSuerte": null,
         "creativa": false
       }
@@ -1238,7 +1238,8 @@
     "publicable": true,
     "marca": null,
     "escena": "malvinas-homenaje",
-    "cine": "sobria"
+    "cine": "sobria",
+    "cierre": "Un recuerdo para los soldados conscriptos, para quienes no volvieron de las islas y para quienes volvieron."
   },
   {
     "id": "MALV-BELGRANO-1982",
@@ -1280,7 +1281,8 @@
     "publicable": true,
     "marca": null,
     "escena": "malvinas-homenaje",
-    "cine": "sobria"
+    "cine": "sobria",
+    "cierre": "Un recuerdo para la tripulación del Belgrano: para los conscriptos, para quienes no volvieron y para quienes volvieron."
   },
   {
     "id": "MALV-RENDICION-1982",
@@ -1326,7 +1328,8 @@
     "publicable": true,
     "marca": null,
     "escena": "malvinas-homenaje",
-    "cine": "sobria"
+    "cine": "sobria",
+    "cierre": "Un recuerdo para los soldados conscriptos, para quienes no volvieron de las islas y para quienes volvieron."
   },
   {
     "id": "FUT-1982-MUNDIAL",
@@ -1335,7 +1338,7 @@
     "tipo": "historico",
     "rango": [1982, 1982],
     "titulo": "Argentina cae con Brasil en España",
-    "intro": "Barcelona, 2 de julio de 1982. Argentina cae 3–1 ante Brasil en la segunda fase del Mundial de España: el gol argentino es de Ramón Díaz, y Maradona es expulsado. El torneo se juega después de la guerra de Malvinas.",
+    "intro": "Barcelona, 2 de julio de 1982. Argentina cae 3–1 ante Brasil en la segunda fase del Mundial de España: el gol argentino es de Ramón Díaz, y Maradona es expulsado. El partido se juega después de la rendición argentina en Malvinas, el 14 de junio.",
     "opciones": [
       {
         "texto": "Escuchar el partido en la radio de la casa.",

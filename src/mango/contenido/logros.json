@@ -93,7 +93,7 @@
     "id": "cuatro-tramos",
     "nombre": "Todos los tramos",
     "categoria": "Exploración",
-    "condicion": "Jugá en los {tramos} tramos del juego, del año {desde} al {hasta}.",
+    "condicion": "Jugá en {tramos} tramos, del año {desde} al {hasta}. El período 1976–1983 queda fuera de este logro.",
     "descripcion": "Jugaste en los {tramos} tramos. No te queda rincón sin ver.",
     "monedas": 40,
     "secreto": false,

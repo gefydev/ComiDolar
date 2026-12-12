@@ -92,6 +92,9 @@ describe("1976–1983", () => {
       expect(historiasDe(fichas, i)).toEqual([]);
     });
     const conLogro = tramosConLogro(datos.manifiesto.escenas);
+    expect(datos.logros.find((l) => l.tipo === "tramos")!.condicion).toContain(
+      "1976–1983 queda fuera",
+    );
     expect(conLogro).toHaveLength(datos.manifiesto.escenas.length - 1);
     expect(datos.logros.find((l) => l.tipo === "tramos")!.meta).toBe(
       conLogro.length,
@@ -128,6 +131,19 @@ describe("1976–1983", () => {
       "RETORNO-1980",
     ]);
     expect(fichas.filter((e) => e.escena === islas)).toHaveLength(3);
+    for (const e of fichas) {
+      if (e.escena !== islas) expect(e.cierre).toBeUndefined();
+      else {
+        expect(e.cierre).toMatch(
+          /conscriptos.*quienes no volvieron.*quienes volvieron/,
+        );
+        expect(e.cierre).toContain(
+          e.id === "MALV-BELGRANO-1982"
+            ? "tripulación del Belgrano"
+            : "soldados conscriptos",
+        );
+      }
+    }
     for (const e of fichas.filter((e) => e.escena))
       expect(e.cine).toBe("sobria");
     for (const nombre of [id, plaza, islas]) {

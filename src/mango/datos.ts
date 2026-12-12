@@ -172,6 +172,7 @@ const publico = (e: Evento): Datos["eventos"][number] => ({
   titulo: e.titulo,
   intro: e.intro,
   opciones: e.opciones,
+  ...(e.cierre ? { cierre: e.cierre } : {}),
   accesorio: e.accesorio,
   marca: e.marca,
   sensible: e.sensible,

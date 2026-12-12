@@ -4,12 +4,29 @@ import { MOMENTOS, type Datos, type Evento, type Frases } from "./tipos";
 
 const texto = (v: unknown) => typeof v === "string" && v.trim().length > 0;
 
-/** Las batallas no pagan: ninguna rama habla de monedas ni de premios */
+/** El azar sin pago no habla de monedas ni de premios */
 const PAGO = /\b(monedas?|premios?|ganancias?)\b/i;
 
 /** Lo que un desenlace de batalla no puede decir: el resultado no es de Mango */
 const RESULTADO =
   /\b(victoria|derrota|vencen?|vencid[oa]s?|triunf\w+|(gana|ganan|gan[óo]|pierde|pierden|perdi[óo]|rinde|rinden) (la|el) \w+)\b/i;
+
+/** Azar suave (pandemia y trueque): dos desenlaces, sin monedas ni premio */
+function validarAzarSuave(
+  e: Evento,
+  en: string,
+  exigir: (ok: boolean, mensaje: string) => void,
+) {
+  exigir(
+    !e.sensible && !e.sinAzar,
+    `${en}: "azar" suave es solo para historias no sensibles con azar`,
+  );
+  for (const [i, o] of e.opciones.entries())
+    exigir(
+      !PAGO.test(o.desenlace) && !PAGO.test(o.sinSuerte ?? ""),
+      `${en}, opción ${i + 1}: el azar suave no paga: sin monedas ni premio`,
+    );
+}
 
 /**
  * Batallas: el azar solo decide lo que le pasa a Mango. El hecho histórico
@@ -140,7 +157,12 @@ export function validar(
       !e.publicable || !e.sensible || e.sinAzar || e.azar === "mango",
       `${en}: un evento sensible no puede tener azar`,
     );
-    if (e.azar !== undefined && e.publicable) validarAzarDeMango(e, en, exigir);
+    if (e.azar !== undefined && e.publicable)
+      (e.azar === "suave" ? validarAzarSuave : validarAzarDeMango)(
+        e,
+        en,
+        exigir,
+      );
     exigir(
       e.escena === undefined ||
         datos.manifiesto.fondos.some((f) => f.id === e.escena),

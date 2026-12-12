@@ -3660,5 +3660,329 @@
       }
     },
     "icono": "a213-icono.png"
+  },
+  "a214": {
+    "nombre": "Barbijo de tela",
+    "espacio": "cabeza",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a214-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a214-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a214-icono.png"
+  },
+  "a215": {
+    "nombre": "Alcohol en gel de bolsillo",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a215-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a215-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a215-icono.png"
+  },
+  "a216": {
+    "nombre": "Camiseta de franjas celestes y blancas",
+    "espacio": "cuerpo",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a216-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a216-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a216-icono.png"
+  },
+  "a217": {
+    "nombre": "Bandera argentina como capa",
+    "espacio": "espalda",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a217-frente-atras.png", "a217-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a217-perfil-atras.png", "a217-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a217-icono.png"
+  },
+  "a218": {
+    "nombre": "Cacerola y cuchara",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a218-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a218-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a218-icono.png"
+  },
+  "a219": {
+    "nombre": "Tarjeta de transporte",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a219-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a219-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a219-icono.png"
+  },
+  "a220": {
+    "nombre": "Celular con teclado numérico",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a220-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a220-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a220-icono.png"
+  },
+  "a221": {
+    "nombre": "Teléfono inteligente",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a221-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a221-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a221-icono.png"
+  },
+  "a222": {
+    "nombre": "Netbook escolar",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a222-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a222-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a222-icono.png"
+  },
+  "a223": {
+    "nombre": "Reproductor de música portátil",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a223-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a223-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a223-icono.png"
+  },
+  "a224": {
+    "nombre": "Cámara digital compacta",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a224-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a224-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a224-icono.png"
+  },
+  "a225": {
+    "nombre": "Pendrive con cinta",
+    "espacio": "cuello",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a225-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a225-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a225-icono.png"
+  },
+  "a226": {
+    "nombre": "Pantalón chupín de color",
+    "espacio": "cuerpo",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a226-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a226-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a226-icono.png"
+  },
+  "a227": {
+    "nombre": "Auriculares inalámbricos",
+    "espacio": "cabeza",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a227-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a227-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a227-icono.png"
+  },
+  "a228": {
+    "nombre": "Spinner de juguete",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a228-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a228-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a228-icono.png"
+  },
+  "a229": {
+    "nombre": "Mochila cuadrada de reparto",
+    "espacio": "espalda",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": "delante",
+    "vistas": {
+      "frente": {
+        "archivos": ["a229-frente-atras.png", "a229-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a229-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a229-icono.png"
+  },
+  "a230": {
+    "nombre": "Monopatín eléctrico",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a230-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a230-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a230-icono.png"
+  },
+  "a231": {
+    "nombre": "Álbum y sobre de figuritas",
+    "espacio": "ala",
+    "destino": "2001-hoy",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a231-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a231-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a231-icono.png"
   }
 }

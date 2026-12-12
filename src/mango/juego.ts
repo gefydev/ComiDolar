@@ -850,12 +850,12 @@ export async function iniciar(datos: Datos) {
               evento.cierre,
             );
           $("evento-suerte").replaceChildren(
-            ...contarMonedas(jugada, evento.sensible),
+            ...contarMonedas(jugada, evento.sensible || !!evento.azar),
           );
-          // En lo sensible Mango no dice nada: texto neutro
+          // En lo sensible, la pandemia y el trueque Mango no dice nada
           globoEn(
             "evento-globo",
-            evento.sensible || evento.sinAzar
+            evento.sensible || evento.sinAzar || evento.azar
               ? ""
               : frase(suerte ? "desenlace" : "sinSuerte"),
           );
@@ -955,7 +955,7 @@ export async function iniciar(datos: Datos) {
     if (suerte === null) return [];
     const { evento, bono, racha } = monedas;
     const texto: (string | Node)[] = [
-      // Una batalla no paga ni se celebra: sin texto de suerte ni de monedas
+      // Sin pago (batallas, pandemia, trueque): sin texto de suerte ni de monedas
       ...(sobrio
         ? []
         : suerte

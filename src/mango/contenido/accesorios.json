@@ -2341,5 +2341,203 @@
     "precio": 450,
     "evento": null,
     "sprite": null
+  },
+  {
+    "id": "a214",
+    "nombre": "Barbijo de tela",
+    "espacio": "cabeza",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2020, 2022],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a215",
+    "nombre": "Alcohol en gel de bolsillo",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2020, 2022],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a216",
+    "nombre": "Camiseta de franjas celestes y blancas",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2022, 2026],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a217",
+    "nombre": "Bandera argentina como capa",
+    "espacio": "espalda",
+    "rareza": "especial",
+    "vias": ["canje"],
+    "destino": [2001, 2026],
+    "precio": 1200,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a218",
+    "nombre": "Cacerola y cuchara",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2001, 2002],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a219",
+    "nombre": "Tarjeta de transporte",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2011, 2026],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a220",
+    "nombre": "Celular con teclado numérico",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2001, 2012],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a221",
+    "nombre": "Teléfono inteligente",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2008, 2026],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a222",
+    "nombre": "Netbook escolar",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2010, 2018],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a223",
+    "nombre": "Reproductor de música portátil",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2001, 2012],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a224",
+    "nombre": "Cámara digital compacta",
+    "espacio": "ala",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2001, 2012],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a225",
+    "nombre": "Pendrive con cinta",
+    "espacio": "cuello",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2001, 2026],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a226",
+    "nombre": "Pantalón chupín de color",
+    "espacio": "cuerpo",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2007, 2009],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a227",
+    "nombre": "Auriculares inalámbricos",
+    "espacio": "cabeza",
+    "rareza": "comun",
+    "vias": ["canje"],
+    "destino": [2016, 2026],
+    "precio": 150,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a228",
+    "nombre": "Spinner de juguete",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2017, 2017],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a229",
+    "nombre": "Mochila cuadrada de reparto",
+    "espacio": "espalda",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2018, 2026],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a230",
+    "nombre": "Monopatín eléctrico",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2018, 2026],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
+  },
+  {
+    "id": "a231",
+    "nombre": "Álbum y sobre de figuritas",
+    "espacio": "ala",
+    "rareza": "epoca",
+    "vias": ["canje", "viaje"],
+    "destino": [2022, 2022],
+    "precio": 450,
+    "evento": null,
+    "sprite": null
   }
 ]

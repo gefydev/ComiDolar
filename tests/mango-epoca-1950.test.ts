@@ -47,7 +47,7 @@ describe("Buenos Aires 1950–1975", () => {
   });
 
   test("cubre los 26 años sin extender los hitos de 1970 a la época siguiente", () => {
-    const en = (a: number) => pool(historias, a, [1, 2000]).map((e) => e.id);
+    const en = (a: number) => pool(historias, a, [1, 2026]).map((e) => e.id);
     expect(en(1949)).toEqual([]);
     expect(en(1976)).toEqual([]);
     for (let a = 1950; a <= 1975; a++) {
@@ -95,7 +95,7 @@ describe("Buenos Aires 1950–1975", () => {
   });
 
   test("la escena y sus siete objetos respetan los límites inclusivos", () => {
-    expect(zona).toEqual([1, 2000]);
+    expect(zona).toEqual([1, 2026]);
     expect(tramoDe(datos, 1949)?.id).toBe("buenos-aires-1900");
     for (const a of [1950, 1975]) expect(tramoDe(datos, a)?.id).toBe(escena.id);
     expect(tramoDe(datos, 1976)?.id).toBe("buenos-aires-1976");

@@ -20,7 +20,7 @@ describe("1984–2000", () => {
       .filter((p) => fichas.some((e) => e.id === p.id));
     expect(paginas).toHaveLength(41);
     expect(paginas.filter((p) => p.destino === "1984-2000")).toHaveLength(30);
-    const en = (a: number) => pool(fichas, a, [1, 2000]);
+    const en = (a: number) => pool(fichas, a, [1, 2026]);
     expect(en(1983)).toHaveLength(0);
     expect(Array.from({ length: 17 }, (_, i) => en(1984 + i).length)).toEqual([
       11, 9, 11, 11, 10, 10, 12, 10, 11, 9, 12, 13, 10, 10, 12, 11, 10,
@@ -116,7 +116,7 @@ describe("1984–2000", () => {
   });
   test("24 piezas desde 1984, diez de viaje y catorce solo de canje", () => {
     const piezas = datos.accesorios.filter(
-      (a) => a.destino && a.destino[0] >= 1984,
+      (a) => a.destino && a.destino[0] >= 1984 && a.destino[0] <= 2000,
     );
     expect(piezas).toHaveLength(24);
     expect(

@@ -7,7 +7,8 @@ import { esFecha } from "../subebaja";
 
 export type Partida = Omit<Estado, "dichas" | "respaldo">;
 
-export const MAXIMO_BYTES = 16 * 1024;
+/** Alcanza para la colección completa con todas las historias jugadas */
+export const MAXIMO_BYTES = 32 * 1024;
 
 const ID = /^[A-Za-z0-9-]{1,32}$/;
 const ids = (lista: string[], tope: number) =>
@@ -38,7 +39,7 @@ export function limpiar(entrada: unknown): Partida | null {
         ? completo.pendiente
         : null,
     vistos: completo.vistos.filter((v) => ID.test(v.id)).slice(-100),
-    accesorios: ids(completo.accesorios, 213),
+    accesorios: ids(completo.accesorios, 231),
     // `interpretar` deja solo piezas propias; acá, además, solo ids
     ropa: soloIds(completo.ropa),
     conjuntos: completo.conjuntos.map((c) => c && soloIds(c)),
@@ -57,7 +58,7 @@ export function limpiar(entrada: unknown): Partida | null {
     ayer: null,
     // El viaje en curso es de este dispositivo: no viaja
     travesia: null,
-    destinosViajados: completo.destinosViajados.slice(0, 9),
+    destinosViajados: completo.destinosViajados.slice(0, 10),
     diasDeViaje: completo.diasDeViaje.slice(-10),
     historias: ids(completo.historias, 300),
     paginasJugadas: ids(completo.paginasJugadas, 300),

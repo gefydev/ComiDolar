@@ -62,7 +62,7 @@ function semilla(n: number) {
 }
 
 describe("contenido de los destinos", () => {
-  test("nueve tramos de 1580 a 2000, con piezas de época e historias", () => {
+  test("diez tramos de 1580 a 2026, con piezas de época e historias", () => {
     expect(DESTINOS.map((_, i) => tramo(i))).toEqual([
       [1580, 1649],
       [1650, 1699],
@@ -73,6 +73,7 @@ describe("contenido de los destinos", () => {
       [1900, 1949],
       [1950, 1975],
       [1984, 2000],
+      [2001, 2026],
     ]);
     for (const i of DESTINOS.keys()) {
       const quedan = disponibles(con(), i, datos.accesorios).length;
@@ -94,16 +95,18 @@ describe("contenido de los destinos", () => {
     }
   });
 
-  test("una partida guardada acepta los nueve destinos", () => {
-    const e = con({ destinosViajados: [0, 1, 2, 3, 4, 5, 6, 7, 8] });
+  test("una partida guardada acepta los diez destinos", () => {
+    const e = con({ destinosViajados: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] });
     expect(interpretar(JSON.stringify(e)).destinosViajados).toEqual([
-      0, 1, 2, 3, 4, 5, 6, 7, 8,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
     ]);
     expect(
-      interpretar(JSON.stringify({ ...e, destinosViajados: [9, -1] }))
+      interpretar(JSON.stringify({ ...e, destinosViajados: [10, -1] }))
         .destinosViajados,
     ).toEqual([]);
-    expect(limpiar(e)?.destinosViajados).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(limpiar(e)?.destinosViajados).toEqual([
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+    ]);
   });
 
   test("el viaje a 1950 se conserva al recargar y queda dentro de la época", () => {
@@ -267,7 +270,7 @@ describe("pagar, límites y terminar", () => {
   test("sin tutorial, sin saldo, sin piezas o sin historias no se viaja", () => {
     expect(viajar(con({ tutorial: false }), 0, LUNES)).toBe("tutorial");
     expect(viajar(con({ monedas: 499 }), 0, LUNES)).toBe("monedas");
-    expect(viajar(con(), 9, LUNES)).toBe("destino");
+    expect(viajar(con(), 10, LUNES)).toBe("destino");
     const todas = con({
       accesorios: disponibles(con(), 0, datos.accesorios).map((a) => a.id),
     });
@@ -463,7 +466,7 @@ describe("guardado y respaldo", () => {
     const leer = (t: unknown) =>
       interpretar(JSON.stringify({ v: 1, travesia: t })).travesia;
     expect(leer(entero)).toEqual(entero);
-    expect(leer({ ...entero, destino: 9 })).toBeNull();
+    expect(leer({ ...entero, destino: 10 })).toBeNull();
     expect(leer({ ...entero, eventos: ["B-1"] })).toBeNull();
     expect(leer({ ...entero, piezas: [1, null] })).toBeNull();
     expect(leer("hola")).toBeNull();

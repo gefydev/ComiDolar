@@ -138,12 +138,12 @@ export function avanzar(
   }
   // Si no salió ninguno nuevo, no queda esperando uno de antes de la ausencia
   estado.acumulados += acumulados.length;
-  // Ni los eventos sin azar ni las batallas pagan como acumulados
+  // Ni los eventos sin azar ni los de azar sin monedas pagan como acumulados
   const monedas = pagarAcumulados(
     estado,
     acumulados.filter((a) => {
       const e = eventos.find((x) => x.id === a.id);
-      return !e?.sinAzar && e?.azar !== "mango";
+      return !e?.sinAzar && !e?.azar;
     }).length,
     opciones.cobro ?? ahora,
   );
@@ -191,8 +191,8 @@ export function jugar(
   // Sin azar: no cuenta para monedas, bono, racha ni logros
   if (evento.sinAzar) return { suerte: null, accesorio: null, monedas };
 
-  // Batallas: el azar decide solo lo que le pasa a Mango; nada paga monedas
-  const sinPago = evento.azar === "mango";
+  // Batallas, pandemia y trueque: hay dos desenlaces, pero nada paga monedas
+  const sinPago = !!evento.azar;
   estado.jugados += 1;
   const suerte = azar() < SUERTE;
   estado.voces[estado.personalidad] =

@@ -47,23 +47,37 @@ export function encuadre(camara: number, ancho: number, p: number) {
       Math.round(original(inicio) / ANCHO_TIRA),
     ) * ANCHO_TIRA;
   const ajuste = borde - original(inicio);
-  // Entre 1984 y 2000 cada capa completa una o dos tiras. Una capa
-  // lenta no debe tomar como centro un año posterior al fin de la zona.
-  const largo = (2001 - 1984) * PX_ANIO;
-  const tiras = Math.max(1, Math.round((largo * p) / ANCHO_TIRA));
-  const ritmo = (tiras * ANCHO_TIRA) / largo;
+  // En 1984–2000 y 2001–2026 cada capa completa tiras enteras por tramo.
+  // Una capa lenta no debe tomar como centro un año de otro tramo.
+  const porTramo = (desde: number, hasta: number) => {
+    const largo = (hasta - desde) * PX_ANIO;
+    const ancho =
+      Math.max(1, Math.round((largo * p) / ANCHO_TIRA)) * ANCHO_TIRA;
+    return { largo, ancho, ritmo: ancho / largo };
+  };
+  const ochenta = porTramo(1984, 2001);
+  const dosMil = porTramo(2001, 2027);
+  const corte = fin + ochenta.largo;
   const centro =
     camara < inicio
       ? original(camara) +
         ajuste * Math.max(0, 1 - (inicio - camara) / (6 * PX_ANIO))
       : camara < fin
         ? borde + (ANCHO_TIRA * (camara - inicio)) / (fin - inicio)
-        : borde + ANCHO_TIRA + (camara - fin) * ritmo;
+        : camara < corte
+          ? borde + ANCHO_TIRA + (camara - fin) * ochenta.ritmo
+          : borde +
+            ANCHO_TIRA +
+            ochenta.ancho +
+            (camara - corte) * dosMil.ritmo;
   const mundoDe = (tira: number) => {
     const medio = (tira + 0.5) * ANCHO_TIRA;
     if (medio < borde) return Math.min(inicio - 1, (medio - mitad) / p + mitad);
     if (medio < borde + ANCHO_TIRA) return (inicio + fin) / 2;
-    return fin + (medio - borde - ANCHO_TIRA) / ritmo;
+    const desdeFin = medio - borde - ANCHO_TIRA;
+    return desdeFin < ochenta.ancho
+      ? fin + desdeFin / ochenta.ritmo
+      : corte + (desdeFin - ochenta.ancho) / dosMil.ritmo;
   };
   return { izquierda: Math.round(centro - mitad), mundoDe };
 }
@@ -448,7 +462,7 @@ export function crearEscena(
 
       // Extender el cielo de la época y el fundido hasta el borde superior
       // en vertical, sin una franja azul sobre la ciudad gris.
-      if (i === 0 && y0 > 0 && anioVista >= 1976 && anioVista <= 2000)
+      if (i === 0 && y0 > 0 && anioVista >= 1976)
         ctx.drawImage(lienzo, 0, y0, ancho, 1, 0, 0, ancho, y0);
       if (capa.id !== "campo") {
         objetos(null);

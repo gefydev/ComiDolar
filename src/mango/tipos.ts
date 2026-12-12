@@ -34,10 +34,11 @@ export interface Evento {
   /** Un solo desenlace por opción: ni suerte ni (cuando existan) monedas */
   sinAzar: boolean;
   /**
-   * Batallas: es sensible y tiene azar, pero el azar decide solo lo que le pasa
-   * a Mango. El hecho histórico (la intro) es el mismo en todas las ramas.
+   * Azar sin monedas ni premio. "mango": batallas, sensibles; el azar decide
+   * solo lo que le pasa a Mango y el hecho histórico (la intro) es el mismo en
+   * todas las ramas. "suave": pandemia y trueque, no sensibles.
    */
-  azar?: "mango";
+  azar?: "mango" | "suave";
   /**
    * Escena (id) sobre la que se ve esta historia, en vez de la del año: «Mientras
    * tanto, en el Río de la Plata». Vale mientras la historia está pendiente.

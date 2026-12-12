@@ -1,5 +1,5 @@
 {
-  "zona": [1, 2000],
+  "zona": [1, 2026],
   "diferidos": 1800,
   "escenas": [
     {
@@ -127,6 +127,12 @@
       "lugar": "Buenos Aires",
       "desde": 1984,
       "hasta": 2000
+    },
+    {
+      "id": "buenos-aires-2001",
+      "lugar": "Buenos Aires",
+      "desde": 2001,
+      "hasta": 2026
     }
   ],
   "diferidosAntes": 1580,

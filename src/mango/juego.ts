@@ -749,7 +749,10 @@ export async function iniciar(datos: Datos) {
     $("evento-cerrar").textContent = "Seguir";
     $("evento-titulo").textContent = evento.titulo;
     $("evento-intro").textContent = evento.intro;
-    globoEn("evento-globo", evento.sensible ? "" : frase("evento"));
+    globoEn(
+      "evento-globo",
+      evento.sensible || evento.azar ? "" : frase("evento"),
+    );
     globoEn("evento-extra", "");
     $("evento-premio").textContent = "";
     $("evento-cerrar").hidden = true;
@@ -807,8 +810,8 @@ export async function iniciar(datos: Datos) {
                   0,
                 );
               }
-              // Los logros no dependen de lo sensible: sin carteles tras una batalla
-              if (hecha && !evento.sinAzar && !evento.sensible)
+              // Sin carteles ni premios de logros tras lo sensible, la pandemia o el trueque
+              if (hecha && !evento.sinAzar && !evento.sensible && !evento.azar)
                 logrados = revisarLogros(
                   e,
                   datos.logros,
@@ -887,7 +890,8 @@ export async function iniciar(datos: Datos) {
               ],
               "evento-desenlace",
             );
-          vista.festejo = !evento.sensible && !!suerte && !calmo.matches;
+          vista.festejo =
+            !evento.sensible && !evento.azar && !!suerte && !calmo.matches;
           $("evento-cerrar").hidden = false;
           if (enViaje) {
             // Seguir en la escena: el otro evento y la vuelta los elige el jugador

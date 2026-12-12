@@ -370,7 +370,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina se retira de las eliminatorias",
-    "intro": "Argentina, 1950. Argentina se retira de las eliminatorias del Mundial, después del sorteo.",
+    "intro": "Argentina, 1950. Argentina se retira de las eliminatorias del Mundial, después del sorteo, en un conflicto con la Confederación Brasileña.",
     "opciones": [
       {
         "texto": "Escuchar la noticia en la radio del club.",
@@ -854,22 +854,22 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "El Desastre de Suecia",
-    "intro": "Suecia, junio de 1958, según la fuente, con noticia en Buenos Aires. Argentina cae 6–1 ante Checoslovaquia en el último partido de grupo y queda eliminada: el «Desastre de Suecia». El día exacto no está confirmado.",
+    "intro": "Suecia, junio de 1958, con noticia en Buenos Aires. Argentina cae 6–1 ante Checoslovaquia en el último partido de grupo y queda eliminada: el «Desastre de Suecia».",
     "opciones": [
       {
-        "texto": "Escuchar el partido por la radio",
+        "texto": "Escuchar el partido por la radio.",
         "desenlace": "Mango oye la derrota en silencio.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar un aviso al club",
+        "texto": "Llevar un aviso al club.",
         "desenlace": "El aviso llega y nadie responde.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Quedarse en la plaza",
+        "texto": "Quedarse en la plaza.",
         "desenlace": "Mango espera el final del partido.",
         "sinSuerte": null,
         "creativa": false
@@ -894,7 +894,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina no juega el Mundial de Suiza",
-    "intro": "Buenos Aires, 1954. Argentina no juega el Mundial de Suiza: no participa. El motivo no se explica en el texto, porque las fuentes discrepan y ninguna cita un documento.",
+    "intro": "Buenos Aires, 1954. Argentina no juega el Mundial de Suiza: no participa.",
     "opciones": [
       {
         "texto": "Leer la noticia en el diario.",
@@ -978,7 +978,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1975],
     "titulo": "Una tarde de cine",
-    "intro": "Buenos Aires y otras ciudades argentinas, entre 1950 y 1975. Mango va al cine a ver una película argentina. La cartelera se ajusta al año: Las aguas bajan turbias (1952), El candidato (1959), Crónica de un niño solo (1965), El dependiente (1969) o La tregua (1974).",
+    "intro": "Buenos Aires y otras ciudades argentinas, entre 1950 y 1975. Mango va al cine a ver una película argentina.",
     "opciones": [
       {
         "texto": "Mirar los afiches de la entrada.",
@@ -1022,7 +1022,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1975],
     "titulo": "Radioteatro en casa",
-    "intro": "Argentina, entre 1950 y 1975. En una casa, Mango escucha radioteatro en una radio de mesa. Las dos carátulas debuta el 9 de julio de 1950 y permanece al aire durante el período.",
+    "intro": "Argentina, entre 1950 y 1975. En una casa, Mango escucha radioteatro en una radio de mesa. Se emite el radioteatro «Las dos carátulas», que debuta el 9 de julio de 1950.",
     "opciones": [
       {
         "texto": "Acercarse a la radio cuando empieza la escena.",
@@ -1062,7 +1062,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1975],
     "titulo": "Viaje en colectivo de línea",
-    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en colectivo de línea. En los cincuenta circulan coches de trompa junto a los tranvías; desde 1969 se puede ambientar un Mercedes-Benz LO 1112 porteño, con carrocería, línea y colores acordes al año.",
+    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en colectivo de línea. En los cincuenta circulan coches de trompa junto a los tranvías.",
     "opciones": [
       {
         "texto": "Esperar en la parada.",
@@ -1106,7 +1106,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1975],
     "titulo": "Viaje en subte",
-    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en subte y mira el cartel de cabecera. En la línea E, el recorrido Bolívar–Avenida La Plata corresponde a 1966; la terminal llega a José María Moreno en 1973.",
+    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en subte y mira el cartel de cabecera.",
     "opciones": [
       {
         "texto": "Esperar junto al cartel de la estación.",
@@ -1146,7 +1146,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1970],
     "titulo": "Heladera eléctrica en el hogar",
-    "intro": "Buenos Aires, Avellaneda y hogares argentinos, entre 1950 y 1970. Mango ve una heladera eléctrica en una casa o los modelos y planes de venta en un comercio. La referencia de época es la heladera SIAM.",
+    "intro": "Buenos Aires, Avellaneda y hogares argentinos, entre 1950 y 1970. Mango ve una heladera eléctrica en una casa o los modelos y planes de venta en un comercio. Es una heladera SIAM.",
     "opciones": [
       {
         "texto": "Mirar el interior de la heladera.",
@@ -1190,7 +1190,7 @@
     "tipo": "cotidiano",
     "rango": [1950, 1975],
     "titulo": "Día de lavado",
-    "intro": "Hogares argentinos, entre 1950 y 1975, con la referencia documentada de San José, Entre Ríos. En los cincuenta una familia usa un lavarropas de accionamiento manual. Desde los sesenta se pueden mostrar lavarropas eléctricos, según el hogar y el modelo del año.",
+    "intro": "Hogares argentinos, entre 1950 y 1975. En los cincuenta una familia usa un lavarropas de accionamiento manual.",
     "opciones": [
       {
         "texto": "Mirar el lavarropas junto al patio.",

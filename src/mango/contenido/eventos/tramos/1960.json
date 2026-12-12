@@ -286,7 +286,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Cierre de la red de tranvías",
-    "intro": "Buenos Aires, 1962. La red de tranvías de la ciudad se está cerrando, con decreto de supresión de 1961. Según una cita de la fuente, un servicio es del 13 de marzo de 1962, y algunos siguen circulando hasta 1963. Mango sube a uno de esos tranvías.",
+    "intro": "Buenos Aires, 1962. La red de tranvías de la ciudad se cierra por el decreto de supresión de 1961. Mango sube a uno de esos tranvías.",
     "opciones": [
       {
         "texto": "Subir a un tranvía de la red que se cierra.",
@@ -609,19 +609,19 @@
     "intro": "Montevideo, Estadio Centenario, 4 de noviembre de 1967. Racing vence 1–0 a Celtic en el desempate y gana la Copa Intercontinental. Miles de hinchas cruzan el Río de la Plata.",
     "opciones": [
       {
-        "texto": "Ver a los hinchas embarcar hacia Montevideo",
+        "texto": "Ver a los hinchas embarcar hacia Montevideo.",
         "desenlace": "Mango ve la partida de los hinchas.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar una bandera al puerto",
+        "texto": "Llevar una bandera al puerto.",
         "desenlace": "La bandera llega al barco.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Contar los hinchas del barco",
+        "texto": "Contar los hinchas del barco.",
         "desenlace": "La cuenta es exacta y Mango llega a Montevideo.",
         "sinSuerte": null,
         "creativa": false
@@ -689,19 +689,19 @@
     "intro": "Mánchester, Old Trafford, 16 de octubre de 1968, con noticia en La Plata y Buenos Aires. Estudiantes empata 1–1 con Manchester United y gana la Copa Intercontinental por 2–1 en el global; la ida fue 1–0 en La Bombonera.",
     "opciones": [
       {
-        "texto": "Escuchar el partido en la radio de La Plata",
+        "texto": "Escuchar el partido en la radio de La Plata.",
         "desenlace": "Mango oye el empate y se queda con la noticia.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar un diario al club",
+        "texto": "Llevar un diario al club.",
         "desenlace": "El diario llega a la sede.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Contar los goles del global",
+        "texto": "Contar los goles del global.",
         "desenlace": "La cuenta es exacta y Mango se queda a mirar.",
         "sinSuerte": null,
         "creativa": false
@@ -769,19 +769,19 @@
     "intro": "Buenos Aires, La Bombonera, 31 de agosto de 1969. Argentina empata 2–2 con Perú y queda afuera del Mundial de 1970, la primera vez que no clasifica en la cancha. Las ausencias anteriores tuvieron causas políticas.",
     "opciones": [
       {
-        "texto": "Ver a los hinchas salir del estadio",
+        "texto": "Ver a los hinchas salir del estadio.",
         "desenlace": "Mango ve la salida en silencio.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar una bufanda a la boletería",
+        "texto": "Llevar una bufanda a la boletería.",
         "desenlace": "La bufanda queda en la reja.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Contar las banderas que se retiran",
+        "texto": "Contar las banderas que se retiran.",
         "desenlace": "La cuenta es exacta y Mango se aleja.",
         "sinSuerte": null,
         "creativa": false
@@ -1006,7 +1006,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina en el Mundial de Chile",
-    "intro": "Chile, mayo y junio de 1962; escena con oyentes en Argentina. Mango sigue por radio la participación argentina en el Mundial. El equipo queda eliminado en la primera fase.",
+    "intro": "Chile, mayo y junio de 1962. Mango sigue por radio la participación argentina en el Mundial. El equipo queda eliminado en la primera fase.",
     "opciones": [
       {
         "texto": "Escuchar las noticias del torneo en la radio.",
@@ -1046,7 +1046,7 @@
     "tipo": "historico",
     "rango": null,
     "titulo": "Argentina en el Mundial de Inglaterra",
-    "intro": "Inglaterra, julio de 1966; escena con público argentino. Argentina llega a cuartos de final y queda eliminada ante Inglaterra, en un partido recordado por la expulsión de Antonio Rattín.",
+    "intro": "Inglaterra, julio de 1966. Argentina llega a cuartos de final y queda eliminada ante Inglaterra, en un partido recordado por la expulsión de Antonio Rattín.",
     "opciones": [
       {
         "texto": "Seguir el partido por radio.",
@@ -1090,7 +1090,7 @@
     "tipo": "cotidiano",
     "rango": [1967, 1975],
     "titulo": "Discos de rock argentino",
-    "intro": "Buenos Aires, entre 1967 y 1975. Mango escucha un simple o un LP de rock argentino. La Balsa corresponde a 1967; para 1969 se puede elegir Almendra, para 1972–1973 Pescado Rabioso y para 1975 el recital de despedida de Sui Generis.",
+    "intro": "Buenos Aires, entre 1967 y 1975. Mango escucha un simple o un LP de rock argentino.",
     "opciones": [
       {
         "texto": "Escuchar el disco en una casa.",
@@ -1138,7 +1138,7 @@
     "tipo": "cotidiano",
     "rango": [1960, 1973],
     "titulo": "Ropa en las vidrieras",
-    "intro": "Buenos Aires, entre 1960 y 1973, con referencias textiles del noroeste. Mango mira ropa en una vidriera o en una muestra. Se ven jeans, minifaldas y prendas inspiradas en Mary Tapia, que incorpora tejidos del noroeste a la ropa urbana.",
+    "intro": "Buenos Aires, entre 1960 y 1973, con referencias textiles del noroeste. Mango mira ropa en una vidriera o en una muestra. Se ven jeans y minifaldas.",
     "opciones": [
       {
         "texto": "Mirar las prendas de la vidriera.",

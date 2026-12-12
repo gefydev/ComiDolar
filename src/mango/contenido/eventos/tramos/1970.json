@@ -6,7 +6,7 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Protestas del Viborazo",
-    "intro": "Córdoba, 15 de marzo de 1971. El Viborazo reúne protestas obreras y estudiantiles, con represión y víctimas. La escena sigue los reclamos y la experiencia de quienes participan o viven en la ciudad.",
+    "intro": "Córdoba, 15 de marzo de 1971. El Viborazo reúne protestas obreras y estudiantiles, con represión y víctimas. Se escuchan los reclamos de quienes participan o viven en la ciudad.",
     "opciones": [
       {
         "texto": "Escuchar los reclamos desde una calle cercana.",
@@ -130,22 +130,22 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "El Mundial sin la selección",
-    "intro": "México, junio de 1970, con escena de oyentes en Argentina. El Mundial se juega sin la selección argentina, que no clasificó. Las fechas del torneo no están confirmadas en una fuente.",
+    "intro": "México, junio de 1970. El Mundial se juega sin la selección argentina, que no clasificó.",
     "opciones": [
       {
-        "texto": "Seguir el torneo por la radio del barrio",
+        "texto": "Seguir el torneo por la radio del barrio.",
         "desenlace": "Mango escucha los partidos como espectador.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar una radio al vecino",
+        "texto": "Llevar una radio al vecino.",
         "desenlace": "La radio llega y el vecino la enciende.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Quedarse en casa",
+        "texto": "Quedarse en casa.",
         "desenlace": "Mango mira el torneo en silencio.",
         "sinSuerte": null,
         "creativa": false
@@ -337,19 +337,19 @@
     "intro": "Roma, Estadio Olímpico, 28 de noviembre de 1973, con noticia en Avellaneda y Buenos Aires. Independiente vence 1–0 a Juventus, con gol de Bochini, en la final a partido único de la Copa Intercontinental.",
     "opciones": [
       {
-        "texto": "Escuchar el gol por la radio",
+        "texto": "Escuchar el gol por la radio.",
         "desenlace": "Mango oye el gol y se queda cerca.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar un aviso a la sede del club",
+        "texto": "Llevar un aviso a la sede del club.",
         "desenlace": "El aviso llega y los socios lo leen.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Contar los socios que llegan a la sede",
+        "texto": "Contar los socios que llegan a la sede.",
         "desenlace": "La cuenta es exacta y Mango sigue de largo.",
         "sinSuerte": null,
         "creativa": false
@@ -578,7 +578,7 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Noticia del regreso definitivo de Perón",
-    "intro": "Buenos Aires, 20 de junio de 1973. Perón vuelve definitivamente a la Argentina. Mango conoce la noticia por la prensa y la radio. La violencia de Ezeiza tiene su propia ficha.",
+    "intro": "Buenos Aires, 20 de junio de 1973. Perón vuelve definitivamente a la Argentina. Mango conoce la noticia por la prensa y la radio.",
     "opciones": [
       {
         "texto": "Escuchar el anuncio en la radio del barrio.",
@@ -618,7 +618,7 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Asesinato de Carlos Mugica",
-    "intro": "Mataderos, Buenos Aires, 11 de mayo de 1974. Asesinan al sacerdote Carlos Mugica a la salida de la iglesia de San Francisco Solano. La escena acompaña la noticia y el duelo en las comunidades con las que trabajó.",
+    "intro": "Mataderos, Buenos Aires, 11 de mayo de 1974. Asesinan al sacerdote Carlos Mugica a la salida de la iglesia de San Francisco Solano. Llegan la noticia y el duelo en las comunidades con las que trabajó.",
     "opciones": [
       {
         "texto": "Acompañar a quienes se reúnen en el barrio.",
@@ -658,22 +658,22 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Argentina en el Mundial de Alemania",
-    "intro": "Alemania Occidental, junio y julio de 1974, con escena de oyentes en Argentina. Argentina pierde 3–2 con Polonia, empata 1–1 con Italia y golea 4–1 a Haití. En la segunda fase cae 4–0 con Países Bajos y 2–1 con Brasil, y queda eliminada.",
+    "intro": "Alemania Occidental, junio y julio de 1974. Argentina pierde 3–2 con Polonia, empata 1–1 con Italia y golea 4–1 a Haití. En la segunda fase cae 4–0 con Países Bajos y 2–1 con Brasil, y queda eliminada.",
     "opciones": [
       {
-        "texto": "Escuchar el partido en la radio del barrio",
+        "texto": "Escuchar el partido en la radio del barrio.",
         "desenlace": "Mango oye los goles y se queda en silencio.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar una carta a un jugador en la concentración",
+        "texto": "Llevar una carta a un jugador en la concentración.",
         "desenlace": "La carta llega. El torneo sigue.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Quedarse en casa",
+        "texto": "Quedarse en casa.",
         "desenlace": "Mango espera el final del torneo.",
         "sinSuerte": null,
         "creativa": false
@@ -698,22 +698,22 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Álbum de figuritas del Mundial",
-    "intro": "Argentina, 1974. Sale el álbum argentino «Munich 74», de Crack, con las figuritas del Mundial. No hay día de edición confirmado.",
+    "intro": "Argentina, 1974. Sale el álbum argentino «Munich 74», de Crack, con las figuritas del Mundial.",
     "opciones": [
       {
-        "texto": "Mirar a los chicos cambiar figuritas en la vereda",
+        "texto": "Mirar a los chicos cambiar figuritas en la vereda.",
         "desenlace": "Mango ve los cambios y sonríe un poco.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Llevar una figurita al kiosco",
+        "texto": "Llevar una figurita al kiosco.",
         "desenlace": "La figurita llega al álbum.",
         "sinSuerte": null,
         "creativa": false
       },
       {
-        "texto": "Contar las figuritas repetidas",
+        "texto": "Contar las figuritas repetidas.",
         "desenlace": "La cuenta es exacta y Mango guarda el álbum.",
         "sinSuerte": null,
         "creativa": false
@@ -738,7 +738,7 @@
     "tipo": "historico",
     "rango": [1970, 1975],
     "titulo": "Anuncio de la muerte de Perón",
-    "intro": "Buenos Aires, 1 de julio de 1974. María Estela Martínez de Perón comunica por cadena nacional la muerte de Juan Domingo Perón. La escena sigue a personas que escuchan el anuncio y el duelo público.",
+    "intro": "Buenos Aires, 1 de julio de 1974. María Estela Martínez de Perón comunica por cadena nacional la muerte de Juan Domingo Perón. Personas escuchan el anuncio, y el duelo público se suma.",
     "opciones": [
       {
         "texto": "Escuchar el anuncio junto a la radio.",

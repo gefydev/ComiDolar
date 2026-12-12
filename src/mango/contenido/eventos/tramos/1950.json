@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "MDP-veraneo",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1955],
+    "titulo": "Veraneo en Mar del Plata",
+    "intro": "Mar del Plata, entre 1950 y 1955. Mango ve a los veraneantes en la playa y en el Gran Hotel Provincial.",
+    "opciones": [
+      {
+        "texto": "Pasear por la rambla con los veraneantes.",
+        "desenlace": "Mango ve el mar desde el malecón y gana monedas.",
+        "sinSuerte": "El viento le vuela el sombrero.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una sombrilla a la playa.",
+        "desenlace": "La sombrilla queda bien clavada y Mango gana monedas.",
+        "sinSuerte": "Se da vuelta con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las carpas de la playa.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mar del Plata",
+        "url": "https://es.wikipedia.org/wiki/Mar_del_Plata"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUND-EVA",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1955],
+    "titulo": "Ayuda social de la Fundación Eva Perón",
+    "intro": "Buenos Aires, entre 1950 y 1955. Mango ve la ayuda social de la Fundación Eva Perón.",
+    "opciones": [
+      {
+        "texto": "Hacer la fila en el centro de ayuda.",
+        "desenlace": "Mango recibe lo que necesita y gana monedas.",
+        "sinSuerte": "La fila no avanza.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una caja de mercadería al barrio.",
+        "desenlace": "La caja llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las familias de la fila.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Fundación Eva Perón",
+        "url": "https://es.wikipedia.org/wiki/Fundaci%C3%B3n_Eva_Per%C3%B3n"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SIAM-electro",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1955],
+    "titulo": "Electrodomésticos de la fábrica Siam",
+    "intro": "Buenos Aires, Avellaneda, entre 1950 y 1955. Mango ve los electrodomésticos que produce la fábrica Siam.",
+    "opciones": [
+      {
+        "texto": "Mirar las heladeras en la vidriera.",
+        "desenlace": "Mango ve el modelo nuevo y gana monedas.",
+        "sinSuerte": "El reflejo del vidrio no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una lavadora a la casa de una vecina.",
+        "desenlace": "La lavadora llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en la puerta.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las máquinas del galpón.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Siam Di Tella",
+        "url": "https://es.wikipedia.org/wiki/Siam_Di_Tella"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TV-principios",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1951, 1959],
+    "titulo": "Primeros años de la televisión",
+    "intro": "Buenos Aires, entre 1951 y 1959. Mango mira los primeros programas de la televisión argentina.",
+    "opciones": [
+      {
+        "texto": "Sentarse frente al aparato del café.",
+        "desenlace": "Mango ve el programa completo y gana monedas.",
+        "sinSuerte": "La imagen se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una antena al techo.",
+        "desenlace": "La antena queda firme y Mango gana monedas.",
+        "sinSuerte": "Se cae con el viento.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los canales de la grilla.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Televisión en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Televisi%C3%B3n_en_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-ciudad",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1962],
+    "titulo": "Tranvías de la ciudad",
+    "intro": "Buenos Aires, entre 1950 y 1962. Mango viaja en los tranvías de la ciudad, en auge a inicios de los años 50.",
+    "opciones": [
+      {
+        "texto": "Subir al tranvía en la parada.",
+        "desenlace": "Mango llega al centro y gana monedas.",
+        "sinSuerte": "El tranvía sale sin él.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un encargo al conductor.",
+        "desenlace": "El encargo llega y Mango gana monedas.",
+        "sinSuerte": "Se cae de la plataforma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las líneas del recorrido.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Tranvías en la ciudad de Buenos Aires",
+        "url": "https://es.wikipedia.org/wiki/Tranv%C3%ADas_de_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DI-TELLA",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1958, 1970],
+    "titulo": "Instituto Di Tella en la calle Florida",
+    "intro": "Buenos Aires, calle Florida 936, entre 1958 y 1970. Mango visita el Instituto Di Tella, que tiene su mayor auge entre 1965 y 1970.",
+    "opciones": [
+      {
+        "texto": "Recorrer la sala de exposiciones.",
+        "desenlace": "Mango ve las obras y gana monedas.",
+        "sinSuerte": "La sala está cerrada por obras.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un folleto a la entrada.",
+        "desenlace": "El folleto llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los visitantes.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las obras de la muestra.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Instituto Di Tella",
+        "url": "https://es.wikipedia.org/wiki/Instituto_Di_Tella"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PANAM-1951",
+    "decada": 1950,
+    "anio": 1951,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "I Juegos Panamericanos de Buenos Aires",
+    "intro": "Buenos Aires, 25 de febrero a 9 de marzo de 1951. Perón inaugura los I Juegos Panamericanos.",
+    "opciones": [
+      {
+        "texto": "Mirar la inauguración desde la tribuna.",
+        "desenlace": "Mango ve la ceremonia y gana monedas.",
+        "sinSuerte": "La banda tapa los discursos.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera a la delegación.",
+        "desenlace": "La bandera llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en el palo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los atletas del desfile.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), 1951 Pan American Games",
+        "url": "https://en.wikipedia.org/wiki/1951_Pan_American_Games"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TV-1951",
+    "decada": 1950,
+    "anio": 1951,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera emisión oficial de televisión",
+    "intro": "Buenos Aires, 17 de octubre de 1951. Sale la primera emisión oficial de televisión por Canal 7, que transmite el Día de la Lealtad.",
+    "opciones": [
+      {
+        "texto": "Ver la imagen en la vidriera del negocio.",
+        "desenlace": "Mango ve la transmisión y gana monedas.",
+        "sinSuerte": "La vidriera se llena de gente.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la radio del barrio.",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la multitud.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la emisión.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Canal 7 (Argentina)",
+        "url": "https://es.wikipedia.org/wiki/Canal_7_(Argentina)"
+      },
+      {
+        "titulo": "Wikipedia (en), Television in Argentina",
+        "url": "https://en.wikipedia.org/wiki/Television_in_Argentina"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FANG-1951",
+    "decada": 1950,
+    "anio": 1951,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fangio campeón del mundo con Alfa Romeo",
+    "intro": "Europa, temporada de 1951. Juan Manuel Fangio es campeón del mundo de Fórmula 1 con Alfa Romeo.",
+    "opciones": [
+      {
+        "texto": "Seguir la carrera desde el borde de la pista.",
+        "desenlace": "Mango ve el auto pasar y gana monedas.",
+        "sinSuerte": "El polvo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota de felicitación al box.",
+        "desenlace": "La nota llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los mecánicos.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vueltas de la carrera.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Juan Manuel Fangio",
+        "url": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-ARG-1950",
+    "decada": 1950,
+    "anio": 1950,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina se retira de las eliminatorias",
+    "intro": "Argentina, 1950. Argentina se retira de las eliminatorias del Mundial, después del sorteo.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en la radio del club.",
+        "desenlace": "Mango entiende el motivo y gana monedas.",
+        "sinSuerte": "La radio se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un comunicado a la federación.",
+        "desenlace": "El comunicado llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el pasillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los equipos del sorteo.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), 1950 FIFA World Cup",
+        "url": "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MARAC-1950",
+    "decada": 1950,
+    "anio": 1950,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Maracanazo",
+    "intro": "Río de Janeiro, Maracanã, 16 de julio de 1950. Uruguay vence 2–1 a Brasil en la final del Mundial.",
+    "opciones": [
+      {
+        "texto": "Ver el partido desde la tribuna.",
+        "desenlace": "Mango sigue el partido entero y gana monedas.",
+        "sinSuerte": "El estadio es demasiado grande.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera a la hinchada.",
+        "desenlace": "La bandera llega y Mango gana monedas.",
+        "sinSuerte": "Se enreda en la reja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los goles del partido.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Maracanazo",
+        "url": "https://en.wikipedia.org/wiki/Maracanazo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "EVA-1952",
+    "decada": 1950,
+    "anio": 1952,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Muerte de Eva Perón",
+    "intro": "Buenos Aires, 26 de julio de 1952. Muere Eva Perón, por cáncer de cuello uterino.",
+    "opciones": [
+      {
+        "texto": "Observar la multitud desde la vereda.",
+        "desenlace": "Mango ve a la gente en silencio y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una flor al frente de la casa.",
+        "desenlace": "La flor queda en la reja. La noticia ya se conoció.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase el duelo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Eva Perón",
+        "url": "https://es.wikipedia.org/wiki/Eva_Per%C3%B3n"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PLAN-1953",
+    "decada": 1950,
+    "anio": 1953,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Segundo Plan Quinquenal",
+    "intro": "Argentina, 1953. Comienza el Segundo Plan Quinquenal, que se aborta después del golpe de septiembre de 1955.",
+    "opciones": [
+      {
+        "texto": "Leer el plan en la oficina de gobierno.",
+        "desenlace": "Mango entiende las metas y gana monedas.",
+        "sinSuerte": "Los papeles se mezclan.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un informe a la fábrica.",
+        "desenlace": "El informe llega y Mango gana monedas.",
+        "sinSuerte": "Se moja en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las metas del plan.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Segundo Plan Quinquenal",
+        "url": "https://es.wikipedia.org/wiki/Segundo_Plan_Quinquenal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FANG-1954",
+    "decada": 1950,
+    "anio": 1954,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fangio campeón del mundo con Maserati",
+    "intro": "Europa, temporada de 1954. Juan Manuel Fangio es campeón del mundo de Fórmula 1 con Maserati.",
+    "opciones": [
+      {
+        "texto": "Seguir la carrera desde la tribuna.",
+        "desenlace": "Mango ve el auto pasar y gana monedas.",
+        "sinSuerte": "El polvo tapa la vista.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una nota al equipo.",
+        "desenlace": "La nota llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los mecánicos.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las vueltas de la carrera.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Juan Manuel Fangio",
+        "url": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BOMB-1955",
+    "decada": 1950,
+    "anio": 1955,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Bombardeo de Plaza de Mayo",
+    "intro": "Buenos Aires, Plaza de Mayo, 16 de junio de 1955. Bombardeo de Plaza de Mayo y el intento de golpe contra Perón.",
+    "opciones": [
+      {
+        "texto": "Observar el humo desde la esquina.",
+        "desenlace": "Mango ve la plaza cubierta de humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la plaza.",
+        "desenlace": "El aviso llega. El bombardeo ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Bombardeo de la Plaza de Mayo",
+        "url": "https://es.wikipedia.org/wiki/Bombardeo_de_la_Plaza_de_Mayo"
+      },
+      {
+        "titulo": "Wikipedia (en), Bombing of Plaza de Mayo",
+        "url": "https://en.wikipedia.org/wiki/Bombing_of_Plaza_de_Mayo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GOLPE-1955",
+    "decada": 1950,
+    "anio": 1955,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe de Estado contra Perón",
+    "intro": "Argentina, septiembre de 1955. Golpe de Estado contra Perón.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la plaza.",
+        "desenlace": "Mango ve los camiones y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Segundo Plan Quinquenal",
+        "url": "https://es.wikipedia.org/wiki/Segundo_Plan_Quinquenal"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUSIL-1956",
+    "decada": 1950,
+    "anio": 1956,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fusilamientos clandestinos tras el levantamiento de Valle",
+    "intro": "Florida, Vicente López, y José León Suárez, 9 y 10 de junio de 1956. Tras el levantamiento de Juan José Valle, la policía detiene a varios civiles y los lleva a un basural, donde les disparan.",
+    "opciones": [
+      {
+        "texto": "Observar el movimiento de los patrulleros desde la esquina.",
+        "desenlace": "Mango ve las luces y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un detenido.",
+        "desenlace": "El aviso llega. La noche ya pasó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Operación Masacre",
+        "url": "https://es.wikipedia.org/wiki/Operaci%C3%B3n_Masacre"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ELEC-1958",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Elección presidencial",
+    "intro": "Argentina, 23 de febrero de 1958. Se realiza la elección presidencial. Arturo Frondizi gana, con el peronismo proscripto.",
+    "opciones": [
+      {
+        "texto": "Acompañar al votante hasta la escuela.",
+        "desenlace": "Mango ve la fila de votantes y gana monedas.",
+        "sinSuerte": "La urna ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega y Mango gana monedas.",
+        "sinSuerte": "Se cae al piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los votantes de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), 1958 Argentine general election",
+        "url": "https://en.wikipedia.org/wiki/1958_Argentine_general_election"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "PRES-1958",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Frondizi asume la presidencia",
+    "intro": "Buenos Aires, 1 de mayo de 1958. Arturo Frondizi asume la presidencia.",
+    "opciones": [
+      {
+        "texto": "Ver la asunción desde la plaza.",
+        "desenlace": "Mango ve el acto y gana monedas.",
+        "sinSuerte": "La multitud no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al Congreso.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la fila.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la asunción.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (en), Arturo Frondizi",
+        "url": "https://en.wikipedia.org/wiki/Arturo_Frondizi"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONINTES-1958",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Plan CONINTES en secreto",
+    "intro": "Buenos Aires, 14 de noviembre de 1958. Frondizi crea en secreto el Plan CONINTES y se aplica ese mismo día, tras un estado de sitio.",
+    "opciones": [
+      {
+        "texto": "Observar los controles en la calle.",
+        "desenlace": "Mango ve a los agentes y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. El plan ya está en marcha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Plan CONINTES",
+        "url": "https://es.wikipedia.org/wiki/Plan_CONINTES"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DITELLA-1958",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Fundación del Instituto Di Tella",
+    "intro": "Buenos Aires, calle Florida 936, 22 de julio de 1958. Se funda el Instituto Di Tella.",
+    "opciones": [
+      {
+        "texto": "Recorrer la sala de la inauguración.",
+        "desenlace": "Mango ve las obras y gana monedas.",
+        "sinSuerte": "La sala está llena.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una invitación al artista.",
+        "desenlace": "La invitación llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las salas del instituto.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Instituto Di Tella",
+        "url": "https://es.wikipedia.org/wiki/Instituto_Di_Tella"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1958-SUECIA",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Desastre de Suecia",
+    "intro": "Suecia, junio de 1958, según la fuente, con noticia en Buenos Aires. Argentina cae 6–1 ante Checoslovaquia en el último partido de grupo y queda eliminada: el «Desastre de Suecia». El día exacto no está confirmado.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido por la radio",
+        "desenlace": "Mango oye la derrota en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso al club",
+        "desenlace": "El aviso llega y nadie responde.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse en la plaza",
+        "desenlace": "Mango espera el final del partido.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Argentina en la Copa Mundial de 1958",
+        "url": "https://es.wikipedia.org/wiki/Argentina_en_la_Copa_Mundial_de_F%C3%BAtbol_de_1958"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1954-AUSENCIA",
+    "decada": 1950,
+    "anio": 1954,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina no juega el Mundial de Suiza",
+    "intro": "Buenos Aires, 1954. Argentina no juega el Mundial de Suiza: no participa. El motivo no se explica en el texto, porque las fuentes discrepan y ninguna cita un documento.",
+    "opciones": [
+      {
+        "texto": "Leer la noticia en el diario.",
+        "desenlace": "Mango lee que la selección no viaja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una pelota a la cancha vacía.",
+        "desenlace": "La pelota llega a la cancha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los hinchas en la tribuna.",
+        "desenlace": "La cuenta es exacta y Mango se queda en la tribuna.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Los Andes, los cuatro Mundiales que Argentina no jugó",
+        "url": "https://www.losandes.com.ar/por-las-redes/cuales-fueron-los-unicos-4-mundiales-que-argentina-no-jugo"
+      },
+      {
+        "titulo": "Wikipedia (en), Mundial de 1954",
+        "url": "https://en.wikipedia.org/wiki/1954_FIFA_World_Cup"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-1958",
+    "decada": 1950,
+    "anio": 1958,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Brasil campeón del Mundial de Suecia",
+    "intro": "Estocolmo (Solna), 29 de junio de 1958. Brasil vence 5–2 a Suecia en la final del Mundial y gana su primer título.",
+    "opciones": [
+      {
+        "texto": "Seguir el partido desde la tribuna.",
+        "desenlace": "Mango ve los goles y gana monedas.",
+        "sinSuerte": "El sol molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera a la tribuna.",
+        "desenlace": "La bandera llega y Mango gana monedas.",
+        "sinSuerte": "Se engancha en la reja.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los goles del partido.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Copa Mundial de Fútbol de 1958",
+        "url": "https://es.wikipedia.org/wiki/Copa_Mundial_de_F%C3%BAtbol_de_1958"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CINE-SALAS-1950-75",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1975],
+    "titulo": "Una tarde de cine",
+    "intro": "Buenos Aires y otras ciudades argentinas, entre 1950 y 1975. Mango va al cine a ver una película argentina. La cartelera se ajusta al año: Las aguas bajan turbias (1952), El candidato (1959), Crónica de un niño solo (1965), El dependiente (1969) o La tregua (1974).",
+    "opciones": [
+      {
+        "texto": "Mirar los afiches de la entrada.",
+        "desenlace": "Mango encuentra la función y gana monedas.",
+        "sinSuerte": "El horario está borroso.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada hasta la boletería.",
+        "desenlace": "La entrada llega y Mango gana monedas.",
+        "sinSuerte": "Se dobla en el bolsillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las butacas de una fila.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Estudio sobre exhibición y consumo de cine en Argentina",
+        "url": "https://www.ub.edu/geocrit/b3w-1054.htm"
+      },
+      {
+        "titulo": "cronología de películas argentinas, 1945–1995",
+        "url": "https://surdelsur.com/es/cine-argentino/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "RADIO-TEATRO-1950-75",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1975],
+    "titulo": "Radioteatro en casa",
+    "intro": "Argentina, entre 1950 y 1975. En una casa, Mango escucha radioteatro en una radio de mesa. Las dos carátulas debuta el 9 de julio de 1950 y permanece al aire durante el período.",
+    "opciones": [
+      {
+        "texto": "Acercarse a la radio cuando empieza la escena.",
+        "desenlace": "Mango sigue la historia y gana monedas.",
+        "sinSuerte": "Un ruido tapa una frase.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una silla junto a la radio.",
+        "desenlace": "La silla queda en su lugar y Mango gana monedas.",
+        "sinSuerte": "Cruje en el momento de suspenso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las perillas del aparato.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Archivo Prisma, ficha e historia de Las dos carátulas",
+        "url": "https://www.archivorta.com.ar/programa/las-dos-caratulas/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "COLECT-1950-75",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1975],
+    "titulo": "Viaje en colectivo de línea",
+    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en colectivo de línea. En los cincuenta circulan coches de trompa junto a los tranvías; desde 1969 se puede ambientar un Mercedes-Benz LO 1112 porteño, con carrocería, línea y colores acordes al año.",
+    "opciones": [
+      {
+        "texto": "Esperar en la parada.",
+        "desenlace": "Mango sube y gana monedas.",
+        "sinSuerte": "El colectivo pasa lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un paquete hasta el asiento.",
+        "desenlace": "El paquete llega y Mango gana monedas.",
+        "sinSuerte": "El viaje da una curva.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las ventanillas del colectivo.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Bus América, historia y vehículos del recorrido que luego fue la línea 119",
+        "url": "https://revista.bus-america.com/Notas/119.htm"
+      },
+      {
+        "titulo": "Museo Mercedes-Benz, ejemplar de 1969",
+        "url": "https://www.daimlertruck.com/en/newsroom/pressrelease/what-do-a-mercedes-benz-bus-and-tango-have-in-common-51872552"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "SUBTE-1950-75",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1975],
+    "titulo": "Viaje en subte",
+    "intro": "Buenos Aires, entre 1950 y 1975. Mango viaja en subte y mira el cartel de cabecera. En la línea E, el recorrido Bolívar–Avenida La Plata corresponde a 1966; la terminal llega a José María Moreno en 1973.",
+    "opciones": [
+      {
+        "texto": "Esperar junto al cartel de la estación.",
+        "desenlace": "Mango toma el tren y gana monedas.",
+        "sinSuerte": "El andén está lleno.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso hasta la salida.",
+        "desenlace": "El aviso llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los pasajeros.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los escalones de la entrada.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "SBASE, historia de la red por décadas",
+        "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/subte-100-anos-avanzando"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "HELADERA-1950-70",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1970],
+    "titulo": "Heladera eléctrica en el hogar",
+    "intro": "Buenos Aires, Avellaneda y hogares argentinos, entre 1950 y 1970. Mango ve una heladera eléctrica en una casa o los modelos y planes de venta en un comercio. La referencia de época es la heladera SIAM.",
+    "opciones": [
+      {
+        "texto": "Mirar el interior de la heladera.",
+        "desenlace": "Mango encuentra un lugar fresco y gana monedas.",
+        "sinSuerte": "La puerta queda entreabierta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un folleto al mostrador.",
+        "desenlace": "El folleto llega y Mango gana monedas.",
+        "sinSuerte": "Se mezcla con otros papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los modelos exhibidos.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "UTDT, historia de SIAM y de su red de ventas",
+        "url": "https://www.utdt.edu/ver_contenido.php?id_contenido=1455&id_item_menu=3062"
+      },
+      {
+        "titulo": "estudio sobre bienes durables y vida cotidiana, 1920–1970",
+        "url": "https://www.academia.edu/78622090/La_transformaci%C3%B3n_de_la_vida_cotidiana_la_evoluci%C3%B3n_de_los_bienes_durables_en_Argentina_1920_1970"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "LAVARROPAS-1950-75",
+    "decada": 1950,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1950, 1975],
+    "titulo": "Día de lavado",
+    "intro": "Hogares argentinos, entre 1950 y 1975, con la referencia documentada de San José, Entre Ríos. En los cincuenta una familia usa un lavarropas de accionamiento manual. Desde los sesenta se pueden mostrar lavarropas eléctricos, según el hogar y el modelo del año.",
+    "opciones": [
+      {
+        "texto": "Mirar el lavarropas junto al patio.",
+        "desenlace": "Mango encuentra un sitio seco y gana monedas.",
+        "sinSuerte": "Le cae una gota en el ala.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una canasta hasta el lavadero.",
+        "desenlace": "La canasta llega y Mango gana monedas.",
+        "sinSuerte": "Una prenda queda afuera.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las prendas tendidas.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Museo Regional El Porvenir, lavarropas familiar de los cincuenta",
+        "url": "https://museoelporvenir.com.ar/lavarropas-de-lantelme/"
+      },
+      {
+        "titulo": "FADU–UBA, estudio de diseño y usos del lavarropas desde 1960",
+        "url": "https://publicacionescientificas.fadu.uba.ar/index.php/actas/article/view/1129"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ETERNAUTA-1957",
+    "decada": 1950,
+    "anio": 1957,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera entrega de El Eternauta",
+    "intro": "Buenos Aires, 4 de septiembre de 1957. Sale el primer Suplemento Semanal Hora Cero, con la primera entrega de El Eternauta, de Héctor Germán Oesterheld y Francisco Solano López.",
+    "opciones": [
+      {
+        "texto": "Buscar la revista en el kiosco.",
+        "desenlace": "Mango encuentra el primer número y gana monedas.",
+        "sinSuerte": "Ya se agotó.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a un amigo.",
+        "desenlace": "El ejemplar llega y Mango gana monedas.",
+        "sinSuerte": "Se moja en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Leer la primera página en la vereda.",
+        "desenlace": "Mango sigue la historia y gana monedas.",
+        "sinSuerte": "El viento le da vuelta la hoja.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "AHIRA, ficha del primer ejemplar",
+        "url": "https://ahira.com.ar/ejemplares/hora-cero-suplemento-semanal-n-1/"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CONST-1957",
+    "decada": 1950,
+    "anio": 1957,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El artículo 14 bis en la Convención Constituyente",
+    "intro": "Santa Fe, octubre de 1957. La Convención Constituyente incorpora el artículo 14 bis, sobre derechos laborales y sociales, durante un gobierno de facto y con el peronismo proscripto.",
+    "opciones": [
+      {
+        "texto": "Escuchar la noticia en el lugar de trabajo.",
+        "desenlace": "Mango escucha la lectura y guarda silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia del texto a un compañero.",
+        "desenlace": "La copia llega a sus manos.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Esperar junto a la puerta.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Reforma Constitucional de 1957, cronología",
+        "url": "https://es.wikipedia.org/wiki/Reforma_constitucional_argentina_de_1957"
+      },
+      {
+        "titulo": "texto constitucional, artículo 14 bis",
+        "url": "https://www.argentina.gob.ar/normativa/nacional/804/texto"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FRIGO-1959",
+    "decada": 1950,
+    "anio": 1959,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Toma del frigorífico Lisandro de la Torre",
+    "intro": "Mataderos, Buenos Aires, enero de 1959. Trabajadores ocupan el frigorífico Lisandro de la Torre frente al proyecto de privatización. La protesta se extiende al barrio y deriva en una huelga general.",
+    "opciones": [
+      {
+        "texto": "Observar la entrada desde la vereda.",
+        "desenlace": "Mango ve a los trabajadores reunidos y se queda en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar agua a una familia del barrio.",
+        "desenlace": "El agua llega a la casa.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "UNCuyo, ficha de la investigación sobre la toma del frigorífico",
+        "url": "https://bdigital.uncu.edu.ar/ficha/4815"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

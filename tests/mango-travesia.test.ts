@@ -62,7 +62,7 @@ function semilla(n: number) {
 }
 
 describe("contenido de los destinos", () => {
-  test("siete tramos de 1580 a 1949, con piezas de época e historias", () => {
+  test("ocho tramos de 1580 a 1975, con piezas de época e historias", () => {
     expect(DESTINOS.map((_, i) => tramo(i))).toEqual([
       [1580, 1649],
       [1650, 1699],
@@ -71,6 +71,7 @@ describe("contenido de los destinos", () => {
       [1800, 1849],
       [1850, 1899],
       [1900, 1949],
+      [1950, 1975],
     ]);
     for (const i of DESTINOS.keys()) {
       const quedan = disponibles(con(), i, datos.accesorios).length;
@@ -92,16 +93,28 @@ describe("contenido de los destinos", () => {
     }
   });
 
-  test("una partida guardada acepta los siete destinos", () => {
-    const e = con({ destinosViajados: [0, 1, 2, 3, 4, 5, 6] });
+  test("una partida guardada acepta los ocho destinos", () => {
+    const e = con({ destinosViajados: [0, 1, 2, 3, 4, 5, 6, 7] });
     expect(interpretar(JSON.stringify(e)).destinosViajados).toEqual([
-      0, 1, 2, 3, 4, 5, 6,
+      0, 1, 2, 3, 4, 5, 6, 7,
     ]);
     expect(
-      interpretar(JSON.stringify({ ...e, destinosViajados: [7, -1] }))
+      interpretar(JSON.stringify({ ...e, destinosViajados: [8, -1] }))
         .destinosViajados,
     ).toEqual([]);
-    expect(limpiar(e)?.destinosViajados).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(limpiar(e)?.destinosViajados).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  test("el viaje a 1950 se conserva al recargar y queda dentro de la época", () => {
+    const e = con();
+    expect(disponibles(e, 7, datos.accesorios)).toHaveLength(10);
+    expect(pagar(e, 7, LUNES, datos, semilla(1950))).toBe("ok");
+    expect(e.travesia?.destino).toBe(7);
+    expect(interpretar(JSON.stringify(e)).travesia).toEqual(e.travesia);
+    for (const anio of e.travesia!.anios) {
+      expect(anio).toBeGreaterThanOrEqual(1950);
+      expect(anio).toBeLessThanOrEqual(1975);
+    }
   });
 
   test("ninguna historia del viaje es sensible ni de 1976-1983", () => {

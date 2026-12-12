@@ -2832,5 +2832,401 @@
       }
     },
     "icono": "a208-icono.png"
+  },
+  "a153": {
+    "nombre": "Campera de jean",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a153-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a153-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a153-icono.png"
+  },
+  "a154": {
+    "nombre": "Minifalda",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a154-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a154-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a154-icono.png"
+  },
+  "a155": {
+    "nombre": "Pantalón de mujer",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a155-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a155-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a155-icono.png"
+  },
+  "a156": {
+    "nombre": "Anteojos teashades",
+    "espacio": "cabeza",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a156-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a156-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a156-icono.png"
+  },
+  "a157": {
+    "nombre": "Mate con bombilla",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a157-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a157-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a157-icono.png"
+  },
+  "a158": {
+    "nombre": "Termo",
+    "espacio": "espalda",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a158-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a158-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a158-icono.png"
+  },
+  "a159": {
+    "nombre": "Poncho de peña",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a159-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a159-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a159-icono.png"
+  },
+  "a161": {
+    "nombre": "Heladera",
+    "espacio": "espalda",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a161-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a161-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a161-icono.png"
+  },
+  "a162": {
+    "nombre": "Lavarropas",
+    "espacio": "espalda",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a162-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a162-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a162-icono.png"
+  },
+  "a163": {
+    "nombre": "Tocadiscos portátil",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a163-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a163-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a163-icono.png"
+  },
+  "a182": {
+    "nombre": "Revista semanal de actualidad",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a182-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a182-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a182-icono.png"
+  },
+  "a183": {
+    "nombre": "Radio a transistores",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a183-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a183-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a183-icono.png"
+  },
+  "a184": {
+    "nombre": "Camiseta de la Selección de época",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a184-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a184-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a184-icono.png"
+  },
+  "a185": {
+    "nombre": "Sombrero femenino de ala corta",
+    "espacio": "cabeza",
+    "destino": "1950-1975",
+    "sinCopete": true,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a185-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a185-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a185-icono.png"
+  },
+  "a186": {
+    "nombre": "Bikini",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a186-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a186-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a186-icono.png"
+  },
+  "a187": {
+    "nombre": "Guitarra criolla",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a187-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a187-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a187-icono.png"
+  },
+  "a188": {
+    "nombre": "Termo con funda de cuero",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a188-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a188-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a188-icono.png"
+  },
+  "a200": {
+    "nombre": "Camiseta celeste y blanca de la Selección (1950–1965)",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a200-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a200-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a200-icono.png"
+  },
+  "a201": {
+    "nombre": "Camiseta alternativa amarilla",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a201-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a201-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a201-icono.png"
+  },
+  "a202": {
+    "nombre": "Camiseta alternativa azul",
+    "espacio": "cuerpo",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a202-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a202-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a202-icono.png"
+  },
+  "a205": {
+    "nombre": "Botines de cuero ajustados",
+    "espacio": "pies",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a205-frente-1.png", "a205-frente-2.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a205-perfil-1.png", "a205-perfil-2.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a205-icono.png"
+  },
+  "a211": {
+    "nombre": "Pelota de Mundial: Telstar (blanca y negra)",
+    "espacio": "ala",
+    "destino": "1950-1975",
+    "sinCopete": false,
+    "capa": null,
+    "vistas": {
+      "frente": {
+        "archivos": ["a211-frente.png"],
+        "cubreAla": false
+      },
+      "perfil": {
+        "archivos": ["a211-perfil.png"],
+        "cubreAla": false
+      }
+    },
+    "icono": "a211-icono.png"
   }
 }

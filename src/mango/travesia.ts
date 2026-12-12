@@ -17,8 +17,10 @@ export const SIN_NADA_PARA_RED = 2;
 export const POR_DIA = 1;
 export const POR_SEMANA = 2;
 export const HORAS_PARA_RETOMAR = 24;
-export const DESTINOS = [1580, 1650, 1700, 1750, 1800, 1850, 1900] as const;
-const FIN = 1949;
+export const DESTINOS = [
+  1580, 1650, 1700, 1750, 1800, 1850, 1900, 1950,
+] as const;
+const FIN = 1975;
 
 export interface Travesia {
   /** Índice en `DESTINOS` */

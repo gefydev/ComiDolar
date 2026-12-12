@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "CONINTES-1960",
+    "decada": 1960,
+    "anio": 1960,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "El Plan CONINTES entra en ejecución pública",
+    "intro": "Todo el país, 14 de marzo de 1960. El Plan CONINTES entra en ejecución pública. El 15 de marzo, los civiles imputados pasan a jurisdicción militar.",
+    "opciones": [
+      {
+        "texto": "Observar los controles de la ruta.",
+        "desenlace": "Mango ve a los militares y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente del barrio.",
+        "desenlace": "El aviso llega. El plan ya está en marcha.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que pase.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Plan CONINTES",
+        "url": "https://es.wikipedia.org/wiki/Plan_CONINTES"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIAT-1960",
+    "decada": 1960,
+    "anio": 1960,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Comienza la producción local del Fiat 600",
+    "intro": "Caseros, Buenos Aires, 7 de abril de 1960. Comienza la producción local del Fiat 600 en Caseros.",
+    "opciones": [
+      {
+        "texto": "Ver salir el primer auto de la línea.",
+        "desenlace": "Mango ve el auto terminado y gana monedas.",
+        "sinSuerte": "El ruido de la fábrica molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta al taller.",
+        "desenlace": "La herramienta llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los autos del estacionamiento.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Fiat 600",
+        "url": "https://es.wikipedia.org/wiki/Fiat_600"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CLAN-tv",
+    "decada": 1960,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1962, 1964],
+    "titulo": "El Club del Clan en Canal 13",
+    "intro": "Buenos Aires, Canal 13, entre 1962 y 1964. Mango ve El Club del Clan, el programa que los sábados a la noche reúne a los jóvenes.",
+    "opciones": [
+      {
+        "texto": "Sentarse frente al televisor del vecino.",
+        "desenlace": "Mango ve el programa completo y gana monedas.",
+        "sinSuerte": "La imagen se corta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un mensaje a la productora.",
+        "desenlace": "El mensaje llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en el pasillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los integrantes del elenco.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), El Club del Clan",
+        "url": "https://es.wikipedia.org/wiki/Club_del_Clan"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FIAT-600",
+    "decada": 1960,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1960, 1975],
+    "titulo": "Producción local del Fiat 600",
+    "intro": "Caseros y El Palomar, Buenos Aires, entre 1960 y 1975. Mango ve el Fiat 600 que se produce en Caseros.",
+    "opciones": [
+      {
+        "texto": "Mirar los autos en la línea de montaje.",
+        "desenlace": "Mango ve el auto terminado y gana monedas.",
+        "sinSuerte": "El ruido de la fábrica molesta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una herramienta al taller.",
+        "desenlace": "La herramienta llega y Mango gana monedas.",
+        "sinSuerte": "Se rompe.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los autos del estacionamiento.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Fiat 600",
+        "url": "https://es.wikipedia.org/wiki/Fiat_600"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MAF-tira",
+    "decada": 1960,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1964, 1973],
+    "titulo": "Mafalda en las revistas",
+    "intro": "Buenos Aires, entre 1964 y 1973. Mango lee las tiras de Mafalda, de Quino.",
+    "opciones": [
+      {
+        "texto": "Leer la tira en el puesto de revistas.",
+        "desenlace": "Mango se ríe con la tira y gana monedas.",
+        "sinSuerte": "La revista se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una tira a la redacción.",
+        "desenlace": "La tira llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los personajes de la tira.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mafalda",
+        "url": "https://es.wikipedia.org/wiki/Mafalda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ELEC-PROV-1962",
+    "decada": 1960,
+    "anio": 1962,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Elecciones provinciales de 1962",
+    "intro": "Provincias de Buenos Aires, Chaco, Jujuy, Misiones, Neuquén, Río Negro, Salta, San Juan y Tucumán, 18 de marzo de 1962. Se realizan las elecciones provinciales.",
+    "opciones": [
+      {
+        "texto": "Acompañar al votante hasta la escuela.",
+        "desenlace": "Mango ve la fila de votantes y gana monedas.",
+        "sinSuerte": "La urna ya está cerrada.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una boleta al cuarto oscuro.",
+        "desenlace": "La boleta llega y Mango gana monedas.",
+        "sinSuerte": "Se cae al piso.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los votantes de la cuadra.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Golpe de Estado en Argentina de 1962",
+        "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Argentina_de_1962"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-DECRETO-1961",
+    "decada": 1960,
+    "anio": 1961,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Decreto de supresión de los tranvías",
+    "intro": "Buenos Aires, 25 de noviembre de 1961. Se dicta el decreto de supresión de los tranvías de la ciudad.",
+    "opciones": [
+      {
+        "texto": "Leer el decreto en la oficina de transporte.",
+        "desenlace": "Mango entiende la medida y gana monedas.",
+        "sinSuerte": "Los papeles se mezclan.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una copia a la parada.",
+        "desenlace": "La copia llega y Mango gana monedas.",
+        "sinSuerte": "Se moja en el camino.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las paradas de la línea.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Tranvías en la ciudad de Buenos Aires",
+        "url": "https://es.wikipedia.org/wiki/Tranv%C3%ADas_de_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "TRAN-FIN-1962",
+    "decada": 1960,
+    "anio": 1962,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cierre de la red de tranvías",
+    "intro": "Buenos Aires, 1962. La red de tranvías de la ciudad se está cerrando, con decreto de supresión de 1961. Según una cita de la fuente, un servicio es del 13 de marzo de 1962, y algunos siguen circulando hasta 1963. Mango sube a uno de esos tranvías.",
+    "opciones": [
+      {
+        "texto": "Subir a un tranvía de la red que se cierra.",
+        "desenlace": "Mango llega a la cabecera y gana monedas.",
+        "sinSuerte": "El tranvía sale sin él.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recuerdo al conductor.",
+        "desenlace": "El recuerdo llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la plataforma.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los pasajeros del viaje.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Tranvías en la ciudad de Buenos Aires",
+        "url": "https://es.wikipedia.org/wiki/Tranv%C3%ADas_de_Buenos_Aires"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "GOLPE-1962",
+    "decada": 1960,
+    "anio": 1962,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe militar contra Frondizi",
+    "intro": "Buenos Aires, isla Martín García, 29 de marzo de 1962. Fuerzas militares golpean al gobierno de Frondizi y lo llevan detenido a la isla Martín García.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la costa.",
+        "desenlace": "Mango ve los botes y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Golpe de Estado en Argentina de 1962",
+        "url": "https://es.wikipedia.org/wiki/Golpe_de_Estado_en_Argentina_de_1962"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ILLIA-1963",
+    "decada": 1960,
+    "anio": 1963,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asume Arturo Illia",
+    "intro": "Buenos Aires, 12 de octubre de 1963. Arturo Illia asume la presidencia.",
+    "opciones": [
+      {
+        "texto": "Ver la asunción desde la plaza.",
+        "desenlace": "Mango ve el acto y gana monedas.",
+        "sinSuerte": "La multitud no deja ver.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta al Congreso.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la fila.",
+        "creativa": true
+      },
+      {
+        "texto": "Anotar la fecha de la asunción.",
+        "desenlace": "Queda bien anotada y gana monedas.",
+        "sinSuerte": "Se corre la tinta.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Arturo Umberto Illia",
+        "url": "https://es.wikipedia.org/wiki/Arturo_Umberto_Illia"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CLAN-1962",
+    "decada": 1960,
+    "anio": 1962,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Primera emisión de El Club del Clan",
+    "intro": "Buenos Aires, Canal 13, 10 de noviembre de 1962. Sale al aire el primer programa de El Club del Clan.",
+    "opciones": [
+      {
+        "texto": "Ver la primera emisión desde el sillón del living.",
+        "desenlace": "Mango ve el estreno y gana monedas.",
+        "sinSuerte": "El televisor tarda en encender.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ramo al estudio.",
+        "desenlace": "El ramo llega y Mango gana monedas.",
+        "sinSuerte": "Se marchita.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los jóvenes del público.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), El Club del Clan",
+        "url": "https://es.wikipedia.org/wiki/Club_del_Clan"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MAF-1964",
+    "decada": 1960,
+    "anio": 1964,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mafalda en Primera Plana",
+    "intro": "Buenos Aires, 29 de septiembre de 1964. Mafalda empieza a publicarse en la revista semanal Primera Plana.",
+    "opciones": [
+      {
+        "texto": "Hojear el primer número en el kiosco.",
+        "desenlace": "Mango lee la primera tira y gana monedas.",
+        "sinSuerte": "La revista se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a la redacción.",
+        "desenlace": "El ejemplar llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las pilas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las páginas de la revista.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mafalda",
+        "url": "https://es.wikipedia.org/wiki/Mafalda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MAF-1965",
+    "decada": 1960,
+    "anio": 1965,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mafalda en El Mundo",
+    "intro": "Buenos Aires, 15 de marzo de 1965. La tira es admitida en el diario El Mundo.",
+    "opciones": [
+      {
+        "texto": "Leer la tira en la página del diario.",
+        "desenlace": "Mango se ríe con la tira y gana monedas.",
+        "sinSuerte": "El diario se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un recorte al editor.",
+        "desenlace": "El recorte llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los papeles.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las tiras de la semana.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mafalda",
+        "url": "https://es.wikipedia.org/wiki/Mafalda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "NBL-1966",
+    "decada": 1960,
+    "anio": 1966,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Noche de los Bastones Largos",
+    "intro": "Buenos Aires, Facultad de Ciencias Exactas y otras cinco facultades de la UBA, 29 de julio de 1966. La Policía Federal desaloja las facultades y golpea a estudiantes, profesores y graduados.",
+    "opciones": [
+      {
+        "texto": "Observar el desalojo desde la vereda.",
+        "desenlace": "Mango ve a la gente salir y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la facultad.",
+        "desenlace": "El aviso llega. El desalojo ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Noche de los Bastones Largos",
+        "url": "https://es.wikipedia.org/wiki/Noche_de_los_Bastones_Largos"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ONG-1966",
+    "decada": 1960,
+    "anio": 1966,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Golpe militar que derroca a Illia",
+    "intro": "Buenos Aires, 28 de junio de 1966. Juan Carlos Onganía derroca a Arturo Illia en un golpe militar.",
+    "opciones": [
+      {
+        "texto": "Observar los movimientos de tropas desde la plaza.",
+        "desenlace": "Mango ve los camiones y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la casa de un vecino.",
+        "desenlace": "El aviso llega. El golpe ya se produjo.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que se calme.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Noche de los Bastones Largos",
+        "url": "https://es.wikipedia.org/wiki/Noche_de_los_Bastones_Largos"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1967-RACING",
+    "decada": 1960,
+    "anio": 1967,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Racing gana la Intercontinental",
+    "intro": "Montevideo, Estadio Centenario, 4 de noviembre de 1967. Racing vence 1–0 a Celtic en el desempate y gana la Copa Intercontinental. Miles de hinchas cruzan el Río de la Plata.",
+    "opciones": [
+      {
+        "texto": "Ver a los hinchas embarcar hacia Montevideo",
+        "desenlace": "Mango ve la partida de los hinchas.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bandera al puerto",
+        "desenlace": "La bandera llega al barco.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los hinchas del barco",
+        "desenlace": "La cuenta es exacta y Mango llega a Montevideo.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Copa Intercontinental 1967",
+        "url": "https://es.wikipedia.org/wiki/Copa_Intercontinental_1967"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MAF-1967",
+    "decada": 1960,
+    "anio": 1967,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Silencio de Mafalda en El Mundo",
+    "intro": "Buenos Aires, 22 de diciembre de 1967. El diario El Mundo cierra y la tira deja de aparecer por cinco meses.",
+    "opciones": [
+      {
+        "texto": "Buscar la tira en el diario de la semana.",
+        "desenlace": "Mango encuentra otro ejemplar y gana monedas.",
+        "sinSuerte": "No hay nada para leer.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una carta a la redacción.",
+        "desenlace": "La carta llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde en la puerta cerrada.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los días sin tira.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mafalda",
+        "url": "https://es.wikipedia.org/wiki/Mafalda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1968-ESTUDIANTES",
+    "decada": 1960,
+    "anio": 1968,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Estudiantes gana la Intercontinental",
+    "intro": "Mánchester, Old Trafford, 16 de octubre de 1968, con noticia en La Plata y Buenos Aires. Estudiantes empata 1–1 con Manchester United y gana la Copa Intercontinental por 2–1 en el global; la ida fue 1–0 en La Bombonera.",
+    "opciones": [
+      {
+        "texto": "Escuchar el partido en la radio de La Plata",
+        "desenlace": "Mango oye el empate y se queda con la noticia.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un diario al club",
+        "desenlace": "El diario llega a la sede.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar los goles del global",
+        "desenlace": "La cuenta es exacta y Mango se queda a mirar.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Copa Intercontinental 1968",
+        "url": "https://es.wikipedia.org/wiki/Copa_Intercontinental_1968"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MAF-1968",
+    "decada": 1960,
+    "anio": 1968,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Mafalda vuelve en Siete Días Ilustrados",
+    "intro": "Buenos Aires, 2 de junio de 1968. Mafalda vuelve a publicarse en el semanario Siete Días Ilustrados.",
+    "opciones": [
+      {
+        "texto": "Hojear el primer número nuevo en el kiosco.",
+        "desenlace": "Mango lee la tira y gana monedas.",
+        "sinSuerte": "La revista se moja.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un ejemplar a la redacción.",
+        "desenlace": "El ejemplar llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre las pilas.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar las tiras de la página.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Mafalda",
+        "url": "https://es.wikipedia.org/wiki/Mafalda"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "FUT-1969-PERU",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina afuera del Mundial de 1970",
+    "intro": "Buenos Aires, La Bombonera, 31 de agosto de 1969. Argentina empata 2–2 con Perú y queda afuera del Mundial de 1970, la primera vez que no clasifica en la cancha. Las ausencias anteriores tuvieron causas políticas.",
+    "opciones": [
+      {
+        "texto": "Ver a los hinchas salir del estadio",
+        "desenlace": "Mango ve la salida en silencio.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una bufanda a la boletería",
+        "desenlace": "La bufanda queda en la reja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Contar las banderas que se retiran",
+        "desenlace": "La cuenta es exacta y Mango se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "ESPN, el empate ante Perú en La Bombonera",
+        "url": "https://espndeportes.espn.com/futbol/mundial/nota/_/id/6995342/el-empate-ante-peru-en-la-bombonera-que-dejo-a-argentina-afuera-del-mundial-de-mexico-1970"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "DITELLA-BEAT-1969",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Tres Espectáculos Beat en el Di Tella",
+    "intro": "Buenos Aires, Instituto Di Tella, 17, 24 y 31 de marzo de 1969. Se realiza el ciclo «Tres Espectáculos Beat», con Almendra y Manal.",
+    "opciones": [
+      {
+        "texto": "Escuchar el concierto desde la platea.",
+        "desenlace": "Mango escucha la música y gana monedas.",
+        "sinSuerte": "El sonido está muy alto.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada al acceso.",
+        "desenlace": "La entrada se acepta y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre la gente.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los músicos del escenario.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Instituto Di Tella",
+        "url": "https://es.wikipedia.org/wiki/Instituto_Di_Tella"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CORDOBAZO-1969",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Cordobazo",
+    "intro": "Córdoba, 29 y 30 de mayo de 1969. Huelga general, con barricadas y represión policial.",
+    "opciones": [
+      {
+        "texto": "Observar las barricadas desde la esquina.",
+        "desenlace": "Mango ve el humo y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a la gente de la marcha.",
+        "desenlace": "El aviso llega. La represión ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera a que termine.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cordobazo",
+        "url": "https://es.wikipedia.org/wiki/Cordobazo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "CABRAL-1969",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asesinato de Juan José Cabral en Corrientes",
+    "intro": "Corrientes, 15 de mayo de 1969. Es asesinado Juan José Cabral en una protesta estudiantil.",
+    "opciones": [
+      {
+        "texto": "Observar la protesta desde la vereda.",
+        "desenlace": "Mango ve a la gente correr y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los estudiantes.",
+        "desenlace": "El aviso llega. El ataque ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cordobazo",
+        "url": "https://es.wikipedia.org/wiki/Cordobazo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "BLANCO-1969",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Asesinato de Luis Norberto Blanco en Rosario",
+    "intro": "Rosario, 16 de mayo de 1969. Es asesinado el estudiante Luis Norberto Blanco durante una marcha estudiantil.",
+    "opciones": [
+      {
+        "texto": "Observar la marcha desde la esquina.",
+        "desenlace": "Mango ve la marcha y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los compañeros.",
+        "desenlace": "El aviso llega. El ataque ya ocurrió.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cordobazo",
+        "url": "https://es.wikipedia.org/wiki/Cordobazo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ALBERDI-1969",
+    "decada": 1960,
+    "anio": 1969,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Represión en el barrio Alberdi",
+    "intro": "Córdoba, barrio Alberdi, 23 de mayo de 1969. Se reprime una huelga estudiantil y se toma el barrio estudiantil.",
+    "opciones": [
+      {
+        "texto": "Observar el operativo desde la esquina.",
+        "desenlace": "Mango ve a los policías y se aleja.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar un aviso a los estudiantes.",
+        "desenlace": "El aviso llega. La toma ya empezó.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Quedarse a resguardo.",
+        "desenlace": "Mango espera sin intervenir.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": true,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "Wikipedia (es), Cordobazo",
+        "url": "https://es.wikipedia.org/wiki/Cordobazo"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-1962",
+    "decada": 1960,
+    "anio": 1962,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina en el Mundial de Chile",
+    "intro": "Chile, mayo y junio de 1962; escena con oyentes en Argentina. Mango sigue por radio la participación argentina en el Mundial. El equipo queda eliminado en la primera fase.",
+    "opciones": [
+      {
+        "texto": "Escuchar las noticias del torneo en la radio.",
+        "desenlace": "Mango oye que Argentina queda en primera fase.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario a la mesa del café.",
+        "desenlace": "El diario llega abierto en la página deportiva.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Quedarse junto al aparato hasta el final del informe.",
+        "desenlace": "Mango escucha el cierre de la transmisión.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AFA, historia de la selección en los Mundiales",
+        "url": "https://www.afa.com.ar/fixture/posts/historia-de-la-seleccion-argentina-en-los-mundiales"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MUND-1966",
+    "decada": 1960,
+    "anio": 1966,
+    "tipo": "historico",
+    "rango": null,
+    "titulo": "Argentina en el Mundial de Inglaterra",
+    "intro": "Inglaterra, julio de 1966; escena con público argentino. Argentina llega a cuartos de final y queda eliminada ante Inglaterra, en un partido recordado por la expulsión de Antonio Rattín.",
+    "opciones": [
+      {
+        "texto": "Seguir el partido por radio.",
+        "desenlace": "Mango escucha el relato hasta el final.",
+        "sinSuerte": null,
+        "creativa": false
+      },
+      {
+        "texto": "Llevar el diario deportivo a la casa.",
+        "desenlace": "El diario llega con la crónica del partido.",
+        "sinSuerte": null,
+        "creativa": true
+      },
+      {
+        "texto": "Esperar junto a otros oyentes.",
+        "desenlace": "Mango escucha la noticia de la eliminación.",
+        "sinSuerte": null,
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": true,
+    "fuentes": [
+      {
+        "titulo": "AFA, historia de la selección en los Mundiales",
+        "url": "https://www.afa.com.ar/fixture/posts/historia-de-la-seleccion-argentina-en-los-mundiales"
+      },
+      {
+        "titulo": "AFA, trayectoria de Rattín",
+        "url": "https://www.afa.com.ar/es/posts/rattin-un-debut-en-el-superclasico-y-una-vida-al-servicio-de-boca-y-la-seleccion"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "ROCK-1967-75",
+    "decada": 1960,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1967, 1975],
+    "titulo": "Discos de rock argentino",
+    "intro": "Buenos Aires, entre 1967 y 1975. Mango escucha un simple o un LP de rock argentino. La Balsa corresponde a 1967; para 1969 se puede elegir Almendra, para 1972–1973 Pescado Rabioso y para 1975 el recital de despedida de Sui Generis.",
+    "opciones": [
+      {
+        "texto": "Escuchar el disco en una casa.",
+        "desenlace": "Mango encuentra un tema que le gusta y gana monedas.",
+        "sinSuerte": "El disco salta.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una entrada al recital.",
+        "desenlace": "La entrada llega y Mango gana monedas.",
+        "sinSuerte": "Se dobla en el bolsillo.",
+        "creativa": true
+      },
+      {
+        "texto": "Mirar la tapa del álbum.",
+        "desenlace": "Mango descubre un detalle y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Cultura, historia del rock nacional",
+        "url": "https://www.argentina.gob.ar/noticias/40-anos-de-democracia-40-anos-de-rock-nacional"
+      },
+      {
+        "titulo": "trayectoria de Spinetta",
+        "url": "https://www.argentina.gob.ar/noticias/luis-alberto-spinetta-figura-fundamental-de-nuestra-cultura"
+      },
+      {
+        "titulo": "trayectoria de Charly García",
+        "url": "https://www.argentina.gob.ar/node/283986"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  },
+  {
+    "id": "MODA-1960-73",
+    "decada": 1960,
+    "anio": null,
+    "tipo": "cotidiano",
+    "rango": [1960, 1973],
+    "titulo": "Ropa en las vidrieras",
+    "intro": "Buenos Aires, entre 1960 y 1973, con referencias textiles del noroeste. Mango mira ropa en una vidriera o en una muestra. Se ven jeans, minifaldas y prendas inspiradas en Mary Tapia, que incorpora tejidos del noroeste a la ropa urbana.",
+    "opciones": [
+      {
+        "texto": "Mirar las prendas de la vidriera.",
+        "desenlace": "Mango encuentra un color que le gusta y gana monedas.",
+        "sinSuerte": "El reflejo no lo deja ver bien.",
+        "creativa": false
+      },
+      {
+        "texto": "Llevar una invitación a una muestra.",
+        "desenlace": "La invitación llega y Mango gana monedas.",
+        "sinSuerte": "Se pierde entre los volantes.",
+        "creativa": true
+      },
+      {
+        "texto": "Contar los maniquíes del local.",
+        "desenlace": "La cuenta es exacta y gana monedas.",
+        "sinSuerte": "Se pierde.",
+        "creativa": false
+      }
+    ],
+    "accesorio": null,
+    "sensible": false,
+    "sinAzar": false,
+    "fuentes": [
+      {
+        "titulo": "Historia de la moda en Argentina",
+        "url": "https://es.wikipedia.org/wiki/Moda_en_Argentina"
+      },
+      {
+        "titulo": "trayectoria y colección de Mary Tapia",
+        "url": "https://es.wikipedia.org/wiki/Mary_Tapia"
+      }
+    ],
+    "publicable": true,
+    "marca": null
+  }
+]

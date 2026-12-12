@@ -12,7 +12,9 @@ import type { Evento } from "../src/mango/tipos";
 import { validar } from "../src/mango/validar";
 
 const datos = datosPublicos();
-const ids1900 = idsDeTramos().filter((id) => Number(id) >= 1900);
+const ids1900 = idsDeTramos().filter(
+  (id) => Number(id) >= 1900 && Number(id) < 1950,
+);
 const tramo = (d: string) => contenidoDeTramo(d)!;
 const todos = ids1900.flatMap((d) => tramo(d).eventos);
 const zona = datos.manifiesto.zona;
@@ -31,7 +33,7 @@ describe("1900-1949: las fichas por tramos", () => {
     }
   });
 
-  test("cada año de 1900 a 1949 tiene al menos 8 historias; nada después de la zona", () => {
+  test("cada año de 1900 a 1949 tiene al menos 8 historias; sus fichas no pasan de 1949", () => {
     const lejos = [...datos.eventos, ...todos];
     const salen = (anio: number) => pool(lejos, anio, zona).map((e) => e.id);
     for (let a = 1900; a <= 1949; a++)
@@ -93,24 +95,26 @@ describe("1900-1949: las fichas por tramos", () => {
 describe("escena de Buenos Aires 1900-1949 y sus uniones", () => {
   const escena = datos.escenas.find((s) => s.id === "buenos-aires-1900")!;
 
-  test("la zona llega a 1949 y la escena toma de 1900 a 1949, pegada a la de 1850", () => {
-    expect(zona).toEqual([1, 1949]);
+  test("la escena de 1900 llega a 1949, entre las de 1850 y 1950", () => {
+    expect(zona).toEqual([1, 1975]);
     expect(tramoDe(datos, 1899)!.id).toBe("buenos-aires-1850");
     expect(tramoDe(datos, 1900)!.id).toBe("buenos-aires-1900");
     expect(tramoDe(datos, 1949)!.id).toBe("buenos-aires-1900");
-    expect(tramoDe(datos, 1950)).toBeUndefined();
-    expect(datos.manifiesto.escenas.at(-1)).toMatchObject({
+    expect(tramoDe(datos, 1950)!.id).toBe("buenos-aires-1950");
+    expect(
+      datos.manifiesto.escenas.find((s) => s.id === escena.id),
+    ).toMatchObject({
       desde: 1900,
       hasta: 1949,
     });
-    expect(datos.manifiesto.escenas).toHaveLength(18);
+    expect(datos.manifiesto.escenas).toHaveLength(19);
   });
 
   test("el tutorial y el logro «Todos los tramos» toman el rango nuevo", () => {
-    expect(JSON.stringify(datos.tutorial)).toContain("1949");
+    expect(JSON.stringify(datos.tutorial)).toContain("1975");
     const logro = datos.logros.find((l) => l.tipo === "tramos")!;
     expect(logro.meta).toBe(datos.manifiesto.escenas.length);
-    expect(logro.condicion).toContain("del año 1 al 1949");
+    expect(logro.condicion).toContain("del año 1 al 1975");
   });
 
   test("los objetos aparecen y se van según el año (hasta, del diseño, es exclusivo)", () => {
@@ -160,7 +164,7 @@ describe("escena de Buenos Aires 1900-1949 y sus uniones", () => {
 
 describe("piezas de 1900-1949", () => {
   const nuevas = contenido.accesorios.filter(
-    (a) => a.destino && a.destino[0] >= 1900 && a.id !== "casco",
+    (a) => a.destino && a.destino[0] >= 1900 && a.destino[0] < 1950,
   );
 
   test("30 piezas por canje, con su fecha y sus dibujos", () => {

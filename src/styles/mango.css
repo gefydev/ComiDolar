@@ -1001,6 +1001,21 @@ dialog ul.ropero {
   #m-viajando-boton {
     min-height: 36px;
   }
+  /* Durante el viaje, dejar libres el contador y Volver a la derecha. */
+  .juego:has(#m-viajando:not([hidden])) .carteles {
+    left: max(12px, env(safe-area-inset-left));
+    right: calc(max(12px, env(safe-area-inset-right)) + 192px);
+    width: auto;
+    justify-items: start;
+  }
+  .juego:has(#m-viajando:not([hidden])) .carteles > * {
+    max-width: min(240px, 100%);
+  }
+  @media (max-width: 567px) {
+    .medio:has(#m-viajando:not([hidden])) + .abajo .flotantes {
+      padding-right: 192px;
+    }
+  }
 }
 @media (max-width: 360px) {
   .ropero canvas,

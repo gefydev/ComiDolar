@@ -1139,7 +1139,13 @@ export async function iniciar(datos: Datos) {
   function ubicarCarteles() {
     const arriba = document.querySelector<HTMLElement>(".arriba")!;
     const carteles = $("carteles");
-    carteles.style.top = `${arriba.offsetTop + arriba.offsetHeight + 8}px`;
+    // La tarjeta de viaje ocupa la fila del medio salvo cuando va al costado.
+    const medio = document.querySelector<HTMLElement>(".medio")!;
+    const inicio = Math.max(
+      arriba.offsetTop + arriba.offsetHeight,
+      $("viajando").hidden ? 0 : medio.offsetTop + medio.offsetHeight,
+    );
+    carteles.style.top = `${inicio + 8}px`;
     // Los avisos no pasan sobre los accesos: el que no entra espera
     const limite =
       document.querySelector(".abajo")!.getBoundingClientRect().top - 4;

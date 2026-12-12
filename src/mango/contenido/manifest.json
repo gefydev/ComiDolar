@@ -1,5 +1,5 @@
 {
-  "zona": [1, 1949],
+  "zona": [1, 1975],
   "diferidos": 1800,
   "escenas": [
     {
@@ -109,6 +109,12 @@
       "lugar": "Buenos Aires",
       "desde": 1900,
       "hasta": 1949
+    },
+    {
+      "id": "buenos-aires-1950",
+      "lugar": "Buenos Aires",
+      "desde": 1950,
+      "hasta": 1975
     }
   ],
   "diferidosAntes": 1580,

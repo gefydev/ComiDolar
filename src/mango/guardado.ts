@@ -304,7 +304,7 @@ const idActual = (id: string) =>
 const idsActuales = (v: unknown) => [...new Set(textos(v).map(idActual))];
 
 /** Índices de `DESTINOS` (travesia.ts; un test los mantiene iguales) */
-const DESTINOS_VALIDOS = [0, 1, 2, 3, 4, 5, 6];
+const DESTINOS_VALIDOS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 /** Una pieza propia por espacio; lo demás se descarta */
 const ropa = (v: unknown, propias: string[]): Ropa => {

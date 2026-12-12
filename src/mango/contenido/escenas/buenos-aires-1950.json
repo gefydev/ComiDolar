@@ -1,0 +1,153 @@
+{
+  "id": "buenos-aires-1950",
+  "version": 1,
+  "ancho": 960,
+  "alto": 317,
+  "cielo": "#6a9ac8",
+  "suelo": 263,
+  "capas": [
+    {
+      "id": "cielo",
+      "png": "buenos-aires-1950/cielo.png",
+      "parallax": 0.2
+    },
+    {
+      "id": "lejos",
+      "png": "buenos-aires-1950/lejos.png",
+      "parallax": 0.5
+    },
+    {
+      "id": "campo",
+      "png": "buenos-aires-1950/campo.png",
+      "parallax": 1
+    },
+    {
+      "id": "frente",
+      "png": "buenos-aires-1950/frente.png",
+      "parallax": 1.2
+    }
+  ],
+  "bordes": {
+    "contrato": "borde-propio-v2",
+    "franja": 24,
+    "tramado": 24
+  },
+  "objetos": [
+    {
+      "id": "tranvia-electrico",
+      "png": "buenos-aires-1950/obj-tranvia-electrico.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1950,
+      "hasta": 1963
+    },
+    {
+      "id": "fiat-600",
+      "png": "buenos-aires-1950/obj-fiat-600.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1960
+    },
+    {
+      "id": "auto-de-los-cincuenta",
+      "png": "buenos-aires-1950/obj-auto-de-los-cincuenta.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1950,
+      "hasta": 1961
+    },
+    {
+      "id": "auto-de-los-sesenta",
+      "png": "buenos-aires-1950/obj-auto-de-los-sesenta.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "campo",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1962
+    },
+    {
+      "id": "hotel-de-inmigrantes",
+      "png": "buenos-aires-1950/obj-hotel-de-inmigrantes.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "lejos",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1950,
+      "hasta": 1953
+    },
+    {
+      "id": "antenas-de-television",
+      "png": "buenos-aires-1950/obj-antenas-de-television.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "lejos",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1951
+    },
+    {
+      "id": "instituto-di-tella",
+      "png": "buenos-aires-1950/obj-instituto-di-tella.png",
+      "cuadro": [960, 317],
+      "cuadros": 1,
+      "ms": 120,
+      "capa": "lejos",
+      "relativoA": "escena",
+      "dx": 0,
+      "dy": 0,
+      "delante": false,
+      "reemplazaMango": false,
+      "requiere": null,
+      "reducido": 0,
+      "desde": 1958,
+      "hasta": 1970
+    }
+  ]
+}
